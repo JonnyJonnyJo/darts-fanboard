@@ -277,6 +277,33 @@ if (data.matches.length) {
     return `<h3 id="tag-${d}">${dayLabel(d)}</h3>${sess.map(([S, r]) => `<h4 class="wm-sess">${SESS_L[S]} ab ${timeOf(r[0].starts_at)} Uhr · ${TV_DE}</h4>${sessTable(r)}`).join('')}`;
   }).join('')}</div>`;
 }
+// WM-Auslosung (data/draw.json) – solange noch kein Spielplan nach Sessions in `matches` steht
+let DRAW = null; try { DRAW = JSON.parse(rd('data/draw.json')); } catch (e) {}
+if (DRAW) for (const g of DRAW.german || []) GER.add(g);
+const drawOpp = n => { if (!DRAW) return null; const t = DRAW.ties.find(t => t.p1 === n || t.p2 === n); return t ? (t.p1 === n ? t.p2 : t.p1) : null; };
+let drawHtml = '';
+if (DRAW) {
+  const tie = t => { const de = GER.has(t.p1) || GER.has(t.p2); return `<li${de ? ' class="de"' : ''}><span class="dn">${t.n}</span>${t.seed ? `<span class="seed">(${t.seed})</span> ` : ''}${plLink(t.p1)} <i>vs</i> ${plLink(t.p2)}</li>`; };
+  const gerT = DRAW.ties.filter(t => GER.has(t.p1) || GER.has(t.p2));
+  const secs = Array.from({ length: 16 }, (_, i) => DRAW.ties.slice(i * 4, i * 4 + 4));
+  drawHtml = `<div class="wrap draw"><h2>WM-Auslosung: alle 64 Duelle der 1. Runde</h2>
+<p>Ausgelost am Montag, 30. November 2026. Gesetzte Spieler mit Setzplatz in Klammern. Wann welches Spiel läuft, gibt die PDC in den nächsten Tagen bekannt – dann stehen hier Tag, Session und deutsche Uhrzeit. TV: ${TV_DE}.</p>
+<div class="draw-ger"><h3>Die ${gerT.length > 8 ? 'neun' : gerT.length} Duelle mit deutscher Beteiligung</h3><ul class="draw-list">${gerT.map(tie).join('')}</ul></div>
+<div class="draw-grid">${secs.map((s, i) => `<div class="draw-sec"><h3>Viertel ${Math.floor(i / 4) + 1} · Block ${i + 1}</h3><ul class="draw-list">${s.map(tie).join('')}</ul></div>`).join('')}</div>
+<p class="note">Im Turnierbaum treffen die Sieger der Duelle 1 und 2, 3 und 4 usw. in der 2. Runde aufeinander.</p></div>`;
+  if (!staticMatches) staticMatches = drawHtml;
+  write('darts-wm-auslosung/index.html', page(
+    { title: 'Darts-WM 2027 Auslosung: alle Paarungen der 1. Runde | Darts aktuell', desc: 'Die komplette Auslosung der Darts-WM 2026/27: alle 64 Erstrunden-Duelle, Gegner der deutschen Spieler Schindler, Springer, Clemens, Pietreczko, Hopp und Co. sowie die möglichen Wege ins Finale.', url: '/darts-wm-auslosung/',
+      ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM Auslosung', '/darts-wm-auslosung/']]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+        { '@type': 'Question', name: 'Gegen wen spielt Luke Littler in der 1. Runde der Darts-WM 2027?', acceptedAnswer: { '@type': 'Answer', text: 'Titelverteidiger Luke Littler trifft in der 1. Runde auf Christian Kist.' } },
+        { '@type': 'Question', name: 'Gegen wen spielen die deutschen Spieler bei der Darts-WM 2027?', acceptedAnswer: { '@type': 'Answer', text: gerT.map(t => `${t.p1} gegen ${t.p2}`).join(', ') + '.' } },
+        { '@type': 'Question', name: 'Wann wurde die Darts-WM 2027 ausgelost?', acceptedAnswer: { '@type': 'Answer', text: 'Die Auslosung fand am Montag, 30. November 2026 statt. Die WM läuft vom 11. Dezember 2026 bis 3. Januar 2027 im Alexandra Palace.' } }] }] },
+    intro('Darts-WM 2027 <span>Auslosung</span>', 'Alle 64 Erstrunden-Duelle der Weltmeisterschaft im Ally Pally – mit den Gegnern der neun deutschen Spieler.', crumbNav([['Startseite', '/'], ['Darts-WM Auslosung', '/darts-wm-auslosung/']]), ['/darts-wm-auslosung/', 'Darts-WM 2027: die komplette Auslosung'])
+    + `<section class="band">${drawHtml}</section><section class="band"><div class="wrap">${tippPromo}<p><a class="btn-y" href="/darts-wm-spielplan/">Zum WM-Spielplan</a></p></div></section>`,
+    ['app']
+  ));
+  pages.push({ url: '/darts-wm-auslosung/', pri: '0.9', freq: 'daily' });
+}
 write('darts-wm-spielplan/index.html', page(
   { title: 'Darts-WM 2026/27 Spielplan: alle Termine, Uhrzeiten & Ergebnisse | Darts aktuell', desc: 'Der komplette Spielplan der PDC Darts-WM 2026/27 im Ally Pally (11.12.2026 – 3.1.2027): alle Runden, Sessions mit deutschen Uhrzeiten, Paarungen und Ergebnisse.', url: '/darts-wm-spielplan/',
     ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM Spielplan', '/darts-wm-spielplan/']]),
@@ -568,6 +595,7 @@ const POPULAR = [170, 167, 164, 161, 160, 141, 121, 100, 81, 60, 40, 32];
 const plMap = new Map();
 for (const r of oom) plMap.set(r.player, { name: r.player, r });
 for (const m of data.matches) for (const n of [m.player1, m.player2]) if (n && !/^(tbd|tba|n\.?\s?n\.?)$/i.test(n) && !plMap.has(n)) plMap.set(n, { name: n, r: null });
+if (DRAW) for (const t of DRAW.ties) for (const n of [t.p1, t.p2]) if (!plMap.has(n)) plMap.set(n, { name: n, r: null });
 const players = [...plMap.values()].map(p => ({ ...p, slug: slugify(p.name) })).filter(p => p.slug);
 for (const p of players) ALT[`${PL_BASE.de}${p.slug}/`] = { de: `${PL_BASE.de}${p.slug}/`, en: `${PL_BASE.en}${p.slug}/`, nl: `${PL_BASE.nl}${p.slug}/` };
 ALT['/erinnerung-abmelden/'] = { de: '/erinnerung-abmelden/', en: '/en/unsubscribe/', nl: '/nl/afmelden/' };
@@ -619,7 +647,7 @@ for (const C of ['de', 'en', 'nl']) {
     const neigh = r ? sorted.filter(x => x.r && Math.abs(x.r.rank - r.rank) <= 2 && x !== p) : [];
     const body = `<section class="band"><div class="wrap pl-page">
 <h2>${X.wm}</h2>${ms.length ? `${nextM ? `<p class="pl-next"><b>${X.next}:</b> ${dOf(nextM.starts_at)}, ${tOf(nextM.starts_at)} – ${X.vs} ${esc(nextM.player1 === p.name ? nextM.player2 : nextM.player1)} (${esc(rt[nextM.round] || nextM.round)})${C === 'de' ? ` · ${SESS_L[sessOf(nextM.starts_at)]} · TV: ${TV_DE}` : ''}</p>` : ''}${lost ? `<p class="pl-out">${X.out(rt[lost.round] || lost.round)}</p>` : ''}
-<table class="stack"><thead><tr>${X.th.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : `<p>${X.wmNone}</p>`}
+<table class="stack"><thead><tr>${X.th.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : (drawOpp(p.name) ? `<p class="pl-next"><b>${{ de: '1. Runde', en: 'First round', nl: 'Eerste ronde' }[C]}:</b> ${X.vs} <a href="${plBase}${slugify(drawOpp(p.name))}/">${esc(drawOpp(p.name))}</a> – ${{ de: 'Termin folgt', en: 'date to be confirmed', nl: 'datum volgt' }[C]}</p>` : `<p>${X.wmNone}</p>`)}
 ${storyUrl ? `<p><a class="btn-y" href="${storyUrl}">${X.story} ${esc(p.name)}</a></p>` : ''}
 ${neigh.length ? `<h2>${X.neigh}</h2><p class="co-near">${neigh.map(x => `<a href="${plBase}${x.slug}/">${x.r.rank}. ${esc(x.name)}</a>`).join(' ')}</p>` : ''}
 <p><a class="btn-y" href="${C === 'de' ? '/pdc-weltrangliste/' : PATHS[C]['/pdc-weltrangliste/']}">${X.toOom}</a> <a class="btn-r" href="${C === 'de' ? '/darts-tippspiel/' : PATHS[C]['/darts-tippspiel/']}">${X.toTipp}</a></p>
@@ -739,6 +767,7 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
     if (todays.length) { head = 'Heute bei der <span>WM</span>'; body = sessList(todays); }
     else { const next = all.find(m => dayOf(m.starts_at) > today);
       if (next) { const d = dayOf(next.starts_at); head = 'Nächste <span>WM-Spiele</span>'; body = `<p class="wt-day">${dayLabel(d)}</p>` + sessList(all.filter(m => dayOf(m.starts_at) === d)); }
+      else if (DRAW) { head = 'Die WM-<span>Auslosung</span> ist raus'; body = `<p>Littler gegen Kist, Wade gegen Beau Greaves – und so starten die Deutschen:</p><ul>${DRAW.ties.filter(t => GER.has(t.p1) || GER.has(t.p2)).map(t => `<li class="de">${plLink(t.p1)} <b>vs</b> ${plLink(t.p2)}</li>`).join('')}</ul><p><a class="btn-y" href="/darts-wm-auslosung/">Alle 64 Duelle</a></p>`; }
       else if (today <= '2026-11-30') { head = 'WM-<span>Auslosung</span>'; body = `<p>Am <b>Montag, 30. November</b> wird das 128er-Feld der Darts-WM ausgelost. Danach stehen hier und im Spielplan alle Paarungen mit Session, deutscher Uhrzeit und TV-Sender.</p>`; }
       else if (today <= '2027-01-03') { head = 'Darts-<span>WM</span>'; body = `<p>Die Paarungen werden gerade eingetragen – schau gleich noch mal rein.</p>`; }
       else return ''; }
