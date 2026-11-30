@@ -118,8 +118,7 @@ const headFor = ({ title, desc, url, type = 'website', ld }) => baseHead.replace
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${SITE}${url}">
-<meta name="robots" content="max-image-preview:large">${ALT[url] ? '\n' + altLinks(url) : ''}${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}`) + '</head>\n<body>\n';
+<meta property="og:url" content="${SITE}${url}">${ALT[url] ? '\n' + altLinks(url) : ''}${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}`) + '</head>\n<body>\n';
 const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it[0], item: SITE + it[1] })) });
 const enc = encodeURIComponent;
 // Teilen-Leiste: reine Links (keine Fremd-Skripte), dazu „Link teilen“ über das Handy-Menü bzw. Kopieren
