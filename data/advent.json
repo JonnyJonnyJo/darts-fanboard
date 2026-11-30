@@ -22,10 +22,10 @@
  },
  {
   "d": 4,
-  "q": "Welche Reste unter 170 kann man NICHT mit 3 Darts checken?",
-  "big": "159 · 162 · 163 · 165 · 166 · 168 · 169",
-  "a": "Diese sieben Zahlen heißen „Bogey-Numbers“. Egal wie man es dreht: Mit drei Darts und einem Doppel zum Schluss gehen sie nicht aus. Das höchste Finish ist die 170 – T20, T20, Bull.",
-  "note": "Alle Wege von 170 bis 2 im Checkout-Rechner"
+  "q": "Wie weit stehen E-Dart-Spieler von der Scheibe weg?",
+  "big": "2,44 m",
+  "a": "Beim Soft- oder E-Dart beträgt der Abstand zur Scheibe 2,44 Meter – 7 Zentimeter mehr als beim Steeldart (2,37 m). Die Höhe des Bullseyes ist mit 1,73 Metern bei beiden gleich.",
+  "note": "Steel oder E-Dart – was spielst du?"
  },
  {
   "d": 5,
@@ -36,10 +36,10 @@
  },
  {
   "d": 6,
-  "q": "Wie viele WM-Titel hat Phil Taylor?",
-  "big": "16",
-  "a": "„The Power“ gewann 16 Weltmeisterschaften – 2 bei der BDO und 14 bei der PDC. Von 1995 bis 2002 holte er acht Titel in Folge. Rekord!",
-  "note": "Luke Littler hat bisher 2"
+  "q": "Wie viele Spieler sind bei der Darts-WM dabei?",
+  "big": "128",
+  "a": "Seit der WM 2026 spielen 128 statt 96 Spieler im Ally Pally. Alle steigen in der 1. Runde ein – auch Titelverteidiger Luke Littler. Gespielt wird dort Best of 5 Sätze.",
+  "note": "Alle 64 Erstrunden-Duelle auf dartsaktuell.com"
  },
  {
   "d": 7,
