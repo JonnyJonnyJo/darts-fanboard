@@ -1,0 +1,170 @@
+[
+ {
+  "d": 1,
+  "q": "Wie viel Bier fließt bei der Darts-WM – pro Session?",
+  "big": "≈ 7.000 Liter",
+  "a": "Laut Veranstalter werden während der WM rund 500.000 Pints ausgeschenkt. Ein britisches Pint hat 0,568 Liter – das sind rund 284.000 Liter. Verteilt auf rund 40 Sessions sind das etwa 7.000 Liter pro Session, also über 2 Liter für jeden der rund 3.000 Fans in der Halle.",
+  "note": "Unsere Rechnung auf Basis der Veranstalterzahl"
+ },
+ {
+  "d": 2,
+  "q": "Wie hoch hängt das Bullseye?",
+  "big": "1,73 m",
+  "a": "Die Mitte der Scheibe hängt genau 1,73 Meter über dem Boden. Die Abwurflinie (Oche) ist 2,37 Meter von der Scheibe entfernt – diagonal vom Bull bis zur Linie sind es 2,93 Meter.",
+  "note": "Gilt für jedes Steeldart-Board – auch zu Hause"
+ },
+ {
+  "d": 3,
+  "q": "Woraus ist eine Profi-Dartscheibe gemacht?",
+  "big": "Sisal",
+  "a": "Nicht aus Kork! Profi-Boards bestehen aus gepressten Sisalfasern, die aus Agavenblättern gewonnen werden. Zieht man den Pfeil heraus, schieben sich die Fasern wieder zusammen – das Loch schließt sich fast von selbst.",
+  "note": "Tipp: Board ab und zu drehen, dann hält es länger"
+ },
+ {
+  "d": 4,
+  "q": "Welche Reste unter 170 kann man NICHT mit 3 Darts checken?",
+  "big": "159 · 162 · 163 · 165 · 166 · 168 · 169",
+  "a": "Diese sieben Zahlen heißen „Bogey-Numbers“. Egal wie man es dreht: Mit drei Darts und einem Doppel zum Schluss gehen sie nicht aus. Das höchste Finish ist die 170 – T20, T20, Bull.",
+  "note": "Alle Wege von 170 bis 2 im Checkout-Rechner"
+ },
+ {
+  "d": 5,
+  "q": "Was ist der höchstmögliche Average?",
+  "big": "167,0",
+  "a": "Ein Neun-Darter: 501 Punkte mit 9 Darts, das sind 3 Aufnahmen. 501 geteilt durch 3 ergibt einen Drei-Dart-Average von 167. Mehr geht in einem Leg nicht.",
+  "note": "Weltklasse-Spieler liegen bei rund 100"
+ },
+ {
+  "d": 6,
+  "q": "Wie viele WM-Titel hat Phil Taylor?",
+  "big": "16",
+  "a": "„The Power“ gewann 16 Weltmeisterschaften – 2 bei der BDO und 14 bei der PDC. Von 1995 bis 2002 holte er acht Titel in Folge. Rekord!",
+  "note": "Luke Littler hat bisher 2"
+ },
+ {
+  "d": 7,
+  "q": "Wie alt war Luke Littler bei seinem ersten WM-Titel?",
+  "big": "17 Jahre",
+  "a": "Littler gewann die WM im Januar 2025 mit 17 Jahren und 347 Tagen – jüngster Weltmeister der Geschichte. Ein Jahr vorher stand er schon mit 16 im Finale.",
+  "note": "Zweiter Titel folgte 2026"
+ },
+ {
+  "d": 8,
+  "q": "Wie viele verschiedene Felder hat eine Dartscheibe?",
+  "big": "82",
+  "a": "20 Zahlen mit je 4 Feldern (zwei Single-Felder, Double und Triple) ergeben 80 Felder. Dazu kommen das äußere Bull (25) und das innere Bull (50).",
+  "note": "Das Bull zählt auch als Doppel"
+ },
+ {
+  "d": 9,
+  "q": "Wer war die erste Frau mit einem Sieg bei der PDC-WM?",
+  "big": "Fallon Sherrock",
+  "a": "2019 schlug Fallon Sherrock im Ally Pally Ted Evetts – als erste Frau überhaupt. Danach warf sie auch noch Mensur Suljović raus. Die Halle stand Kopf.",
+  "note": "Spitzname: Queen of the Palace"
+ },
+ {
+  "d": 10,
+  "q": "Wie lange stand der erste Alexandra Palace?",
+  "big": "16 Tage",
+  "a": "Der Ally Pally wurde im Mai 1873 eröffnet – und brannte nur 16 Tage später ab. Zwei Jahre danach wurde er neu eröffnet. Seit 2008 ist er das Zuhause der Darts-WM.",
+  "note": "Vorher spielte die PDC im Circus Tavern in Essex"
+ },
+ {
+  "d": 11,
+  "q": "Wie viele Fans passen pro Session in den Ally Pally?",
+  "big": "≈ 3.000",
+  "a": "Rund 3.000 Fans feiern pro Session im Ally Pally. Die zweitgrößte Fangruppe nach den Engländern: wir Deutschen! Heute geht's los – die WM beginnt.",
+  "note": "„Oh, wie ist das schön“ hört man bis London"
+ },
+ {
+  "d": 12,
+  "q": "Wie viel bekam John Lowe für den ersten Neun-Darter im TV?",
+  "big": "£102.000",
+  "a": "1984 warf John Lowe beim World Matchplay den ersten Neun-Darter, der live im Fernsehen lief. Die Prämie von 102.000 Pfund war damals ein Vermögen.",
+  "note": "Heute ist ein Neun-Darter fast jede Saison zu sehen"
+ },
+ {
+  "d": 13,
+  "q": "Wer warf den ersten Neun-Darter bei einer WM?",
+  "big": "Paul Lim",
+  "a": "1990 gelang Paul Lim bei der BDO-WM in Lakeside der erste Neun-Darter einer Weltmeisterschaft. Bei der PDC-WM schaffte es zuerst Raymond van Barneveld (2009).",
+  "note": "Im Ally Pally fliegen dann die Bierbecher"
+ },
+ {
+  "d": 14,
+  "q": "Was ist der höchste Average in einem WM-Spiel?",
+  "big": "114,05",
+  "a": "Michael van Gerwen spielte 2017 im Halbfinale gegen Raymond van Barneveld einen Average von 114,05 – WM-Rekord. Danach wurde er Weltmeister.",
+  "note": "Rekord hält bis heute"
+ },
+ {
+  "d": 15,
+  "q": "Wer heißt wie? Spitznamen-Quiz",
+  "big": "The Nuke · Mighty Mike · The Wall · Pikachu",
+  "a": "Luke Littler ist „The Nuke“, Michael van Gerwen „Mighty Mike“, Martin Schindler „The Wall“ und Ricardo Pietreczko „Pikachu“. Gabriel Clemens heißt „The German Giant“.",
+  "note": "Welcher ist dein Lieblings-Spitzname?"
+ },
+ {
+  "d": 16,
+  "q": "Wie schwer darf ein Dartpfeil maximal sein?",
+  "big": "50 Gramm",
+  "a": "Erlaubt sind bis zu 50 Gramm und 30,5 cm Länge. Die meisten Profis werfen aber deutlich leichter – meist irgendwo zwischen 18 und 26 Gramm.",
+  "note": "Wie schwer sind deine Darts?"
+ },
+ {
+  "d": 17,
+  "q": "Was ist das „Madhouse“?",
+  "big": "Doppel 1",
+  "a": "Wer auf 2 Punkte Rest steht und nur noch die Doppel 1 treffen kann, ist im „Madhouse“ – im Irrenhaus. Und „Bed and Breakfast“? Das sind 26 Punkte: 5, 20 und 1.",
+  "note": "Kennst du noch mehr Darts-Slang?"
+ },
+ {
+  "d": 18,
+  "q": "Wie viel Preisgeld bekommt der Weltmeister?",
+  "big": "£1.000.000",
+  "a": "Seit der WM 2026 bekommt der Sieger 1 Million Pfund – doppelt so viel wie vorher. Insgesamt werden 5 Millionen Pfund ausgeschüttet. Schon das Aus in der 1. Runde bringt 15.000 Pfund.",
+  "note": "Alle Beträge auf unserer Preisgeld-Seite"
+ },
+ {
+  "d": 19,
+  "q": "Wie schnell waren die WM-Tickets weg?",
+  "big": "40.000 in 30 Minuten",
+  "a": "Für die WM 2024/25 gingen in der ersten halben Stunde des Vorverkaufs rund 40.000 Tickets weg. Kein Darts-Turnier ist so begehrt.",
+  "note": "Wer war schon mal im Ally Pally?"
+ },
+ {
+  "d": 20,
+  "q": "Was kostet ein Getränk im Ally Pally?",
+  "big": "≈ £11,68",
+  "a": "Laut Alexandra Palace kostete ein Getränk bei der WM 2024/25 im Schnitt 11,68 Pfund – rund 14 Euro. Getrunken wird trotzdem reichlich (siehe Türchen 1).",
+  "note": "Bier zu Hause ist günstiger – Sport1 ist Free-TV"
+ },
+ {
+  "d": 21,
+  "q": "Wie viele Darts braucht man mindestens für den WM-Titel im Finale?",
+  "big": "189",
+  "a": "Das Finale geht über Best of 13 Sätze. Man braucht 7 Sätze à 3 Legs = 21 Legs. Mit lauter Neun-Dartern wären das 21 × 9 = 189 Darts.",
+  "note": "Geschafft hat das natürlich noch niemand"
+ },
+ {
+  "d": 22,
+  "q": "Wer hat die WM zweimal in Folge gewonnen?",
+  "big": "4 Spieler",
+  "a": "Phil Taylor, Adrian Lewis, Gary Anderson – und Luke Littler (2025 und 2026). Schafft Littler 2027 als Erster seit Taylor den Hattrick?",
+  "note": "Tipp es im Tippspiel!"
+ },
+ {
+  "d": 23,
+  "q": "Wird an Weihnachten gespielt?",
+  "big": "Nein – Pause!",
+  "a": "Traditionell ruht die WM an Heiligabend und den Weihnachtstagen. Danach geht es im Ally Pally weiter – das Finale steigt am 3. Januar.",
+  "note": "Ein Grund mehr zum Durchatmen"
+ },
+ {
+  "d": 24,
+  "q": "Welche Farben hat eine Dartscheibe?",
+  "big": "Rot · Grün · Schwarz · Weiß",
+  "a": "Doppel- und Triple-Felder sind rot und grün – eine Dartscheibe ist also im Grunde schon weihnachtlich dekoriert. Frohe Weihnachten von Darts aktuell!",
+  "note": "Nach den Feiertagen geht es im Ally Pally weiter"
+ }
+]
