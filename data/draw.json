@@ -1,0 +1,401 @@
+{
+"drawn": "2026-11-30",
+"source": "pdc.tv / dave.sport / ran.de",
+"german": [
+"Martin Schindler",
+"Niko Springer",
+"Ricardo Pietreczko",
+"Gabriel Clemens",
+"Max Hopp",
+"Lukas Wenig",
+"Daniel Klose",
+"Paul Krohne",
+"Leon Weber"
+],
+"ties": [
+{
+"n": 1,
+"seed": 1,
+"p1": "Luke Littler",
+"p2": "Christian Kist"
+},
+{
+"n": 2,
+"seed": null,
+"p1": "Maik Kuivenhoven",
+"p2": "Adam Sevada"
+},
+{
+"n": 3,
+"seed": 32,
+"p1": "Joe Cullen",
+"p2": "Tommy Morris"
+},
+{
+"n": 4,
+"seed": null,
+"p1": "Scott Williams",
+"p2": "Jeffrey de Zwaan"
+},
+{
+"n": 5,
+"seed": 16,
+"p1": "Chris Dobey",
+"p2": "Cor Dekker"
+},
+{
+"n": 6,
+"seed": null,
+"p1": "Ian White",
+"p2": "Kam Weng Cheng"
+},
+{
+"n": 7,
+"seed": 17,
+"p1": "Kevin Doets",
+"p2": "Dawid Herberg"
+},
+{
+"n": 8,
+"seed": null,
+"p1": "Connor Scutt",
+"p2": "Carl Wilson"
+},
+{
+"n": 9,
+"seed": 8,
+"p1": "James Wade",
+"p2": "Beau Greaves"
+},
+{
+"n": 10,
+"seed": null,
+"p1": "Gabriel Clemens",
+"p2": "Mal Cuming"
+},
+{
+"n": 11,
+"seed": 25,
+"p1": "Cameron Menzies",
+"p2": "Jack Drayton"
+},
+{
+"n": 12,
+"seed": null,
+"p1": "Jeffrey de Graaf",
+"p2": "David Fidler"
+},
+{
+"n": 13,
+"seed": 9,
+"p1": "Nathan Aspinall",
+"p2": "Jimmy van Schie"
+},
+{
+"n": 14,
+"seed": null,
+"p1": "Callan Rydz",
+"p2": "Kaya Baysal"
+},
+{
+"n": 15,
+"seed": 24,
+"p1": "Rob Cross",
+"p2": "Derek Coulson"
+},
+{
+"n": 16,
+"seed": null,
+"p1": "Ricardo Pietreczko",
+"p2": "Daniel Klose"
+},
+{
+"n": 17,
+"seed": 4,
+"p1": "Luke Humphries",
+"p2": "Owen Bates"
+},
+{
+"n": 18,
+"seed": null,
+"p1": "Bradley Brooks",
+"p2": "Paul Krohne"
+},
+{
+"n": 19,
+"seed": 29,
+"p1": "William O'Connor",
+"p2": "Lihao Wen"
+},
+{
+"n": 20,
+"seed": null,
+"p1": "Ritchie Edhouse",
+"p2": "Darius Labanauskas"
+},
+{
+"n": 21,
+"seed": 13,
+"p1": "Josh Rock",
+"p2": "Adam Gawlas"
+},
+{
+"n": 22,
+"seed": null,
+"p1": "James Hurrell",
+"p2": "Charlie Manby"
+},
+{
+"n": 23,
+"seed": 20,
+"p1": "Jermaine Wattimena",
+"p2": "Jesus Salate"
+},
+{
+"n": 24,
+"seed": null,
+"p1": "Ricky Evans",
+"p2": "Darryl Pilgrim"
+},
+{
+"n": 25,
+"seed": 5,
+"p1": "Jonny Clayton",
+"p2": "Joe Hunt"
+},
+{
+"n": 26,
+"seed": null,
+"p1": "Cristo Reyes",
+"p2": "Archie Self"
+},
+{
+"n": 27,
+"seed": 28,
+"p1": "Andrew Gilding",
+"p2": "Lok Yin Lee"
+},
+{
+"n": 28,
+"seed": null,
+"p1": "Kim Huybrechts",
+"p2": "Haruki Muramatsu"
+},
+{
+"n": 29,
+"seed": 12,
+"p1": "Martin Schindler",
+"p2": "Mario Vandenbogaerde"
+},
+{
+"n": 30,
+"seed": null,
+"p1": "Karel Sedlacek",
+"p2": "David Munyua"
+},
+{
+"n": 31,
+"seed": 21,
+"p1": "Krzysztof Ratajski",
+"p2": "Jim Long"
+},
+{
+"n": 32,
+"seed": null,
+"p1": "Sebastian Bialecki",
+"p2": "Christian Perez"
+},
+{
+"n": 33,
+"seed": 2,
+"p1": "Gian van Veen",
+"p2": "Fred Krueger"
+},
+{
+"n": 34,
+"seed": null,
+"p1": "Peter Wright",
+"p2": "Henry Coates"
+},
+{
+"n": 35,
+"seed": 31,
+"p1": "Daryl Gurney",
+"p2": "Andras Borbely"
+},
+{
+"n": 36,
+"seed": null,
+"p1": "Mensur Suljovic",
+"p2": "Stef Kosters"
+},
+{
+"n": 37,
+"seed": 15,
+"p1": "Danny Noppert",
+"p2": "Brayden Hall"
+},
+{
+"n": 38,
+"seed": null,
+"p1": "Justin Hood",
+"p2": "Daniel Larsson"
+},
+{
+"n": 39,
+"seed": 18,
+"p1": "Gary Anderson",
+"p2": "Jurjen van der Velde"
+},
+{
+"n": 40,
+"seed": null,
+"p1": "Michael Smith",
+"p2": "Brody Klinge"
+},
+{
+"n": 41,
+"seed": 7,
+"p1": "Ross Smith",
+"p2": "Rusty-Jake Rodriguez"
+},
+{
+"n": 42,
+"seed": null,
+"p1": "Rob Owen",
+"p2": "David Cameron"
+},
+{
+"n": 43,
+"seed": 26,
+"p1": "Niels Zonneveld",
+"p2": "Gary Mawson"
+},
+{
+"n": 44,
+"seed": null,
+"p1": "Madars Razma",
+"p2": "Paolo Nebrida"
+},
+{
+"n": 45,
+"seed": 10,
+"p1": "Stephen Bunting",
+"p2": "Motomu Sakai"
+},
+{
+"n": 46,
+"seed": null,
+"p1": "Lukas Wenig",
+"p2": "Vicky Pruim"
+},
+{
+"n": 47,
+"seed": 23,
+"p1": "Dirk van Duijvenbode",
+"p2": "Rudie van Staden"
+},
+{
+"n": 48,
+"seed": null,
+"p1": "Raymond van Barneveld",
+"p2": "Gemma Hayter"
+},
+{
+"n": 49,
+"seed": 3,
+"p1": "Gerwyn Price",
+"p2": "Raymond Smith"
+},
+{
+"n": 50,
+"seed": null,
+"p1": "Alan Soutar",
+"p2": "Alexander Merkx"
+},
+{
+"n": 51,
+"seed": 30,
+"p1": "Niko Springer",
+"p2": "Tom Bissell"
+},
+{
+"n": 52,
+"seed": null,
+"p1": "Brendan Dolan",
+"p2": "Ryuta Arihara"
+},
+{
+"n": 53,
+"seed": 14,
+"p1": "Ryan Searle",
+"p2": "Tom Sykes"
+},
+{
+"n": 54,
+"seed": null,
+"p1": "Mickey Mansell",
+"p2": "Cam Crabtree"
+},
+{
+"n": 55,
+"seed": 19,
+"p1": "Luke Woodhouse",
+"p2": "Ben Robb"
+},
+{
+"n": 56,
+"seed": null,
+"p1": "Richard Veenstra",
+"p2": "Man Lok Leung"
+},
+{
+"n": 57,
+"seed": 6,
+"p1": "Michael van Gerwen",
+"p2": "Jose Marques"
+},
+{
+"n": 58,
+"seed": null,
+"p1": "Keane Barry",
+"p2": "Fallon Sherrock"
+},
+{
+"n": 59,
+"seed": 27,
+"p1": "Ryan Joyce",
+"p2": "Leon Weber"
+},
+{
+"n": 60,
+"seed": null,
+"p1": "Mike De Decker",
+"p2": "Nitin Kumar"
+},
+{
+"n": 61,
+"seed": 11,
+"p1": "Wessel Nijman",
+"p2": "Jamai van den Herik"
+},
+{
+"n": 62,
+"seed": null,
+"p1": "Max Hopp",
+"p2": "Greg Ritchie"
+},
+{
+"n": 63,
+"seed": 22,
+"p1": "Damon Heta",
+"p2": "Anton Ostlund"
+},
+{
+"n": 64,
+"seed": null,
+"p1": "Dave Chisnall",
+"p2": "Lisa Ashton"
+}
+]
+}
