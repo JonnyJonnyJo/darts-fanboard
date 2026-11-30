@@ -306,7 +306,22 @@ if (DRAW) {
 }
 const { wmExtra } = await import('./wm-extra.mjs');
 const WMX = wmExtra({ DRAW, data, oom, GER, esc, slugify, write, page, intro, crumbNav, crumbs, pages, tippPromo, TV_DE, TZ, SITE, money });
-write('darts-wm-spielplan/index.html', page(
+
+// Darts-Adventskalender (data/advent.json): Türchen öffnen sich nach deutschem Datum
+try {
+  const ADV = JSON.parse(rd('data/advent.json'));
+  const today = new Date().toLocaleDateString('sv-SE', { timeZone: TZ }); // JJJJ-MM-TT
+  const [yy, mm, dd] = today.split('-').map(Number);
+  const openUpTo = mm === 12 ? dd : (mm === 1 || (mm === 11 && dd < 1) ? 24 : 0);
+  const open = ADV.filter(f => f.d <= Math.min(openUpTo, 24));
+  const doors = ADV.map(f => f.d <= openUpTo ? `<details class="adv-d open" id="tuer-${f.d}"${f.d === Math.min(openUpTo, 24) ? ' open' : ''}><summary><span class="adv-n">${f.d}</span>${esc(f.q)}</summary><p class="adv-big">${esc(f.big)}</p><p>${esc(f.a)}</p><p class="note">${esc(f.note)}</p></details>` : `<div class="adv-d shut"><span class="adv-n">${f.d}</span><span>öffnet am ${f.d}. Dezember</span></div>`).join('');
+  write('darts-adventskalender/index.html', page(
+    { title: 'Darts-Adventskalender 2026: jeden Tag ein Darts-Fakt | Darts aktuell', desc: 'Der Darts-Adventskalender bis zur WM: 24 Türchen mit kuriosen Fakten – wie viel Bier im Ally Pally fließt, warum die 169 nicht geht und wer den ersten Neun-Darter warf.', url: '/darts-adventskalender/',
+      ld: [crumbs([['Darts aktuell', '/'], ['Darts-Adventskalender', '/darts-adventskalender/']]), ...(open.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: open.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [])] },
+    intro('Darts-<span>Adventskalender</span>', 'Jeden Tag im Dezember ein neues Türchen mit einem kuriosen oder überraschenden Darts-Fakt – bis Heiligabend.', crumbNav([['Startseite', '/'], ['Darts-Adventskalender', '/darts-adventskalender/']]), ['/darts-adventskalender/', 'Darts-Adventskalender: jeden Tag ein Darts-Fakt'])
+    + `<section class="band"><div class="wrap"><div class="adv">${doors}</div><p class="note">Auch auf Instagram und TikTok: @darts_aktuell_com</p>${tippPromo}</div></section>`, ['app']));
+  pages.push({ url: '/darts-adventskalender/', pri: '0.7', freq: 'daily' });
+} catch (e) { console.log('Adventskalender übersprungen:', e.message); }write('darts-wm-spielplan/index.html', page(
   { title: 'Darts-WM 2026/27 Spielplan: alle Termine, Uhrzeiten & Ergebnisse | Darts aktuell', desc: 'Der komplette Spielplan der PDC Darts-WM 2026/27 im Ally Pally (11.12.2026 – 3.1.2027): alle Runden, Sessions mit deutschen Uhrzeiten, Paarungen und Ergebnisse.', url: '/darts-wm-spielplan/',
     ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM Spielplan', '/darts-wm-spielplan/']]),
       { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2026/27', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', sport: 'Darts',
