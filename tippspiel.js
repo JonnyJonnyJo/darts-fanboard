@@ -240,7 +240,7 @@
     if (!profile) return intro + (invite ? `<p class="tinvite">Du bist zur Tipprunde <b>${esc(invite.name)}</b> eingeladen. Melde dich oben an – danach bist du automatisch dabei.</p>` : needLogin());
     const share = !!navigator.share;
     return intro + (groups.length ? `<ul class="tglist">${groups.map(g => `<li><div><b>${esc(g.name)}</b><span class="note"> · ${g.members} Mitspieler · Code ${esc(g.code)}</span></div>
-      <div class="trow"><button class="tbtn" type="button" data-gshare="${esc(g.code)}" data-gname="${esc(g.name)}">${share ? 'Einladen' : 'Link kopieren'}</button><button class="tbtn" type="button" data-gview="${esc(g.code)}">Tabelle</button><button class="tbtn" type="button" data-gleave="${esc(g.code)}">Verlassen</button></div></li>`).join('')}</ul>` : '')
+      <div class="trow"><a class="tbtn twa" href="${waHref(g.code, g.name)}" target="_blank" rel="noopener">WhatsApp</a><button class="tbtn" type="button" data-gshare="${esc(g.code)}" data-gname="${esc(g.name)}">${share ? 'Einladen' : 'Link kopieren'}</button><button class="tbtn" type="button" data-gview="${esc(g.code)}">Tabelle</button><button class="tbtn" type="button" data-gleave="${esc(g.code)}">Verlassen</button></div></li>`).join('')}</ul>` : '')
       + `<form id="tgNew" class="trow"><label for="tgName" class="note" style="flex-basis:100%">Neue Tipprunde</label><input id="tgName" maxlength="40" minlength="3" required placeholder="z. B. Dartclub Oelde"><button class="btn-r" type="submit">Erstellen</button></form>
          <form id="tgJoin" class="trow"><label for="tgCode" class="note" style="flex-basis:100%">Code einer Tipprunde</label><input id="tgCode" maxlength="8" minlength="8" required placeholder="8 Zeichen" style="text-transform:uppercase"><button class="tbtn" type="submit">Beitreten</button></form>`;
   }
@@ -265,8 +265,10 @@
   function render() { $('tMode').hidden = LIVE; renderAccount(); renderTabs(); renderPanel(); }
 
   /* ---------- Aktionen ---------- */
+  const inviteText = name => `Tipp mit mir die Darts-WM 2026/27 in unserer Tipprunde „${name}“ – kostenlos:`;
+  const waHref = (code, name) => 'https://wa.me/?text=' + encodeURIComponent(`${inviteText(name)} ${INVITE_URL(code)}`);
   async function shareGroup(code, name) {
-    const url = INVITE_URL(code), text = `Tipp mit mir die Darts-WM 2026/27 in unserer Tipprunde „${name}“ – kostenlos:`;
+    const url = INVITE_URL(code), text = inviteText(name);
     if (navigator.share) { try { await navigator.share({ title: 'Darts-WM Tipprunde', text, url }); } catch (e) {} return; }
     try { await navigator.clipboard.writeText(`${text} ${url}`); say('Einladungslink kopiert – jetzt z. B. in WhatsApp einfügen.'); }
     catch (e) { prompt('Diesen Link teilen:', url); }

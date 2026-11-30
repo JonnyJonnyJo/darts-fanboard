@@ -542,3 +542,26 @@ tr.de td{background:rgba(243,198,63,.08)}
 .draw-ger{background:var(--card);border:2px solid #f3c63f;border-radius:14px;padding:12px 16px;margin-top:14px}
 .draw-ger h3{margin:0 0 6px}
 .wm-today .btn-y{margin-top:8px}
+/* WM-Spielseiten, Turnierbaum, Deutsche, Preisgeld, Über uns */
+.draw-list .dv{font-size:12px;margin-left:6px;opacity:.8;white-space:nowrap}
+.mt-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:var(--night);color:#fff;border-radius:14px;padding:22px 16px;margin:0 0 18px;text-align:center}
+.mt-head a{color:#fff;text-decoration:none}.mt-p{font-size:clamp(17px,3.6vw,26px);font-weight:800;line-height:1.2}
+.mt-p .seed{display:block;font-size:13px;color:#f3c63f;font-weight:700}
+.mt-s{font-size:clamp(22px,5vw,40px);font-weight:900;color:#f3c63f;min-width:2.5em}
+.mt-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 18px}
+.mt-facts div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.mt-facts dt{font-size:12px;opacity:.65;text-transform:uppercase;letter-spacing:.04em}.mt-facts dd{margin:2px 0 0;font-weight:600}
+.mt-cmp{width:100%;border-collapse:collapse}.mt-cmp th,.mt-cmp td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}.mt-cmp tbody th{font-weight:600;opacity:.75}
+.mt-nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.faq details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:8px 0 0}
+.flag{display:inline-block;font-size:10px;font-weight:800;padding:1px 4px;border-radius:3px;background:#000;color:#f3c63f;vertical-align:middle}
+.tb-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 16px 16px}
+.tb{display:flex;gap:14px;min-width:max-content}.tb-col{width:210px;display:flex;flex-direction:column}.tb-b{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.tb-col h3{font-size:15px;margin:0 0 8px;position:sticky;top:0}.tb-col h3 small{display:block;font-weight:400;opacity:.6;font-size:12px}
+.tb-m{border:1px solid var(--line);border-radius:8px;margin:4px 0;overflow:hidden;background:rgba(127,127,127,.06)}
+.tb-p{display:block;padding:5px 8px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;color:inherit}
+.tb-p+.tb-p{border-top:1px solid var(--line)}.tb-p .seed{font-weight:800;color:var(--red);margin-right:4px}.tb-open{opacity:.5;font-style:italic}
+.tb-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tb-q div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.tb-q h3{margin:0 0 4px}
+.dg{border:1px solid var(--line);border-radius:12px;padding:6px 16px 12px;margin:0 0 14px;scroll-margin-top:80px}.dg h2 small{font-size:13px;font-weight:600;opacity:.7}
+.dg-path{margin:0;padding-left:0;list-style:none;counter-reset:none}.dg-path li{padding:6px 0;border-bottom:1px dashed var(--line)}.dg-path li:last-child{border-bottom:0}.dg-path b{display:inline-block;min-width:8.5em}
+.prose{max-width:760px}.prose li{margin:4px 0}.steps3 li{margin:8px 0}
+.tbtn.twa{background:#1fa855;color:#fff;border-color:#1fa855;text-decoration:none;display:inline-flex;align-items:center}
