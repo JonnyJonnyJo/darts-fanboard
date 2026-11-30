@@ -695,6 +695,8 @@ for (const C of Object.keys(LANGS)) {
   walk(path.join(OUT, C));
 }
 
+const { rulesPages } = await import('./rules.mjs');
+rulesPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc, SITE, tippPromo });
 /* ---------- sitemap.xml & robots.txt ---------- */
 const now = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
