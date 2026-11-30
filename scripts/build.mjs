@@ -118,7 +118,8 @@ const headFor = ({ title, desc, url, type = 'website', ld }) => baseHead.replace
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${SITE}${url}">${ALT[url] ? '\n' + altLinks(url) : ''}${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}`) + '</head>\n<body>\n';
+<meta property="og:url" content="${SITE}${url}">
+<meta name="robots" content="max-image-preview:large">${ALT[url] ? '\n' + altLinks(url) : ''}${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}`) + '</head>\n<body>\n';
 const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it[0], item: SITE + it[1] })) });
 const enc = encodeURIComponent;
 // Teilen-Leiste: reine Links (keine Fremd-Skripte), dazu „Link teilen“ über das Handy-Menü bzw. Kopieren
@@ -238,7 +239,7 @@ for (const [i, n] of data.news.entries()) {
   const u = safeUrl(n.url);
   const more = data.news.filter(x => x !== n).slice(0, 3);
   const ld = [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title, description: n.teaser, ...(n.body ? { wordCount: String(n.body).split(/\s+/).length } : {}), datePublished: n.date, dateModified: n.date, inLanguage: 'de-DE', mainEntityOfPage: SITE + n.path,
-    author: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + '/' } },
+    author: { '@type': 'Person', name: 'Jonas Rembrink', url: SITE + '/ueber-uns/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png', width: 512, height: 512 } }, image: [SITE + '/img/og.png'] },
     crumbs([['Darts aktuell', '/'], ['News', '/news/'], [n.title, n.path]])];
   write(`news/${n.slug}/index.html`, page(
     { title: `${n.title} | Darts aktuell`, desc: String(n.teaser || n.title).slice(0, 158), url: n.path, type: 'article', ld },
@@ -283,7 +284,7 @@ if (DRAW) for (const g of DRAW.german || []) GER.add(g);
 const drawOpp = n => { if (!DRAW) return null; const t = DRAW.ties.find(t => t.p1 === n || t.p2 === n); return t ? (t.p1 === n ? t.p2 : t.p1) : null; };
 let drawHtml = '';
 if (DRAW) {
-  const tie = t => { const de = GER.has(t.p1) || GER.has(t.p2); return `<li${de ? ' class="de"' : ''}><span class="dn">${t.n}</span>${t.seed ? `<span class="seed">(${t.seed})</span> ` : ''}${plLink(t.p1)} <i>vs</i> ${plLink(t.p2)}</li>`; };
+  const tie = t => { const de = GER.has(t.p1) || GER.has(t.p2); return `<li${de ? ' class="de"' : ''}><span class="dn">${t.n}</span>${t.seed ? `<span class="seed">(${t.seed})</span> ` : ''}${plLink(t.p1)} <i>vs</i> ${plLink(t.p2)} <a class="dv" href="/darts-wm/${slugify(t.p1)}-vs-${slugify(t.p2)}/">Vorschau</a></li>`; };
   const gerT = DRAW.ties.filter(t => GER.has(t.p1) || GER.has(t.p2));
   const secs = Array.from({ length: 16 }, (_, i) => DRAW.ties.slice(i * 4, i * 4 + 4));
   drawHtml = `<div class="wrap draw"><h2>WM-Auslosung: alle 64 Duelle der 1. Runde</h2>
@@ -304,6 +305,8 @@ if (DRAW) {
   ));
   pages.push({ url: '/darts-wm-auslosung/', pri: '0.9', freq: 'daily' });
 }
+const { wmExtra } = await import('./wm-extra.mjs');
+const WMX = wmExtra({ DRAW, data, oom, GER, esc, slugify, write, page, intro, crumbNav, crumbs, pages, tippPromo, TV_DE, TZ, SITE, money });
 write('darts-wm-spielplan/index.html', page(
   { title: 'Darts-WM 2026/27 Spielplan: alle Termine, Uhrzeiten & Ergebnisse | Darts aktuell', desc: 'Der komplette Spielplan der PDC Darts-WM 2026/27 im Ally Pally (11.12.2026 – 3.1.2027): alle Runden, Sessions mit deutschen Uhrzeiten, Paarungen und Ergebnisse.', url: '/darts-wm-spielplan/',
     ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM Spielplan', '/darts-wm-spielplan/']]),
@@ -460,7 +463,7 @@ for (const L of Object.values(LANGS)) {
   for (const n of news) {
     const u = safeUrl(n.url), more = news.filter(x => x !== n).slice(0, 3);
     const ld = [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title, description: n.teaser, datePublished: n.date, dateModified: n.date, inLanguage: L.locale, mainEntityOfPage: SITE + n.path,
-      author: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + home }, publisher: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + home } }, crumbs([['Darts aktuell', home], ['News', MAP['/news/']], [n.title, n.path]])];
+      author: { '@type': 'Person', name: 'Jonas Rembrink', url: SITE + '/ueber-uns/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + home, logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png', width: 512, height: 512 } }, image: [SITE + '/img/og.png'] }, crumbs([['Darts aktuell', home], ['News', MAP['/news/']], [n.title, n.path]])];
     out(`${n.path.slice(4)}index.html`, tPage({ title: `${n.title} | Darts aktuell`, desc: String(n.teaser || n.title).slice(0, 158), url: n.path, type: 'article', ld },
       `<section class="hero band"><div class="wrap">${tCrumbNav([[T.home, home], ['News', MAP['/news/']], [n.title, n.path]])}
 <article class="lead article">${tMeta(n)}<h1>${esc(n.title)}</h1><p class="date">${T.published} <time datetime="${esc(n.date)}">${dLong(n.date)}</time></p><p>${esc(n.teaser)}</p>${n.body ? `<div class="body">${bodyHtml(n.body)}</div>` : ''}${u ? `<p>${T.moreAt} <a href="${esc(u)}" rel="noopener" target="_blank">${esc(n.source || u)}</a></p>` : ''}
@@ -647,7 +650,7 @@ for (const C of ['de', 'en', 'nl']) {
     const neigh = r ? sorted.filter(x => x.r && Math.abs(x.r.rank - r.rank) <= 2 && x !== p) : [];
     const body = `<section class="band"><div class="wrap pl-page">
 <h2>${X.wm}</h2>${ms.length ? `${nextM ? `<p class="pl-next"><b>${X.next}:</b> ${dOf(nextM.starts_at)}, ${tOf(nextM.starts_at)} – ${X.vs} ${esc(nextM.player1 === p.name ? nextM.player2 : nextM.player1)} (${esc(rt[nextM.round] || nextM.round)})${C === 'de' ? ` · ${SESS_L[sessOf(nextM.starts_at)]} · TV: ${TV_DE}` : ''}</p>` : ''}${lost ? `<p class="pl-out">${X.out(rt[lost.round] || lost.round)}</p>` : ''}
-<table class="stack"><thead><tr>${X.th.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : (drawOpp(p.name) ? `<p class="pl-next"><b>${{ de: '1. Runde', en: 'First round', nl: 'Eerste ronde' }[C]}:</b> ${X.vs} <a href="${plBase}${slugify(drawOpp(p.name))}/">${esc(drawOpp(p.name))}</a> – ${{ de: 'Termin folgt', en: 'date to be confirmed', nl: 'datum volgt' }[C]}</p>` : `<p>${X.wmNone}</p>`)}
+<table class="stack"><thead><tr>${X.th.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : (drawOpp(p.name) ? `<p class="pl-next"><b>${{ de: '1. Runde', en: 'First round', nl: 'Eerste ronde' }[C]}:</b> ${X.vs} <a href="${plBase}${slugify(drawOpp(p.name))}/">${esc(drawOpp(p.name))}</a> – ${{ de: 'Termin folgt', en: 'date to be confirmed', nl: 'datum volgt' }[C]}${C === 'de' ? (() => { const t = DRAW.ties.find(t => t.p1 === p.name || t.p2 === p.name); return ` · <a href="/darts-wm/${slugify(t.p1)}-vs-${slugify(t.p2)}/">Vorschau zum Spiel</a> · <a href="/darts-wm-turnierbaum/">Turnierbaum</a>`; })() : ''}</p>` : `<p>${X.wmNone}</p>`)}
 ${storyUrl ? `<p><a class="btn-y" href="${storyUrl}">${X.story} ${esc(p.name)}</a></p>` : ''}
 ${neigh.length ? `<h2>${X.neigh}</h2><p class="co-near">${neigh.map(x => `<a href="${plBase}${x.slug}/">${x.r.rank}. ${esc(x.name)}</a>`).join(' ')}</p>` : ''}
 <p><a class="btn-y" href="${C === 'de' ? '/pdc-weltrangliste/' : PATHS[C]['/pdc-weltrangliste/']}">${X.toOom}</a> <a class="btn-r" href="${C === 'de' ? '/darts-tippspiel/' : PATHS[C]['/darts-tippspiel/']}">${X.toTipp}</a></p>
