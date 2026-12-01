@@ -138,7 +138,7 @@
         ${open.length ? `<div class="kt-stat${missing ? ' warn' : ''}"><b>${missing}</b><span>ohne Tipp</span></div>` : ''}
         ${me ? '<button class="tbtn" id="tShareImg" type="button">📸 Platz teilen</button>' : ''}
         <button class="tbtn" id="tOut" type="button">${LIVE ? 'Abmelden' : 'Name ändern'}</button></div>
-        ${LIVE && user && remind !== null ? `<label class="kt-remind"><input type="checkbox" id="tRemind"${remind ? ' checked' : ''}> E-Mail-Erinnerung am Morgen jedes WM-Spieltags, falls noch Tipps fehlen</label>` : ''}`;
+        ${LIVE && user && remind !== null ? `<label class="kt-remind${remind ? '' : ' off'}"><input type="checkbox" id="tRemind"${remind ? ' checked' : ''}> <span><b>Tippspiel-Mails</b> – jeden WM-Morgen: deine Punkte, der Spieltagsbeste deiner Tipprunden und eine Erinnerung, wenn Tipps fehlen</span></label>` : ''}`;
     }
     const box = $('tRundeBox');
     if (box) {
@@ -302,7 +302,7 @@
     const lang = 'de';
     const { error } = await sb.from('reminder_prefs').upsert({ user_id: user.id, enabled: on, lang }, { onConflict: 'user_id' });
     if (error) { say('Speichern fehlgeschlagen: ' + error.message, true); return; }
-    remind = on; say(on ? 'Erinnerung an: Du bekommst an WM-Spieltagen morgens eine Mail, wenn Tipps fehlen.' : 'Erinnerung aus.');
+    remind = on; say(on ? 'Tippspiel-Mails an: Du bekommst an WM-Tagen morgens dein Spieltags-Update.' : 'Tippspiel-Mails aus.');
   }
 
   async function saveBonus() {

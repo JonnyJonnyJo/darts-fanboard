@@ -426,6 +426,7 @@ nav .links a.navlive::before{content:"";display:inline-block;width:8px;height:8p
 @media(min-width:1200px){nav .links a{padding:10px 8px;font-size:15px}nav .wrap{gap:12px}nav .links a[href$="#geschichte"],nav .links a[href$="#turniere"]{display:none}}
 .kt-remind{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;cursor:pointer}
 .kt-remind input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--red)}
+.kt-remind.off{background:#fff6d6;border:2px solid #f0c64a;border-radius:10px;padding:10px 12px;color:#1b2a22}
 
 /* Spieler-Profile & Statistik im Punkte-Rechner */
 .pprof{display:block;width:100%;margin:6px 0 2px;font-size:13px;font-weight:600;padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);color:inherit}
