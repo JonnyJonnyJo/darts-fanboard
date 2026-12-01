@@ -11,11 +11,83 @@ export const PATHS = {
 // Runden, Bonusfragen und Turniernamen aus der Datenbank (nur Anzeige, gespeichert wird weiter der deutsche Wert)
 const RT = {
   en: { '1. Runde': 'Round 1', '2. Runde': 'Round 2', '3. Runde': 'Round 3', 'Achtelfinale': 'Last 16', 'Viertelfinale': 'Quarter-final', 'Halbfinale': 'Semi-final', 'Finale': 'Final', 'Weltmeister': 'World Champion',
-    'Wer wird Weltmeister?': 'Who will be world champion?', 'Wer wird Vize-Weltmeister?': 'Who will be the runner-up?', 'Wie weit kommt Titelverteidiger Luke Littler?': 'How far will defending champion Luke Littler go?', 'Wie weit kommt der beste deutsche Spieler?': 'How far will the best German player go?', 'Wie viele 9-Darter fallen im ganzen Turnier?': 'How many nine-darters will be thrown in the whole tournament?',
+    'Abend 1': 'Night 1', 'Abend 2': 'Night 2', 'Abend 3': 'Night 3', 'Abend 4': 'Night 4', 'Abend 5': 'Night 5', 'Abend 6': 'Night 6', 'Abend 7': 'Night 7', 'Abend 8': 'Night 8', 'Abend 9': 'Night 9', 'Abend 10': 'Night 10', 'Abend 11': 'Night 11', 'Abend 12': 'Night 12', 'Abend 13': 'Night 13', 'Abend 14': 'Night 14', 'Abend 15': 'Night 15', 'Abend 16': 'Night 16', 'Abend 17': 'Night 17', 'Play-offs': 'Play-offs', 'Gruppenphase': 'Group stage',
+    'Wer wird Weltmeister?': 'Who will be world champion?', 'Wer gewinnt das Bahrain Darts Masters?': 'Who will win the Bahrain Darts Masters?', 'Wer gewinnt das Dubai Darts Masters?': 'Who will win the Dubai Darts Masters?', 'Wer gewinnt die World Masters 2027?': 'Who will win the 2027 World Masters?', 'Wer gewinnt die Premier League 2027?': 'Who will win the 2027 Premier League?', 'Wer ist nach der Ligaphase Tabellenerster?': 'Who will top the table after the league phase?',
+    'Wer wird Vize-Weltmeister?': 'Who will be the runner-up?', 'Wie weit kommt Titelverteidiger Luke Littler?': 'How far will defending champion Luke Littler go?', 'Wie weit kommt der beste deutsche Spieler?': 'How far will the best German player go?', 'Wie viele 9-Darter fallen im ganzen Turnier?': 'How many nine-darters will be thrown in the whole tournament?',
     'WM-Auslosung': 'World Championship draw', '17:30 Uhr': '4:30pm UK time', 'Darts-WM 2026/27': 'World Darts Championship 2026/27', 'Europameisterschaft': 'European Championship', 'Start in Glasgow, Finale in London': 'Opens in Glasgow, final in London', 'Darts-WM': 'World Championship' },
   nl: { '1. Runde': '1e ronde', '2. Runde': '2e ronde', '3. Runde': '3e ronde', 'Achtelfinale': 'Achtste finale', 'Viertelfinale': 'Kwartfinale', 'Halbfinale': 'Halve finale', 'Finale': 'Finale', 'Weltmeister': 'Wereldkampioen',
-    'Wer wird Weltmeister?': 'Wie wordt wereldkampioen?', 'Wer wird Vize-Weltmeister?': 'Wie wordt tweede?', 'Wie weit kommt Titelverteidiger Luke Littler?': 'Hoe ver komt titelverdediger Luke Littler?', 'Wie weit kommt der beste deutsche Spieler?': 'Hoe ver komt de beste Duitse speler?', 'Wie viele 9-Darter fallen im ganzen Turnier?': 'Hoeveel negendarters worden er in het hele toernooi gegooid?',
+    'Abend 1': 'Speelavond 1', 'Abend 2': 'Speelavond 2', 'Abend 3': 'Speelavond 3', 'Abend 4': 'Speelavond 4', 'Abend 5': 'Speelavond 5', 'Abend 6': 'Speelavond 6', 'Abend 7': 'Speelavond 7', 'Abend 8': 'Speelavond 8', 'Abend 9': 'Speelavond 9', 'Abend 10': 'Speelavond 10', 'Abend 11': 'Speelavond 11', 'Abend 12': 'Speelavond 12', 'Abend 13': 'Speelavond 13', 'Abend 14': 'Speelavond 14', 'Abend 15': 'Speelavond 15', 'Abend 16': 'Speelavond 16', 'Abend 17': 'Speelavond 17', 'Play-offs': 'Play-offs', 'Gruppenphase': 'Groepsfase',
+    'Wer wird Weltmeister?': 'Wie wordt wereldkampioen?', 'Wer gewinnt das Bahrain Darts Masters?': 'Wie wint de Bahrain Darts Masters?', 'Wer gewinnt das Dubai Darts Masters?': 'Wie wint de Dubai Darts Masters?', 'Wer gewinnt die World Masters 2027?': 'Wie wint de World Masters 2027?', 'Wer gewinnt die Premier League 2027?': 'Wie wint de Premier League 2027?', 'Wer ist nach der Ligaphase Tabellenerster?': 'Wie staat bovenaan na de competitiefase?',
+    'Wer wird Vize-Weltmeister?': 'Wie wordt tweede?', 'Wie weit kommt Titelverteidiger Luke Littler?': 'Hoe ver komt titelverdediger Luke Littler?', 'Wie weit kommt der beste deutsche Spieler?': 'Hoe ver komt de beste Duitse speler?', 'Wie viele 9-Darter fallen im ganzen Turnier?': 'Hoeveel negendarters worden er in het hele toernooi gegooid?',
     'WM-Auslosung': 'Loting WK', '17:30 Uhr': '17:30 uur', 'Darts-WM 2026/27': 'WK darts 2026/27', 'Europameisterschaft': 'EK darts', 'Start in Glasgow, Finale in London': 'Start in Glasgow, finale in Londen', 'Darts-WM': 'WK darts' }
+};
+
+// Texte der Oche-Liga in tippspiel.js (ersetzen den Block /*W*/…/*W*/ als Ganzes)
+const OCHE_W = {
+  "en": {
+    "unitSets": "sets",
+    "unitLegs": "legs",
+    "live": "live now",
+    "from": "from {0}",
+    "ended": "finished",
+    "overall": "Overall table",
+    "toursLabel": "Oche League tournaments",
+    "soon": "The matches for {0} will be added as soon as the schedule is out (tournament starts: {1}). Then you predict here day by day: exact score 4 points, one off 3, right winner 2.",
+    "bonusNow": "Answer the bonus questions now →",
+    "noBonus": "There are no bonus questions for this tournament.",
+    "remindLabel": "<b>Predictor emails</b> – every tournament morning: your points, the winner of the day in your leagues and a reminder if picks are missing",
+    "remindOn": "Predictor emails on: every tournament morning you get your match day update.",
+    "remindOff": "Predictor emails off.",
+    "needUnit": "{0} – {1}: one player needs exactly {2} {3}",
+    "shareHead": "MY RANK IN THE OCHE LEAGUE",
+    "shareFoot": "{0} · unofficial fan site",
+    "shareText": "I'm number {0} of {1} in the Oche League ({2}) – join in:",
+    "invite": "Predict the darts with me in our league \"{0}\" in the Oche League – World Championship, Premier League and more, free:",
+    "inviteTitle": "Oche League",
+    "rules": [
+      "<b>4 points</b> – exact score in sets or legs (pick 3-1, result 3-1)",
+      "<b>3 points</b> – right winner, difference only one off (pick 3-1, result 3-2 or 3-0)",
+      "<b>2 points</b> – right winner (pick 3-0, result 3-2)",
+      "<b>0 points</b> – wrong winner",
+      "<b>Bonus questions</b> – points as shown; every question shows its deadline (usually the start of the tournament)",
+      "<b>Deadline</b> – the start of each match. After that all picks are visible.",
+      "<b>Tie-break</b> – more exact scores rank higher",
+      "<b>Day winner</b> – whoever scores the most points on a tournament day",
+      "<b>Tournaments</b> – every tournament has its own table, and the overall table adds them all up. Your leagues count for every tournament."
+    ]
+  },
+  "nl": {
+    "unitSets": "sets",
+    "unitLegs": "legs",
+    "live": "bezig",
+    "from": "vanaf {0}",
+    "ended": "afgelopen",
+    "overall": "Totaalstand",
+    "toursLabel": "Toernooien van de Oche-Liga",
+    "soon": "De partijen van {0} worden toegevoegd zodra het speelschema bekend is (start toernooi: {1}). Dan voorspel je hier per speeldag: exacte uitslag 4 punten, één ernaast 3, juiste winnaar 2.",
+    "bonusNow": "Beantwoord nu al de bonusvragen →",
+    "noBonus": "Voor dit toernooi zijn er geen bonusvragen.",
+    "remindLabel": "<b>Poule-mails</b> – elke toernooiochtend: je punten, de dagwinnaar van je poules en een herinnering als er voorspellingen ontbreken",
+    "remindOn": "Poule-mails aan: elke toernooiochtend krijg je je speeldag-update.",
+    "remindOff": "Poule-mails uit.",
+    "needUnit": "{0} – {1}: één speler heeft precies {2} {3} nodig",
+    "shareHead": "MIJN PLEK IN DE OCHE-LIGA",
+    "shareFoot": "{0} · onofficiële fansite",
+    "shareText": "Ik sta {0}e van {1} in de Oche-Liga ({2}) – doe mee:",
+    "invite": "Voorspel met mij in onze poule \"{0}\" in de Oche-Liga – WK darts, Premier League en meer, gratis:",
+    "inviteTitle": "Oche-Liga poule",
+    "rules": [
+      "<b>4 punten</b> – exacte uitslag in sets of legs (voorspelling 3-1, uitslag 3-1)",
+      "<b>3 punten</b> – juiste winnaar, verschil maar één ernaast (voorspelling 3-1, uitslag 3-2 of 3-0)",
+      "<b>2 punten</b> – juiste winnaar (voorspelling 3-0, uitslag 3-2)",
+      "<b>0 punten</b> – verkeerde winnaar",
+      "<b>Bonusvragen</b> – punten zoals aangegeven; bij elke vraag staat de sluitingstijd (meestal de start van het toernooi)",
+      "<b>Sluiting</b> – bij elke partij de start. Daarna zijn alle voorspellingen zichtbaar.",
+      "<b>Gelijke stand</b> – meer exacte uitslagen gaan voor",
+      "<b>Dagwinnaar</b> – wie op een toernooidag de meeste punten haalt",
+      "<b>Toernooien</b> – elk toernooi heeft een eigen stand, de totaalstand telt alles bij elkaar op. Je poules gelden voor alle toernooien."
+    ]
+  }
 };
 
 const EN = {
@@ -56,8 +128,8 @@ const EN = {
     ['<h2>Der Weg zur Sid Waddell Trophy</h2>', '<h2>The road to the Sid Waddell Trophy</h2>'],
     ['Sieben Runden, 36 Sessions, alle Zeiten deutsche Zeit. Spielfrei vom 24. bis 26. Dezember und an Silvester. Die Paarungen folgen nach der Auslosung.', 'Seven rounds, 36 sessions, all times UK time. No play from 24 to 26 December or on New Year\'s Eve. The match-ups follow after the draw.'],
     ['<h3 class="calh">Paarungen &amp; Ergebnisse</h3>', '<h3 class="calh">Matches &amp; results</h3>'], ['aria-label="Spieltag wählen"', 'aria-label="Choose a day"'],
-    ['<h2>WM-Tippspiel</h2>', '<h2>World Championship predictor</h2>'],
-    ['Kostenlos mittippen wie bei Kicktipp: jeden WM-Spieltag tippen, Tipps der anderen nach dem Anwurf sehen, Spieltagssieger werden und mit Freunden in der eigenen Tipprunde um die Tabellenspitze kämpfen.', 'Free to play: predict every match day of the World Championship, see everyone\'s picks after the bull-up, win the day and battle your friends for top spot in your own league.'],
+    ['<h2>Oche-Liga – das Darts-Tippspiel</h2>', '<h2>Oche League – the darts predictor</h2>'],
+    ['Kostenlos mittippen wie bei Kicktipp, nur für Darts: jetzt die WM, danach World Series, World Masters und Premier League. Spieltag für Spieltag tippen, Tipps der anderen nach dem Anwurf sehen, Spieltagssieger werden und mit Freunden in der eigenen Tipprunde um die Tabellenspitze kämpfen.', 'Free to play, like a fantasy league but for darts: the World Championship now, then the World Series, World Masters and Premier League. Predict every match day, see everyone\'s picks after the bull-up, win the day and battle your friends for top spot in your own league.'],
     ['Demo-Modus: Deine Tipps werden nur in diesem Browser gespeichert.', 'Demo mode: your picks are only saved in this browser.'],
     ['<label for="tRunde">Tipprunde:</label>', '<label for="tRunde">League:</label>'], ['aria-label="Tippspiel"', 'aria-label="Predictor"'],
     ['<h2>Selbst werfen</h2>', '<h2>Throw yourself</h2>'],
@@ -128,22 +200,21 @@ const EN = {
       ['data-act="undo">Zurück</button><button type="button" class="padact" data-act="new">Neues Spiel</button>', 'data-act="undo">Undo</button><button type="button" class="padact" data-act="new">New game</button>']
     ],
     'tippspiel.js': [
+      [/\/\*W\*\/[\s\S]*?\/\*W\*\//, '/*W*/const W = ' + JSON.stringify(OCHE_W.en) + ';/*W*/'],
+      ["const tName = t => t ? t.name : '';", "const tName = t => t ? (t.name_en || t.name) : '';"],
+      ["toLocaleDateString('de-DE', { day: 'numeric', month: 'short' })", "toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })"],
+      ['`${timeOf(m.starts_at)} Uhr · ${m.round} · Best of ${m.best_of} ${uWord(m)}`', '`${timeOf(m.starts_at)} · ${tr(m.round)} · best of ${m.best_of} ${uWord(m)}`'],
       ["url = location.origin + '/darts-tippspiel/'", "url = location.origin + '/en/darts-predictor/'"],
     ["📸 Platz teilen", "📸 Share my rank"],
-      ["<b>Tippspiel-Mails</b> – jeden WM-Morgen: deine Punkte, der Spieltagsbeste deiner Tipprunden und eine Erinnerung, wenn Tipps fehlen", "<b>Predictor emails</b> – every World Championship morning: your points, the winner of the day in your leagues and a reminder if picks are missing"],
-      ["'MEIN PLATZ IM DARTS-WM TIPPSPIEL'", "'MY RANK IN THE DARTS PREDICTOR'"],
       ["`von ${total} Tippern`", "`of ${total} players`"],
       ["`${me.points} Punkte`", "`${me.points} points`"],
       ["`${me.exact_hits} exakte Treffer · ${me.bonus_points} Bonuspunkte`", "`${me.exact_hits} exact scores · ${me.bonus_points} bonus points`"],
       ["'Tipp mit: dartsaktuell.com/darts-tippspiel'", "'Play: dartsaktuell.com/en/darts-predictor'"],
-      ["'Darts-WM 2026/27 · inoffizielle Fanseite'", "'World Darts Championship 2026/27 · unofficial fan site'"],
       ["'mein-platz-darts-tippspiel.png'", "'my-rank-darts-predictor.png'"],
-      ["`Ich bin ${me.rank}. von ${total} im Darts-WM Tippspiel (${league}) – tipp mit:`", "`I'm number ${me.rank} of ${total} in the World Darts Championship predictor (${league}) – join in:`"],
       ["'Bild gespeichert – jetzt z. B. in WhatsApp oder Instagram teilen.'", "'Image saved – now share it on WhatsApp or Instagram, for example.'"],
       ["const lang = 'de';", "const lang = 'en';"],
-      ["'Tippspiel-Mails an: Du bekommst an WM-Tagen morgens dein Spieltags-Update.' : 'Tippspiel-Mails aus.'", "'Predictor emails on: every World Championship morning you get your match day update.' : 'Predictor emails off.'"],
       ["const TZ = 'Europe/Berlin';", "const TZ = 'Europe/London';"],
-      ['const esc = s =>', "const tr = s => (window.DARTS_RT || {})[s] || s;\n  const esc = s =>"],
+      ['const esc = s =>', "const tr = s => String(s ?? '').split(' · ').map(x => (window.DARTS_RT || {})[x] || x).join(' · ');\n  const esc = s =>"],
       ["toLocaleDateString('de-DE', long", "toLocaleDateString('en-GB', long"],
       ["toLocaleTimeString('de-DE',", "toLocaleTimeString('en-GB',"], ["toLocaleString('de-DE',", "toLocaleString('en-GB',"],
       ['`${location.origin}/darts-tippspiel/?runde=${c}`', '`${location.origin}/en/darts-predictor/?runde=${c}`'],
@@ -163,10 +234,7 @@ const EN = {
       ["${LIVE ? 'Abmelden' : 'Name ändern'}", "${LIVE ? 'Sign out' : 'Change name'}"],
       ['`<option value="">Alle Mitspieler</option>`', '`<option value="">All players</option>`'],
       ["[['tipp', 'Tippabgabe'], ['uebersicht', 'Tippübersicht'], ['tabelle', 'Tabelle'], ['bonus', 'Bonusfragen'], ['runden', 'Tipprunden'], ['regeln', 'Regeln']]", "[['tipp', 'My picks'], ['uebersicht', 'All picks'], ['tabelle', 'Table'], ['bonus', 'Bonus questions'], ['runden', 'Leagues'], ['regeln', 'Rules']]"],
-      ['<p class="note">Die Paarungen werden nach der Auslosung (Mo 30.11.) eingetragen. Dann tippst du hier Spieltag für Spieltag: exakt 4 Punkte, knapp daneben 3, richtiger Sieger 2.</p><p><button class="tbtn" type="button" data-tab="bonus">Jetzt schon die Bonusfragen tippen →</button></p>', '<p class="note">The matches are added after the draw (Mon 30 Nov). Then you predict here day by day: exact score 4 points, one set off 3, right winner 2.</p><p><button class="tbtn" type="button" data-tab="bonus">Answer the bonus questions now →</button></p>'],
-      ['`${timeOf(m.starts_at)} Uhr · ${m.round} · Best of ${m.best_of} Sätze`', '`${timeOf(m.starts_at)} · ${tr(m.round)} · best of ${m.best_of} sets`'],
       ["'<span class=\"note\">läuft</span>'", "'<span class=\"note\">live</span>'"],
-      ['aria-label="Sätze ${esc(m.player1)}"', 'aria-label="Sets ${esc(m.player1)}"'], ['aria-label="Sätze ${esc(m.player2)}"', 'aria-label="Sets ${esc(m.player2)}"'],
       ['id="ktSave" type="button">Tipps speichern</button><span class="note">Tippschluss ist jeweils der Anwurf.</span>', 'id="ktSave" type="button">Save picks</button><span class="note">Picks close at the start of each match.</span>'],
       ['<p class="note">Hier siehst du die Tipps aller Mitspieler – sichtbar, sobald das jeweilige Spiel angepfiffen ist. Spieltag für Spieltag, wie bei Kicktipp.</p>', '<p class="note">Here you see everyone\'s picks – visible as soon as each match has started. Day by day.</p>'],
       ["${view ? '' : ' (Top 50)'} · Tipps werden mit dem Anwurf sichtbar.</p>", "${view ? '' : ' (top 50)'} · Picks become visible at the start of each match.</p>"],
@@ -193,23 +261,12 @@ const EN = {
       ["${share ? 'Einladen' : 'Link kopieren'}</button><button class=\"tbtn\" type=\"button\" data-gview=\"${esc(g.code)}\">Tabelle</button><button class=\"tbtn\" type=\"button\" data-gleave=\"${esc(g.code)}\">Verlassen</button>", "${share ? 'Invite' : 'Copy link'}</button><button class=\"tbtn\" type=\"button\" data-gview=\"${esc(g.code)}\">Table</button><button class=\"tbtn\" type=\"button\" data-gleave=\"${esc(g.code)}\">Leave</button>"],
       ['style="flex-basis:100%">Neue Tipprunde</label><input id="tgName" maxlength="40" minlength="3" required placeholder="z. B. Dartclub Oelde"><button class="btn-r" type="submit">Erstellen</button>', 'style="flex-basis:100%">New league</label><input id="tgName" maxlength="40" minlength="3" required placeholder="e.g. The Red Lion darts team"><button class="btn-r" type="submit">Create</button>'],
       ['style="flex-basis:100%">Code einer Tipprunde</label><input id="tgCode" maxlength="8" minlength="8" required placeholder="8 Zeichen" style="text-transform:uppercase"><button class="tbtn" type="submit">Beitreten</button>', 'style="flex-basis:100%">League code</label><input id="tgCode" maxlength="8" minlength="8" required placeholder="8 characters" style="text-transform:uppercase"><button class="tbtn" type="submit">Join</button>'],
-      ['<li><b>4 Punkte</b> – exaktes Satzergebnis (Tipp 3:1, Ergebnis 3:1)</li>', '<li><b>4 points</b> – exact score in sets (pick 3-1, result 3-1)</li>'],
-      ['<li><b>3 Punkte</b> – richtiger Sieger, Satzdifferenz nur um 1 daneben (Tipp 3:1, Ergebnis 3:2 oder 3:0)</li>', '<li><b>3 points</b> – right winner, set difference only one off (pick 3-1, result 3-2 or 3-0)</li>'],
-      ['<li><b>2 Punkte</b> – richtiger Sieger (Tipp 3:0, Ergebnis 3:2)</li>', '<li><b>2 points</b> – right winner (pick 3-0, result 3-2)</li>'],
-      ['<li><b>0 Punkte</b> – falscher Sieger</li>', '<li><b>0 points</b> – wrong winner</li>'],
-      ['<li><b>Bonusfragen</b> – Punkte laut Frage, Tippschluss zum Turnierstart am 11.12. um 20:00 Uhr</li>', '<li><b>Bonus questions</b> – points as shown, closing when the tournament starts on 11 December at 7pm UK time</li>'],
-      ['<li><b>Tippschluss</b> – bei jedem Spiel der Anwurf. Danach sind alle Tipps in der Tippübersicht sichtbar.</li>', '<li><b>Deadline</b> – the start of each match. After that all picks are visible.</li>'],
-      ['<li><b>Gleichstand</b> – mehr exakte Treffer liegen vorne</li>', '<li><b>Tie-break</b> – more exact scores rank higher</li>'],
-      ['<li><b>Spieltagssieger</b> – wer an einem WM-Tag die meisten Punkte holt</li>', '<li><b>Day winner</b> – whoever scores the most points on a day of the World Championship</li>'],
       ['Teilnahme kostenlos, kein Einsatz, keine Gewinne. <a href="/teilnahmebedingungen.html">Teilnahmebedingungen</a>', 'Free to play, no stakes, no prizes. <a href="/teilnahmebedingungen.html">Terms (German)</a>'],
-      ['`Tipp mit mir die Darts-WM 2026/27 in unserer Tipprunde „${name}“ – kostenlos:`', '`Predict the 2026/27 World Darts Championship with me in our league "${name}" – free:`'],
-      ["title: 'Darts-WM Tipprunde'", "title: 'World Darts Championship league'"],
       ["say('Einladungslink kopiert – jetzt z. B. in WhatsApp einfügen.')", "say('Invite link copied – now paste it into WhatsApp, for example.')"],
       ["prompt('Diesen Link teilen:', url)", "prompt('Share this link:', url)"],
       ["say('Speichere …')", "say('Saving …')"],
       ["`${rows.length} Bonus-Tipps gespeichert.` : 'Noch nichts ausgefüllt.'", "`${rows.length} bonus answers saved.` : 'Nothing filled in yet.'"],
       ["say('Speichern fehlgeschlagen: '", "say('Saving failed: '"],
-      ['`${last(m.player1)} – ${last(m.player2)}: ein Spieler braucht genau ${need} Sätze`', '`${last(m.player1)} – ${last(m.player2)}: one player needs exactly ${need} sets`'],
       ["say('Keine neuen Tipps zum Speichern.')", "say('No new picks to save.')"],
       ['`Tipp ${last(ok[0].m.player1)} ${ok[0].s1}:${ok[0].s2} ${last(ok[0].m.player2)} gespeichert.` : `${ok.length} Tipps gespeichert.`', '`Pick ${last(ok[0].m.player1)} ${ok[0].s1}-${ok[0].s2} ${last(ok[0].m.player2)} saved.` : `${ok.length} picks saved.`'],
       ["say('Tipps nicht gespeichert: '", "say('Picks not saved: '"],
@@ -227,7 +284,7 @@ const EN = {
     'news.js': [
       ["const TZ = 'Europe/Berlin';", "const TZ = 'Europe/London';"],
       ['href="/spieler/${slugify(r.player)}/"', 'href="/en/players/${slugify(r.player)}/"'],
-      ['const esc = s =>', "const tr = s => (window.DARTS_RT || {})[s] || s;\n  const esc = s =>"],
+      ['const esc = s =>', "const tr = s => String(s ?? '').split(' · ').map(x => (window.DARTS_RT || {})[x] || x).join(' · ');\n  const esc = s =>"],
       ['const fmtDay = iso => { const [, m, d] = iso.split(\'-\'); return `${+d}.${+m}.`; };', 'const MON = [\'Jan\',\'Feb\',\'Mar\',\'Apr\',\'May\',\'Jun\',\'Jul\',\'Aug\',\'Sep\',\'Oct\',\'Nov\',\'Dec\'];\n  const fmtDay = iso => { const [, m, d] = iso.split(\'-\'); return `${+d} ${MON[m - 1]}`; };'],
       ['`${+a.slice(8)}.–${fmtDay(b)}`', '`${+a.slice(8)}–${fmtDay(b)}`'],
       ['`<a href="/news/${n.slug || slugify(n.title) || \'news\'}/">', '`<a href="/en/news/${n.slug || slugify(n.title) || \'news\'}/">'],
@@ -264,16 +321,18 @@ const EN = {
       home: { title: 'Darts aktuell – darts news today, results & World Darts Championship 2026/27 schedule', desc: 'World Darts Championship 2026/27: full schedule in UK time, free predictor game with private leagues, darts scorer, checkout chart, PDC Order of Merit and daily darts news.' },
       news: { title: 'Darts news – World Championship 2026/27, Premier League & PDC events | Darts aktuell', desc: 'Latest darts news: World Darts Championship 2026/27, the draw, results, Premier League and all big PDC events – updated daily.', h1: 'Darts <span>news</span>', intro: 'All the stories around the 2026/27 World Darts Championship and the big PDC events, newest first.' },
       schedule: { title: 'World Darts Championship 2026/27 schedule: dates, UK times & results | Darts aktuell', desc: 'The full schedule of the PDC World Darts Championship 2026/27 at Ally Pally (11 Dec 2026 – 3 Jan 2027): every round and session in UK time, match-ups and results.', h1: 'World Darts Championship 2026/27 <span>schedule</span>', intro: 'Every round, session and start time (UK time) of the World Championship at Alexandra Palace – with match-ups and results as soon as they are known.', share: 'World Darts Championship 2026/27: full schedule in UK time with results 🎯', crumb: 'Schedule' },
-      predictor: { title: 'World Darts Championship predictor 2026/27 – free to play | Darts aktuell', desc: 'Free predictor game for the World Darts Championship 2026/27: predict the results, answer bonus questions and climb the table with your own private league. No stakes, no prizes.', h1: 'World Championship <span>predictor</span>', intro: 'Free and with no stakes: predict the matches of the 2026/27 World Championship, answer the bonus questions and climb the table. Sign in with an email link or Google – no password.', share: 'Predict the 2026/27 World Darts Championship with me – free predictor with private leagues 🎯', crumb: 'Predictor',
-        guide: `<h2>How the World Darts Championship predictor works</h2>
+      predictor: { title: 'World Darts Championship predictor 2026/27 – Oche League, free | Darts aktuell', desc: 'Oche League, the free darts predictor: pick the 2026/27 World Darts Championship, then the World Series, World Masters and Premier League. Private leagues, bonus questions, no stakes.', h1: 'Darts predictor: the <span>Oche League</span>', intro: 'Free and with no stakes: predict the 2026/27 World Championship, then the World Series, World Masters and Premier League. Answer bonus questions, start a league for your pub, club or office and climb the table. Sign in with an email link or Google – no password.', share: 'Predict the darts with me in the Oche League – World Championship 2026/27 and more, free with private leagues 🎯', crumb: 'Predictor',
+        guide: `<h2>How the Oche League predictor works</h2>
 <p>Pick the score of every match at Alexandra Palace – from the opening night on Friday 11 December to the final on Sunday 3 January. Picks lock at the bull-up of each match, so you can play round by round and react to who is in form. Everything is free: no stakes, no prizes, no adverts for bookmakers.</p>
 <h3>Scoring</h3>
-<ul><li><b>4 points</b> – exact score in sets (you pick 3-1, it finishes 3-1)</li>
-<li><b>3 points</b> – right winner, set difference only one out (you pick 3-1, it finishes 3-2 or 3-0)</li>
+<ul><li><b>4 points</b> – exact score in sets or legs (you pick 3-1, it finishes 3-1)</li>
+<li><b>3 points</b> – right winner, difference only one out (you pick 3-1, it finishes 3-2 or 3-0)</li>
 <li><b>2 points</b> – right winner</li>
 <li><b>0 points</b> – wrong winner</li>
 <li><b>Bonus questions</b> – world champion, runner-up, how far Luke Littler goes and how many nine-darters we see; they lock when the tournament starts on 11 December at 7pm UK time</li>
 <li><b>Tie-break</b> – more exact scores ranks higher. Whoever scores most on a single day is that day's winner.</li></ul>
+<h3>After the World Championship</h3>
+<p>The Oche League carries on all year: the Bahrain and Dubai Darts Masters in January, the World Masters from 27 January and the Premier League from 4 February. Every tournament has its own table, and the overall table adds up your points from all of them. Your private leagues stay together for every tournament.</p>
 <h3>Start a private league for your pub, club or office</h3>
 <p>Open the <b>Leagues</b> tab, give your league a name and share the invite link on WhatsApp, in your team chat or on the darts club noticeboard. Everyone gets their own table and can see the other players' picks once a match has started. It works like an office sweepstake – just with every match counting and no money changing hands.</p>
 <h3>Key dates</h3>
@@ -287,7 +346,8 @@ const EN = {
           ['How do I make a private darts predictor league?', 'Sign in, open the Leagues tab, choose a name and share the invite link. Friends who open the link join your league straight away and get their own table.'],
           ['When do predictions lock?', 'Each match locks at its bull-up. The bonus questions lock when the World Championship starts on 11 December 2026 at 7pm UK time.'],
           ['How many points do I get for a correct prediction?', 'An exact set score is worth 4 points, the right winner with the set difference one out is worth 3 points and the right winner alone is worth 2 points.'],
-          ['When is the 2026/27 World Darts Championship?', 'The PDC World Darts Championship runs from 11 December 2026 to 3 January 2027 at Alexandra Palace in London.']] },
+          ['When is the 2026/27 World Darts Championship?', 'The PDC World Darts Championship runs from 11 December 2026 to 3 January 2027 at Alexandra Palace in London.'],
+          ['Can I keep playing after the World Championship?', 'Yes. The Oche League continues with the World Series events, the World Masters and the Premier League. Each tournament has its own table plus an overall table, and your private leagues carry on.']] },
       scorer: { title: 'Darts scorer online: 501 & 301 score counter with checkouts | Darts aktuell', desc: 'Free online darts scorer: count 501, 301 or 701 for 1 to 4 players, tap the board or the numbers, with averages and checkout suggestions. No sign-up.', h1: 'Darts scorer <span>online</span>', intro: 'Keep score in your browser: choose the game, tap the board or the numbers – the score left, the average and the right checkout appear automatically.', share: 'Free darts scorer for your phone: 501/301 with checkout help 🎯', crumb: 'Darts scorer', app: 'Darts scorer' },
       checkout: { title: 'Darts checkout chart & calculator 170 to 2 | Darts aktuell', desc: 'Darts checkout chart: the best way to a double for every score from 170 to 2, with bogey numbers and pro finishes like 170, 167 and 121.', h1: 'Darts <span>checkout chart</span>', intro: 'Enter your score left and see the best way to a double. Below is the full checkout chart from 170 to 2.', share: 'Darts checkout chart: the best finish for every score from 170 to 2 🎯', crumb: 'Checkout chart', tableH: 'Checkout chart 170 to 2', tableP: 'Recommended routes with three darts. Doubles the pros prefer (D20, D16, D18) come first, and routes that still leave a finish after a miss. Bogey numbers without a checkout:', thRest: 'Score', thWay: 'Route', thDarts: 'Darts',
         faq: [['What is the highest checkout in darts?', 'The highest checkout is 170: treble 20, treble 20 and bull (T20 T20 Bull).'], ['Which scores cannot be finished with three darts?', 'Below 170 these scores cannot be checked out with three darts (bogey numbers): '], ['How do you check out 121?', 'A proven route for 121 is ']] },
@@ -336,8 +396,8 @@ const NL = {
     ['<h2>Der Weg zur Sid Waddell Trophy</h2>', '<h2>De weg naar de Sid Waddell Trophy</h2>'],
     ['Sieben Runden, 36 Sessions, alle Zeiten deutsche Zeit. Spielfrei vom 24. bis 26. Dezember und an Silvester. Die Paarungen folgen nach der Auslosung.', 'Zeven rondes, 36 sessies, alle tijden Nederlandse tijd. Geen wedstrijden van 24 tot en met 26 december en op oudejaarsavond. De partijen volgen na de loting.'],
     ['<h3 class="calh">Paarungen &amp; Ergebnisse</h3>', '<h3 class="calh">Partijen &amp; uitslagen</h3>'], ['aria-label="Spieltag wählen"', 'aria-label="Kies een speeldag"'],
-    ['<h2>WM-Tippspiel</h2>', '<h2>WK-darts poule</h2>'],
-    ['Kostenlos mittippen wie bei Kicktipp: jeden WM-Spieltag tippen, Tipps der anderen nach dem Anwurf sehen, Spieltagssieger werden und mit Freunden in der eigenen Tipprunde um die Tabellenspitze kämpfen.', 'Gratis meedoen: voorspel elke WK-speeldag, zie de voorspellingen van de anderen na de bull-up, word dagwinnaar en strijd met vrienden in je eigen poule om de eerste plaats.'],
+    ['<h2>Oche-Liga – das Darts-Tippspiel</h2>', '<h2>Oche-Liga – de dartspoule</h2>'],
+    ['Kostenlos mittippen wie bei Kicktipp, nur für Darts: jetzt die WM, danach World Series, World Masters und Premier League. Spieltag für Spieltag tippen, Tipps der anderen nach dem Anwurf sehen, Spieltagssieger werden und mit Freunden in der eigenen Tipprunde um die Tabellenspitze kämpfen.', 'Gratis meedoen, net als een poule maar dan het hele jaar: nu het WK, daarna de World Series, World Masters en Premier League. Voorspel elke speeldag, zie de voorspellingen van de anderen na de bull-up, word dagwinnaar en strijd met vrienden in je eigen poule om de eerste plaats.'],
     ['Demo-Modus: Deine Tipps werden nur in diesem Browser gespeichert.', 'Demomodus: je voorspellingen worden alleen in deze browser opgeslagen.'],
     ['<label for="tRunde">Tipprunde:</label>', '<label for="tRunde">Poule:</label>'], ['aria-label="Tippspiel"', 'aria-label="WK-poule"'],
     ['<h2>Selbst werfen</h2>', '<h2>Zelf gooien</h2>'],
@@ -409,21 +469,20 @@ const nlJs = {
     ['data-act="undo">Zurück</button><button type="button" class="padact" data-act="new">Neues Spiel</button>', 'data-act="undo">Terug</button><button type="button" class="padact" data-act="new">Nieuw spel</button>']
   ],
   'tippspiel.js': [
+      [/\/\*W\*\/[\s\S]*?\/\*W\*\//, '/*W*/const W = ' + JSON.stringify(OCHE_W.nl) + ';/*W*/'],
+      ["const tName = t => t ? t.name : '';", "const tName = t => t ? (t.name_nl || t.name) : '';"],
+      ["toLocaleDateString('de-DE', { day: 'numeric', month: 'short' })", "toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' })"],
+      ['`${timeOf(m.starts_at)} Uhr · ${m.round} · Best of ${m.best_of} ${uWord(m)}`', '`${timeOf(m.starts_at)} uur · ${tr(m.round)} · best of ${m.best_of} ${uWord(m)}`'],
     ["📸 Platz teilen", "📸 Deel mijn plek"],
     ["url = location.origin + '/darts-tippspiel/'", "url = location.origin + '/nl/wk-darts-poule/'"],
-    ["<b>Tippspiel-Mails</b> – jeden WM-Morgen: deine Punkte, der Spieltagsbeste deiner Tipprunden und eine Erinnerung, wenn Tipps fehlen", "<b>Poule-mails</b> – elke WK-ochtend: je punten, de dagwinnaar van je poules en een herinnering als er voorspellingen ontbreken"],
-    ["'MEIN PLATZ IM DARTS-WM TIPPSPIEL'", "'MIJN PLEK IN DE WK DARTS POULE'"],
     ["`von ${total} Tippern`", "`van ${total} deelnemers`"],
     ["`${me.points} Punkte`", "`${me.points} punten`"],
     ["`${me.exact_hits} exakte Treffer · ${me.bonus_points} Bonuspunkte`", "`${me.exact_hits} exacte uitslagen · ${me.bonus_points} bonuspunten`"],
     ["'Tipp mit: dartsaktuell.com/darts-tippspiel'", "'Doe mee: dartsaktuell.com/nl/wk-darts-poule'"],
-    ["'Darts-WM 2026/27 · inoffizielle Fanseite'", "'WK darts 2026/27 · onofficiële fansite'"],
     ["'mein-platz-darts-tippspiel.png'", "'mijn-plek-wk-darts-poule.png'"],
-    ["`Ich bin ${me.rank}. von ${total} im Darts-WM Tippspiel (${league}) – tipp mit:`", "`Ik sta ${me.rank}e van ${total} in de WK darts poule (${league}) – doe mee:`"],
     ["'Bild gespeichert – jetzt z. B. in WhatsApp oder Instagram teilen.'", "'Afbeelding opgeslagen – deel hem nu bijvoorbeeld via WhatsApp of Instagram.'"],
     ["const lang = 'de';", "const lang = 'nl';"],
-    ["'Tippspiel-Mails an: Du bekommst an WM-Tagen morgens dein Spieltags-Update.' : 'Tippspiel-Mails aus.'", "'Poule-mails aan: elke WK-ochtend krijg je je speeldag-update.' : 'Poule-mails uit.'"],
-    ['const esc = s =>', "const tr = s => (window.DARTS_RT || {})[s] || s;\n  const esc = s =>"],
+    ['const esc = s =>', "const tr = s => String(s ?? '').split(' · ').map(x => (window.DARTS_RT || {})[x] || x).join(' · ');\n  const esc = s =>"],
     ["toLocaleDateString('de-DE', long", "toLocaleDateString('nl-NL', long"],
     ["toLocaleTimeString('de-DE',", "toLocaleTimeString('nl-NL',"], ["toLocaleString('de-DE',", "toLocaleString('nl-NL',"],
     ['`${location.origin}/darts-tippspiel/?runde=${c}`', '`${location.origin}/nl/wk-darts-poule/?runde=${c}`'],
@@ -443,10 +502,7 @@ const nlJs = {
     ["${LIVE ? 'Abmelden' : 'Name ändern'}", "${LIVE ? 'Uitloggen' : 'Naam wijzigen'}"],
     ['`<option value="">Alle Mitspieler</option>`', '`<option value="">Alle deelnemers</option>`'],
     ["[['tipp', 'Tippabgabe'], ['uebersicht', 'Tippübersicht'], ['tabelle', 'Tabelle'], ['bonus', 'Bonusfragen'], ['runden', 'Tipprunden'], ['regeln', 'Regeln']]", "[['tipp', 'Voorspellen'], ['uebersicht', 'Alle voorspellingen'], ['tabelle', 'Stand'], ['bonus', 'Bonusvragen'], ['runden', 'Poules'], ['regeln', 'Regels']]"],
-    ['<p class="note">Die Paarungen werden nach der Auslosung (Mo 30.11.) eingetragen. Dann tippst du hier Spieltag für Spieltag: exakt 4 Punkte, knapp daneben 3, richtiger Sieger 2.</p><p><button class="tbtn" type="button" data-tab="bonus">Jetzt schon die Bonusfragen tippen →</button></p>', '<p class="note">De partijen worden na de loting (ma 30 nov) toegevoegd. Dan voorspel je hier per speeldag: exacte uitslag 4 punten, één set ernaast 3, juiste winnaar 2.</p><p><button class="tbtn" type="button" data-tab="bonus">Nu al de bonusvragen invullen →</button></p>'],
-    ['`${timeOf(m.starts_at)} Uhr · ${m.round} · Best of ${m.best_of} Sätze`', '`${timeOf(m.starts_at)} uur · ${tr(m.round)} · best of ${m.best_of} sets`'],
     ["'<span class=\"note\">läuft</span>'", "'<span class=\"note\">bezig</span>'"],
-    ['aria-label="Sätze ${esc(m.player1)}"', 'aria-label="Sets ${esc(m.player1)}"'], ['aria-label="Sätze ${esc(m.player2)}"', 'aria-label="Sets ${esc(m.player2)}"'],
     ['id="ktSave" type="button">Tipps speichern</button><span class="note">Tippschluss ist jeweils der Anwurf.</span>', 'id="ktSave" type="button">Voorspellingen opslaan</button><span class="note">Voorspellen kan tot het begin van elke partij.</span>'],
     ['<p class="note">Hier siehst du die Tipps aller Mitspieler – sichtbar, sobald das jeweilige Spiel angepfiffen ist. Spieltag für Spieltag, wie bei Kicktipp.</p>', '<p class="note">Hier zie je de voorspellingen van alle deelnemers – zichtbaar zodra een partij is begonnen. Speeldag voor speeldag.</p>'],
     ["${view ? '' : ' (Top 50)'} · Tipps werden mit dem Anwurf sichtbar.</p>", "${view ? '' : ' (top 50)'} · Voorspellingen worden zichtbaar bij de start van een partij.</p>"],
@@ -473,23 +529,12 @@ const nlJs = {
     ["${share ? 'Einladen' : 'Link kopieren'}</button><button class=\"tbtn\" type=\"button\" data-gview=\"${esc(g.code)}\">Tabelle</button><button class=\"tbtn\" type=\"button\" data-gleave=\"${esc(g.code)}\">Verlassen</button>", "${share ? 'Uitnodigen' : 'Link kopiëren'}</button><button class=\"tbtn\" type=\"button\" data-gview=\"${esc(g.code)}\">Stand</button><button class=\"tbtn\" type=\"button\" data-gleave=\"${esc(g.code)}\">Verlaten</button>"],
     ['style="flex-basis:100%">Neue Tipprunde</label><input id="tgName" maxlength="40" minlength="3" required placeholder="z. B. Dartclub Oelde"><button class="btn-r" type="submit">Erstellen</button>', 'style="flex-basis:100%">Nieuwe poule</label><input id="tgName" maxlength="40" minlength="3" required placeholder="bijv. Dartsclub De Roos"><button class="btn-r" type="submit">Aanmaken</button>'],
     ['style="flex-basis:100%">Code einer Tipprunde</label><input id="tgCode" maxlength="8" minlength="8" required placeholder="8 Zeichen" style="text-transform:uppercase"><button class="tbtn" type="submit">Beitreten</button>', 'style="flex-basis:100%">Code van een poule</label><input id="tgCode" maxlength="8" minlength="8" required placeholder="8 tekens" style="text-transform:uppercase"><button class="tbtn" type="submit">Deelnemen</button>'],
-    ['<li><b>4 Punkte</b> – exaktes Satzergebnis (Tipp 3:1, Ergebnis 3:1)</li>', '<li><b>4 punten</b> – exacte uitslag in sets (voorspelling 3-1, uitslag 3-1)</li>'],
-    ['<li><b>3 Punkte</b> – richtiger Sieger, Satzdifferenz nur um 1 daneben (Tipp 3:1, Ergebnis 3:2 oder 3:0)</li>', '<li><b>3 punten</b> – juiste winnaar, setverschil maar één ernaast (voorspelling 3-1, uitslag 3-2 of 3-0)</li>'],
-    ['<li><b>2 Punkte</b> – richtiger Sieger (Tipp 3:0, Ergebnis 3:2)</li>', '<li><b>2 punten</b> – juiste winnaar (voorspelling 3-0, uitslag 3-2)</li>'],
-    ['<li><b>0 Punkte</b> – falscher Sieger</li>', '<li><b>0 punten</b> – verkeerde winnaar</li>'],
-    ['<li><b>Bonusfragen</b> – Punkte laut Frage, Tippschluss zum Turnierstart am 11.12. um 20:00 Uhr</li>', '<li><b>Bonusvragen</b> – punten zoals aangegeven, sluiting bij de start van het toernooi op 11 december om 20:00 uur</li>'],
-    ['<li><b>Tippschluss</b> – bei jedem Spiel der Anwurf. Danach sind alle Tipps in der Tippübersicht sichtbar.</li>', '<li><b>Sluiting</b> – bij elke partij de start. Daarna zijn alle voorspellingen zichtbaar.</li>'],
-    ['<li><b>Gleichstand</b> – mehr exakte Treffer liegen vorne</li>', '<li><b>Gelijke stand</b> – meer exacte uitslagen gaan voor</li>'],
-    ['<li><b>Spieltagssieger</b> – wer an einem WM-Tag die meisten Punkte holt</li>', '<li><b>Dagwinnaar</b> – wie op een WK-dag de meeste punten haalt</li>'],
     ['Teilnahme kostenlos, kein Einsatz, keine Gewinne. <a href="/teilnahmebedingungen.html">Teilnahmebedingungen</a>', 'Deelname gratis, geen inzet, geen prijzen. <a href="/teilnahmebedingungen.html">Voorwaarden (Duits)</a>'],
-    ['`Tipp mit mir die Darts-WM 2026/27 in unserer Tipprunde „${name}“ – kostenlos:`', '`Voorspel met mij het WK darts 2026/27 in onze poule "${name}" – gratis:`'],
-    ["title: 'Darts-WM Tipprunde'", "title: 'WK darts poule'"],
     ["say('Einladungslink kopiert – jetzt z. B. in WhatsApp einfügen.')", "say('Uitnodigingslink gekopieerd – plak hem nu bijvoorbeeld in WhatsApp.')"],
     ["prompt('Diesen Link teilen:', url)", "prompt('Deel deze link:', url)"],
     ["say('Speichere …')", "say('Opslaan …')"],
     ["`${rows.length} Bonus-Tipps gespeichert.` : 'Noch nichts ausgefüllt.'", "`${rows.length} bonusantwoorden opgeslagen.` : 'Nog niets ingevuld.'"],
     ["say('Speichern fehlgeschlagen: '", "say('Opslaan mislukt: '"],
-    ['`${last(m.player1)} – ${last(m.player2)}: ein Spieler braucht genau ${need} Sätze`', '`${last(m.player1)} – ${last(m.player2)}: één speler heeft precies ${need} sets nodig`'],
     ["say('Keine neuen Tipps zum Speichern.')", "say('Geen nieuwe voorspellingen om op te slaan.')"],
     ['`Tipp ${last(ok[0].m.player1)} ${ok[0].s1}:${ok[0].s2} ${last(ok[0].m.player2)} gespeichert.` : `${ok.length} Tipps gespeichert.`', '`Voorspelling ${last(ok[0].m.player1)} ${ok[0].s1}-${ok[0].s2} ${last(ok[0].m.player2)} opgeslagen.` : `${ok.length} voorspellingen opgeslagen.`'],
     ["say('Tipps nicht gespeichert: '", "say('Voorspellingen niet opgeslagen: '"],
@@ -507,7 +552,7 @@ const nlJs = {
   'news.js': [
     ["const TZ = 'Europe/Berlin';", "const TZ = 'Europe/Amsterdam';"],
     ['href="/spieler/${slugify(r.player)}/"', 'href="/nl/spelers/${slugify(r.player)}/"'],
-    ['const esc = s =>', "const tr = s => (window.DARTS_RT || {})[s] || s;\n  const esc = s =>"],
+    ['const esc = s =>', "const tr = s => String(s ?? '').split(' · ').map(x => (window.DARTS_RT || {})[x] || x).join(' · ');\n  const esc = s =>"],
     ['const fmtDay = iso => { const [, m, d] = iso.split(\'-\'); return `${+d}.${+m}.`; };', 'const MON = [\'jan\',\'feb\',\'mrt\',\'apr\',\'mei\',\'jun\',\'jul\',\'aug\',\'sep\',\'okt\',\'nov\',\'dec\'];\n  const fmtDay = iso => { const [, m, d] = iso.split(\'-\'); return `${+d} ${MON[m - 1]}`; };'],
     ['`${+a.slice(8)}.–${fmtDay(b)}`', '`${+a.slice(8)}–${fmtDay(b)}`'],
     ['`<a href="/news/${n.slug || slugify(n.title) || \'news\'}/">', '`<a href="/nl/nieuws/${n.slug || slugify(n.title) || \'news\'}/">'],
@@ -544,7 +589,7 @@ NL.t = {
     home: { title: 'Darts aktuell – dartsnieuws vandaag, uitslagen & WK darts 2026/27 speelschema', desc: 'WK darts 2026/27: compleet speelschema in Nederlandse tijd, gratis WK-darts poule met eigen poules, darts scorebord, uitgooi-tabel, PDC-wereldranglijst en dagelijks dartsnieuws.' },
     news: { title: 'Dartsnieuws – WK darts 2026/27, Premier League & PDC | Darts aktuell', desc: 'Het laatste dartsnieuws: WK darts 2026/27, de loting, uitslagen, Premier League en alle grote PDC-toernooien – dagelijks bijgewerkt.', h1: 'Darts<span>nieuws</span>', intro: 'Al het nieuws rond het WK darts 2026/27 en de grote PDC-toernooien, nieuwste eerst.' },
     schedule: { title: 'WK darts 2026/27 speelschema: alle data, tijden & uitslagen | Darts aktuell', desc: 'Het complete speelschema van het PDC WK darts 2026/27 in Ally Pally (11 dec 2026 – 3 jan 2027): alle rondes en sessies in Nederlandse tijd, partijen en uitslagen.', h1: 'WK darts 2026/27 <span>speelschema</span>', intro: 'Alle rondes, sessies en aanvangstijden (Nederlandse tijd) van het WK in Alexandra Palace – met partijen en uitslagen zodra ze bekend zijn.', share: 'WK darts 2026/27: compleet speelschema in Nederlandse tijd met uitslagen 🎯', crumb: 'Speelschema' },
-    predictor: { title: 'WK darts poule 2026/27 – gratis meedoen | Darts aktuell', desc: 'Gratis WK-darts poule 2026/27: voorspel de uitslagen, beantwoord bonusvragen en speel in je eigen poule tegen vrienden, familie of collega\'s. Geen inzet, geen prijzen.', h1: 'WK darts <span>poule</span>', intro: 'Gratis en zonder inzet: voorspel de partijen van het WK 2026/27, beantwoord de bonusvragen en klim in de stand. Inloggen met een e-maillink of Google – zonder wachtwoord.', share: 'Voorspel met mij het WK darts 2026/27 – gratis poule met eigen poules 🎯', crumb: 'WK-poule' },
+    predictor: { title: 'WK darts poule 2026/27 – Oche-Liga, gratis meedoen | Darts aktuell', desc: 'Oche-Liga, de gratis dartspoule: voorspel het WK darts 2026/27 en daarna de World Series, World Masters en Premier League. Eigen poules met vrienden, familie of collega\'s, bonusvragen, geen inzet.', h1: 'WK darts poule: de <span>Oche-Liga</span>', intro: 'Gratis en zonder inzet: voorspel het WK 2026/27 en daarna de World Series, World Masters en Premier League. Beantwoord bonusvragen, start een poule voor je club, café of kantoor en klim in de stand. Inloggen met een e-maillink of Google – zonder wachtwoord.', share: 'Voorspel met mij in de Oche-Liga – WK darts 2026/27 en meer, gratis poule met eigen poules 🎯', crumb: 'WK-poule' },
     scorer: { title: 'Darts scorebord online: 501 & 301 score bijhouden met uitgooi | Darts aktuell', desc: 'Gratis darts scorebord online: houd 501, 301 of 701 bij voor 1 tot 4 spelers, tik op het bord of de getallen, met gemiddelde en uitgooi-suggesties. Zonder account.', h1: 'Darts scorebord <span>online</span>', intro: 'Houd de score bij in je browser: kies het spel, tik op het bord of de getallen – resterende score, gemiddelde en de juiste uitgooi verschijnen vanzelf.', share: 'Gratis darts scorebord voor je telefoon: 501/301 met uitgooi-hulp 🎯', crumb: 'Scorebord', app: 'Darts scorebord' },
     checkout: { title: 'Darts uitgooi-tabel & calculator 170 tot 2 | Darts aktuell', desc: 'Darts uitgooi-tabel: voor elke score van 170 tot 2 de beste route naar een dubbel, met bogey numbers en profi-finishes zoals 170, 167 en 121.', h1: 'Darts <span>uitgooi-tabel</span>', intro: 'Vul je resterende score in en zie direct de beste route naar een dubbel. Daaronder staat de complete uitgooi-tabel van 170 tot 2.', share: 'Darts uitgooi-tabel: de beste finish voor elke score van 170 tot 2 🎯', crumb: 'Uitgooi-tabel', tableH: 'Uitgooi-tabel 170 tot 2', tableP: 'Aanbevolen routes met drie pijlen. Eerst de dubbels die profs het liefst gooien (D20, D16, D18) en routes die na een misser nog een finish overlaten. Bogey numbers zonder finish:', thRest: 'Score', thWay: 'Route', thDarts: 'Pijlen',
       faq: [['Wat is de hoogste finish in darts?', 'De hoogste finish is 170: triple 20, triple 20 en bull (T20 T20 Bull).'], ['Welke scores kun je niet met drie pijlen uitgooien?', 'Onder de 170 kun je deze scores niet met drie pijlen uitgooien (bogey numbers): '], ['Hoe gooi je 121 uit?', 'Een beproefde route voor 121 is ']] },
@@ -561,6 +606,7 @@ export function applyPairs(src, pairs, label) {
   let out = src;
   const missing = [];
   for (const [a, b] of pairs) {
+    if (a instanceof RegExp) { if (!a.test(out)) { missing.push(String(a).slice(0, 70)); continue; } out = out.replace(a, () => b); continue; }
     if (!out.includes(a)) { missing.push(a.slice(0, 70)); continue; }
     out = out.split(a).join(b);
   }

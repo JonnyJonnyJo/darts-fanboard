@@ -334,9 +334,9 @@ pages.push({ url: '/darts-wm-spielplan/', pri: '0.9', freq: 'hourly' });
 
 // Tippspiel
 write('darts-tippspiel/index.html', page(
-  { title: 'Darts-WM Tippspiel 2026/27 – kostenlos mittippen | Darts aktuell', desc: 'Kostenloses Tippspiel zur Darts-WM 2026/27: Ergebnisse tippen, Bonusfragen beantworten und in der Rangliste mit anderen Darts-Fans messen. Ohne Einsatz, ohne Gewinne.', url: '/darts-tippspiel/',
+  { title: 'Darts-WM Tippspiel 2026/27 – Oche-Liga, kostenlos | Darts aktuell', desc: 'Oche-Liga, das kostenlose Darts-Tippspiel wie Kicktipp: jetzt die Darts-WM 2026/27 tippen, danach World Series, World Masters und Premier League. Eigene Tipprunden, Bonusfragen, ohne Einsatz.', url: '/darts-tippspiel/',
     ld: crumbs([['Darts aktuell', '/'], ['Darts-Tippspiel', '/darts-tippspiel/']]) },
-  intro('Darts-WM <span>Tippspiel</span>', 'Kostenlos und ohne Einsatz: Tipp die Spiele der WM 2026/27, beantworte die Bonusfragen und kletter in der Rangliste nach oben. Anmeldung per E-Mail-Link, ganz ohne Passwort.', crumbNav([['Startseite', '/'], ['Darts-Tippspiel', '/darts-tippspiel/']]), ['/darts-tippspiel/', 'Tipp mit mir die Darts-WM 2026/27 – kostenloses Tippspiel mit eigener Tipprunde 🎯'])
+  intro('Darts-WM Tippspiel: die <span>Oche-Liga</span>', 'Kostenlos und ohne Einsatz: Tipp die Spiele der Darts-WM 2026/27 und danach World Series, World Masters und Premier League. Beantworte Bonusfragen, gründe eine Tipprunde für Verein, Kneipe oder Büro und kletter in der Tabelle nach oben. Anmeldung per E-Mail-Link, ganz ohne Passwort.', crumbNav([['Startseite', '/'], ['Darts-Tippspiel', '/darts-tippspiel/']]), ['/darts-tippspiel/', 'Tipp mit mir in der Oche-Liga – Darts-WM 2026/27 und mehr, kostenloses Tippspiel mit eigener Tipprunde 🎯'])
   + section('tippspiel'),
   ['db', 'tipp']
 ));
