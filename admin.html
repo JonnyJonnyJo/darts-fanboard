@@ -32,7 +32,7 @@ td input[type=number]{width:60px;text-align:center}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
-<header>Tippspiel-Verwaltung · Darts-WM 2026/27</header>
+<header>Tippspiel-Verwaltung · Oche-Liga</header>
 <main>
   <p id="msg" aria-live="polite"></p>
   <section id="login" hidden>
@@ -44,7 +44,8 @@ td input[type=number]{width:60px;text-align:center}
   <div id="admin" hidden style="display:grid;gap:20px">
     <section>
       <div class="row" style="justify-content:space-between"><h2>Spiele importieren</h2><button class="sec" id="logout" type="button">Abmelden</button></div>
-      <p class="note">Eine Zeile pro Spiel: <b>Runde;Datum Uhrzeit;Spieler 1;Spieler 2</b> – Zeit in deutscher Zeit. Die Satzdistanz ergibt sich aus der Runde.</p>
+      <div class="row"><label for="tour" style="font-weight:700">Turnier:</label><select id="tour" style="flex:1 1 260px"></select></div>
+      <p class="note">Gilt für Import, Ergebnisse und Langzeit-Tipps auf dieser Seite. Eine Zeile pro Spiel: <b>Runde;Datum Uhrzeit;Spieler 1;Spieler 2;Best of</b> – Zeit in deutscher Zeit. Bei der WM ergibt sich die Satzdistanz aus der Runde, sonst die Best-of-Zahl angeben (z. B. 11 für Best of 11 Legs).</p>
       <textarea id="csv" placeholder="1. Runde;11.12.2026 20:00;Luke Littler;Max Mustermann&#10;1. Runde;11.12.2026 20:00;Spieler C;Spieler D"></textarea>
       <div class="row"><button id="import" type="button">Spiele anlegen</button><span class="note" id="csvInfo"></span></div>
     </section>
@@ -65,7 +66,7 @@ td input[type=number]{width:60px;text-align:center}
     <section>
       <h2>Ergebnisse eintragen</h2>
       <p class="note">Ergebnis eintragen und speichern – die Rangliste rechnet sofort neu. Feld leeren und speichern macht ein Ergebnis rückgängig.</p>
-      <div class="scroll"><table><thead><tr><th>Runde</th><th>Anwurf</th><th>Spieler 1</th><th>Sätze</th><th></th><th>Spieler 2</th><th></th></tr></thead><tbody id="matches"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Runde</th><th>Anwurf</th><th>Spieler 1</th><th>Ergebnis</th><th></th><th>Spieler 2</th><th></th></tr></thead><tbody id="matches"></tbody></table></div>
     </section>
 
     <section>
@@ -87,12 +88,15 @@ const BO={'1. Runde':5,'2. Runde':5,'3. Runde':7,'Achtelfinale':7,'Viertelfinale
 if(!C.supabaseUrl||!C.supabaseAnonKey||!window.supabase){say('config.js ist noch nicht ausgefüllt – siehe Anleitung.',true)}
 else{
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey);
-let user=null;
+let user=null,tours=[];
+const tourId=()=>+($('tour').value||0);
 const fmt=d=>new Date(d).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'});
 
-// "11.12.2026 20:00" in deutscher Zeit -> ISO mit korrektem Offset (Winterzeit +01:00)
+// "11.12.2026 20:00" in deutscher Zeit -> ISO in UTC, Sommer- und Winterzeit richtig
 const toISO=s=>{const m=s.trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2}):(\d{2})$/);if(!m)return null;
-  const p=n=>String(n).padStart(2,'0');return `${m[3]}-${p(m[2])}-${p(m[1])}T${p(m[4])}:${m[5]}:00+01:00`};
+  const g=Date.UTC(+m[3],+m[2]-1,+m[1],+m[4],+m[5]);
+  const x=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(g)).reduce((a,v)=>(a[v.type]=v.value,a),{});
+  const off=Date.UTC(+x.year,+x.month-1,+x.day,+x.hour,+x.minute)-g;return new Date(g-off).toISOString()};
 
 async function load(){
   const {data:{session}}=await sb.auth.getSession();user=session?.user||null;
@@ -100,12 +104,15 @@ async function load(){
   const {data:p}=await sb.from('profiles').select('is_admin,display_name').eq('id',user.id).maybeSingle();
   if(!p?.is_admin){$('login').hidden=true;$('admin').hidden=true;say(`Angemeldet als ${user.email}, aber ohne Admin-Rechte. Siehe Anleitung, Schritt „Admin werden“.`,true);return}
   $('login').hidden=true;$('admin').hidden=false;
-  const [m,q,nw]=await Promise.all([sb.from('matches').select('*').order('starts_at'),sb.from('bonus_questions').select('*').order('sort'),sb.from('news').select('*').order('published_at',{ascending:false}).limit(50)]);
+  const [m,q,nw,tr,dt]=await Promise.all([sb.from('matches').select('*').order('starts_at'),sb.from('bonus_questions').select('*').order('sort'),sb.from('news').select('*').order('published_at',{ascending:false}).limit(50),sb.from('tournaments').select('*').order('starts_on'),sb.rpc('default_tournament_id')]);
+  tours=tr.data||[];const keep=tourId()||dt.data;
+  $('tour').innerHTML=tours.map(t=>`<option value="${t.id}"${t.id===keep?' selected':''}>${esc(t.name)} (${t.unit==='legs'?'Legs':'Sätze'}, ab ${esc(t.starts_on)})</option>`).join('');
+  m.data=(m.data||[]).filter(x=>x.tournament_id===tourId());q.data=(q.data||[]).filter(x=>x.tournament_id===tourId());
   $('newsRows').innerHTML=(nw.data||[]).map(x=>`<tr><td>${esc(x.published_at)}</td><td>${esc(x.tag)}${x.is_top?' · <b>Top</b>':''}</td><td>${esc(x.title)}</td><td><button type="button" class="del" data-ndel="${x.id}">Löschen</button></td></tr>`).join('')||'<tr><td colspan="4" class="note">Noch keine eigenen News.</td></tr>';
   if(!$('nDate').value)$('nDate').value=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'});
-  $('matches').innerHTML=(m.data||[]).map(x=>`<tr><td>${esc(x.round)}</td><td>${fmt(x.starts_at)}</td><td>${esc(x.player1)}</td>
-    <td><input type="number" min="0" max="${(x.best_of+1)/2}" id="a${x.id}" value="${x.sets1??''}" aria-label="Sätze ${esc(x.player1)}"></td>
-    <td><input type="number" min="0" max="${(x.best_of+1)/2}" id="b${x.id}" value="${x.sets2??''}" aria-label="Sätze ${esc(x.player2)}"></td>
+  $('matches').innerHTML=(m.data||[]).map(x=>`<tr><td>${esc(x.round)}<br><span class="note">Best of ${x.best_of} ${x.unit==='legs'?'Legs':'Sätze'}</span></td><td>${fmt(x.starts_at)}</td><td>${esc(x.player1)}</td>
+    <td><input type="number" min="0" max="${(x.best_of+1)/2}" id="a${x.id}" value="${x.sets1??''}" aria-label="Ergebnis ${esc(x.player1)}"></td>
+    <td><input type="number" min="0" max="${(x.best_of+1)/2}" id="b${x.id}" value="${x.sets2??''}" aria-label="Ergebnis ${esc(x.player2)}"></td>
     <td>${esc(x.player2)}</td><td class="row"><button type="button" data-save="${x.id}">Speichern</button><button type="button" class="del" data-del="${x.id}">Löschen</button></td></tr>`).join('')||'<tr><td colspan="7" class="note">Noch keine Spiele angelegt.</td></tr>';
   $('questions').innerHTML=(q.data||[]).map(x=>`<div class="row"><label for="q${x.id}" style="flex:1 1 280px;font-weight:700">${esc(x.question)} (${x.points} P.)</label><input id="q${x.id}" value="${esc(x.answer)}" style="flex:1 1 220px"><button type="button" data-q="${x.id}">Speichern</button></div>`).join('');
 }
@@ -114,6 +121,7 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();
   const {error}=await sb.auth.signInWithOtp({email:$('email').value.trim(),options:{emailRedirectTo:location.href.split('#')[0]}});
   say(error?'Fehler: '+error.message:'Login-Link verschickt – Postfach checken.',!!error)});
 $('logout').addEventListener('click',async()=>{await sb.auth.signOut();say('Abgemeldet.');load()});
+$('tour').addEventListener('change',()=>load());
 
 $('newsForm').addEventListener('submit',async e=>{e.preventDefault();
   const url=$('nUrl').value.trim();
@@ -125,9 +133,10 @@ $('newsForm').addEventListener('submit',async e=>{e.preventDefault();
 $('import').addEventListener('click',async()=>{
   const rows=[],bad=[];
   $('csv').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach((l,i)=>{
-    const [r,d,p1,p2]=l.split(';').map(s=>(s||'').trim());const iso=toISO(d||'');
-    if(!BO[r]||!iso||!p1||!p2)bad.push(i+1);else rows.push({round:r,starts_at:iso,player1:p1,player2:p2,best_of:BO[r]})});
-  if(bad.length){say('Fehler in Zeile '+bad.join(', ')+'. Erlaubte Runden: '+Object.keys(BO).join(', '),true);return}
+    const [r,d,p1,p2,b]=l.split(';').map(s=>(s||'').trim());const iso=toISO(d||'');
+    const t=tours.find(x=>x.id===tourId()),bo=b?+b:(t&&t.slug.startsWith('darts-wm')?BO[r]:null);
+    if(!r||!iso||!p1||!p2||!bo||bo%2!==1||bo>41)bad.push(i+1);else rows.push({round:r,starts_at:iso,player1:p1,player2:p2,best_of:bo,tournament_id:tourId()})});
+  if(bad.length){say('Fehler in Zeile '+bad.join(', ')+'. Format: Runde;TT.MM.JJJJ HH:MM;Spieler 1;Spieler 2;Best of (ungerade Zahl, bei der WM optional)',true);return}
   if(!rows.length)return;
   const {error}=await sb.from('matches').insert(rows);
   if(error)say('Fehler: '+error.message,true);else{say(rows.length+' Spiele angelegt.');$('csv').value='';load()}});

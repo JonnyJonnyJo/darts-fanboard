@@ -1,4 +1,5 @@
-/* Darts-WM 2026/27 – Tippspiel im Kicktipp-Stil (Supabase oder Demo-Modus)
+/* Oche-Liga – das Darts-Tippspiel im Kicktipp-Stil (Supabase oder Demo-Modus)
+   Mehrere Turniere (Sätze oder Legs), Turnier- und Gesamtwertung, Tipprunden gelten für alle Turniere.
    Reiter: Tippabgabe · Tippübersicht · Tabelle · Bonusfragen · Tipprunden · Regeln */
 (() => {
   const CFG = window.DARTS_CONFIG || {};
@@ -29,6 +30,34 @@
     return Math.abs((t1 - t2) - (r1 - r2)) === 1 ? 3 : 2;
   };
 
+  /*W*/const W = {
+    unitSets: 'Sätze', unitLegs: 'Legs', live: 'läuft', from: 'ab {0}', ended: 'beendet',
+    overall: 'Gesamtwertung', toursLabel: 'Turniere der Oche-Liga',
+    soon: 'Die Spiele für {0} werden eingetragen, sobald der Spielplan feststeht (Turnierstart: {1}). Dann tippst du hier Spieltag für Spieltag: exakt 4 Punkte, knapp daneben 3, richtiger Sieger 2.',
+    bonusNow: 'Jetzt schon die Bonusfragen tippen →', noBonus: 'Für dieses Turnier gibt es keine Bonusfragen.',
+    remindLabel: '<b>Tippspiel-Mails</b> – an jedem Turniertag morgens: deine Punkte, der Spieltagsbeste deiner Tipprunden und eine Erinnerung, wenn Tipps fehlen',
+    remindOn: 'Tippspiel-Mails an: Du bekommst an Turniertagen morgens dein Spieltags-Update.', remindOff: 'Tippspiel-Mails aus.',
+    needUnit: '{0} – {1}: ein Spieler braucht genau {2} {3}',
+    shareHead: 'MEIN PLATZ IN DER OCHE-LIGA', shareFoot: '{0} · inoffizielle Fanseite', shareText: 'Ich bin {0}. von {1} in der Oche-Liga ({2}) – tipp mit:',
+    invite: 'Tipp mit mir in unserer Tipprunde „{0}“ in der Oche-Liga – Darts-WM, Premier League und mehr, kostenlos:', inviteTitle: 'Oche-Liga Tipprunde',
+    rules: [
+      '<b>4 Punkte</b> – exaktes Ergebnis in Sätzen bzw. Legs (Tipp 3:1, Ergebnis 3:1)',
+      '<b>3 Punkte</b> – richtiger Sieger, Differenz nur um 1 daneben (Tipp 3:1, Ergebnis 3:2 oder 3:0)',
+      '<b>2 Punkte</b> – richtiger Sieger (Tipp 3:0, Ergebnis 3:2)',
+      '<b>0 Punkte</b> – falscher Sieger',
+      '<b>Bonusfragen</b> – Punkte laut Frage, der Tippschluss steht bei jeder Frage (meist der Turnierstart)',
+      '<b>Tippschluss</b> – bei jedem Spiel der Anwurf. Danach sind alle Tipps in der Tippübersicht sichtbar.',
+      '<b>Gleichstand</b> – mehr exakte Treffer liegen vorne',
+      '<b>Spieltagssieger</b> – wer an einem Turniertag die meisten Punkte holt',
+      '<b>Turniere</b> – jedes Turnier hat eine eigene Tabelle, die Gesamtwertung zählt alle Turniere zusammen. Deine Tipprunden gelten für alle Turniere.'
+    ]
+  };/*W*/
+  const f = (s, ...a) => String(s).replace(/\{(\d)\}/g, (_, i) => a[+i]);
+  const tName = t => t ? t.name : '';
+  const shortDay = d => new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+  const uWord = m => ((m && m.unit) || (cur() || {}).unit) === 'legs' ? W.unitLegs : W.unitSets;
+
+  let tours = [], tid = null, allM = [], allQ = [], overallBoard = false;
   let user = null, profile = null, questions = [], matches = [], board = [], myM = {}, myB = {}, busy = false;
   let remind = null, groups = [], groupsOk = true, view = '', viewBoard = null, invite = null, overview = [];
   const TAB_KEYS = ['tipp','uebersicht','tabelle','bonus','runden','regeln'];
@@ -54,16 +83,38 @@
   };
   const say = (t, bad) => { const m = $('tMsg'); if (!m) return; m.textContent = t; m.style.color = bad ? 'var(--red)' : 'var(--green)'; };
 
+  /* ---------- Turniere ---------- */
+  const todayStr = () => new Date().toLocaleDateString('sv-SE', { timeZone: TZ });
+  const addDays = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const tStatus = t => { const d = todayStr(); return d < t.starts_on ? 'next' : d > t.ends_on ? 'done' : 'live'; };
+  const cur = () => tours.find(t => t.id === tid) || null;
+  const tKeep = { get(){ try { return sessionStorage.getItem('tippTour') || ''; } catch(e){ return ''; } }, set(v){ try { sessionStorage.setItem('tippTour', v); } catch(e){} } };
+  // Turniere der letzten 60 und der nächsten 120 Tage, das gewählte immer
+  const shownTours = () => tours.filter(t => t.id === tid || (t.ends_on >= addDays(todayStr(), -60) && t.starts_on <= addDays(todayStr(), 120)));
+  function pickTour() {
+    if (!tours.length) { tid = null; return; }
+    if (tid && tours.some(t => t.id === tid)) return;
+    const want = new URLSearchParams(location.search).get('turnier') || tKeep.get(), hit = tours.find(t => t.slug === want);
+    if (hit) { tid = hit.id; return; }
+    const d = todayStr();
+    const t = tours.find(t => tStatus(t) === 'live') || [...tours].reverse().find(t => tStatus(t) === 'done' && addDays(t.ends_on, 3) >= d) || tours.find(t => tStatus(t) === 'next') || tours[tours.length - 1];
+    tid = t.id;
+  }
+  function applyTour() { matches = allM.filter(m => m.tournament_id === tid); questions = allQ.filter(q => q.tournament_id === tid); }
+
   /* ---------- Laden ---------- */
   async function loadPublic() {
     if (!LIVE) { questions = DEMO_Q; matches = []; const d = store.get(); board = d.name ? [{rank:1, display_name:d.name, points:0, exact_hits:0, winner_hits:0, bonus_points:0, tips:Object.keys(d.b||{}).length}] : []; return; }
-    const [q, m, l] = await Promise.all([
+    const [tq, q, m] = await Promise.all([
+      sb.from('tournaments').select('*').order('starts_on'),
       sb.from('bonus_questions').select('*').order('sort'),
-      sb.from('matches').select('*').order('starts_at'),
-      sb.rpc('leaderboard')
+      sb.from('matches').select('*').order('starts_at')
     ]);
-    if (q.error || m.error || l.error) throw (q.error || m.error || l.error);
-    questions = q.data; matches = m.data; board = l.data;
+    if (tq.error || q.error || m.error) throw (tq.error || q.error || m.error);
+    tours = tq.data || []; allQ = q.data; allM = m.data; pickTour(); applyTour();
+    const l = await sb.rpc('leaderboard', overallBoard || !tid ? {} : { p_tournament: tid });
+    if (l.error) throw l.error;
+    board = l.data;
   }
   async function loadMine() {
     myM = {}; myB = {};
@@ -94,9 +145,10 @@
     viewBoard = null;
     if (!LIVE) return;
     if (view && !groups.some(g => g.code === view)) setView('');
-    if (view) { const r = await sb.rpc('group_leaderboard', { p_code: view }); if (!r.error) viewBoard = r.data; }
+    const tp = tid ? { p_tournament: tid } : {};
+    if (view) { const r = await sb.rpc('group_leaderboard', overallBoard ? { p_code: view } : { p_code: view, ...tp }); if (!r.error) viewBoard = r.data; }
     if (matches.some(m => !isOpen(m.starts_at))) {
-      const o = await sb.rpc('tip_overview', view ? { p_code: view } : {});
+      const o = await sb.rpc('tip_overview', view ? { p_code: view, ...tp } : tp);
       if (!o.error) overview = o.data || [];
     } else overview = [];
   }
@@ -138,7 +190,7 @@
         ${open.length ? `<div class="kt-stat${missing ? ' warn' : ''}"><b>${missing}</b><span>ohne Tipp</span></div>` : ''}
         ${me ? '<button class="tbtn" id="tShareImg" type="button">📸 Platz teilen</button>' : ''}
         <button class="tbtn" id="tOut" type="button">${LIVE ? 'Abmelden' : 'Name ändern'}</button></div>
-        ${LIVE && user && remind !== null ? `<label class="kt-remind${remind ? '' : ' off'}"><input type="checkbox" id="tRemind"${remind ? ' checked' : ''}> <span><b>Tippspiel-Mails</b> – jeden WM-Morgen: deine Punkte, der Spieltagsbeste deiner Tipprunden und eine Erinnerung, wenn Tipps fehlen</span></label>` : ''}`;
+        ${LIVE && user && remind !== null ? `<label class="kt-remind${remind ? '' : ' off'}"><input type="checkbox" id="tRemind"${remind ? ' checked' : ''}> <span>${W.remindLabel}</span></label>` : ''}`;
     }
     const box = $('tRundeBox');
     if (box) {
@@ -149,24 +201,33 @@
 
   /* ---------- Reiter ---------- */
   const TABS = [['tipp', 'Tippabgabe'], ['uebersicht', 'Tippübersicht'], ['tabelle', 'Tabelle'], ['bonus', 'Bonusfragen'], ['runden', 'Tipprunden'], ['regeln', 'Regeln']];
+  function renderTours() {
+    const tabs = $('ktTabs'); if (!tabs) return;
+    let bar = $('ktTours');
+    if (!bar) { bar = document.createElement('div'); bar.id = 'ktTours'; bar.className = 'kt-tours'; bar.setAttribute('role', 'group'); tabs.parentNode.insertBefore(bar, tabs); }
+    const list = shownTours();
+    bar.hidden = list.length < 2;
+    bar.setAttribute('aria-label', W.toursLabel);
+    bar.innerHTML = list.map(t => { const st = tStatus(t); return `<button type="button" class="kt-tour${t.id === tid ? ' on' : ''}${st === 'live' ? ' live' : ''}${st === 'done' ? ' done' : ''}" data-tour="${t.id}" aria-pressed="${t.id === tid}"><b>${esc(tName(t))}</b><span>${st === 'live' ? W.live : st === 'next' ? f(W.from, shortDay(t.starts_on)) : W.ended}</span></button>`; }).join('');
+  }
   function renderTabs() {
     $('ktTabs').innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" class="kt-tab${k === tab ? ' on' : ''}" data-tab="${k}" aria-selected="${k === tab}">${l}</button>`).join('');
   }
 
   function panelTipp() {
-    if (!matches.length) return needLogin() + `<p class="note">Die Paarungen werden nach der Auslosung (Mo 30.11.) eingetragen. Dann tippst du hier Spieltag für Spieltag: exakt 4 Punkte, knapp daneben 3, richtiger Sieger 2.</p><p><button class="tbtn" type="button" data-tab="bonus">Jetzt schon die Bonusfragen tippen →</button></p>`;
+    if (!matches.length) { const t = cur(); return needLogin() + (t ? `<p class="note">${f(W.soon, esc(tName(t)), dayLabel(t.starts_on, true))}</p>` : '') + (questions.length ? `<p><button class="tbtn" type="button" data-tab="bonus">${W.bonusNow}</button></p>` : ''); }
     const ds = days();
     if (!tipDay || !ds.includes(tipDay)) tipDay = ds.find(d => matches.some(m => dayOf(m.starts_at) === d && isOpen(m.starts_at))) || ds[ds.length - 1];
     const rows = matches.filter(m => dayOf(m.starts_at) === tipDay);
     let lastHead = '';
     const body = rows.map(m => {
       const need = (m.best_of + 1) / 2, t = myM[m.id], open = isOpen(m.starts_at), dis = (!profile || !open) ? 'disabled' : '';
-      const head = `${timeOf(m.starts_at)} Uhr · ${m.round} · Best of ${m.best_of} Sätze`;
+      const head = `${timeOf(m.starts_at)} Uhr · ${m.round} · Best of ${m.best_of} ${uWord(m)}`;
       const h = head !== lastHead ? `<div class="kt-sess">${esc(head)}</div>` : ''; lastHead = head;
       const done = m.sets1 != null && m.sets2 != null, p = done && t ? pts(t.sets1, t.sets2, m.sets1, m.sets2) : null;
       const status = done ? `<span class="kt-res">${m.sets1}:${m.sets2}</span>${t ? `<span class="kt-pts${pcls(p)}">+${p}</span>` : ''}` : open ? `<span class="kt-saved" id="ok${m.id}">${t ? '✓' : ''}</span>` : '<span class="note">läuft</span>';
       return `${h}<div class="kt-row${open ? '' : ' closed'}"><span class="kt-p1">${esc(m.player1)}</span>
-        <span class="kt-in"><input aria-label="Sätze ${esc(m.player1)}" data-m="${m.id}" data-s="1" type="number" inputmode="numeric" min="0" max="${need}" value="${t ? t.sets1 : ''}" ${dis}><b>:</b><input aria-label="Sätze ${esc(m.player2)}" data-m="${m.id}" data-s="2" type="number" inputmode="numeric" min="0" max="${need}" value="${t ? t.sets2 : ''}" ${dis}></span>
+        <span class="kt-in"><input aria-label="${uWord(m)} ${esc(m.player1)}" data-m="${m.id}" data-s="1" type="number" inputmode="numeric" min="0" max="${need}" value="${t ? t.sets1 : ''}" ${dis}><b>:</b><input aria-label="${uWord(m)} ${esc(m.player2)}" data-m="${m.id}" data-s="2" type="number" inputmode="numeric" min="0" max="${need}" value="${t ? t.sets2 : ''}" ${dis}></span>
         <span class="kt-p2">${esc(m.player2)}</span><span class="kt-st">${status}</span></div>`;
     }).join('');
     const anyOpen = rows.some(m => isOpen(m.starts_at));
@@ -194,18 +255,19 @@
 
   function panelTabelle() {
     const list = view && viewBoard ? viewBoard : board;
-    if (!list.length) return `<p class="note">Noch keine Mitspieler – sei die oder der Erste!</p>`;
+    const sw = tours.length ? `<div class="kt-days kt-scope" role="group"><button type="button" class="dchip${overallBoard ? '' : ' on'}" data-scope="t" aria-pressed="${!overallBoard}">${esc(tName(cur()))}</button><button type="button" class="dchip${overallBoard ? ' on' : ''}" data-scope="all" aria-pressed="${overallBoard}">${W.overall}</button></div>` : '';
+    if (!list.length) return sw + `<p class="note">Noch keine Mitspieler – sei die oder der Erste!</p>`;
     // Spieltagspunkte aus der Tippübersicht: Spieltagssieger, Punkte am letzten Spieltag, Bewegung gegenüber vorher
     const done = days().filter(d => matches.some(m => dayOf(m.starts_at) === d && m.sets1 != null));
     const dayPts = {};
     overview.forEach(o => { if (o.points == null) return; const m = matches.find(x => x.id === o.match_id); if (!m) return; const d = dayOf(m.starts_at); const x = dayPts[o.display_name] = dayPts[o.display_name] || {}; x[d] = (x[d] || 0) + o.points; });
     const wins = {};
     done.forEach(d => { const best = Math.max(0, ...Object.values(dayPts).map(x => x[d] || 0)); if (best > 0) Object.entries(dayPts).forEach(([n, x]) => { if ((x[d] || 0) === best) wins[n] = (wins[n] || 0) + 1; }); });
-    const lastD = done[done.length - 1];
+    const lastD = overallBoard ? null : done[done.length - 1];
     const before = list.map(r => ({ n: r.display_name, p: r.points - ((dayPts[r.display_name] || {})[lastD] || 0) })).sort((a, b) => b.p - a.p);
     const prevRank = {}; before.forEach((r, i) => { prevRank[r.n] = i === 0 || r.p !== before[i - 1].p ? i + 1 : prevRank[before[i - 1].n]; });
     const known = n => !view ? Object.prototype.hasOwnProperty.call(dayPts, n) : true;
-    return `<p class="note">${esc(viewName())} · ${list.length} Mitspieler${lastD ? ` · letzter Spieltag: ${dayLabel(lastD)}` : ''}</p>
+    return sw + `<p class="note">${esc(viewName())} · ${esc(overallBoard ? W.overall : tName(cur()))} · ${list.length} Mitspieler${lastD ? ` · letzter Spieltag: ${dayLabel(lastD)}` : ''}</p>
       <div class="kt-scroll"><table class="kt-tab-t"><thead><tr><th class="r">Pl.</th>${lastD ? '<th></th>' : ''}<th>Spieler</th>${lastD ? '<th class="r" title="Punkte am letzten Spieltag">Spieltag</th><th class="r" title="Spieltagssiege">Siege</th>' : ''}<th class="r" title="Exakte Treffer">Exakt</th><th class="r">Bonus</th><th class="r">Punkte</th></tr></thead><tbody>${list.map(r => {
         const mv = lastD && known(r.display_name) ? prevRank[r.display_name] - r.rank : 0;
         const arrow = mv > 0 ? `<span class="up" title="${mv} Plätze besser">▲${mv}</span>` : mv < 0 ? `<span class="down" title="${-mv} Plätze schlechter">▼${-mv}</span>` : '<span class="same">•</span>';
@@ -215,6 +277,7 @@
 
   function panelBonus() {
     const can = !!profile;
+    if (!questions.length) return `<p class="note">${W.noBonus}</p>`;
     const html = questions.map(q => {
       const open = isOpen(q.locks_at), v = myB[q.id] ?? '', dis = (!can || !open) ? 'disabled' : '';
       const opts = Array.isArray(q.options) ? q.options : [];
@@ -246,15 +309,7 @@
   }
 
   function panelRegeln() {
-    return `<ul class="trules">
-      <li><b>4 Punkte</b> – exaktes Satzergebnis (Tipp 3:1, Ergebnis 3:1)</li>
-      <li><b>3 Punkte</b> – richtiger Sieger, Satzdifferenz nur um 1 daneben (Tipp 3:1, Ergebnis 3:2 oder 3:0)</li>
-      <li><b>2 Punkte</b> – richtiger Sieger (Tipp 3:0, Ergebnis 3:2)</li>
-      <li><b>0 Punkte</b> – falscher Sieger</li>
-      <li><b>Bonusfragen</b> – Punkte laut Frage, Tippschluss zum Turnierstart am 11.12. um 20:00 Uhr</li>
-      <li><b>Tippschluss</b> – bei jedem Spiel der Anwurf. Danach sind alle Tipps in der Tippübersicht sichtbar.</li>
-      <li><b>Gleichstand</b> – mehr exakte Treffer liegen vorne</li>
-      <li><b>Spieltagssieger</b> – wer an einem WM-Tag die meisten Punkte holt</li></ul>
+    return `<ul class="trules">${W.rules.map(r => `<li>${r}</li>`).join('')}</ul>
       <p class="note" style="margin:0">Teilnahme kostenlos, kein Einsatz, keine Gewinne. <a href="/teilnahmebedingungen.html">Teilnahmebedingungen</a></p>`;
   }
 
@@ -262,27 +317,27 @@
     const P = { tipp: panelTipp, uebersicht: panelUebersicht, tabelle: panelTabelle, bonus: panelBonus, runden: panelRunden, regeln: panelRegeln };
     $('ktPanel').innerHTML = (P[tab] || panelTipp)();
   }
-  function render() { $('tMode').hidden = LIVE; renderAccount(); renderTabs(); renderPanel(); }
+  function render() { $('tMode').hidden = LIVE; renderAccount(); renderTours(); renderTabs(); renderPanel(); }
 
   /* ---------- Aktionen ---------- */
-  const inviteText = name => `Tipp mit mir die Darts-WM 2026/27 in unserer Tipprunde „${name}“ – kostenlos:`;
+  const inviteText = name => f(W.invite, name);
   const waHref = (code, name) => 'https://wa.me/?text=' + encodeURIComponent(`${inviteText(name)} ${INVITE_URL(code)}`);
   async function shareGroup(code, name) {
     const url = INVITE_URL(code), text = inviteText(name);
-    if (navigator.share) { try { await navigator.share({ title: 'Darts-WM Tipprunde', text, url }); } catch (e) {} return; }
+    if (navigator.share) { try { await navigator.share({ title: W.inviteTitle, text, url }); } catch (e) {} return; }
     try { await navigator.clipboard.writeText(`${text} ${url}`); say('Einladungslink kopiert – jetzt z. B. in WhatsApp einfügen.'); }
     catch (e) { prompt('Diesen Link teilen:', url); }
   }
 
   async function shareImage() {
     const me = (view && viewBoard ? viewBoard : board).find(r => r.display_name === myName()); if (!me) return;
-    const total = (view && viewBoard ? viewBoard : board).length, league = viewName();
+    const total = (view && viewBoard ? viewBoard : board).length, league = viewName(), scope = overallBoard ? W.overall : tName(cur()) || W.overall;
     const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
     const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, '#0b4426'); g.addColorStop(1, '#06301b'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
     [[540, 470, 360, '#0b4426'], [540, 470, 300, '#efe3c4'], [540, 470, 230, '#0b4426'], [540, 470, 170, '#efe3c4']].forEach(([cx, cy, r, f]) => { x.globalAlpha = .12; x.fillStyle = f; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); });
     x.globalAlpha = 1; x.textAlign = 'center'; const F = 'Oswald, Impact, Arial Narrow, sans-serif';
-    x.fillStyle = '#f3c63f'; x.font = `700 46px ${F}`; x.fillText('MEIN PLATZ IM DARTS-WM TIPPSPIEL', 540, 130);
-    x.fillStyle = '#ffffff'; x.font = `600 40px ${F}`; x.fillText(league.length > 34 ? league.slice(0, 33) + '…' : league, 540, 200);
+    x.fillStyle = '#f3c63f'; x.font = `700 46px ${F}`; x.fillText(W.shareHead, 540, 130);
+    x.fillStyle = '#ffffff'; x.font = `600 40px ${F}`; const sub = view ? `${scope} · ${league}` : scope; x.fillText(sub.length > 40 ? sub.slice(0, 39) + '…' : sub, 540, 200);
     x.fillStyle = '#ffffff'; x.font = `700 300px ${F}`; x.fillText(me.rank + '.', 540, 570);
     x.fillStyle = '#efe3c4'; x.font = `500 44px ${F}`; x.fillText(`von ${total} Tippern`, 540, 650);
     x.fillStyle = '#e1262f'; x.beginPath(); x.roundRect ? x.roundRect(300, 720, 480, 130, 65) : x.rect(300, 720, 480, 130); x.fill();
@@ -290,10 +345,10 @@
     x.fillStyle = '#ffffff'; x.font = `600 52px ${F}`; x.fillText(me.display_name, 540, 960);
     x.fillStyle = '#efe3c4'; x.font = `400 36px ${F}`; x.fillText(`${me.exact_hits} exakte Treffer · ${me.bonus_points} Bonuspunkte`, 540, 1020);
     x.fillStyle = '#f3c63f'; x.font = `700 44px ${F}`; x.fillText('Tipp mit: dartsaktuell.com/darts-tippspiel', 540, 1220);
-    x.fillStyle = 'rgba(255,255,255,.6)'; x.font = `400 26px ${F}`; x.fillText('Darts-WM 2026/27 · inoffizielle Fanseite', 540, 1280);
+    x.fillStyle = 'rgba(255,255,255,.6)'; x.font = `400 26px ${F}`; x.fillText(f(W.shareFoot, scope), 540, 1280);
     const blob = await new Promise(r => c.toBlob(r, 'image/png')); if (!blob) return;
     const file = new File([blob], 'mein-platz-darts-tippspiel.png', { type: 'image/png' });
-    const text = `Ich bin ${me.rank}. von ${total} im Darts-WM Tippspiel (${league}) – tipp mit:`, url = location.origin + '/darts-tippspiel/';
+    const text = f(W.shareText, me.rank, total, view ? `${scope} · ${league}` : scope), url = location.origin + '/darts-tippspiel/';
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: `${text} ${url}` }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     say('Bild gespeichert – jetzt z. B. in WhatsApp oder Instagram teilen.');
@@ -302,7 +357,7 @@
     const lang = 'de';
     const { error } = await sb.from('reminder_prefs').upsert({ user_id: user.id, enabled: on, lang }, { onConflict: 'user_id' });
     if (error) { say('Speichern fehlgeschlagen: ' + error.message, true); return; }
-    remind = on; say(on ? 'Tippspiel-Mails an: Du bekommst an WM-Tagen morgens dein Spieltags-Update.' : 'Tippspiel-Mails aus.');
+    remind = on; say(on ? W.remindOn : W.remindOff);
   }
 
   async function saveBonus() {
@@ -330,7 +385,7 @@
       const s1 = +i1.value, s2 = +i2.value, need = (m.best_of + 1) / 2;
       const t = myM[m.id]; if (t && t.sets1 === s1 && t.sets2 === s2) return;
       if ((s1 === need && s2 < need) || (s2 === need && s1 < need)) ok.push({ m, s1, s2 });
-      else bad.push(`${last(m.player1)} – ${last(m.player2)}: ein Spieler braucht genau ${need} Sätze`);
+      else bad.push(f(W.needUnit, last(m.player1), last(m.player2), need, uWord(m)));
     });
     return { ok, bad };
   }
@@ -393,6 +448,8 @@
     if (t.id === 'ktSave') return saveTips();
     if (d.tab) { tab = d.tab; renderTabs(); renderPanel(); if (t.classList.contains('tbtn')) $('ktTabs').scrollIntoView({ block: 'nearest' }); return; }
     if (d.tday) { await saveTips(null, true); tipDay = d.tday; renderPanel(); return; }
+    if (d.tour) { if (+d.tour === tid) return; await saveTips(null, true); tid = +d.tour; const t = cur(); if (t) tKeep.set(t.slug); tipDay = null; ovDay = null; overview = []; applyTour(); render(); await refresh(); return; }
+    if (d.scope) { const all = d.scope === 'all'; if (all === overallBoard) return; overallBoard = all; await refresh(); return; }
     if (d.oday) { ovDay = d.oday; renderPanel(); return; }
     if (d.oauth && LIVE) {
       const { error } = await sb.auth.signInWithOAuth({ provider: d.oauth, options: { redirectTo: location.origin + '/darts-tippspiel/' } });
