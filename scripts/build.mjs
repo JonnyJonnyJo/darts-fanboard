@@ -100,6 +100,10 @@ const nav = index.slice(navStart, navEnd).replace('</a></div>\n</div></nav>', '<
 if (!nav.includes('<!--LANGSW-->')) console.warn('Sprachumschalter: Platz im Menü nicht gefunden');
 const footStart = index.indexOf('<footer'), footEnd = index.indexOf('</footer>') + 9;
 const footer = index.slice(footStart, footEnd);
+// Spielplan-Seite: Paarungen & Ergebnisse ganz nach oben, "Der Weg zur Sid Waddell Trophy" darunter
+const wmFirst = html => { const m = html.match(/\n?\s*<div id="wmGames"[\s\S]*?<\/ol>\s*<\/div>/); if (!m) { console.warn('wmFirst: Paarungen-Block nicht gefunden'); return html; }
+  const games = m[0].trim().replace('style="margin-top:32px"', 'style="margin:0 0 40px"');
+  return html.replace(m[0], '').replace('<div class="wrap">', '<div class="wrap">\n  ' + games); };
 const section = id => {
   const re = new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</div></section>`);
   const m = index.match(re); if (!m) throw new Error('Abschnitt fehlt: ' + id); return m[0];
@@ -327,7 +331,7 @@ try {
       { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2026/27', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', sport: 'Darts',
         location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' } }] },
   intro('Darts-WM 2026/27 <span>Spielplan</span>', 'Alle Runden, Sessions und Uhrzeiten (deutsche Zeit) der Weltmeisterschaft im Alexandra Palace – mit Paarungen und Ergebnissen, sobald sie feststehen.', crumbNav([['Startseite', '/'], ['Darts-WM Spielplan', '/darts-wm-spielplan/']]), ['/darts-wm-spielplan/', 'Darts-WM 2026/27: kompletter Spielplan mit deutschen Uhrzeiten und Ergebnissen 🎯'])
-  + section('spielplan') + `<section class="band"><div class="wrap">${tippPromo}</div></section>` + (staticMatches ? `<section class="band">${staticMatches}</section>` : '') + section('turniere'),
+  + wmFirst(section('spielplan')) + `<section class="band"><div class="wrap">${tippPromo}</div></section>` + (staticMatches ? `<section class="band">${staticMatches}</section>` : '') + section('turniere'),
   ['app', 'db', 'news']
 ));
 pages.push({ url: '/darts-wm-spielplan/', pri: '0.9', freq: 'hourly' });
@@ -502,7 +506,7 @@ ${tPromo}
   out(`${sUrl.slice(4)}index.html`, tPage({ title: S.title, desc: S.desc, url: sUrl, de: '/darts-wm-spielplan/', ld: [crumbs([['Darts aktuell', home], [S.crumb, sUrl]]),
     { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2026/27', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', sport: 'Darts',
       location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' } }] },
-    tIntro(S.h1, S.intro, tCrumbNav([[T.home, home], [S.crumb, sUrl]]), [sUrl, S.share]) + tSection('spielplan') + `<section class="band"><div class="wrap">${tPromo}</div></section>` + (tMatches ? `<section class="band">${tMatches}</section>` : '') + tSection('turniere'),
+    tIntro(S.h1, S.intro, tCrumbNav([[T.home, home], [S.crumb, sUrl]]), [sUrl, S.share]) + wmFirst(tSection('spielplan')) + `<section class="band"><div class="wrap">${tPromo}</div></section>` + (tMatches ? `<section class="band">${tMatches}</section>` : '') + tSection('turniere'),
     ['app', 'db', 'news']));
   pages.push({ url: sUrl, pri: '0.9', freq: 'hourly' });
 
@@ -513,7 +517,7 @@ ${tPromo}
   if (Pr.faq) prLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Pr.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const prGuide = Pr.guide ? `<section class="band"><div class="wrap">${Pr.guide}<h2>FAQ</h2><div class="faq">${(Pr.faq || []).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
   out(`${pUrl.slice(4)}index.html`, tPage({ title: Pr.title, desc: Pr.desc, url: pUrl, de: '/darts-tippspiel/', ld: prLd },
-    tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]) + tSection('tippspiel') + prGuide, ['db', 'tipp']));
+    (Pr.cta ? tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p><div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div></div>`) : tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share])) + tSection('tippspiel') + prGuide, ['db', 'tipp']));
   pages.push({ url: pUrl, pri: '0.8', freq: 'daily' });
 
   // Punkte-Rechner
