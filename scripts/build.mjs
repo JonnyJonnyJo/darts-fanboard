@@ -800,12 +800,12 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
       else if (today <= '2026-11-30') { head = 'WM-<span>Auslosung</span>'; body = `<p>Am <b>Montag, 30. November</b> wird das 128er-Feld der Darts-WM ausgelost. Danach stehen hier und im Spielplan alle Paarungen mit Session, deutscher Uhrzeit und TV-Sender.</p>`; }
       else if (today <= '2027-01-03') { head = 'Darts-<span>WM</span>'; body = `<p>Die Paarungen werden gerade eingetragen – schau gleich noch mal rein.</p>`; }
       else return ''; }
-    return `<div class="wm-today"><h2>${head}</h2>${body}<p class="wt-foot">TV: ${TV_DE} · <a href="/darts-wm-spielplan/">Kompletter Spielplan</a> · <a href="/darts-tippspiel/">Jetzt tippen</a></p></div>`;
+    return `<div class="wm-today"><h2>${head}</h2>${body}<p class="wt-foot">TV: ${TV_DE}</p><p class="wt-links"><a class="go" href="/darts-tippspiel/" data-opentipp>Jetzt tippen</a><a href="/darts-wm-spielplan/">Kompletter Spielplan</a></p></div>`;
   }
   // Startseite: Schnellzugriff auf die Tagesseiten
   const ip = path.join(OUT, 'index.html');
-  if (fs.existsSync(ip)) { const h = fs.readFileSync(ip, 'utf8'); const hook = '<section class="hero band" id="news"><div class="wrap">';
-    if (h.includes(hook)) { let x = h.replace(hook, hook + wmToday()); const fi = x.lastIndexOf('<footer'); if (fi > 0) x = x.slice(0, fi) + `<section class="band dh-foot"><div class="wrap"><h2>Darts heute &amp; mehr</h2>${links('')}</div></section>\n` + x.slice(fi); fs.writeFileSync(ip, x); }
+  if (fs.existsSync(ip)) { const h = fs.readFileSync(ip, 'utf8'); const hook = '<!--WMTODAY-->';
+    if (h.includes(hook)) { let x = h.replace(hook, wmToday()); const fi = x.lastIndexOf('<footer'); if (fi > 0) x = x.slice(0, fi) + `<section class="band dh-foot"><div class="wrap"><h2>Darts heute &amp; mehr</h2>${links('')}</div></section>\n` + x.slice(fi); fs.writeFileSync(ip, x); }
   }
 }
 
