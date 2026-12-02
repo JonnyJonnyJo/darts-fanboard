@@ -582,9 +582,9 @@ ${tPromo}
   // Tippspiel
   const Pr = P.predictor, pUrl = MAP['/darts-tippspiel/'];
   const prLd = [crumbs([['Darts aktuell', home], [Pr.crumb, pUrl]]),
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: Pr.title.split(' – ')[0], url: SITE + pUrl, applicationCategory: 'GameApplication', operatingSystem: 'Browser', inLanguage: L.locale, offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } }];
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: Pr.title.split(' – ')[0], url: SITE + pUrl, applicationCategory: 'GameApplication', operatingSystem: 'Browser', inLanguage: L.locale, offers: { '@type': 'Offer', price: '0', priceCurrency: C === 'nl' ? 'EUR' : 'GBP' } }];
   if (Pr.faq) prLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Pr.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  const prGuide = Pr.guide ? `<section class="band"><div class="wrap">${Pr.guide}<h2>FAQ</h2><div class="faq">${(Pr.faq || []).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
+  const prGuide = Pr.guide ? `<section class="band"><div class="wrap">${Pr.guide}<h2>${Pr.faqH || 'FAQ'}</h2><div class="faq">${(Pr.faq || []).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
   out(`${pUrl.slice(4)}index.html`, tPage({ title: Pr.title, desc: Pr.desc, url: pUrl, de: '/darts-tippspiel/', ld: prLd },
     (Pr.cta ? tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p><div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div></div>`) : tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share])) + tSection('tippspiel') + prGuide, ['db', 'tipp']));
   pages.push({ url: pUrl, pri: '0.8', freq: 'daily' });
