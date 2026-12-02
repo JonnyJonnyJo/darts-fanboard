@@ -54,9 +54,18 @@
     bonusSave: 'Bonus-Tipps speichern', saving: 'Speichere …', bonusSaved: '{0} Bonus-Tipps gespeichert.', bonusEmpty: 'Noch nichts ausgefüllt.', saveFail: 'Speichern fehlgeschlagen: {0}',
     demoNo: 'Im Demo-Modus nicht verfügbar.', groupsDown: 'Tipprunden sind gerade nicht erreichbar.',
     groupsIntro: 'Eigene Tabelle mit Freunden, Familie, Kollegen oder Verein: Runde erstellen, Link per WhatsApp teilen, fertig. Alle tippen ganz normal, Tabelle und Tippübersicht zeigen dann nur eure Runde.',
-    gMembers: '{0} Mitspieler', gCode: 'Code {0}', gInvite: 'Einladen', gCopy: 'Link kopieren', gTable: 'Tabelle', gLeave: 'Verlassen',
-    gNew: 'Neue Tipprunde gründen', gNewPh: 'z. B. Dartclub Oelde', gCreate: 'Erstellen', gJoin: 'Mit Code beitreten', gJoinPh: '8 Zeichen', gJoinBtn: 'Beitreten',
-    gCreated: 'Tipprunde „{0}“ erstellt. Jetzt Link teilen!', gLeaveQ: 'Tipprunde wirklich verlassen? Deine Tipps bleiben erhalten.', gLeft: 'Tipprunde verlassen.', gLogin: 'Melde dich an, um eine Tipprunde zu gründen oder beizutreten.',
+    gMembers: '{0} Mitspieler', gInvite: 'Einladen', gCopy: 'Link kopieren', gTable: 'Tabelle', gLeave: 'Verlassen',
+    gNew: 'Neue Tipprunde gründen', gNewSub: 'Für Dartclub, Büro, Familie oder Stammtisch. Dauert zehn Sekunden.', gNewPh: 'z. B. Dartclub Oelde',
+    gJoin: 'Einladung bekommen?', gJoinPh: 'Code oder Link einfügen', gJoinBtn: 'Beitreten', gJoinHint: 'Den Code oder Link bekommst du von der Person, die dich eingeladen hat.', gCodeBad: 'Das ist kein gültiger Code. Er hat acht Zeichen.',
+    gWhy: ['Eigene Tabelle nur für eure Runde', 'Tipps der anderen nach dem Anwurf sehen', 'Gilt für alle Turniere, getippt wird nur einmal'],
+    gRank: 'Platz {0} von {1}', gLeader: 'Vorn: {0} mit {1} Punkten', gAlone: 'Noch bist du allein. Lade deine Mitspieler ein.', gActive: 'Aktive Wertung',
+    gwTitle: 'Tipprunde gründen', gwSub: 'Gib deiner Runde einen Namen. Den Einladungslink bekommst du im nächsten Schritt.', gwLabel: 'Name der Tipprunde', gwSugg: ['Dartclub', 'Stammtisch', 'Büro-Runde', 'Familie'],
+    gwNext: 'Weiter', gwCreate: 'Tipprunde anlegen', gwGuest: 'Du bist noch nicht angemeldet. Im nächsten Schritt meldest du dich an, danach legen wir die Runde automatisch an.', gwPending: 'Fast fertig: Melde dich an, dann legen wir „{0}“ an.',
+    gdTitleNew: '„{0}“ steht', gdTitleInvite: 'Einladen zu „{0}“', gdTitleJoined: 'Du bist dabei: {0}',
+    gdSub: 'Schick den Link an deine Leute. Wer ihn öffnet und sich anmeldet, ist automatisch in der Runde.', gdSubJoined: '{0} Mitspieler tippen in dieser Runde. Deine Tipps zählen hier und in der Gesamtwertung.',
+    gdWa: 'Per WhatsApp einladen', gdShare: 'Anders teilen', gdLink: 'Einladungslink', gdCode: 'Oder den Code weitergeben: {0}', gdDone: 'Zur Tabelle der Runde', gdCopied: 'Kopiert', gdAlso: 'Selbst jemanden einladen',
+    gLeaveTitle: '„{0}“ verlassen?', gLeaveQ: 'Deine Tipps bleiben erhalten. Du kannst später mit dem Code wieder beitreten.', gCancel: 'Abbrechen', gLeft: 'Tipprunde verlassen.',
+    invEyebrow: 'Einladung zur Tipprunde', invText: '{0} Mitspieler tippen schon. Melde dich an, dann bist du automatisch dabei.', invBad: 'Diese Einladung ist nicht mehr gültig.',
     copied: 'Einladungslink kopiert. Jetzt zum Beispiel in WhatsApp einfügen.', sharePrompt: 'Diesen Link teilen:',
     rulesFoot: 'Teilnahme kostenlos, kein Einsatz, keine Gewinne. <a href="/teilnahmebedingungen.html">Teilnahmebedingungen</a>',
     remindLabel: '<b>Tippspiel-Mails</b> – an jedem Turniertag morgens: deine Punkte, der Spieltagsbeste deiner Tipprunden und eine Erinnerung, wenn Tipps fehlen',
@@ -118,6 +127,7 @@
   let tours = [], tid = null, allM = [], allQ = [], overallBoard = false;
   let user = null, profile = null, questions = [], matches = [], board = [], myM = {}, myB = {}, busy = false;
   let remind = null, groups = [], groupsOk = true, view = '', viewBoard = null, invite = null, overview = [];
+  let gCtx = null, groupBoards = {}, afterLoad = null;
   let dlg = '', sentTo = '', dlgNote = '', loaded = false, tblMode = 'gesamt', tipDay = null, ovDay = null;
   const TAB_KEYS = ['start', 'tipp', 'tabelle', 'runden', 'konto'];
   // Alte Adressen (#uebersicht, #bonus, #regeln) führen an die neue Stelle
@@ -134,7 +144,10 @@
   const INVITE_URL = c => `${location.origin}${W.cfg.base}?runde=${c}`;
   const ls = { get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
   const pend = { get: () => ls.get('tippRunde'), set: v => ls.set('tippRunde', v) };
-  { const c = new URLSearchParams(location.search).get('runde'); if (c && /^[A-Za-z2-9]{8}$/.test(c)) pend.set(c.toUpperCase()); }
+  { const q = new URLSearchParams(location.search), c = q.get('runde');
+    if (c && /^[A-Za-z2-9]{8}$/.test(c)) pend.set(c.toUpperCase());
+    if (c) { q.delete('runde'); const rest = q.toString(); try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {} } }
+  const codeFrom = v => { const m = /(?:runde=|^|[^A-Za-z0-9])([A-Za-z2-9]{8})\s*$/.exec(String(v || '').trim()); return m ? m[1].toUpperCase() : ''; };
   view = ls.get('tippView');
 
   /* ---------- Demo-Modus ---------- */
@@ -209,15 +222,25 @@
     (bt.data || []).forEach(t => myB[t.question_id] = t.value);
     if (profile) {
       const pc = pend.get();
-      if (pc) { const j = await sb.rpc('join_tip_group', { p_code: pc }); pend.set(''); if (!j.error) { say(f(W.joined, j.data)); setView(pc); } else say(j.error.message, true); }
+      let joined = null, joinErr = '';
+      if (pc) { const j = await sb.rpc('join_tip_group', { p_code: pc }); pend.set(''); if (!j.error) joined = { code: pc, name: j.data }; else joinErr = j.error.message; }
       const g = await sb.rpc('my_tip_groups'); groupsOk = !g.error; groups = g.data || [];
+      if (pc && groups.some(x => x.code === pc)) { // dabei (neu oder schon vorher Mitglied) → diese Runde zeigen
+        setView(pc);
+        if (joined) { const gg = groups.find(x => x.code === pc); afterLoad = () => { gCtx = { code: pc, name: gg.name || joined.name, members: gg.members, mode: 'joined' }; openDlg('ginvite'); }; }
+      } else if (joinErr) say(joinErr, true);
+      // Als Gast eine Runde benannt → jetzt anlegen
+      const pn = ls.get('tippNewGroup');
+      if (pn) { ls.set('tippNewGroup', ''); const r = await sb.rpc('create_tip_group', { p_name: pn });
+        if (r.error) say(r.error.message, true);
+        else { setView(r.data); const g2 = await sb.rpc('my_tip_groups'); groups = g2.data || groups; afterLoad = () => { gCtx = { code: r.data, name: pn, members: 1, mode: 'new' }; openDlg('ginvite'); }; } }
     } else groups = [];
   }
   async function loadInvite() {
     const pc = pend.get(); invite = null;
     if (!LIVE || !pc || profile) return;
     const r = await sb.rpc('tip_group_info', { p_code: pc });
-    if (!r.error && r.data && r.data[0]) invite = { code: pc, ...r.data[0] }; else pend.set('');
+    if (!r.error && r.data && r.data[0]) invite = { code: pc, ...r.data[0] }; else { pend.set(''); if (!r.error) say(W.invBad, true); }
   }
   async function loadView() {
     viewBoard = null;
@@ -225,6 +248,10 @@
     if (view && !groups.some(g => g.code === view)) setView('');
     const tp = tid ? { p_tournament: tid } : {};
     if (view) { const r = await sb.rpc('group_leaderboard', overallBoard ? { p_code: view } : { p_code: view, ...tp }); if (!r.error) viewBoard = r.data; }
+    if (APP && groups.length) { // Stand je Tipprunde für die Übersicht (höchstens acht Runden)
+      const gs = groups.slice(0, 8), rs = await Promise.all(gs.map(g => sb.rpc('group_leaderboard', { p_code: g.code, ...tp })));
+      groupBoards = {}; gs.forEach((g, i) => { if (!rs[i].error) groupBoards[g.code] = rs[i].data || []; });
+    } else groupBoards = {};
     if (matches.some(m => !isOpen(m.starts_at))) {
       const o = await sb.rpc('tip_overview', view ? { p_code: view, ...tp } : tp);
       if (!o.error) overview = o.data || [];
@@ -237,9 +264,10 @@
     if (profile && Object.keys(drafts).length) await flushDrafts();
     if (tabAuto) { tab = profile ? 'start' : 'tipp'; tabAuto = false; }
     // Anmeldung abgeschlossen, aber noch kein Spielername → Dialog öffnen
-    if (LIVE && user && !profile) { if (dlg !== 'name') openDlg('name'); } else if (dlg === 'name' || (dlg && profile)) closeDlg();
+    if (LIVE && user && !profile) { if (dlg !== 'name') openDlg('name', ls.get('tippNewGroup') ? f(W.gwPending, ls.get('tippNewGroup')) : ''); } else if (dlg === 'name' || (profile && (dlg === 'login' || dlg === 'sent'))) closeDlg();
     if (invite && !user && !dlg && !ls.get('tippInvSeen')) { ls.set('tippInvSeen', '1'); openDlg('login'); }
     render();
+    if (afterLoad) { const fn = afterLoad; afterLoad = null; fn(); }
   }
   function setView(v) { view = v || ''; ls.set('tippView', view); }
 
@@ -268,12 +296,27 @@
     if (dlg === 'name') {
       html = `${x}<h3>${W.nameTitle}</h3><p class="tp-dsub">${W.nameSub}</p>${note}
         <form id="tName" class="tp-form"><input id="tN" maxlength="24" minlength="2" required placeholder="${W.namePh}" autocomplete="nickname" aria-label="${W.accName}"><button class="btn-r" type="submit">${W.nameSave}</button></form>`;
+    } else if (dlg === 'gnew') {
+      html = `${x}<h3>${W.gwTitle}</h3><p class="tp-dsub">${W.gwSub}</p>
+        <form id="tgNew" class="tp-form"><label for="tgName">${W.gwLabel}</label><input id="tgName" maxlength="40" minlength="3" required placeholder="${W.gNewPh}" autocomplete="off">
+        <div class="sugg">${W.gwSugg.map(t => `<button type="button" class="chip" data-sugg="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+        <button class="btn-r" type="submit">${profile ? W.gwCreate : W.gwNext}</button></form>${profile ? '' : `<p class="tp-legal">${W.gwGuest}</p>`}`;
+    } else if (dlg === 'ginvite' && gCtx) {
+      const url = INVITE_URL(gCtx.code), c = esc(gCtx.code), n = esc(gCtx.name);
+      html = `${x}<div class="tp-sent">${gCtx.mode === 'invite' ? M_ICON : '<b>✓</b>'}</div><h3>${f(gCtx.mode === 'new' ? W.gdTitleNew : gCtx.mode === 'joined' ? W.gdTitleJoined : W.gdTitleInvite, n)}</h3>`
+        + (gCtx.mode === 'joined' ? `<p class="tp-dsub">${f(W.gdSubJoined, gCtx.members)}</p><button class="btn-r" type="button" data-gotip>${W.tipNow}</button><button class="tbtn" type="button" data-gview="${c}">${W.gdDone}</button><button class="tbtn quiet" type="button" data-ginvite="${c}">${W.gdAlso}</button>`
+        : `<p class="tp-dsub">${W.gdSub}</p><a class="tsocial tsocial-wa" href="${waHref(gCtx.code, gCtx.name)}" target="_blank" rel="noopener">${W.gdWa}</a>
+          ${navigator.share ? `<button class="tsocial" type="button" data-gshare="${c}" data-gname="${n}">${W.gdShare}</button>` : ''}
+          <div class="linkbox"><input id="tgLink" readonly value="${esc(url)}" aria-label="${W.gdLink}" onfocus="this.select()"><button class="tbtn" type="button" data-gcopy="${c}">${W.gCopy}</button></div>
+          <p class="tp-legal">${f(W.gdCode, `<b>${c}</b>`)}</p><button class="tbtn" type="button" data-gview="${c}">${W.gdDone}</button>`);
+    } else if (dlg === 'gleave' && gCtx) {
+      html = `${x}<h3>${f(W.gLeaveTitle, esc(gCtx.name))}</h3><p class="tp-dsub">${W.gLeaveQ}</p><button class="btn-r danger" type="button" data-gleaveok="${esc(gCtx.code)}">${W.gLeave}</button><button class="tbtn" type="button" data-dlgclose>${W.gCancel}</button>`;
     } else if (dlg === 'sent') {
       html = `${x}<div class="tp-sent">${M_ICON}</div><h3>${W.sentTitle}</h3><p class="tp-dsub">${f(W.sentText, esc(sentTo))}</p>
         <button class="tbtn" type="button" data-dlg="login">${W.sentAgain}</button>`;
     } else {
       const prov = socials();
-      html = `${x}<h3>${W.dlgTitle}</h3><p class="tp-dsub">${W.dlgSub}</p>${inv}${note}
+      html = x + (invite ? `<small class="dl-eye">${W.invEyebrow}</small><h3>${esc(invite.name)}</h3><p class="tp-dsub">${f(W.invText, invite.members)}</p>` : `<h3>${W.dlgTitle}</h3><p class="tp-dsub">${W.dlgSub}</p>`) + `${note}
         ${prov ? `<div class="tsocials">${prov}</div><p class="tp-or"><span>${W.or}</span></p>` : ''}
         <form id="tLogin" class="tp-form"><label for="tE">${W.emailLabel}</label><input id="tE" type="email" required autocomplete="email" placeholder="${W.emailPh}"><button class="btn-r" type="submit">${W.sendLink}</button></form>
         <p class="tp-legal">${W.legal}</p>`;
@@ -282,10 +325,10 @@
   }
   function openDlg(kind, note) {
     const d = $('tLoginDlg'); if (!d) return;
-    if (!LIVE) { const a = $('tAccount'); if (a) a.scrollIntoView({ block: 'center' }); const n = $('tN'); if (n) n.focus({ preventScroll: true }); return; }
+    if (!LIVE) { if (/^g/.test(kind)) return say(W.demoNo, true); const a = $('tAccount'); if (a) a.scrollIntoView({ block: 'center' }); const n = $('tN'); if (n) n.focus({ preventScroll: true }); return; }
     dlg = kind; dlgNote = note || ''; renderDlg();
     if (!d.open) { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
-    const i = d.querySelector('input'); if (i && kind === 'name') i.focus();
+    const i = d.querySelector('input'); if (i && (kind === 'name' || kind === 'gnew')) i.focus();
   }
   function closeDlg() { const d = $('tLoginDlg'); dlg = ''; dlgNote = ''; if (d && d.open) { try { d.close(); } catch (e) { d.removeAttribute('open'); } } }
   const askLogin = note => openDlg(LIVE && user && !profile ? 'name' : 'login', note);
@@ -307,7 +350,7 @@
     if (a) {
       if (!loaded) a.innerHTML = '<div class="tp-skel" aria-hidden="true"></div>';
       else if (!LIVE && !profile) a.innerHTML = `<div class="tp-join"><div><b>${W.joinTitle}</b><span>${W.joinText}</span></div><form id="tName" class="tp-form frow"><input id="tN" maxlength="24" minlength="2" required placeholder="${W.namePh}" aria-label="${W.demoLabel}"><button class="btn-r" type="submit">${W.demoBtn}</button></form></div>`;
-      else if (LIVE && !user) a.innerHTML = `<div class="tp-join"><div><b>${W.joinTitle}</b><span>${invite ? f(W.inviteMsg, esc(invite.name), invite.members) : W.joinText}</span></div>
+      else if (LIVE && !user) a.innerHTML = `<div class="tp-join${invite ? ' inv' : ''}"><div>${invite ? `<small>${W.invEyebrow}</small><b>${esc(invite.name)}</b><span>${f(W.invText, invite.members)}</span>` : `<b>${W.joinTitle}</b><span>${W.joinText}</span>`}</div>
         <div class="tp-join-b">${socials()}<button class="tsocial tsocial-mail" type="button" data-dlg="login">${M_ICON}${W.emailBtn}</button></div></div>`;
       else if (LIVE && !profile) a.innerHTML = `<div class="tp-join"><div><b>${W.nameBanner}</b><span>${W.nameSub}</span></div><div class="tp-join-b"><button class="btn-r" type="button" data-dlg="name">${W.nameBtn}</button></div></div>`;
       else a.innerHTML = '';
@@ -392,7 +435,7 @@
     const openQ = questions.filter(q => isOpen(q.locks_at));
     if (openQ.length) tasks.push(task(!bq.length, 2, W.tkBonus, bq.length ? `${pl(W.tkBonusOpen, bq.length)}, ${f(W.closes, fmt(bq[0].locks_at))}` : W.tkBonusDone, bq.length ? W.tkBonusBtn : W.tkEdit, 'data-gobonus'));
     if (LIVE && groupsOk) { const g = groups.find(x => x.code === view) || groups[0];
-      tasks.push(g ? task(true, 3, esc(g.name), f(W.gMembers, g.members), W.gInvite, `data-gshare="${esc(g.code)}" data-gname="${esc(g.name)}"`) : task(false, tasks.length + 1, W.tkLeague, W.tkLeagueText, W.tkLeagueBtn, 'data-tab="runden"')); }
+      tasks.push(g ? task(g.members > 1, tasks.length + 1, esc(g.name), g.members > 1 ? f(W.gMembers, g.members) : W.gAlone, W.gInvite, `data-ginvite="${esc(g.code)}"`) : task(false, tasks.length + 1, W.tkLeague, W.tkLeagueText, W.tkLeagueBtn, 'data-newgroup')); }
     const ds = dayStats(), mine = ds.lastD ? (ds.dayPts[myName()] || {})[ds.lastD] : null, bd = ds.lastD ? ds.best[ds.lastD] : null;
     const lastBox = ds.lastD && (mine != null || bd) ? `<section class="st-card"><header><h3>${dayLabel(ds.lastD, true)}</h3><span>${W.dayDone}</span></header><p class="st-big"><b>${mine != null ? mine : 0}</b> ${W.pointsL}</p>${bd ? `<p class="tp-lock">${f(W.dayWinner, esc(bd.n.slice(0, 2).join(', ')), bd.p)}</p>` : ''}<button class="tbtn" type="button" data-tmode="tag">${W.tmDay}</button></section>` : '';
     return head + `<h3 class="kt-h st-h">${W.todo}</h3><ul class="tasks">${tasks.join('')}</ul><div class="st-grid">${miniTable()}${lastBox}</div>`;
@@ -493,7 +536,7 @@
     const prevRank = {}; before.forEach((r, i) => { prevRank[r.n] = i === 0 || r.p !== before[i - 1].p ? i + 1 : prevRank[before[i - 1].n]; });
     const known = n => !view ? Object.prototype.hasOwnProperty.call(dayPts, n) : true;
     const pod = list.length >= 3 && list[0].points > 0 ? `<ol class="podium">${[1, 0, 2].map(i => { const r = list[i]; return `<li class="pd${i + 1}${r.display_name === myName() ? ' me' : ''}"><span class="pd-av">${initial(r.display_name)}</span><b>${esc(r.display_name)}</b><span class="pd-p">${r.points} ${W.pointsL}</span><i>${r.rank}</i></li>`; }).join('')}</ol>` : '';
-    return sw + `<p class="tp-meta"><b>${esc(viewName())}</b><span>${esc(overallBoard ? W.overall : tName(cur()))}</span><span>${f(W.nPlayers, list.length)}</span>${lastD ? `<span>${f(W.lastDay, dayLabel(lastD))}</span>` : ''}</p>${pod}
+    return sw + `<p class="tp-meta"><b>${esc(viewName())}</b><span>${esc(overallBoard ? W.overall : tName(cur()))}</span><span>${f(W.nPlayers, list.length)}</span>${lastD ? `<span>${f(W.lastDay, dayLabel(lastD))}</span>` : ''}</p>${view ? `<p class="tg-nudge">${list.length < 2 ? `<span>${W.gAlone}</span>` : ''}<button class="tbtn" type="button" data-ginvite="${esc(view)}">${W.gInvite}</button></p>` : ''}${pod}
       <div class="kt-scroll"><table class="kt-tab-t"><thead><tr><th class="r">${W.thRank}</th>${lastD ? '<th></th>' : ''}<th>${W.player}</th>${lastD ? `<th class="r" title="${W.thDayT}">${W.thDay}</th><th class="r hm" title="${W.thWinsT}">${W.thWins}</th>` : ''}<th class="r hm" title="${W.thExactT}">${W.thExact}</th><th class="r hm">${W.thBonus}</th><th class="r">${W.thPoints}</th></tr></thead><tbody>${list.map(r => {
         const mv = lastD && known(r.display_name) ? prevRank[r.display_name] - r.rank : 0, me = r.display_name === myName();
         const arrow = mv > 0 ? `<span class="up" title="${f(W.up, mv)}">▲${mv}</span>` : mv < 0 ? `<span class="down" title="${f(W.down, -mv)}">▼${-mv}</span>` : '<span class="same">–</span>';
@@ -505,13 +548,15 @@
   function panelRunden() {
     if (!LIVE) return `<p class="tp-empty">${W.demoNo}</p>`;
     if (!groupsOk) return `<p class="tp-empty">${W.groupsDown}</p>`;
-    const intro = `<h3 class="kt-h">${W.tabs.runden}</h3><p class="tp-lead">${W.groupsIntro}</p>`;
-    if (!profile) return intro + (invite ? `<p class="tp-note-box">${f(W.inviteMsg, esc(invite.name), invite.members)}</p>` : '') + `<p><button class="btn-r" type="button" data-asklogin>${W.signIn}</button> <span class="tp-lock">${W.gLogin}</span></p>`;
-    const share = !!navigator.share;
-    return intro + (groups.length ? `<ul class="tglist">${groups.map(g => `<li${g.code === view ? ' class="on"' : ''}><div class="tg-h"><span class="tp-av sm" aria-hidden="true">${initial(g.name)}</span><div><b>${esc(g.name)}</b><span>${f(W.gMembers, g.members)}, ${f(W.gCode, esc(g.code))}</span></div></div>
-      <div class="tg-a"><a class="tbtn twa" href="${waHref(g.code, g.name)}" target="_blank" rel="noopener">WhatsApp</a><button class="tbtn" type="button" data-gshare="${esc(g.code)}" data-gname="${esc(g.name)}">${share ? W.gInvite : W.gCopy}</button><button class="tbtn" type="button" data-gview="${esc(g.code)}">${W.gTable}</button><button class="tbtn quiet" type="button" data-gleave="${esc(g.code)}">${W.gLeave}</button></div></li>`).join('')}</ul>` : '')
-      + `<div class="tg-forms"><form id="tgNew" class="tp-form"><label for="tgName">${W.gNew}</label><div class="frow"><input id="tgName" maxlength="40" minlength="3" required placeholder="${W.gNewPh}"><button class="btn-r" type="submit">${W.gCreate}</button></div></form>
-         <form id="tgJoin" class="tp-form"><label for="tgCode">${W.gJoin}</label><div class="frow"><input id="tgCode" maxlength="8" minlength="8" required placeholder="${W.gJoinPh}" style="text-transform:uppercase"><button class="tbtn" type="submit">${W.gJoinBtn}</button></div></form></div>`;
+    const cards = groups.map(g => { const b = groupBoards[g.code], me = b && b.find(r => r.display_name === myName()), lead = b && b[0], c = esc(g.code);
+      return `<li${g.code === view ? ' class="on"' : ''}><div class="tg-h"><span class="tp-av sm" aria-hidden="true">${initial(g.name)}</span><div><b>${esc(g.name)}${g.code === view ? `<em>${W.gActive}</em>` : ''}</b>
+        <span>${f(W.gMembers, g.members)}${me ? ', ' + f(W.gRank, me.rank, b.length) : ''}</span>${g.members < 2 ? `<span>${W.gAlone}</span>` : lead && lead.points > 0 ? `<span>${f(W.gLeader, esc(lead.display_name), lead.points)}</span>` : ''}</div></div>
+        <div class="tg-a"><button class="btn-r" type="button" data-ginvite="${c}">${W.gInvite}</button><button class="tbtn" type="button" data-gview="${c}">${W.gTable}</button><button class="tbtn quiet" type="button" data-gleave="${c}">${W.gLeave}</button></div></li>`; }).join('');
+    const why = `<p class="tp-lead">${W.groupsIntro}</p><ul class="tg-why">${W.gWhy.map(t => `<li>${t}</li>`).join('')}</ul>`;
+    return `<h3 class="kt-h">${W.tabs.runden}</h3>` + (groups.length ? `<ul class="tglist">${cards}</ul>` : why)
+      + (invite && !profile ? `<p class="tp-note-box">${f(W.inviteMsg, esc(invite.name), invite.members)}</p>` : '')
+      + `<div class="tg-forms"><div class="tg-new"><b>${W.gNew}</b><span>${W.gNewSub}</span><button class="btn-r" type="button" data-newgroup>${W.tkLeagueBtn}</button></div>
+         <form id="tgJoin" class="tp-form"><label for="tgCode">${W.gJoin}</label><div class="frow"><input id="tgCode" required placeholder="${W.gJoinPh}" autocomplete="off" autocapitalize="characters"><button class="tbtn" type="submit">${W.gJoinBtn}</button></div><span class="tp-lock">${W.gJoinHint}</span></form></div>`;
   }
 
   /* ---------- Profil & Regeln ---------- */
@@ -648,17 +693,20 @@
     }
     if (id === 'tgNew') {
       e.preventDefault();
-      const n = $('tgName').value.trim();
+      const n = $('tgName').value.trim(); if (n.length < 3) return;
+      if (!profile) { ls.set('tippNewGroup', n); openDlg(user ? 'name' : 'login', f(W.gwPending, n)); return; } // Gast: erst anmelden, dann wird die Runde angelegt
+      const btn = e.target.querySelector('[type=submit]'); if (btn) btn.disabled = true;
       const r = await sb.rpc('create_tip_group', { p_name: n });
-      if (r.error) { say(r.error.message, true); return; }
-      say(f(W.gCreated, n)); setView(r.data); await refresh(); shareGroup(r.data, n);
+      if (r.error) { say(r.error.message, true); if (btn) btn.disabled = false; return; }
+      setView(r.data); afterLoad = () => { gCtx = { code: r.data, name: n, members: 1, mode: 'new' }; openDlg('ginvite'); }; await refresh();
     }
     if (id === 'tgJoin') {
       e.preventDefault();
-      const c = $('tgCode').value.trim().toUpperCase();
-      const r = await sb.rpc('join_tip_group', { p_code: c });
-      if (r.error) { say(r.error.message, true); return; }
-      say(f(W.joined, r.data)); setView(c); tab = 'tabelle'; tblMode = 'gesamt'; await refresh();
+      const c = codeFrom($('tgCode').value);
+      if (!c) { say(W.gCodeBad, true); return; }
+      pend.set(c); // beitreten läuft beim Laden – für Gäste nach der Anmeldung
+      if (!profile) { await loadInvite(); render(); if (invite) askLogin(); return; }
+      await refresh();
     }
     if (id === 'tName') {
       e.preventDefault();
@@ -688,7 +736,7 @@
     if (d.dlg) return openDlg(d.dlg);
     if ('asklogin' in d) return askLogin();
     if (d.pick) { const [mid, a, b] = d.pick.split(':').map(Number); return pickTip(mid, a, b); }
-    if ('gotip' in d) { const m = (profile ? missingTips() : openMatches().filter(x => !tipOf(x.id)))[0] || openMatches()[0]; tipDay = m ? dayOf(m.starts_at) : null; goTab('tipp', true); return; }
+    if ('gotip' in d) { closeDlg(); const m = (profile ? missingTips() : openMatches().filter(x => !tipOf(x.id)))[0] || openMatches()[0]; tipDay = m ? dayOf(m.starts_at) : null; goTab('tipp', true); return; }
     if ('gobonus' in d) { tipDay = 'bonus'; goTab('tipp', true); return; }
     if (d.tmode) { tblMode = d.tmode; goTab('tabelle', tab !== 'tabelle'); return; }
     if (t.id === 'tOut') { if (LIVE) { await sb.auth.signOut(); ls.set('tippName', ''); } else { const s = store.get(); delete s.name; store.set(s); } tab = 'tipp'; await refresh(); return; }
@@ -702,12 +750,14 @@
       if (error) say(f(W.oauthFail, error.message), true);
       return;
     }
+    if (d.sugg) { const i = $('tgName'); if (i) { i.value = d.sugg + ' '; i.focus(); } return; }
+    if ('newgroup' in d) return openDlg('gnew');
+    if (d.ginvite) { const g = groups.find(x => x.code === d.ginvite); if (g) { gCtx = { ...g, mode: 'invite' }; openDlg('ginvite'); } return; }
+    if (d.gcopy) { const url = INVITE_URL(d.gcopy); try { await navigator.clipboard.writeText(url); } catch (err) { const i = $('tgLink'); if (i) { i.focus(); i.select(); try { document.execCommand('copy'); } catch (e2) {} } } t.textContent = W.gdCopied + ' ✓'; return; }
+    if (d.gleaveok) { const r = await sb.rpc('leave_tip_group', { p_code: d.gleaveok }); closeDlg(); if (r.error) say(r.error.message, true); else { if (view === d.gleaveok) setView(''); say(W.gLeft); await refresh(); } return; }
     if (d.gshare) return shareGroup(d.gshare, d.gname);
-    if (d.gview) { setView(d.gview); tab = 'tabelle'; tblMode = 'gesamt'; await loadView(); render(); toApp(); return; }
-    if (d.gleave && confirm(W.gLeaveQ)) {
-      const r = await sb.rpc('leave_tip_group', { p_code: d.gleave });
-      if (r.error) say(r.error.message, true); else { if (view === d.gleave) setView(''); say(W.gLeft); await refresh(); }
-    }
+    if (d.gview) { closeDlg(); setView(d.gview); tab = 'tabelle'; tblMode = 'gesamt'; await loadView(); render(); toApp(); return; }
+    if (d.gleave) { const g = groups.find(x => x.code === d.gleave); if (g) { gCtx = { ...g }; openDlg('gleave'); } }
   });
   document.addEventListener('change', async e => {
     const id = e.target.id || '';
@@ -717,17 +767,17 @@
     const q = /^bq(\d+)$/.exec(id); if (q) { const qq = questions.find(x => x.id === +q[1]); if (qq) await saveBonus(qq, e.target); }
   });
   const dl = $('tLoginDlg'); if (dl) { dl.addEventListener('close', () => { dlg = ''; dlgNote = ''; }); dl.addEventListener('cancel', e => { if (dlg === 'name') e.preventDefault(); }); }
-  addEventListener('hashchange', () => { const h = hashTab(); if (h) goTab(h, true); else if (location.hash === '#login' && !profile) askLogin(); });
+  addEventListener('hashchange', () => { const h = hashTab(); if (h) goTab(h, true); else if (location.hash === '#login' && !profile) askLogin(); else if (location.hash === '#gruenden') openDlg('gnew'); });
   }
 
   /* ---------- Start ---------- */
   render();
   if (APP && authError) say(/expired|invalid/i.test(authError.get('error_code') || authError.get('error_description') || '') ? W.linkExpired : f(W.authFail, authError.get('error_description') || '?'), true);
   if (APP && (hashTab() || cameFromLink || authError)) setTimeout(toApp, 900);
-  const wantLogin = APP && location.hash === '#login';
+  const wantLogin = APP && location.hash === '#login', wantNew = APP && location.hash === '#gruenden';
   if (LIVE) {
     sb.auth.onAuthStateChange((_ev, session) => { const u = session?.user || null; if ((u && u.id) !== (user && user.id)) { user = u; refresh(); } });
-    sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; return refresh(); }).then(() => { if (wantLogin && !profile) askLogin(); });
+    sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; return refresh(); }).then(() => { if (wantLogin && !profile) askLogin(); if (wantNew && !dlg) { tab = 'runden'; render(); openDlg('gnew'); } });
     if (APP) setInterval(() => { if (document.hidden || busy || dlg) return; loadPublic().then(loadView).then(() => { renderAccount(); renderTours(); renderTabs(); const a = document.activeElement; if (!(a && $('ktPanel').contains(a) && /^(INPUT|SELECT)$/.test(a.tagName)) && !$('ktPanel').querySelector('details[open]')) renderPanel(); }).catch(() => {}); }, 60000);
   } else refresh();
 })();
