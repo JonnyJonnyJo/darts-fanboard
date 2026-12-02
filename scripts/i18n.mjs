@@ -40,18 +40,16 @@ const OCHE_W = {
   "clock": "{0}",
   "bestOf": "best of {0} {1}",
   "overall": "Overall table",
-  "toursLabel": "Oche League tournaments",
   "allPlayers": "All players",
   "group": "League",
   "viewLabel": "Table",
   "tabs": {
-   "tipp": "My picks",
-   "uebersicht": "All picks",
+   "start": "Home",
+   "tipp": "Picks",
    "tabelle": "Table",
-   "bonus": "Bonus",
    "runden": "Leagues",
-   "regeln": "Rules",
-   "konto": "Account"
+   "konto": "Profile",
+   "regeln": "Rules"
   },
   "joinTitle": "Play for free",
   "joinText": "Signing in takes ten seconds. No password, no stakes, no ads.",
@@ -99,9 +97,7 @@ const OCHE_W = {
    "{0} picks still missing"
   ],
   "tipNow": "Pick now",
-  "allTipped": "You have picked every open match.",
   "noOpen": "No match is open for picks right now.",
-  "nextLock": "Next deadline: {0}",
   "relDays": "in {0} days",
   "relHours": "in {0} h {1} min",
   "relMin": "in {0} min",
@@ -109,7 +105,6 @@ const OCHE_W = {
   "signOut": "Sign out",
   "changeName": "Change name",
   "soon": "The matches for {0} will be added as soon as the schedule is out (tournament starts: {1}). Then you predict here day by day: exact score 4 points, one off 3, right winner 2.",
-  "bonusNow": "Answer the bonus questions now",
   "noBonus": "There are no bonus questions for this tournament.",
   "progress": "{0} of {1} picked",
   "dayDone": "Match day finished",
@@ -117,8 +112,6 @@ const OCHE_W = {
   "wins": "{0} wins",
   "yourTip": "Your pick",
   "noTip": "No pick",
-  "saved": "Saved",
-  "result": "Result",
   "nextDay": "On to {0}",
   "lockAt": "Picks close {0}",
   "tipSaved": "Pick saved: {0} {1}:{2} {3}",
@@ -158,10 +151,6 @@ const OCHE_W = {
   "qPts": "{0} pts",
   "closes": "Closes {0}",
   "closed": "Closed",
-  "bonusSave": "Save bonus answers",
-  "saving": "Saving …",
-  "bonusSaved": "{0} bonus answers saved.",
-  "bonusEmpty": "Nothing filled in yet.",
   "saveFail": "Saving failed: {0}",
   "demoNo": "Not available in demo mode.",
   "groupsDown": "Leagues are not available right now.",
@@ -193,7 +182,6 @@ const OCHE_W = {
   "accMail": "Signed in with",
   "accRename": "Change",
   "accRenamed": "Player name changed.",
-  "accLogin": "You are not signed in.",
   "shareHead": "MY RANK IN THE OCHE LEAGUE",
   "shareFoot": "{0} · unofficial fan site",
   "shareText": "I'm number {0} of {1} in the Oche League ({2}) – join in:",
@@ -222,6 +210,58 @@ const OCHE_W = {
    "<b>Tie-break</b> – more exact scores rank higher",
    "<b>Day winner</b> – whoever scores the most points on a tournament day",
    "<b>Tournaments</b> – every tournament has its own table, and the overall table adds them all up. Your leagues count for every tournament."
+  ],
+  "ctxTour": "Tournament",
+  "ctxMe": "#{0}, {1} points",
+  "stepsTitle": "How the Oche League works",
+  "todo": "Up next",
+  "steps": [
+   [
+    "Pick the score",
+    "One tap per match, for example 3-1. You can change it until the match starts."
+   ],
+   [
+    "Collect points",
+    "4 points for the exact score, 3 for one off, 2 for the right winner."
+   ],
+   [
+    "Beat your mates",
+    "Start a league and share the link on WhatsApp. You get your own table."
+   ]
+  ],
+  "tkTips": "Picks for {0}",
+  "lockIn": "closes {0}",
+  "allTippedDay": "All picked. You can change them until each match starts.",
+  "tkEdit": "View",
+  "tkBonus": "Bonus questions",
+  "tkBonusOpen": [
+   "1 question open",
+   "{0} questions open"
+  ],
+  "tkBonusDone": "All answered.",
+  "tkBonusBtn": "Answer",
+  "bonusChip": "Bonus",
+  "bonusHint": "Choose your answer. It is saved straight away and counts at the end of the tournament.",
+  "bonusSavedOne": "Answer saved.",
+  "tkLeague": "Your own league",
+  "tkLeagueText": "Start a league for your darts club, office or family and invite people with a link.",
+  "tkLeagueBtn": "Start a league",
+  "dayWinner": "Day winner: {0} with {1} points",
+  "miniAll": "Full table",
+  "tmAll": "Overall",
+  "tmDay": "Match day",
+  "others": "Everyone's picks ({0})",
+  "rulesTitle": "Rules",
+  "tapHintOut": "Just start picking. We remember your picks and you sign in afterwards to save them.",
+  "draftN": [
+   "1 pick noted",
+   "{0} picks noted"
+  ],
+  "draftBtn": "Sign in and save",
+  "draftFirst": "Your pick is noted. Sign in so it counts.",
+  "draftFlushed": [
+   "Your noted pick has been saved.",
+   "Your {0} noted picks have been saved."
   ]
  },
  "nl": {
@@ -240,18 +280,16 @@ const OCHE_W = {
   "clock": "{0} uur",
   "bestOf": "best of {0} {1}",
   "overall": "Totaalstand",
-  "toursLabel": "Toernooien van de Oche-Liga",
   "allPlayers": "Alle deelnemers",
   "group": "Poule",
   "viewLabel": "Stand",
   "tabs": {
+   "start": "Start",
    "tipp": "Voorspellen",
-   "uebersicht": "Alle voorspellingen",
    "tabelle": "Stand",
-   "bonus": "Bonus",
    "runden": "Poules",
-   "regeln": "Regels",
-   "konto": "Account"
+   "konto": "Profiel",
+   "regeln": "Regels"
   },
   "joinTitle": "Gratis meedoen",
   "joinText": "Inloggen duurt tien seconden. Geen wachtwoord, geen inzet, geen reclame.",
@@ -299,9 +337,7 @@ const OCHE_W = {
    "Nog {0} voorspellingen te doen"
   ],
   "tipNow": "Nu voorspellen",
-  "allTipped": "Alle open partijen zijn voorspeld.",
   "noOpen": "Er staat nu geen partij open om te voorspellen.",
-  "nextLock": "Volgende sluiting: {0}",
   "relDays": "over {0} dagen",
   "relHours": "over {0} u {1} min",
   "relMin": "over {0} min",
@@ -309,7 +345,6 @@ const OCHE_W = {
   "signOut": "Uitloggen",
   "changeName": "Naam wijzigen",
   "soon": "De partijen van {0} worden toegevoegd zodra het speelschema bekend is (start toernooi: {1}). Dan voorspel je hier per speeldag: exacte uitslag 4 punten, één ernaast 3, juiste winnaar 2.",
-  "bonusNow": "Beantwoord nu al de bonusvragen",
   "noBonus": "Voor dit toernooi zijn er geen bonusvragen.",
   "progress": "{0} van {1} voorspeld",
   "dayDone": "Speeldag afgelopen",
@@ -317,8 +352,6 @@ const OCHE_W = {
   "wins": "{0} wint",
   "yourTip": "Jouw voorspelling",
   "noTip": "Geen voorspelling",
-  "saved": "Opgeslagen",
-  "result": "Uitslag",
   "nextDay": "Verder naar {0}",
   "lockAt": "Sluiting {0}",
   "tipSaved": "Voorspelling opgeslagen: {0} {1}:{2} {3}",
@@ -358,10 +391,6 @@ const OCHE_W = {
   "qPts": "{0} ptn",
   "closes": "Sluit {0}",
   "closed": "Gesloten",
-  "bonusSave": "Bonusantwoorden opslaan",
-  "saving": "Opslaan …",
-  "bonusSaved": "{0} bonusantwoorden opgeslagen.",
-  "bonusEmpty": "Nog niets ingevuld.",
   "saveFail": "Opslaan mislukt: {0}",
   "demoNo": "Niet beschikbaar in demomodus.",
   "groupsDown": "Poules zijn nu even niet bereikbaar.",
@@ -393,7 +422,6 @@ const OCHE_W = {
   "accMail": "Ingelogd met",
   "accRename": "Wijzigen",
   "accRenamed": "Spelersnaam gewijzigd.",
-  "accLogin": "Je bent niet ingelogd.",
   "shareHead": "MIJN PLEK IN DE OCHE-LIGA",
   "shareFoot": "{0} · onofficiële fansite",
   "shareText": "Ik sta {0}e van {1} in de Oche-Liga ({2}) – doe mee:",
@@ -422,6 +450,58 @@ const OCHE_W = {
    "<b>Gelijke stand</b> – meer exacte uitslagen gaan voor",
    "<b>Dagwinnaar</b> – wie op een toernooidag de meeste punten haalt",
    "<b>Toernooien</b> – elk toernooi heeft een eigen stand, de totaalstand telt alles bij elkaar op. Je poules gelden voor alle toernooien."
+  ],
+  "ctxTour": "Toernooi",
+  "ctxMe": "Plek {0}, {1} punten",
+  "stepsTitle": "Zo werkt de Oche-Liga",
+  "todo": "Nu te doen",
+  "steps": [
+   [
+    "Uitslag voorspellen",
+    "Eén tik per partij, bijvoorbeeld 3-1. Wijzigen kan tot de partij begint."
+   ],
+   [
+    "Punten verzamelen",
+    "4 punten voor de exacte uitslag, 3 voor één ernaast, 2 voor de juiste winnaar."
+   ],
+   [
+    "Je maten verslaan",
+    "Start een poule en deel de link via WhatsApp. Jullie krijgen een eigen stand."
+   ]
+  ],
+  "tkTips": "Voorspellingen voor {0}",
+  "lockIn": "sluit {0}",
+  "allTippedDay": "Alles voorspeld. Wijzigen kan tot de partij begint.",
+  "tkEdit": "Bekijken",
+  "tkBonus": "Bonusvragen",
+  "tkBonusOpen": [
+   "1 vraag open",
+   "{0} vragen open"
+  ],
+  "tkBonusDone": "Alles beantwoord.",
+  "tkBonusBtn": "Beantwoorden",
+  "bonusChip": "Bonus",
+  "bonusHint": "Kies je antwoord. Het wordt meteen opgeslagen en telt aan het einde van het toernooi.",
+  "bonusSavedOne": "Antwoord opgeslagen.",
+  "tkLeague": "Eigen poule",
+  "tkLeagueText": "Start een poule voor je dartclub, kantoor of familie en nodig uit met een link.",
+  "tkLeagueBtn": "Poule starten",
+  "dayWinner": "Dagwinnaar: {0} met {1} punten",
+  "miniAll": "Hele stand",
+  "tmAll": "Totaal",
+  "tmDay": "Speeldag",
+  "others": "Voorspellingen van de anderen ({0})",
+  "rulesTitle": "Regels",
+  "tapHintOut": "Begin gewoon met voorspellen. We onthouden je voorspellingen, daarna log je in om ze op te slaan.",
+  "draftN": [
+   "1 voorspelling onthouden",
+   "{0} voorspellingen onthouden"
+  ],
+  "draftBtn": "Inloggen en opslaan",
+  "draftFirst": "Je voorspelling is onthouden. Log in, dan telt hij mee.",
+  "draftFlushed": [
+   "Je onthouden voorspelling is opgeslagen.",
+   "Je {0} onthouden voorspellingen zijn opgeslagen."
   ]
  }
 };
@@ -449,7 +529,7 @@ const EN = {
     ['<li><b>Eröffnung</b><span>Fr 11.12., 20:00</span></li>', '<li><b>Opening night</b><span>Fri 11 Dec, 7pm</span></li>'],
     ['<li><b>Finale</b><span>So 3.1., 21:00</span></li>', '<li><b>Final</b><span>Sun 3 Jan, 8pm</span></li>'],
     ['<li><b>Titelverteidiger</b>', '<li><b>Defending champion</b>'], ['<li><b>Preisgeld</b><span>£5 Mio.</span></li>', '<li><b>Prize money</b><span>£5m</span></li>'],
-    ['href="#spielplan">Spielplan</a>', 'href="#spielplan">Schedule</a>'], ['href="#tippspiel">Jetzt tippen</a>', 'href="#tippspiel">Make your picks</a>'],
+    ['href="#spielplan">Spielplan</a>', 'href="#spielplan">Schedule</a>'], ['href="/darts-tippspiel/">Jetzt tippen</a></div>', 'href="/darts-tippspiel/">Make your picks</a></div>'],
     ['>Alle News</a></p>\n</div></section>', '>All news</a></p>\n</div></section>'],
     ["class=\"navacc-t\">Anmelden</span>", "class=\"navacc-t\">Sign in</span>"], ["<p class=\"eyebrow\">Oche-Liga, das kostenlose Tippspiel</p>", "<p class=\"eyebrow\">Oche League, the free darts predictor</p>"], ["Tipp die Darts-WM. <span>Schlag deine Kumpels.</span>", "Call the World Championship. <span>Beat your mates.</span>"], ["Ein Fingertipp pro Spiel, Punkte für jedes richtige Ergebnis und eine eigene Tabelle für Dartclub, Büro oder Familie.", "One tap per match, points for every right result and your own table for the darts club, the office or the family."], [">Jetzt mittippen</a>", ">Play now</a>"], [">Tipprunde gründen</a>", ">Start a league</a>"], ["aria-label=\"Anmelden\"", "aria-label=\"Sign in\""],
     ['<h2>Darts-Weltrangliste</h2>', '<h2>PDC Order of Merit</h2>'], ['>Alle 128 Spieler →</a>', '>All 128 players →</a>'],
@@ -637,7 +717,7 @@ const NL = {
     ['<li><b>Eröffnung</b><span>Fr 11.12., 20:00</span></li>', '<li><b>Openingsavond</b><span>vr 11 dec, 20:00</span></li>'],
     ['<li><b>Finale</b><span>So 3.1., 21:00</span></li>', '<li><b>Finale</b><span>zo 3 jan, 21:00</span></li>'],
     ['<li><b>Titelverteidiger</b>', '<li><b>Titelverdediger</b>'], ['<li><b>Preisgeld</b><span>£5 Mio.</span></li>', '<li><b>Prijzengeld</b><span>£5 mln</span></li>'],
-    ['href="#spielplan">Spielplan</a>', 'href="#spielplan">Speelschema</a>'], ['href="#tippspiel">Jetzt tippen</a>', 'href="#tippspiel">Nu voorspellen</a>'],
+    ['href="#spielplan">Spielplan</a>', 'href="#spielplan">Speelschema</a>'], ['href="/darts-tippspiel/">Jetzt tippen</a></div>', 'href="/darts-tippspiel/">Nu voorspellen</a></div>'],
     ['>Alle News</a></p>\n</div></section>', '>Al het nieuws</a></p>\n</div></section>'],
     ["class=\"navacc-t\">Anmelden</span>", "class=\"navacc-t\">Inloggen</span>"], ["<p class=\"eyebrow\">Oche-Liga, das kostenlose Tippspiel</p>", "<p class=\"eyebrow\">Oche-Liga, de gratis dartspoule</p>"], ["Tipp die Darts-WM. <span>Schlag deine Kumpels.</span>", "Voorspel het WK darts. <span>Versla je maten.</span>"], ["Ein Fingertipp pro Spiel, Punkte für jedes richtige Ergebnis und eine eigene Tabelle für Dartclub, Büro oder Familie.", "Eén tik per partij, punten voor elke goede uitslag en een eigen stand voor de dartclub, kantoor of familie."], [">Jetzt mittippen</a>", ">Nu meedoen</a>"], [">Tipprunde gründen</a>", ">Poule starten</a>"], ["aria-label=\"Anmelden\"", "aria-label=\"Inloggen\""],
     ['<h2>Darts-Weltrangliste</h2>', '<h2>PDC-wereldranglijst</h2>'], ['>Alle 128 Spieler →</a>', '>Alle 128 spelers →</a>'],

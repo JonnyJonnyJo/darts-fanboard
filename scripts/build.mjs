@@ -224,7 +224,8 @@ index = index.replace('<!--PRERENDER:oom-->', oom.slice(0, 10).map(oomRow).join(
 index = index.replace('<!--PRERENDER:lead-->', lead ? leadHtml(lead) : '')
   .replace('<!--PRERENDER:list-->', data.news.filter((_, i) => i !== li).slice(0, 6).map(n => cardHtml(n)).join(''));
 index = index.replace(navStart >= 0 ? index.slice(navStart, navEnd) : '', nav.replace('<!--LANGSW-->', langSwitch('/', 'de'))).replace('<link rel="canonical" href="https://dartsaktuell.com/">', '<link rel="canonical" href="https://dartsaktuell.com/">\n' + altLinks('/'));
-write('index.html', index);
+// Die Startseite zeigt das Tippspiel nur als Bühne; gespielt wird auf /darts-tippspiel/
+write('index.html', index.replace(section('tippspiel'), ''));
 
 const pages = [{ url: '/', pri: '1.0', freq: 'hourly' }];
 
@@ -463,7 +464,7 @@ for (const L of Object.values(LANGS)) {
 
   // Startseite
   const li2 = Math.max(0, news.findIndex(n => n.top));
-  let h = tpl.replace('<!--PRERENDER:oom-->', oom.slice(0, 10).map(tOomRow).join('')).replace('<!--PRERENDER:oomstand-->', tStand)
+  let h = tpl.replace(tSection('tippspiel'), '').replace('<!--PRERENDER:oom-->', oom.slice(0, 10).map(tOomRow).join('')).replace('<!--PRERENDER:oomstand-->', tStand)
     .replace('<!--PRERENDER:lead-->', news[li2] ? tLead(news[li2]) : '').replace('<!--PRERENDER:list-->', news.filter((_, i) => i !== li2).slice(0, 6).map(n => tCard(n)).join(''));
   h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(P.home.title)}</title>`).replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(P.home.desc)}">`)
     .replace('<link rel="canonical" href="https://dartsaktuell.com/">', `<link rel="canonical" href="${SITE}${home}">\n${altLinks('/')}`)
