@@ -989,3 +989,16 @@ nav .links a.navtip{color:var(--gold);font-weight:700}
   .kt{border-radius:16px}
 }
 .tbtn.twa{background:#0f7a3f;border-color:#0f7a3f;color:#fff}
+
+/* Tippspiel: Erklärtext unter dem Spiel */
+.tp-guide{padding-top:0}
+.tp-guide h2{font-size:clamp(24px,3vw,32px);margin:36px 0 10px}
+.tp-guide h2:first-child{margin-top:0}
+.tp-guide p{margin:10px 0}
+.tp-guide a:not(.btn-r):not(.btn-y):not(.pl-link){color:var(--green-ink)}
+.tp-guide .btn-r,.tp-guide .btn-y{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;margin:4px 8px 4px 0;text-decoration:none;font-weight:700}
+.tp-guide .oom td,.tp-guide .oom th{padding:10px 12px}
+.tp-nextl{list-style:none;margin:10px 0;padding:0}
+.tp-nextl li{padding:10px 0;border-bottom:1px solid var(--line)}
+.tp-nextl .t{display:inline-block;min-width:3.4em;font-weight:700}
+.tp-nextl small{display:block;color:var(--soft);font-size:13px;margin-top:2px}

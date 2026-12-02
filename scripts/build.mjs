@@ -128,7 +128,7 @@ const enc = encodeURIComponent;
 // Teilen-Leiste: reine Links (keine Fremd-Skripte), dazu „Link teilen“ über das Handy-Menü bzw. Kopieren
 const shareBar = (url, text) => { const u = SITE + url; return `<div class="share" aria-label="Seite teilen"><span class="share-l">Teilen:</span>
 <a class="sh sh-wa" href="https://wa.me/?text=${enc(text + ' ' + u)}" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-x" href="https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(u)}" target="_blank" rel="noopener">X</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=${enc(u)}" target="_blank" rel="noopener">Facebook</a><a class="sh sh-tg" href="https://t.me/share/url?url=${enc(u)}&text=${enc(text)}" target="_blank" rel="noopener">Telegram</a><button type="button" class="sh sh-more" data-u="${esc(u)}" data-t="${esc(text)}" onclick="var b=this;(navigator.share?navigator.share({title:document.title,text:b.dataset.t,url:b.dataset.u}):navigator.clipboard.writeText(b.dataset.u).then(function(){b.textContent='Link kopiert ✓'})).catch(function(){})">Link teilen</button></div>`; };
-const tippPromo = `<aside class="promo"><div><b>Tipprunde für deinen Dartclub, die Kumpels oder die Familie</b><span>Kostenlos, in einer Minute erstellt – eigene Tabelle, Tipps der anderen nach dem Anwurf, wie bei Kicktipp.</span></div><a class="btn-r" href="/darts-tippspiel/#runden">Tipprunde erstellen</a></aside>`;
+const tippPromo = `<aside class="promo"><div><b>Darts Tippspiel: Tipprunde für deinen Dartclub, die Kumpels oder die Familie</b><span>Kostenlos, in einer Minute erstellt – eigene Tabelle, Tipps der anderen nach dem Anwurf, wie bei Kicktipp.</span></div><a class="btn-r" href="/darts-tippspiel/#runden">Tipprunde erstellen</a></aside>`;
 const intro = (h1, text, crumbHtml = '', share = null) => `<section class="hero band"><div class="wrap">${crumbHtml}<div class="newshead"><h1>${h1}</h1><p>${text}</p></div>${share ? shareBar(share[0], share[1]) : ''}</div></section>`;
 const crumbNav = items => `<nav aria-label="Brotkrumen" class="crumbs">${items.map((it, i) => i < items.length - 1 ? `<a href="${it[1]}">${esc(it[0])}</a>` : `<span>${esc(it[0])}</span>`).join(' › ')}</nav>`;
 const SCRIPTS = {
@@ -337,15 +337,83 @@ try {
 ));
 pages.push({ url: '/darts-wm-spielplan/', pri: '0.9', freq: 'hourly' });
 
-// Tippspiel
+// Tippspiel: fester Inhalt unter dem Spiel – zum Nachlesen und damit Suchmaschinen die Seite verstehen
+let tpTours = [], tpBonus = [];
+try { [tpTours, tpBonus] = await Promise.all([rest('tournaments?select=*&order=starts_on'), rest('bonus_questions?select=*&order=sort')]); } catch (err) { console.warn('Tippspiel-Infos nicht geladen:', err.message); }
+const tpNow = new Date().toISOString();
+const tpOpen = data.matches.filter(m => m.starts_at > tpNow && m.player1 && m.player2).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+const tpDay = tpOpen.length ? dayOf(tpOpen[0].starts_at) : null;
+const tpRows = tpDay ? tpOpen.filter(m => dayOf(m.starts_at) === tpDay) : [];
+const tpWm = tpTours.find(t => /wm/i.test(t.slug || '') || /WM/.test(t.name || '')) || tpTours[0];
+const tpWmBonus = tpWm ? tpBonus.filter(q => q.tournament_id === tpWm.id) : [];
+const tpLater = tpTours.filter(t => t !== tpWm && t.ends_on >= tpNow.slice(0, 10));
+const tpSpan = t => t.starts_on === t.ends_on ? fmtDate(t.starts_on) : `${fmtDate(t.starts_on)} bis ${fmtDate(t.ends_on)}`;
+const tpFaq = [
+  ['Ist das Darts Tippspiel kostenlos?', 'Ja. Die Teilnahme kostet nichts, es gibt keinen Einsatz und keine Geldgewinne. Es geht um die Ehre und um den Platz in der Tabelle.'],
+  ['Wie melde ich mich an?', 'Mit deinem Google-Konto oder mit einem Login-Link, den du per E-Mail bekommst. Ein Passwort gibt es nicht. Danach wählst du einen Spielernamen für die Tabelle. Du kannst auch zuerst tippen und dich danach anmelden, deine Tipps bleiben so lange vorgemerkt.'],
+  ['Bis wann kann ich tippen?', 'Bis zum Beginn der Session, in der das Spiel stattfindet. Bis dahin kannst du deinen Tipp beliebig oft ändern.'],
+  ['Wie werden die Punkte berechnet?', 'Das exakte Ergebnis bringt 4 Punkte. Stimmt der Sieger und liegt die Differenz nur um 1 daneben, gibt es 3 Punkte. Der richtige Sieger allein bringt 2 Punkte, ein falscher Sieger 0 Punkte. Dazu kommen die Punkte aus den Bonusfragen.'],
+  ['Kann ich mit Freunden eine eigene Tipprunde spielen?', 'Ja. Du gründest eine Tipprunde, teilst den Einladungslink zum Beispiel per WhatsApp, und ihr bekommt eine eigene Tabelle. Deine Tipps gibst du nur einmal ab, sie zählen in allen deinen Tipprunden.'],
+  ['Kann ich die Tipps der anderen sehen?', 'Ja, sobald das jeweilige Spiel begonnen hat. Vorher bleiben alle Tipps verdeckt.'],
+  ['Welche Turniere kann ich tippen?', `Zuerst die Darts-WM 2026/27 im Alexandra Palace.${tpLater.length ? ' Danach folgen ' + tpLater.map(t => t.name).join(', ') + '.' : ' Danach folgen weitere große PDC-Turniere.'} Jedes Turnier hat eine eigene Tabelle, die Gesamtwertung zählt alle zusammen.`],
+  ['Gibt es das Tippspiel als App?', 'Das Tippspiel läuft im Browser auf Handy, Tablet und Laptop. Auf dem Handy kannst du die Seite zum Startbildschirm hinzufügen, dann öffnet sie sich wie eine App.'],
+  ['Ist das wie Kicktipp, nur für Darts?', 'Vom Prinzip her ja: Spieltag für Spieltag tippen, Tipprunden mit eigener Tabelle, Tipps der anderen nach dem Anwurf. Hier ist alles auf Darts zugeschnitten, mit Satzergebnissen, dem WM-Spielplan und Bonusfragen.']
+];
+const tpGuide = `<section class="band tp-guide"><div class="wrap prose">
+<h2>So funktioniert das Darts Tippspiel</h2>
+<ol class="steps3">
+<li><b>Ergebnis tippen:</b> Für jedes Spiel wählst du das Ergebnis in Sätzen, zum Beispiel 3:1. Ein Fingertipp genügt, gespeichert wird sofort.</li>
+<li><b>Anmelden:</b> Mit Google oder per Login-Link an deine E-Mail-Adresse, ganz ohne Passwort. Du kannst auch erst tippen und dich danach anmelden.</li>
+<li><b>Punkte sammeln:</b> Nach jedem Spiel rechnet die Tabelle automatisch neu. Wer an einem Turniertag die meisten Punkte holt, ist Spieltagssieger.</li>
+<li><b>Freunde einladen:</b> Gründe eine Tipprunde und teile den Link per WhatsApp. Ihr bekommt eure eigene Tabelle.</li>
+</ol>
+<p><a class="btn-r" href="#tipp">Jetzt tippen</a></p>
+<h2>Punkte im Dart Tippspiel</h2>
+<p>Getippt wird das genaue Ergebnis in Sätzen, bei Turnieren im Leg-Modus in Legs.</p>
+<div class="oom-wrap"><table class="oom"><thead><tr><th>Dein Tipp</th><th>Ergebnis</th><th>Punkte</th><th>Warum</th></tr></thead><tbody>
+<tr><td>3:1</td><td>3:1</td><td><b>4</b></td><td>exaktes Ergebnis</td></tr>
+<tr><td>3:1</td><td>3:2 oder 3:0</td><td><b>3</b></td><td>richtiger Sieger, Differenz um 1 daneben</td></tr>
+<tr><td>3:0</td><td>3:2</td><td><b>2</b></td><td>richtiger Sieger</td></tr>
+<tr><td>3:1</td><td>1:3</td><td><b>0</b></td><td>falscher Sieger</td></tr>
+</tbody></table></div>
+<p>Bei Punktgleichheit liegt vorn, wer mehr exakte Ergebnisse getroffen hat. Tippschluss ist für jedes Spiel der Beginn seiner Session. Bis dahin kannst du deinen Tipp ändern, danach sehen alle die Tipps der anderen.</p>
+${tpWmBonus.length ? `<h2>Bonusfragen zur Darts-WM</h2>
+<p>Zusätzlich zu den Spielen gibt es Bonusfragen. Die Punkte dafür werden am Ende des Turniers vergeben.</p>
+<ul>${tpWmBonus.map(q => `<li>${esc(q.question)} <b>${q.points} Punkte</b></li>`).join('')}</ul>
+<p><a href="#bonus">Bonusfragen beantworten</a></p>` : ''}
+${tpRows.length ? `<h2>Nächste Spiele zum Tippen</h2>
+<p>${dayLabel(tpDay)}, Tippschluss ${timeOf(tpRows[0].starts_at)} Uhr (deutsche Zeit):</p>
+<ul class="tp-nextl">${tpRows.map(m => `<li><span class="t">${timeOf(m.starts_at)}</span> ${plLink(m.player1)} gegen ${plLink(m.player2)} <small>${esc(m.round)}, Best of ${m.best_of}</small></li>`).join('')}</ul>
+<p><a class="btn-r" href="#tipp">Diese Spiele tippen</a> <a class="btn-y" href="/darts-wm-spielplan/">Kompletter Spielplan</a></p>` : ''}
+<h2>Tipprunde gründen: Darts Tippspiel mit Freunden, Dartclub oder Büro</h2>
+<p>Eine Tipprunde ist deine private Liga. Du gibst ihr einen Namen und bekommst einen Einladungslink und einen Code mit acht Zeichen. Wer dem Link folgt und sich anmeldet, ist automatisch dabei. Tabelle und Spieltagsübersicht zeigen dann nur eure Runde.</p>
+<p>Getippt wird trotzdem nur einmal: Deine Tipps zählen in allen deinen Tipprunden und in der Wertung aller Mitspieler. Eine Tipprunde gilt für alle Turniere der Saison.</p>
+<p><a class="btn-r" href="#runden">Tipprunde gründen</a></p>
+${tpTours.length ? `<h2>Diese Turniere kannst du tippen</h2>
+<div class="oom-wrap"><table class="oom"><thead><tr><th>Turnier</th><th>Zeitraum</th><th>Getippt wird in</th></tr></thead><tbody>${tpTours.filter(t => t.ends_on >= tpNow.slice(0, 10)).map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${tpSpan(t)}</td><td>${t.unit === 'legs' ? 'Legs' : 'Sätzen'}</td></tr>`).join('')}</tbody></table></div>
+<p>Jedes Turnier hat eine eigene Tabelle. Die Gesamtwertung zählt alle Turniere zusammen.</p>` : ''}
+<h2>Termine der Darts-WM 2026/27</h2>
+<ul>
+<li><b>Start:</b> Freitag, 11. Dezember 2026, 20:00 Uhr im Alexandra Palace in London</li>
+<li><b>Feld:</b> 128 Spieler, alle starten in der 1. Runde</li>
+<li><b>Spielfrei:</b> 24. bis 26. Dezember und Silvester</li>
+<li><b>Finale:</b> Sonntag, 3. Januar 2027</li>
+</ul>
+<p>Mehr zur WM: <a href="/darts-wm-spielplan/">Spielplan mit deutschen Uhrzeiten</a>, <a href="/darts-wm-auslosung/">Auslosung</a>, <a href="/darts-wm-turnierbaum/">Turnierbaum</a>, <a href="/darts-wm-deutsche-spieler/">deutsche Spieler</a> und <a href="/darts-wm-preisgeld/">Preisgeld</a>.</p>
+<h2>Häufige Fragen zum Darts Tippspiel</h2>
+<div class="faq">${tpFaq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+</div></section>`;
+const tpLd = [crumbs([['Darts aktuell', '/'], ['Darts Tippspiel', '/darts-tippspiel/']]),
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Oche-Liga – das Darts Tippspiel', url: SITE + '/darts-tippspiel/', applicationCategory: 'GameApplication', operatingSystem: 'Browser', inLanguage: 'de-DE', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: tpFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+
 write('darts-tippspiel/index.html', page(
-  { title: 'Darts-WM Tippspiel 2026/27 – Oche-Liga, kostenlos | Darts aktuell', desc: 'Oche-Liga, das kostenlose Darts-Tippspiel wie Kicktipp: jetzt die Darts-WM 2026/27 tippen, danach World Series, World Masters und Premier League. Eigene Tipprunden, Bonusfragen, ohne Einsatz.', url: '/darts-tippspiel/',
-    ld: crumbs([['Darts aktuell', '/'], ['Darts-Tippspiel', '/darts-tippspiel/']]) },
-  intro('Darts-WM Tippspiel: die <span>Oche-Liga</span>', 'Kostenlos und ohne Einsatz: Tipp die Spiele der Darts-WM 2026/27 und danach World Series, World Masters und Premier League. Beantworte Bonusfragen, gründe eine Tipprunde für Verein, Kneipe oder Büro und kletter in der Tabelle nach oben. Anmeldung per E-Mail-Link, ganz ohne Passwort.', crumbNav([['Startseite', '/'], ['Darts-Tippspiel', '/darts-tippspiel/']]), ['/darts-tippspiel/', 'Tipp mit mir in der Oche-Liga – Darts-WM 2026/27 und mehr, kostenloses Tippspiel mit eigener Tipprunde 🎯'])
-  + section('tippspiel'),
+  { title: 'Darts Tippspiel WM 2026/27 – kostenlos tippen | Darts aktuell', desc: 'Kostenloses Darts Tippspiel zur WM 2026/27: Ergebnisse tippen, Punkte sammeln und eine eigene Tipprunde für Dartclub, Büro oder Familie gründen. Ohne Einsatz.', url: '/darts-tippspiel/', ld: tpLd },
+  intro('Darts Tippspiel zur WM 2026/27: die <span>Oche-Liga</span>', 'Kostenloses Darts Tippspiel zur WM im Ally Pally: Ergebnis mit einem Fingertipp tippen, Punkte sammeln und in der eigenen Tipprunde gegen Freunde, Dartclub oder Kollegen antreten. Ohne Einsatz, ohne Passwort.', crumbNav([['Startseite', '/'], ['Darts Tippspiel', '/darts-tippspiel/']]), ['/darts-tippspiel/', 'Tipp mit mir in der Oche-Liga – Darts-WM 2026/27 und mehr, kostenloses Tippspiel mit eigener Tipprunde 🎯'])
+  + section('tippspiel') + tpGuide,
   ['db', 'tipp']
 ));
-pages.push({ url: '/darts-tippspiel/', pri: '0.8', freq: 'daily' });
+pages.push({ url: '/darts-tippspiel/', pri: '0.9', freq: 'daily' });
 
 // Scorer
 write('darts-punkte-rechner/index.html', page(
