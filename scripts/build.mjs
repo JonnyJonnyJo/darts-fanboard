@@ -128,7 +128,7 @@ const enc = encodeURIComponent;
 // Teilen-Leiste: reine Links (keine Fremd-Skripte), dazu „Link teilen“ über das Handy-Menü bzw. Kopieren
 const shareBar = (url, text) => { const u = SITE + url; return `<div class="share" aria-label="Seite teilen"><span class="share-l">Teilen:</span>
 <a class="sh sh-wa" href="https://wa.me/?text=${enc(text + ' ' + u)}" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-x" href="https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(u)}" target="_blank" rel="noopener">X</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=${enc(u)}" target="_blank" rel="noopener">Facebook</a><a class="sh sh-tg" href="https://t.me/share/url?url=${enc(u)}&text=${enc(text)}" target="_blank" rel="noopener">Telegram</a><button type="button" class="sh sh-more" data-u="${esc(u)}" data-t="${esc(text)}" onclick="var b=this;(navigator.share?navigator.share({title:document.title,text:b.dataset.t,url:b.dataset.u}):navigator.clipboard.writeText(b.dataset.u).then(function(){b.textContent='Link kopiert ✓'})).catch(function(){})">Link teilen</button></div>`; };
-const tippPromo = `<aside class="promo"><div><b>Darts Tippspiel: Tipprunde für deinen Dartclub, die Kumpels oder die Familie</b><span>Kostenlos, in einer Minute erstellt – eigene Tabelle, Tipps der anderen nach dem Anwurf, wie bei Kicktipp.</span></div><a class="btn-r" href="/darts-tippspiel/#runden">Tipprunde erstellen</a></aside>`;
+const tippPromo = `<aside class="promo"><div><b>Darts Tippspiel: Tipprunde für deinen Dartclub, die Kumpels oder die Familie</b><span>Kostenlos, in einer Minute erstellt – eigene Tabelle, Tipps der anderen nach dem Anwurf, wie bei Kicktipp.</span></div><a class="btn-r" href="/darts-tippspiel/#gruenden">Tipprunde erstellen</a></aside>`;
 const intro = (h1, text, crumbHtml = '', share = null) => `<section class="hero band"><div class="wrap">${crumbHtml}<div class="newshead"><h1>${h1}</h1><p>${text}</p></div>${share ? shareBar(share[0], share[1]) : ''}</div></section>`;
 const crumbNav = items => `<nav aria-label="Brotkrumen" class="crumbs">${items.map((it, i) => i < items.length - 1 ? `<a href="${it[1]}">${esc(it[0])}</a>` : `<span>${esc(it[0])}</span>`).join(' › ')}</nav>`;
 const SCRIPTS = {
@@ -388,7 +388,7 @@ ${tpRows.length ? `<h2>Nächste Spiele zum Tippen</h2>
 <h2>Tipprunde gründen: Darts Tippspiel mit Freunden, Dartclub oder Büro</h2>
 <p>Eine Tipprunde ist deine private Liga. Du gibst ihr einen Namen und bekommst einen Einladungslink und einen Code mit acht Zeichen. Wer dem Link folgt und sich anmeldet, ist automatisch dabei. Tabelle und Spieltagsübersicht zeigen dann nur eure Runde.</p>
 <p>Getippt wird trotzdem nur einmal: Deine Tipps zählen in allen deinen Tipprunden und in der Wertung aller Mitspieler. Eine Tipprunde gilt für alle Turniere der Saison.</p>
-<p><a class="btn-r" href="#runden">Tipprunde gründen</a></p>
+<p><a class="btn-r" href="#gruenden">Tipprunde gründen</a></p>
 ${tpTours.length ? `<h2>Diese Turniere kannst du tippen</h2>
 <div class="oom-wrap"><table class="oom"><thead><tr><th>Turnier</th><th>Zeitraum</th><th>Getippt wird in</th></tr></thead><tbody>${tpTours.filter(t => t.ends_on >= tpNow.slice(0, 10)).map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${tpSpan(t)}</td><td>${t.unit === 'legs' ? 'Legs' : 'Sätzen'}</td></tr>`).join('')}</tbody></table></div>
 <p>Jedes Turnier hat eine eigene Tabelle. Die Gesamtwertung zählt alle Turniere zusammen.</p>` : ''}
@@ -509,7 +509,7 @@ for (const L of Object.values(LANGS)) {
   const tCrumbNav = items => `<nav aria-label="${T.crumbs}" class="crumbs">${items.map((it, i) => i < items.length - 1 ? `<a href="${it[1]}">${esc(it[0])}</a>` : `<span>${esc(it[0])}</span>`).join(' › ')}</nav>`;
   const tShare = (url, text) => shareBar(url, text).replace('aria-label="Seite teilen"', `aria-label="${T.shareAria}"`).replace('>Teilen:<', `>${T.share}<`).replace(">Link teilen</button>", `>${T.shareLink}</button>`).replace("'Link kopiert ✓'", `'${T.copied}'`);
   const tIntro = (h1, text, crumbHtml, share) => `<section class="hero band"><div class="wrap">${crumbHtml}<div class="newshead"><h1>${h1}</h1><p>${text}</p></div>${share ? tShare(share[0], share[1]) : ''}</div></section>`;
-  const tPromo = `<aside class="promo"><div><b>${T.promoB}</b><span>${T.promoS}</span></div><a class="btn-r" href="${MAP['/darts-tippspiel/']}#runden">${T.promoBtn}</a></aside>`;
+  const tPromo = `<aside class="promo"><div><b>${T.promoB}</b><span>${T.promoS}</span></div><a class="btn-r" href="${MAP['/darts-tippspiel/']}#gruenden">${T.promoBtn}</a></aside>`;
   const home = MAP['/'];
   // News dieser Sprache
   const news = intlNews.filter(n => n.lang === C).map(r => ({ ...r, when: r.when_label || loc(r.published_at, { weekday: 'short', day: 'numeric', month: 'short' }), path: `${MAP['/news/']}${r.slug || slugify(r.title)}/`, date: r.published_at, top: r.is_top }));

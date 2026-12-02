@@ -1002,3 +1002,28 @@ nav .links a.navtip{color:var(--gold);font-weight:700}
 .tp-nextl li{padding:10px 0;border-bottom:1px solid var(--line)}
 .tp-nextl .t{display:inline-block;min-width:3.4em;font-weight:700}
 .tp-nextl small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+
+/* ===== Tipprunden: gründen, einladen, beitreten ===== */
+.sugg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:600}
+.chip:hover{border-color:var(--green)}
+.tsocial-wa{background:#0f7a3f;border-color:#0f7a3f;color:#fff;text-decoration:none;font-weight:700}
+.linkbox{display:flex;gap:8px}
+.linkbox input{flex:1;min-width:0;font-size:14px;text-overflow:ellipsis}
+.tp-dlg .tbtn{min-height:46px}
+.tp-sent b{font-size:26px;line-height:1}
+.btn-r.danger{background:#b3261e;color:#fff}
+.tp-join.inv small{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.tglist li b em{font-style:normal;margin-left:8px;background:var(--tint);color:var(--green-ink);border-radius:999px;font-size:11px;font-weight:700;padding:2px 8px;vertical-align:1px;white-space:nowrap}
+.tglist .btn-r{min-height:44px;padding:0 18px}
+.tg-why{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:8px}
+.tg-why li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.tg-why li::before{content:'✓';flex:none;width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--green-ink);display:grid;place-items:center;font-size:14px}
+.tg-new{display:grid;gap:6px;align-content:start;justify-items:start;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--green-ink) 55%,var(--line));border-radius:16px;padding:16px}
+.tg-new span{color:var(--soft);font-size:15px}
+.tg-new .btn-r{min-height:48px;padding:0 22px;margin-top:6px}
+.tg-forms form{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;align-content:start}
+.tg-nudge{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0 0;color:var(--soft);font-size:14px}
+.tg-nudge .tbtn{min-height:38px;padding:0 14px;font-size:14px}
+.kt-panel>.kt-h:first-child{margin-bottom:12px}
+.dl-eye{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-ink);padding-right:44px}
