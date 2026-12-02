@@ -158,7 +158,7 @@ footer{background:var(--night);color:var(--nsoft);font-size:14px}
 .games{list-style:none;margin:12px 0 0;padding:0;max-width:760px}
 .games .sess{font-weight:700;color:var(--soft);font-size:14px;padding:14px 0 4px}
 .games .gm{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:6px}
-.games .p1{text-align:right}.games .win{font-weight:700}
+.games .p1,.games .p2{background:none;color:inherit}.games .p1{text-align:right}.games .win{font-weight:700}
 .games .sc{font-family:Oswald,sans-serif;font-weight:700;font-size:20px;text-align:center;font-variant-numeric:tabular-nums}
 /* spielplan */
 .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
@@ -601,3 +601,9 @@ tr.de td{background:rgba(243,198,63,.08)}
 .nl-status.ok{background:#e6f6ec;border-color:#9fd8b3}.nl-status.bad{background:#fdeceb;border-color:#f3b3ae}
 @media (max-width:760px){.nlbox{grid-template-columns:1fr}}
 .nlbox-page .note{color:#44564c;opacity:1}.nlbox-page .note a{color:#0b4426}
+
+.cta-join{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px}
+.cta-join .btn-r{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;font-family:Oswald,sans-serif;font-size:20px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.cta-join .btn-r:hover{filter:brightness(1.1)}
+.cta-join span{color:var(--nsoft);font-size:15px}
+#tAccount{scroll-margin-top:90px}
