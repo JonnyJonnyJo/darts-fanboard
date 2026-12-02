@@ -285,6 +285,9 @@ if (data.matches.length) {
 // WM-Auslosung (data/draw.json) – solange noch kein Spielplan nach Sessions in `matches` steht
 let DRAW = null; try { DRAW = JSON.parse(rd('data/draw.json')); } catch (e) {}
 if (DRAW) for (const g of DRAW.german || []) GER.add(g);
+// Spielseiten gibt es in drei Sprachen: Sprach-Verweise (hreflang) vorab eintragen
+const { wmIntl, WM_MATCH_BASE } = await import('./wm-intl.mjs');
+if (DRAW) for (const t of DRAW.ties) { const s = `${slugify(t.p1)}-vs-${slugify(t.p2)}/`; ALT[WM_MATCH_BASE.de + s] = { de: WM_MATCH_BASE.de + s, en: WM_MATCH_BASE.en + s, nl: WM_MATCH_BASE.nl + s }; }
 const drawOpp = n => { if (!DRAW) return null; const t = DRAW.ties.find(t => t.p1 === n || t.p2 === n); return t ? (t.p1 === n ? t.p2 : t.p1) : null; };
 let drawHtml = '';
 if (DRAW) {
@@ -582,9 +585,9 @@ ${tPromo}
   // Tippspiel
   const Pr = P.predictor, pUrl = MAP['/darts-tippspiel/'];
   const prLd = [crumbs([['Darts aktuell', home], [Pr.crumb, pUrl]]),
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: Pr.title.split(' – ')[0], url: SITE + pUrl, applicationCategory: 'GameApplication', operatingSystem: 'Browser', inLanguage: L.locale, offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' } }];
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: Pr.title.split(' – ')[0], url: SITE + pUrl, applicationCategory: 'GameApplication', operatingSystem: 'Browser', inLanguage: L.locale, offers: { '@type': 'Offer', price: '0', priceCurrency: C === 'nl' ? 'EUR' : 'GBP' } }];
   if (Pr.faq) prLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Pr.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  const prGuide = Pr.guide ? `<section class="band"><div class="wrap">${Pr.guide}<h2>FAQ</h2><div class="faq">${(Pr.faq || []).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
+  const prGuide = Pr.guide ? `<section class="band"><div class="wrap">${Pr.guide}<h2>${Pr.faqH || 'FAQ'}</h2><div class="faq">${(Pr.faq || []).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
   out(`${pUrl.slice(4)}index.html`, tPage({ title: Pr.title, desc: Pr.desc, url: pUrl, de: '/darts-tippspiel/', ld: prLd },
     (Pr.cta ? tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p><div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div></div>`) : tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share])) + tSection('tippspiel') + prGuide, ['db', 'tipp']));
   pages.push({ url: pUrl, pri: '0.8', freq: 'daily' });
@@ -741,7 +744,7 @@ for (const C of ['de', 'en', 'nl']) {
     const neigh = r ? sorted.filter(x => x.r && Math.abs(x.r.rank - r.rank) <= 2 && x !== p) : [];
     const body = `<section class="band"><div class="wrap pl-page">
 <h2>${X.wm}</h2>${ms.length ? `${nextM ? `<p class="pl-next"><b>${X.next}:</b> ${dOf(nextM.starts_at)}, ${tOf(nextM.starts_at)} – ${X.vs} ${esc(nextM.player1 === p.name ? nextM.player2 : nextM.player1)} (${esc(rt[nextM.round] || nextM.round)})${C === 'de' ? ` · ${SESS_L[sessOf(nextM.starts_at)]} · TV: ${TV_DE}` : ''}</p>` : ''}${lost ? `<p class="pl-out">${X.out(rt[lost.round] || lost.round)}</p>` : ''}
-<table class="stack"><thead><tr>${X.th.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : (drawOpp(p.name) ? `<p class="pl-next"><b>${{ de: '1. Runde', en: 'First round', nl: 'Eerste ronde' }[C]}:</b> ${X.vs} <a href="${plBase}${slugify(drawOpp(p.name))}/">${esc(drawOpp(p.name))}</a> – ${{ de: 'Termin folgt', en: 'date to be confirmed', nl: 'datum volgt' }[C]}${C === 'de' ? (() => { const t = DRAW.ties.find(t => t.p1 === p.name || t.p2 === p.name); return ` · <a href="/darts-wm/${slugify(t.p1)}-vs-${slugify(t.p2)}/">Vorschau zum Spiel</a> · <a href="/darts-wm-turnierbaum/">Turnierbaum</a>`; })() : ''}</p>` : `<p>${X.wmNone}</p>`)}
+<table class="stack"><thead><tr>${X.th.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : (drawOpp(p.name) ? `<p class="pl-next"><b>${{ de: '1. Runde', en: 'First round', nl: 'Eerste ronde' }[C]}:</b> ${X.vs} <a href="${plBase}${slugify(drawOpp(p.name))}/">${esc(drawOpp(p.name))}</a> – ${{ de: 'Termin folgt', en: 'date to be confirmed', nl: 'datum volgt' }[C]}${(() => { const t = DRAW.ties.find(t => t.p1 === p.name || t.p2 === p.name); return ` · <a href="${WM_MATCH_BASE[C]}${slugify(t.p1)}-vs-${slugify(t.p2)}/">${{ de: 'Vorschau zum Spiel', en: 'Match preview', nl: 'Voorbeschouwing' }[C]}</a> · <a href="${C === 'de' ? '/darts-wm-turnierbaum/' : PATHS[C]['/darts-wm-turnierbaum/']}">${{ de: 'Turnierbaum', en: 'Bracket', nl: 'Toernooischema' }[C]}</a>`; })()}</p>` : `<p>${X.wmNone}</p>`)}
 ${storyUrl ? `<p><a class="btn-y" href="${storyUrl}">${X.story} ${esc(p.name)}</a></p>` : ''}
 ${neigh.length ? `<h2>${X.neigh}</h2><p class="co-near">${neigh.map(x => `<a href="${plBase}${x.slug}/">${x.r.rank}. ${esc(x.name)}</a>`).join(' ')}</p>` : ''}
 <p><a class="btn-y" href="${C === 'de' ? '/pdc-weltrangliste/' : PATHS[C]['/pdc-weltrangliste/']}">${X.toOom}</a> <a class="btn-r" href="${C === 'de' ? '/darts-tippspiel/' : PATHS[C]['/darts-tippspiel/']}">${X.toTipp}</a></p>
@@ -774,6 +777,7 @@ for (const C of Object.keys(LANGS)) {
 
 const { rulesPages } = await import('./rules.mjs');
 rulesPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc, SITE, tippPromo });
+wmIntl({ DRAW, data, oom, esc, slugify, write, crumbs, pages, PAGERS, PATHS, PL_BASE, SITE });
 const { newsletterPages } = await import('./newsletter.mjs');
 newsletterPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc });
 /* ---------- sitemap.xml & robots.txt ---------- */
