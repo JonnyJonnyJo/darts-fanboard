@@ -1,9 +1,11 @@
-/* Oche-Liga – das Darts-Tippspiel im Kicktipp-Stil (Supabase oder Demo-Modus)
+/* Oche-Liga – das Darts-Tippspiel (Supabase oder Demo-Modus)
    Mehrere Turniere (Sätze oder Legs), Turnier- und Gesamtwertung, Tipprunden gelten für alle Turniere.
-   Reiter: Tippabgabe · Tippübersicht · Tabelle · Bonusfragen · Tipprunden · Regeln */
+   Aufbau: Login-Dialog · Mein Bereich · Reiter Tippen / Alle Tipps / Tabelle / Bonus / Tipprunden / Regeln / Konto
+   Alle Texte stehen im Block W – scripts/i18n.mjs ersetzt ihn je Sprache als Ganzes. */
 (() => {
   const CFG = window.DARTS_CONFIG || {};
   const $ = id => document.getElementById(id);
+  const tr = s => String(s ?? '').split(' · ').map(x => (window.DARTS_RT || {})[x] || x).join(' · ');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // Ältere Login-Links: ".../#tippspiel#access_token=..." → Token-Teil freilegen, damit die Anmeldung erkannt wird
   const AUTH_RE = /(access_token|error_description|error)=/;
@@ -13,33 +15,70 @@
   const LIVE = !!(CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase);
   const sb = LIVE ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
   window.DARTS_SB = sb;
-  if (!$('ktPanel')) return;
-
-  const TZ = 'Europe/Berlin';
-  const dayOf = iso => new Date(iso).toLocaleDateString('sv-SE', { timeZone: TZ });
-  const dayLabel = (d, long) => new Date(d + 'T12:00:00').toLocaleDateString('de-DE', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'short', day: 'numeric', month: 'numeric' });
-  const timeOf = iso => new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
-  const fmt = d => new Date(d).toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: TZ });
-  const isOpen = d => Date.now() < new Date(d).getTime();
-  const last = n => String(n || '').trim().split(/\s+/).pop();
-  // Punkte wie in der Datenbank (public.tip_points): exakt 4, Sieger + Satzdifferenz knapp daneben 3, Sieger 2
-  const pts = (t1, t2, r1, r2) => {
-    if ([t1, t2, r1, r2].some(v => v == null)) return null;
-    if (t1 === r1 && t2 === r2) return 4;
-    if (Math.sign(t1 - t2) !== Math.sign(r1 - r2)) return 0;
-    return Math.abs((t1 - t2) - (r1 - r2)) === 1 ? 3 : 2;
-  };
+  const APP = !!$('ktPanel'); // ohne Spielfläche (Startseite): nur Kopfzeile und kleine Tabelle
+  if (!APP && !$('tHome')) return;
 
   /*W*/const W = {
-    unitSets: 'Sätze', unitLegs: 'Legs', live: 'läuft', from: 'ab {0}', ended: 'beendet',
-    overall: 'Gesamtwertung', toursLabel: 'Turniere der Oche-Liga',
+    cfg: { lang: 'de', locale: 'de-DE', tz: 'Europe/Berlin', base: '/darts-tippspiel/', nameKey: '' },
+    unitSets: 'Sätze', unitLegs: 'Legs', live: 'läuft', from: 'ab {0}', ended: 'beendet', clock: '{0} Uhr', bestOf: 'Best of {0} {1}',
+    overall: 'Gesamtwertung', allPlayers: 'Alle Mitspieler', group: 'Tipprunde', viewLabel: 'Wertung',
+    tabs: { start: 'Start', tipp: 'Tippen', tabelle: 'Tabelle', runden: 'Tipprunden', konto: 'Profil', regeln: 'Regeln' },
+    joinTitle: 'Kostenlos mittippen', joinText: 'Anmelden dauert zehn Sekunden. Kein Passwort, kein Einsatz, keine Werbung.',
+    google: 'Mit Google anmelden', apple: 'Mit Apple anmelden', emailBtn: 'Mit E-Mail anmelden', signIn: 'Anmelden',
+    dlgTitle: 'Anmelden und mittippen', dlgSub: 'Ein Konto für deine Tipps, die Tabelle und deine Tipprunden.', or: 'oder mit Login-Link per E-Mail',
+    emailLabel: 'E-Mail-Adresse', emailPh: 'name@beispiel.de', sendLink: 'Login-Link senden', sending: 'Sende …',
+    legal: 'Kein Passwort nötig. Mit der Anmeldung akzeptierst du die <a href="/teilnahmebedingungen.html">Teilnahmebedingungen</a> und die <a href="/datenschutz.html">Datenschutzerklärung</a>.',
+    sentTitle: 'Schau in dein Postfach', sentText: 'Der Login-Link ist an <b>{0}</b> unterwegs. Öffne ihn auf diesem Gerät, dann bist du sofort angemeldet.', sentAgain: 'Andere Adresse verwenden', close: 'Schließen',
+    linkFail: 'Link konnte nicht gesendet werden: {0}', oauthFail: 'Anmeldung nicht möglich: {0}',
+    nameTitle: 'Wie heißt du in der Tabelle?', nameSub: 'Dein Spielername ist für alle Mitspieler sichtbar. Du kannst ihn später ändern.', namePh: 'z. B. Treble20Tom', nameSave: 'Los geht’s', nameBanner: 'Fast geschafft: Wähle noch deinen Spielernamen.', nameBtn: 'Spielernamen wählen',
+    nameTaken: 'Dieser Name ist schon vergeben.', error: 'Fehler: {0}',
+    demoLabel: 'Dein Spielername', demoBtn: 'Mitspielen',
+    needLoginTip: 'Melde dich an, dann zählt dein Tipp.', needName: 'Wähle noch deinen Spielernamen, dann zählt dein Tipp.',
+    inviteMsg: 'Du bist zur Tipprunde <b>{0}</b> eingeladen ({1} Mitspieler). Nach der Anmeldung bist du automatisch dabei.',
+    joined: 'Du bist jetzt in der Tipprunde „{0}“.',
+    hello: 'Hallo {0}', rankL: 'Platz', ofN: 'von {0}', pointsL: 'Punkte', exactL: 'Exakt', openL: 'Offene Tipps', rank: '{0}.',
+    missing: ['1 Tipp fehlt noch', '{0} Tipps fehlen noch'], tipNow: 'Jetzt tippen', allTipped: 'Alle offenen Spiele sind getippt.', noOpen: 'Gerade ist kein Spiel zum Tippen offen.',
+    nextLock: 'Nächster Tippschluss: {0}', relDays: 'in {0} Tagen', relHours: 'in {0} Std {1} Min', relMin: 'in {0} Min',
+    shareRank: 'Platz teilen', signOut: 'Abmelden', changeName: 'Name ändern',
     soon: 'Die Spiele für {0} werden eingetragen, sobald der Spielplan feststeht (Turnierstart: {1}). Dann tippst du hier Spieltag für Spieltag: exakt 4 Punkte, knapp daneben 3, richtiger Sieger 2.',
-    bonusNow: 'Jetzt schon die Bonusfragen tippen →', noBonus: 'Für dieses Turnier gibt es keine Bonusfragen.',
+    bonusNow: 'Jetzt schon die Bonusfragen tippen', noBonus: 'Für dieses Turnier gibt es keine Bonusfragen.',
+    progress: '{0} von {1} getippt', dayDone: 'Spieltag beendet', tapHint: 'Tippe auf das Ergebnis, das du erwartest. Gespeichert wird sofort, ändern kannst du bis zum Anwurf.',
+    wins: '{0} gewinnt', yourTip: 'Dein Tipp', noTip: 'Kein Tipp', nextDay: 'Weiter zum {0}', lockAt: 'Tippschluss {0}',
+    tipSaved: 'Tipp gespeichert: {0} {1}:{2} {3}', tipFail: 'Tipp nicht gespeichert: {0}', loadFail: 'Daten konnten nicht geladen werden: {0}',
+    ovIntro: 'Hier siehst du die Tipps aller Mitspieler. Sie werden sichtbar, sobald das jeweilige Spiel begonnen hat.', ovNote: 'Tipps werden mit dem Anwurf sichtbar.', top50: 'Top 50',
+    player: 'Spieler', pts: 'Pkt', noTipsDay: 'Noch keine Tipps für diesen Spieltag.', legend: ['exakt', 'knapp', 'Sieger', 'daneben'],
+    noPlayers: 'Noch keine Mitspieler. Sei die oder der Erste!', nPlayers: '{0} Mitspieler', lastDay: 'letzter Spieltag: {0}',
+    thRank: 'Pl.', thDay: 'Spieltag', thDayT: 'Punkte am letzten Spieltag', thWins: 'Siege', thWinsT: 'Spieltagssiege', thExact: 'Exakt', thExactT: 'Exakte Treffer', thBonus: 'Bonus', thPoints: 'Punkte',
+    up: '{0} Plätze besser', down: '{0} Plätze schlechter', you: 'Du',
+    choose: 'Bitte wählen', chooseNum: 'Anzahl wählen', choosePlayer: 'Spieler wählen', answer: 'Lösung: {0}', qPts: '{0} P.', closes: 'Tippschluss {0}', closed: 'Tippschluss vorbei',
+    bonusSave: 'Bonus-Tipps speichern', saving: 'Speichere …', bonusSaved: '{0} Bonus-Tipps gespeichert.', bonusEmpty: 'Noch nichts ausgefüllt.', saveFail: 'Speichern fehlgeschlagen: {0}',
+    demoNo: 'Im Demo-Modus nicht verfügbar.', groupsDown: 'Tipprunden sind gerade nicht erreichbar.',
+    groupsIntro: 'Eigene Tabelle mit Freunden, Familie, Kollegen oder Verein: Runde erstellen, Link per WhatsApp teilen, fertig. Alle tippen ganz normal, Tabelle und Tippübersicht zeigen dann nur eure Runde.',
+    gMembers: '{0} Mitspieler', gCode: 'Code {0}', gInvite: 'Einladen', gCopy: 'Link kopieren', gTable: 'Tabelle', gLeave: 'Verlassen',
+    gNew: 'Neue Tipprunde gründen', gNewPh: 'z. B. Dartclub Oelde', gCreate: 'Erstellen', gJoin: 'Mit Code beitreten', gJoinPh: '8 Zeichen', gJoinBtn: 'Beitreten',
+    gCreated: 'Tipprunde „{0}“ erstellt. Jetzt Link teilen!', gLeaveQ: 'Tipprunde wirklich verlassen? Deine Tipps bleiben erhalten.', gLeft: 'Tipprunde verlassen.', gLogin: 'Melde dich an, um eine Tipprunde zu gründen oder beizutreten.',
+    copied: 'Einladungslink kopiert. Jetzt zum Beispiel in WhatsApp einfügen.', sharePrompt: 'Diesen Link teilen:',
+    rulesFoot: 'Teilnahme kostenlos, kein Einsatz, keine Gewinne. <a href="/teilnahmebedingungen.html">Teilnahmebedingungen</a>',
     remindLabel: '<b>Tippspiel-Mails</b> – an jedem Turniertag morgens: deine Punkte, der Spieltagsbeste deiner Tipprunden und eine Erinnerung, wenn Tipps fehlen',
     remindOn: 'Tippspiel-Mails an: Du bekommst an Turniertagen morgens dein Spieltags-Update.', remindOff: 'Tippspiel-Mails aus.',
-    needUnit: '{0} – {1}: ein Spieler braucht genau {2} {3}',
+    accTitle: 'Dein Konto', accName: 'Spielername', accMail: 'Angemeldet mit', accRename: 'Ändern', accRenamed: 'Spielername geändert.', accLogin: 'Du bist nicht angemeldet.',
     shareHead: 'MEIN PLATZ IN DER OCHE-LIGA', shareFoot: '{0} · inoffizielle Fanseite', shareText: 'Ich bin {0}. von {1} in der Oche-Liga ({2}) – tipp mit:',
+    shareOf: 'von {0} Tippern', sharePts: '{0} Punkte', shareSub: '{0} exakte Treffer · {1} Bonuspunkte', shareCta: 'Tipp mit: dartsaktuell.com/darts-tippspiel', shareFile: 'mein-platz-darts-tippspiel.png',
+    shareSaved: 'Bild gespeichert. Jetzt zum Beispiel in WhatsApp oder Instagram teilen.',
     invite: 'Tipp mit mir in unserer Tipprunde „{0}“ in der Oche-Liga – Darts-WM, Premier League und mehr, kostenlos:', inviteTitle: 'Oche-Liga Tipprunde',
+    linkExpired: 'Der Login-Link ist abgelaufen oder wurde schon benutzt. Bitte fordere einen neuen an.', authFail: 'Anmeldung fehlgeschlagen: {0}',
+    ctxTour: 'Turnier', ctxMe: 'Platz {0}, {1} Punkte',
+    stepsTitle: 'So funktioniert die Oche-Liga', todo: 'Als Nächstes',
+    steps: [['Ergebnis tippen', 'Ein Fingertipp pro Spiel, zum Beispiel 3:1. Ändern kannst du bis zum Anwurf.'], ['Punkte sammeln', '4 Punkte für das exakte Ergebnis, 3 für knapp daneben, 2 für den richtigen Sieger.'], ['Freunde schlagen', 'Gründe eine Tipprunde und teile den Link per WhatsApp. Ihr bekommt eure eigene Tabelle.']],
+    tkTips: 'Tipps für {0}', lockIn: 'Tippschluss {0}', allTippedDay: 'Alles getippt. Ändern kannst du bis zum Anwurf.', tkEdit: 'Ansehen',
+    tkBonus: 'Bonusfragen', tkBonusOpen: ['1 Frage offen', '{0} Fragen offen'], tkBonusDone: 'Alle beantwortet.', tkBonusBtn: 'Beantworten', bonusChip: 'Bonus',
+    bonusHint: 'Wähle deine Antwort. Sie wird sofort gespeichert und zählt am Turnierende.', bonusSavedOne: 'Antwort gespeichert.',
+    tkLeague: 'Eigene Tipprunde', tkLeagueText: 'Gründe eine Runde für Dartclub, Büro oder Familie und lade per Link ein.', tkLeagueBtn: 'Runde gründen',
+    dayWinner: 'Spieltagssieger: {0} mit {1} Punkten', miniAll: 'Ganze Tabelle', tmAll: 'Gesamt', tmDay: 'Spieltag', others: 'Tipps der anderen ({0})', rulesTitle: 'Regeln',
+    tapHintOut: 'Tippe einfach los. Wir merken uns deine Tipps, zum Speichern meldest du dich danach an.',
+    draftN: ['1 Tipp vorgemerkt', '{0} Tipps vorgemerkt'], draftBtn: 'Anmelden und speichern', draftFirst: 'Dein Tipp ist vorgemerkt. Melde dich an, damit er zählt.',
+    draftFlushed: ['Dein vorgemerkter Tipp ist gespeichert.', 'Deine {0} vorgemerkten Tipps sind gespeichert.'],
+    homeTop: 'Tabelle', homeAll: 'Ganze Tabelle', homeGo: 'Weiter tippen', homeEmpty: 'Noch ist die Tabelle leer. Hol dir Platz 1.', homeJoined: '{0} Tipper sind schon dabei. Die Tabelle startet mit dem ersten Spiel.',
     rules: [
       '<b>4 Punkte</b> – exaktes Ergebnis in Sätzen bzw. Legs (Tipp 3:1, Ergebnis 3:1)',
       '<b>3 Punkte</b> – richtiger Sieger, Differenz nur um 1 daneben (Tipp 3:1, Ergebnis 3:2 oder 3:0)',
@@ -52,46 +91,85 @@
       '<b>Turniere</b> – jedes Turnier hat eine eigene Tabelle, die Gesamtwertung zählt alle Turniere zusammen. Deine Tipprunden gelten für alle Turniere.'
     ]
   };/*W*/
+
+  const TZ = W.cfg.tz, LOC = W.cfg.locale;
   const f = (s, ...a) => String(s).replace(/\{(\d)\}/g, (_, i) => a[+i]);
-  const tName = t => t ? t.name : '';
-  const shortDay = d => new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+  const pl = (arr, n) => f(arr[n === 1 ? 0 : 1], n);
+  const dayOf = iso => new Date(iso).toLocaleDateString('sv-SE', { timeZone: TZ });
+  const dayLabel = (d, long) => new Date(d + 'T12:00:00').toLocaleDateString(LOC, long ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'short', day: 'numeric', month: 'numeric' });
+  const wd = d => new Date(d + 'T12:00:00').toLocaleDateString(LOC, { weekday: 'short' }).replace('.', '');
+  const dm = d => new Date(d + 'T12:00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'numeric' });
+  const timeOf = iso => f(W.clock, new Date(iso).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit', timeZone: TZ }));
+  const fmt = d => new Date(d).toLocaleString(LOC, { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: TZ });
+  const shortDay = d => new Date(d + 'T12:00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short' });
+  const isOpen = d => Date.now() < new Date(d).getTime();
+  const last = n => String(n || '').trim().split(/\s+/).pop();
+  const rel = iso => { const m = Math.max(1, Math.round((new Date(iso) - Date.now()) / 6e4)); return m >= 2880 ? f(W.relDays, Math.floor(m / 1440)) : m >= 60 ? f(W.relHours, Math.floor(m / 60), m % 60) : f(W.relMin, m); };
+  // Punkte wie in der Datenbank (public.tip_points): exakt 4, Sieger + Satzdifferenz knapp daneben 3, Sieger 2
+  const pts = (t1, t2, r1, r2) => {
+    if ([t1, t2, r1, r2].some(v => v == null)) return null;
+    if (t1 === r1 && t2 === r2) return 4;
+    if (Math.sign(t1 - t2) !== Math.sign(r1 - r2)) return 0;
+    return Math.abs((t1 - t2) - (r1 - r2)) === 1 ? 3 : 2;
+  };
+  const tName = t => t ? ((W.cfg.nameKey && t[W.cfg.nameKey]) || t.name) : '';
   const uWord = m => ((m && m.unit) || (cur() || {}).unit) === 'legs' ? W.unitLegs : W.unitSets;
 
   let tours = [], tid = null, allM = [], allQ = [], overallBoard = false;
   let user = null, profile = null, questions = [], matches = [], board = [], myM = {}, myB = {}, busy = false;
   let remind = null, groups = [], groupsOk = true, view = '', viewBoard = null, invite = null, overview = [];
-  const TAB_KEYS = ['tipp','uebersicht','tabelle','bonus','runden','regeln'];
-  let tab = TAB_KEYS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tipp', tipDay = null, ovDay = null;
-  const INVITE_URL = c => `${location.origin}/darts-tippspiel/?runde=${c}`;
-  const pend = { get(){ try { return localStorage.getItem('tippRunde') || ''; } catch(e){ return ''; } }, set(v){ try { v ? localStorage.setItem('tippRunde', v) : localStorage.removeItem('tippRunde'); } catch(e){} } };
+  let dlg = '', sentTo = '', dlgNote = '', loaded = false, tblMode = 'gesamt', tipDay = null, ovDay = null;
+  const TAB_KEYS = ['start', 'tipp', 'tabelle', 'runden', 'konto'];
+  // Alte Adressen (#uebersicht, #bonus, #regeln) führen an die neue Stelle
+  const hashTab = () => { const h = location.hash.slice(1);
+    if (h === 'uebersicht') { tblMode = 'tag'; return 'tabelle'; }
+    if (h === 'bonus') { tipDay = 'bonus'; return 'tipp'; }
+    if (h === 'regeln') return 'konto';
+    return TAB_KEYS.includes(h) ? h : ''; };
+  let tab = hashTab(), tabAuto = !tab; if (!tab) tab = 'tipp';
+  // Tipps eines Gastes: im Browser vormerken, nach der Anmeldung speichern
+  let drafts = {}; try { drafts = JSON.parse(localStorage.getItem('tippDraft')) || {}; } catch (e) {}
+  const saveDrafts = () => { try { Object.keys(drafts).length ? localStorage.setItem('tippDraft', JSON.stringify(drafts)) : localStorage.removeItem('tippDraft'); } catch (e) {} };
+  const tipOf = id => profile ? myM[id] : drafts[id];
+  const INVITE_URL = c => `${location.origin}${W.cfg.base}?runde=${c}`;
+  const ls = { get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+  const pend = { get: () => ls.get('tippRunde'), set: v => ls.set('tippRunde', v) };
   { const c = new URLSearchParams(location.search).get('runde'); if (c && /^[A-Za-z2-9]{8}$/.test(c)) pend.set(c.toUpperCase()); }
-  try { view = localStorage.getItem('tippView') || ''; } catch (e) {}
+  view = ls.get('tippView');
 
   /* ---------- Demo-Modus ---------- */
   const DEMO_LOCK = '2026-12-11T20:00:00+01:00';
-  const ROUNDS = ['1. Runde','2. Runde','3. Runde','Achtelfinale','Viertelfinale','Halbfinale','Finale','Weltmeister'];
+  const ROUNDS = ['1. Runde', '2. Runde', '3. Runde', 'Achtelfinale', 'Viertelfinale', 'Halbfinale', 'Finale', 'Weltmeister'];
   const DEMO_Q = [
-    {id:1, question:'Wer wird Weltmeister?', points:10, kind:'text', locks_at:DEMO_LOCK},
-    {id:2, question:'Wer wird Vize-Weltmeister?', points:6, kind:'text', locks_at:DEMO_LOCK},
-    {id:3, question:'Wie weit kommt Titelverteidiger Luke Littler?', points:5, kind:'select', options:ROUNDS, locks_at:DEMO_LOCK},
-    {id:4, question:'Wie weit kommt der beste deutsche Spieler?', points:5, kind:'select', options:ROUNDS, locks_at:DEMO_LOCK},
-    {id:5, question:'Wie viele 9-Darter fallen im ganzen Turnier?', points:5, kind:'number', locks_at:DEMO_LOCK}
+    { id: 1, question: 'Wer wird Weltmeister?', points: 10, kind: 'text', locks_at: DEMO_LOCK },
+    { id: 2, question: 'Wer wird Vize-Weltmeister?', points: 6, kind: 'text', locks_at: DEMO_LOCK },
+    { id: 3, question: 'Wie weit kommt Titelverteidiger Luke Littler?', points: 5, kind: 'select', options: ROUNDS, locks_at: DEMO_LOCK },
+    { id: 4, question: 'Wie weit kommt der beste deutsche Spieler?', points: 5, kind: 'select', options: ROUNDS, locks_at: DEMO_LOCK },
+    { id: 5, question: 'Wie viele 9-Darter fallen im ganzen Turnier?', points: 5, kind: 'number', locks_at: DEMO_LOCK }
   ];
   const store = {
-    get(){ try { return JSON.parse(localStorage.getItem('tippDemo')) || {}; } catch(e){ return {}; } },
-    set(v){ try { localStorage.setItem('tippDemo', JSON.stringify(v)); } catch(e){} }
+    get() { try { return JSON.parse(localStorage.getItem('tippDemo')) || {}; } catch (e) { return {}; } },
+    set(v) { try { localStorage.setItem('tippDemo', JSON.stringify(v)); } catch (e) {} }
   };
-  const say = (t, bad) => { const m = $('tMsg'); if (!m) return; m.textContent = t; m.style.color = bad ? 'var(--red)' : 'var(--green)'; };
+
+  /* ---------- Meldungen (kleine Einblendung unten) ---------- */
+  let sayT = 0;
+  const say = (t, bad) => {
+    const m = $('tMsg'); if (!m) return;
+    m.textContent = t; m.classList.toggle('bad', !!bad); m.classList.toggle('on', !!t);
+    const dm = $('tDMsg'); if (dm) dm.textContent = bad && dlg ? t : ''; // im offenen Dialog liegt die Einblendung hinter dem Schleier
+    clearTimeout(sayT); if (t) sayT = setTimeout(() => m.classList.remove('on'), bad ? 8000 : 3500);
+  };
 
   /* ---------- Turniere ---------- */
   const todayStr = () => new Date().toLocaleDateString('sv-SE', { timeZone: TZ });
   const addDays = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
   const tStatus = t => { const d = todayStr(); return d < t.starts_on ? 'next' : d > t.ends_on ? 'done' : 'live'; };
   const cur = () => tours.find(t => t.id === tid) || null;
-  const tKeep = { get(){ try { return sessionStorage.getItem('tippTour') || ''; } catch(e){ return ''; } }, set(v){ try { sessionStorage.setItem('tippTour', v); } catch(e){} } };
+  const tKeep = { get() { try { return sessionStorage.getItem('tippTour') || ''; } catch (e) { return ''; } }, set(v) { try { sessionStorage.setItem('tippTour', v); } catch (e) {} } };
   // Turniere der letzten 60 und der nächsten 120 Tage, das gewählte immer
   const shownTours = () => tours.filter(t => t.id === tid || (t.ends_on >= addDays(todayStr(), -60) && t.starts_on <= addDays(todayStr(), 120)));
-  function pickTour() {
+  function autoTour() {
     if (!tours.length) { tid = null; return; }
     if (tid && tours.some(t => t.id === tid)) return;
     const want = new URLSearchParams(location.search).get('turnier') || tKeep.get(), hit = tours.find(t => t.slug === want);
@@ -104,21 +182,21 @@
 
   /* ---------- Laden ---------- */
   async function loadPublic() {
-    if (!LIVE) { questions = DEMO_Q; matches = []; const d = store.get(); board = d.name ? [{rank:1, display_name:d.name, points:0, exact_hits:0, winner_hits:0, bonus_points:0, tips:Object.keys(d.b||{}).length}] : []; return; }
+    if (!LIVE) { questions = DEMO_Q; matches = []; const d = store.get(); board = d.name ? [{ rank: 1, display_name: d.name, points: 0, exact_hits: 0, winner_hits: 0, bonus_points: 0, tips: Object.keys(d.b || {}).length }] : []; return; }
     const [tq, q, m] = await Promise.all([
       sb.from('tournaments').select('*').order('starts_on'),
       sb.from('bonus_questions').select('*').order('sort'),
       sb.from('matches').select('*').order('starts_at')
     ]);
     if (tq.error || q.error || m.error) throw (tq.error || q.error || m.error);
-    tours = tq.data || []; allQ = q.data; allM = m.data; pickTour(); applyTour();
+    tours = tq.data || []; allQ = q.data; allM = m.data; autoTour(); applyTour();
     const l = await sb.rpc('leaderboard', overallBoard || !tid ? {} : { p_tournament: tid });
     if (l.error) throw l.error;
     board = l.data;
   }
   async function loadMine() {
     myM = {}; myB = {};
-    if (!LIVE) { const d = store.get(); profile = d.name ? {display_name:d.name} : null; myB = d.b || {}; myM = d.m || {}; return; }
+    if (!LIVE) { const d = store.get(); profile = d.name ? { display_name: d.name } : null; myB = d.b || {}; myM = d.m || {}; return; }
     if (!user) { profile = null; groups = []; return; }
     const [p, mt, bt] = await Promise.all([
       sb.from('profiles').select('*').eq('id', user.id).maybeSingle(),
@@ -131,7 +209,7 @@
     (bt.data || []).forEach(t => myB[t.question_id] = t.value);
     if (profile) {
       const pc = pend.get();
-      if (pc) { const j = await sb.rpc('join_tip_group', { p_code: pc }); pend.set(''); if (!j.error) { say(`Du bist jetzt in der Tipprunde „${j.data}“.`); setView(pc); } else say(j.error.message, true); }
+      if (pc) { const j = await sb.rpc('join_tip_group', { p_code: pc }); pend.set(''); if (!j.error) { say(f(W.joined, j.data)); setView(pc); } else say(j.error.message, true); }
       const g = await sb.rpc('my_tip_groups'); groupsOk = !g.error; groups = g.data || [];
     } else groups = [];
   }
@@ -154,90 +232,242 @@
   }
   async function refresh() {
     try { await loadPublic(); await loadMine(); await loadInvite(); await loadView(); }
-    catch (e) { say('Daten konnten nicht geladen werden: ' + (e.message || e), true); }
+    catch (e) { say(f(W.loadFail, e.message || e), true); }
+    loaded = true;
+    if (profile && Object.keys(drafts).length) await flushDrafts();
+    if (tabAuto) { tab = profile ? 'start' : 'tipp'; tabAuto = false; }
+    // Anmeldung abgeschlossen, aber noch kein Spielername → Dialog öffnen
+    if (LIVE && user && !profile) { if (dlg !== 'name') openDlg('name'); } else if (dlg === 'name' || (dlg && profile)) closeDlg();
+    if (invite && !user && !dlg && !ls.get('tippInvSeen')) { ls.set('tippInvSeen', '1'); openDlg('login'); }
     render();
   }
-  function setView(v) { view = v || ''; try { localStorage.setItem('tippView', view); } catch (e) {} }
+  function setView(v) { view = v || ''; ls.set('tippView', view); }
 
   /* ---------- Hilfen ---------- */
   const days = () => [...new Set(matches.map(m => dayOf(m.starts_at)))].sort();
   const startedDays = () => days().filter(d => matches.some(m => dayOf(m.starts_at) === d && !isOpen(m.starts_at)));
-  const viewName = () => view ? (groups.find(g => g.code === view) || {}).name || 'Tipprunde' : 'Alle Mitspieler';
+  const viewName = () => view ? (groups.find(g => g.code === view) || {}).name || W.group : W.allPlayers;
   const myName = () => profile && profile.display_name;
-  const dayChips = (list, cur, attr) => list.length > 1 ? `<div class="kt-days">${list.map(d => `<button type="button" class="dchip${d === cur ? ' on' : ''}" ${attr}="${d}" aria-pressed="${d === cur}">${dayLabel(d)}</button>`).join('')}</div>` : '';
-  const needLogin = () => !profile ? `<p class="tneed">${LIVE && user ? 'Wähle oben noch deinen Spielernamen, dann kannst du tippen.' : 'Zum Tippen bitte oben <a href="#tAccount">anmelden</a> – kostenlos, ohne Passwort.'}</p>` : '';
+  const curBoard = () => view && viewBoard ? viewBoard : board;
+  const openMatches = () => matches.filter(m => isOpen(m.starts_at));
+  const missingTips = () => profile ? openMatches().filter(m => !myM[m.id]) : [];
   const pcls = p => p == null ? '' : ` p${p}`;
+  const initial = n => esc(String(n || '?').trim().charAt(0).toUpperCase());
   const G_ICON = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   const A_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>';
+  const M_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>';
+  const socials = () => (CFG.oauth || []).map(p => `<button class="tsocial tsocial-${p}" type="button" data-oauth="${p}">${p === 'google' ? G_ICON + W.google : A_ICON + W.apple}</button>`).join('');
 
-  /* ---------- Konto ---------- */
+  /* ---------- Login-Dialog ---------- */
+  function renderDlg() {
+    const d = $('tLoginDlg'); if (!d) return;
+    const x = `<button class="tp-x" type="button" data-dlgclose aria-label="${W.close}">×</button>`;
+    const inv = invite ? `<p class="tp-note-box">${f(W.inviteMsg, esc(invite.name), invite.members)}</p>` : '';
+    const note = dlgNote ? `<p class="tp-note-box">${esc(dlgNote)}</p>` : '';
+    let html;
+    if (dlg === 'name') {
+      html = `${x}<h3>${W.nameTitle}</h3><p class="tp-dsub">${W.nameSub}</p>${note}
+        <form id="tName" class="tp-form"><input id="tN" maxlength="24" minlength="2" required placeholder="${W.namePh}" autocomplete="nickname" aria-label="${W.accName}"><button class="btn-r" type="submit">${W.nameSave}</button></form>`;
+    } else if (dlg === 'sent') {
+      html = `${x}<div class="tp-sent">${M_ICON}</div><h3>${W.sentTitle}</h3><p class="tp-dsub">${f(W.sentText, esc(sentTo))}</p>
+        <button class="tbtn" type="button" data-dlg="login">${W.sentAgain}</button>`;
+    } else {
+      const prov = socials();
+      html = `${x}<h3>${W.dlgTitle}</h3><p class="tp-dsub">${W.dlgSub}</p>${inv}${note}
+        ${prov ? `<div class="tsocials">${prov}</div><p class="tp-or"><span>${W.or}</span></p>` : ''}
+        <form id="tLogin" class="tp-form"><label for="tE">${W.emailLabel}</label><input id="tE" type="email" required autocomplete="email" placeholder="${W.emailPh}"><button class="btn-r" type="submit">${W.sendLink}</button></form>
+        <p class="tp-legal">${W.legal}</p>`;
+    }
+    d.innerHTML = `<div class="tp-dlg-in">${html}<p class="tp-dmsg" id="tDMsg" role="alert"></p></div>`;
+  }
+  function openDlg(kind, note) {
+    const d = $('tLoginDlg'); if (!d) return;
+    if (!LIVE) { const a = $('tAccount'); if (a) a.scrollIntoView({ block: 'center' }); const n = $('tN'); if (n) n.focus({ preventScroll: true }); return; }
+    dlg = kind; dlgNote = note || ''; renderDlg();
+    if (!d.open) { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
+    const i = d.querySelector('input'); if (i && kind === 'name') i.focus();
+  }
+  function closeDlg() { const d = $('tLoginDlg'); dlg = ''; dlgNote = ''; if (d && d.open) { try { d.close(); } catch (e) { d.removeAttribute('open'); } } }
+  const askLogin = note => openDlg(LIVE && user && !profile ? 'name' : 'login', note);
+
+  /* ---------- Kopfzeile der Seite: Anmelden-Knopf ---------- */
+  function renderNav() {
+    const a = $('navAcc'); if (!a) return;
+    const n = myName();
+    if (LIVE) ls.set('tippName', n || '');
+    a.classList.toggle('in', !!n);
+    const t = a.querySelector('.navacc-t'), i = a.querySelector('.navacc-i');
+    if (t) t.textContent = n || W.signIn;
+    if (i) i.textContent = n ? String(n).trim().charAt(0).toUpperCase() : '';
+  }
+
+  /* ---------- Kopf des Tippspiels: Einstieg für Gäste ---------- */
   function renderAccount() {
     const a = $('tAccount');
-    if (!LIVE && !profile) {
-      a.innerHTML = `<form id="tName" class="trow"><label for="tN">Dein Spielername</label><input id="tN" maxlength="24" minlength="2" required placeholder="z. B. Treble20Tom"><button class="btn-r" type="submit">Mitspielen</button></form>`;
-    } else if (LIVE && !user) {
-      const prov = (CFG.oauth || []).map(p => `<button class="tsocial tsocial-${p}" type="button" data-oauth="${p}">${p === 'google' ? G_ICON + 'Mit Google anmelden' : A_ICON + 'Mit Apple anmelden'}</button>`).join('');
-      a.innerHTML = (invite ? `<p class="tinvite">Du bist zur Tipprunde <b>${esc(invite.name)}</b> eingeladen (${invite.members} Mitspieler). Melde dich an – danach bist du automatisch dabei.</p>` : '')
-        + (prov ? `<div class="tsocials">${prov}</div><p class="note tor">oder per E-Mail-Link:</p>` : '')
-        + `<form id="tLogin" class="trow"><label for="tE">E-Mail für deinen Login-Link</label><input id="tE" type="email" required autocomplete="email" placeholder="name@beispiel.de"><button class="btn-r" type="submit">Link senden</button></form><p class="note">Kein Passwort nötig. Mit der Anmeldung akzeptierst du die <a href="/teilnahmebedingungen.html">Teilnahmebedingungen</a> und die <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>`;
-    } else if (LIVE && !profile) {
-      a.innerHTML = `<form id="tName" class="trow"><label for="tN">Wähle deinen Spielernamen für die Tabelle</label><input id="tN" maxlength="24" minlength="2" required><button class="btn-r" type="submit">Speichern</button></form>`;
-    } else {
-      const open = matches.filter(m => isOpen(m.starts_at)), missing = open.filter(m => !myM[m.id]).length;
-      const me = (view && viewBoard ? viewBoard : board).find(r => r.display_name === myName());
-      a.innerHTML = `<div class="kt-me"><div class="kt-who"><span class="note">Angemeldet als</span><b>${esc(profile.display_name)}</b></div>
-        ${me ? `<div class="kt-stat"><b>${me.rank}.</b><span>Platz</span></div><div class="kt-stat"><b>${me.points}</b><span>Punkte</span></div>` : ''}
-        ${open.length ? `<div class="kt-stat${missing ? ' warn' : ''}"><b>${missing}</b><span>ohne Tipp</span></div>` : ''}
-        ${me ? '<button class="tbtn" id="tShareImg" type="button">📸 Platz teilen</button>' : ''}
-        <button class="tbtn" id="tOut" type="button">${LIVE ? 'Abmelden' : 'Name ändern'}</button></div>
-        ${LIVE && user && remind !== null ? `<label class="kt-remind${remind ? '' : ' off'}"><input type="checkbox" id="tRemind"${remind ? ' checked' : ''}> <span>${W.remindLabel}</span></label>` : ''}`;
+    if (a) {
+      if (!loaded) a.innerHTML = '<div class="tp-skel" aria-hidden="true"></div>';
+      else if (!LIVE && !profile) a.innerHTML = `<div class="tp-join"><div><b>${W.joinTitle}</b><span>${W.joinText}</span></div><form id="tName" class="tp-form frow"><input id="tN" maxlength="24" minlength="2" required placeholder="${W.namePh}" aria-label="${W.demoLabel}"><button class="btn-r" type="submit">${W.demoBtn}</button></form></div>`;
+      else if (LIVE && !user) a.innerHTML = `<div class="tp-join"><div><b>${W.joinTitle}</b><span>${invite ? f(W.inviteMsg, esc(invite.name), invite.members) : W.joinText}</span></div>
+        <div class="tp-join-b">${socials()}<button class="tsocial tsocial-mail" type="button" data-dlg="login">${M_ICON}${W.emailBtn}</button></div></div>`;
+      else if (LIVE && !profile) a.innerHTML = `<div class="tp-join"><div><b>${W.nameBanner}</b><span>${W.nameSub}</span></div><div class="tp-join-b"><button class="btn-r" type="button" data-dlg="name">${W.nameBtn}</button></div></div>`;
+      else a.innerHTML = '';
     }
-    const box = $('tRundeBox');
-    if (box) {
-      box.hidden = !groups.length;
-      $('tRunde').innerHTML = `<option value="">Alle Mitspieler</option>` + groups.map(g => `<option value="${esc(g.code)}"${g.code === view ? ' selected' : ''}>${esc(g.name)} (${g.members})</option>`).join('');
-    }
+    renderNav(); renderHome();
   }
 
-  /* ---------- Reiter ---------- */
-  const TABS = [['tipp', 'Tippabgabe'], ['uebersicht', 'Tippübersicht'], ['tabelle', 'Tabelle'], ['bonus', 'Bonusfragen'], ['runden', 'Tipprunden'], ['regeln', 'Regeln']];
+  /* ---------- Startseite der Website: kleine Tabelle im Kopfbereich ---------- */
+  function renderHome() {
+    const h = $('tHome'); if (!h || !loaded) return;
+    const top = board.slice(0, 5), t = cur(), started = top.length && top[0].points > 0;
+    h.hidden = false;
+    h.innerHTML = `<div class="hb-head"><b>${W.homeTop}</b><span>${t ? esc(tName(t)) : ''}</span></div>`
+      + (top.length && !started ? `<p class="hb-empty">${f(W.homeJoined, board.length)}</p><div class="hb-avs" aria-hidden="true">${board.slice(0, 8).map(r => `<span>${initial(r.display_name)}</span>`).join('')}${board.length > 8 ? `<span class="more">+${board.length - 8}</span>` : ''}</div>`
+      : top.length ? `<ol class="hb-list">${top.map(r => `<li${r.display_name === myName() ? ' class="me"' : ''}><span class="hb-r">${r.rank}</span><span class="hb-n">${esc(r.display_name)}</span><b>${r.points}</b></li>`).join('')}</ol>` : `<p class="hb-empty">${W.homeEmpty}</p>`)
+      + `<a class="hb-all" href="${W.cfg.base}#tabelle">${W.homeAll} (${f(W.nPlayers, board.length)})</a>`;
+    const c = $('tHomeCta'); if (c && profile) { const n = missingTips().length; c.textContent = n ? pl(W.missing, n) : W.homeGo; }
+  }
+
+  /* ---------- Leiste über dem Spiel: Turnier, Wertung, eigener Stand ---------- */
   function renderTours() {
-    const tabs = $('ktTabs'); if (!tabs) return;
-    let bar = $('ktTours');
-    if (!bar) { bar = document.createElement('div'); bar.id = 'ktTours'; bar.className = 'kt-tours'; bar.setAttribute('role', 'group'); tabs.parentNode.insertBefore(bar, tabs); }
-    const list = shownTours();
-    bar.hidden = list.length < 2;
-    bar.setAttribute('aria-label', W.toursLabel);
-    bar.innerHTML = list.map(t => { const st = tStatus(t); return `<button type="button" class="kt-tour${t.id === tid ? ' on' : ''}${st === 'live' ? ' live' : ''}${st === 'done' ? ' done' : ''}" data-tour="${t.id}" aria-pressed="${t.id === tid}"><b>${esc(tName(t))}</b><span>${st === 'live' ? W.live : st === 'next' ? f(W.from, shortDay(t.starts_on)) : W.ended}</span></button>`; }).join('');
+    const bar = $('ktTours'); if (!bar) return;
+    const list = shownTours(), me = profile ? curBoard().find(r => r.display_name === myName()) : null;
+    const tour = list.length > 1 ? `<label class="ctx"><span>${W.ctxTour}</span><select id="tTour">${list.map(t => { const st = tStatus(t); return `<option value="${t.id}"${t.id === tid ? ' selected' : ''}>${esc(tName(t))} (${st === 'live' ? W.live : st === 'next' ? f(W.from, shortDay(t.starts_on)) : W.ended})</option>`; }).join('')}</select></label>` : '';
+    const runde = groups.length ? `<label class="ctx"><span>${W.viewLabel}</span><select id="tRunde"><option value="">${W.allPlayers}</option>${groups.map(g => `<option value="${esc(g.code)}"${g.code === view ? ' selected' : ''}>${esc(g.name)} (${g.members})</option>`).join('')}</select></label>` : '';
+    const chip = me ? `<button type="button" class="ctx-me" data-tab="tabelle"><span class="tp-av sm" aria-hidden="true">${initial(myName())}</span>${f(W.ctxMe, me.rank, me.points)}</button>` : '';
+    bar.hidden = !(tour || runde || chip);
+    bar.innerHTML = tour + runde + chip;
   }
+  const IC = {
+    start: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    tipp: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+    tabelle: '<path d="M5 20V11M12 20V4M19 20v-6"/>',
+    runden: '<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a7 7 0 0 1 14 0v1M17 4a4 4 0 0 1 0 7M22 21v-1a6 6 0 0 0-3-5.2"/>',
+    konto: '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a8 8 0 0 1 16 0v1"/>'
+  };
+  const bonusOpen = () => questions.filter(q => isOpen(q.locks_at) && !myB[q.id]);
   function renderTabs() {
-    $('ktTabs').innerHTML = TABS.map(([k, l]) => `<button type="button" role="tab" class="kt-tab${k === tab ? ' on' : ''}" data-tab="${k}" aria-selected="${k === tab}">${l}</button>`).join('');
+    const n = profile ? missingTips().length + bonusOpen().length : 0;
+    $('ktTabs').innerHTML = TAB_KEYS.map(k => `<button type="button" role="tab" class="kt-tab${k === tab ? ' on' : ''}" data-tab="${k}" aria-selected="${k === tab}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg><span>${k === 'konto' && !profile ? W.tabs.regeln : W.tabs[k]}</span>${k === 'tipp' && n ? `<i>${n}</i>` : ''}</button>`).join('');
+  }
+  const dayChips = (list, sel, attr, marks, pre = '') => list.length > 1 || pre ? `<div class="kt-days" role="group">${pre}${list.map(d => { const mk = marks ? marks(d) : ''; return `<button type="button" class="dchip${d === sel ? ' on' : ''}${mk === 'past' ? ' past' : ''}" ${attr}="${d}" aria-pressed="${d === sel}"><small>${wd(d)}</small><b>${dm(d)}</b>${mk === 'ok' ? '<i class="ok">✓</i>' : mk && mk !== 'past' ? `<i>${mk}</i>` : ''}</button>`; }).join('')}</div>` : '';
+
+  /* ---------- Spieltagswerte aus der Tippübersicht ---------- */
+  function dayStats() {
+    const done = days().filter(d => matches.some(m => dayOf(m.starts_at) === d && m.sets1 != null));
+    const dayPts = {};
+    overview.forEach(o => { if (o.points == null) return; const m = matches.find(x => x.id === o.match_id); if (!m) return; const d = dayOf(m.starts_at); const x = dayPts[o.display_name] = dayPts[o.display_name] || {}; x[d] = (x[d] || 0) + o.points; });
+    const wins = {}, best = {};
+    done.forEach(d => { const b = Math.max(0, ...Object.values(dayPts).map(x => x[d] || 0)); if (b > 0) { best[d] = { p: b, n: [] }; Object.entries(dayPts).forEach(([n, x]) => { if ((x[d] || 0) === b) { wins[n] = (wins[n] || 0) + 1; best[d].n.push(n); } }); } });
+    return { done, dayPts, wins, best, lastD: done[done.length - 1] };
   }
 
+  /* ---------- Start: was steht an? ---------- */
+  function nextDay() {
+    const open = openMatches(); if (!open.length) return null;
+    const d = dayOf(open[0].starts_at), rows = open.filter(m => dayOf(m.starts_at) === d);
+    return { d, rows, miss: rows.filter(m => !tipOf(m.id)).length, lock: rows[0].starts_at };
+  }
+  const task = (ok, no, title, text, btn, attr) => `<li class="task${ok ? ' ok' : ''}"><span class="task-i" aria-hidden="true">${ok ? '✓' : no}</span><div><b>${title}</b><span>${text}</span></div>${btn ? `<button class="${ok ? 'tbtn' : 'btn-r'}" type="button" ${attr}>${btn}</button>` : ''}</li>`;
+  function miniTable() {
+    const list = curBoard(); if (!list.length) return '';
+    const mi = list.findIndex(r => r.display_name === myName());
+    const idx = [...new Set([0, 1, 2, mi - 1, mi, mi + 1].filter(i => i >= 0 && i < list.length))].sort((a, b) => a - b);
+    let prev = -1;
+    const rows = idx.map(i => { const r = list[i], gap = prev >= 0 && i > prev + 1 ? '<li class="gap" aria-hidden="true">…</li>' : ''; prev = i; return `${gap}<li${i === mi ? ' class="me"' : ''}><span class="hb-r">${r.rank}</span><span class="hb-n">${esc(r.display_name)}${i === mi ? `<em>${W.you}</em>` : ''}</span><b>${r.points}</b></li>`; }).join('');
+    return `<section class="st-card"><header><h3>${W.tabs.tabelle}</h3><span>${esc(viewName())}, ${f(W.nPlayers, list.length)}</span></header><ol class="mini">${rows}</ol><button class="tbtn" type="button" data-tab="tabelle">${W.miniAll}</button></section>`;
+  }
+  function panelStart() {
+    const nd = nextDay(), t = cur();
+    if (!profile) {
+      return `<h3 class="kt-h">${W.stepsTitle}</h3><ol class="steps">${W.steps.map((s, i) => `<li><span>0${i + 1}</span><b>${s[0]}</b><p>${s[1]}</p></li>`).join('')}</ol>
+        <div class="st-go">${nd ? `<button class="btn-r big" type="button" data-gotip>${W.tipNow}</button><span class="tp-lock">${f(W.tkTips, dayLabel(nd.d, true))}, ${f(W.lockIn, rel(nd.lock))}</span>` : t && !matches.length ? `<p class="tp-empty">${f(W.soon, esc(tName(t)), dayLabel(t.starts_on, true))}</p>` : `<button class="btn-r big" type="button" data-tab="tabelle">${W.tabs.tabelle}</button>`}</div>${miniTable()}`;
+    }
+    const list = curBoard(), me = list.find(r => r.display_name === myName()), bq = bonusOpen(), allMiss = missingTips().length;
+    const head = `<div class="tp-me"><div class="tp-me-top"><span class="tp-av" aria-hidden="true">${initial(myName())}</span><div class="tp-who"><b>${f(W.hello, esc(myName()))}</b><span>${esc(viewName())}${t ? ', ' + esc(tName(t)) : ''}</span></div>
+        <div class="tp-me-act">${me ? `<button class="tp-ghost" id="tShareImg" type="button">${W.shareRank}</button>` : ''}</div></div>
+      <div class="tp-stats"><div><b>${me ? f(W.rank, me.rank) : '–'}</b><span>${W.rankL}${list.length ? ' ' + f(W.ofN, list.length) : ''}</span></div><div><b>${me ? me.points : 0}</b><span>${W.pointsL}</span></div><div><b>${me ? me.exact_hits : 0}</b><span>${W.exactL}</span></div><div class="${allMiss ? 'warn' : ''}"><b>${allMiss}</b><span>${W.openL}</span></div></div></div>`;
+    const tasks = [];
+    if (nd) tasks.push(task(!nd.miss, 1, f(W.tkTips, dayLabel(nd.d, true)), nd.miss ? `${pl(W.missing, nd.miss)}, ${f(W.lockIn, rel(nd.lock))}` : W.allTippedDay, nd.miss ? W.tipNow : W.tkEdit, 'data-gotip'));
+    else tasks.push(task(true, 1, W.tabs.tipp, matches.length ? W.noOpen : t ? f(W.soon, esc(tName(t)), dayLabel(t.starts_on, true)) : W.noOpen, '', ''));
+    const openQ = questions.filter(q => isOpen(q.locks_at));
+    if (openQ.length) tasks.push(task(!bq.length, 2, W.tkBonus, bq.length ? `${pl(W.tkBonusOpen, bq.length)}, ${f(W.closes, fmt(bq[0].locks_at))}` : W.tkBonusDone, bq.length ? W.tkBonusBtn : W.tkEdit, 'data-gobonus'));
+    if (LIVE && groupsOk) { const g = groups.find(x => x.code === view) || groups[0];
+      tasks.push(g ? task(true, 3, esc(g.name), f(W.gMembers, g.members), W.gInvite, `data-gshare="${esc(g.code)}" data-gname="${esc(g.name)}"`) : task(false, tasks.length + 1, W.tkLeague, W.tkLeagueText, W.tkLeagueBtn, 'data-tab="runden"')); }
+    const ds = dayStats(), mine = ds.lastD ? (ds.dayPts[myName()] || {})[ds.lastD] : null, bd = ds.lastD ? ds.best[ds.lastD] : null;
+    const lastBox = ds.lastD && (mine != null || bd) ? `<section class="st-card"><header><h3>${dayLabel(ds.lastD, true)}</h3><span>${W.dayDone}</span></header><p class="st-big"><b>${mine != null ? mine : 0}</b> ${W.pointsL}</p>${bd ? `<p class="tp-lock">${f(W.dayWinner, esc(bd.n.slice(0, 2).join(', ')), bd.p)}</p>` : ''}<button class="tbtn" type="button" data-tmode="tag">${W.tmDay}</button></section>` : '';
+    return head + `<h3 class="kt-h st-h">${W.todo}</h3><ul class="tasks">${tasks.join('')}</ul><div class="st-grid">${miniTable()}${lastBox}</div>`;
+  }
+
+  /* ---------- Tippen ---------- */
+  function matchCard(m) {
+    const need = (m.best_of + 1) / 2, t = tipOf(m.id), open = isOpen(m.starts_at);
+    const done = m.sets1 != null && m.sets2 != null, p = done && t ? pts(t.sets1, t.sets2, m.sets1, m.sets2) : null;
+    const side = (name, isA) => {
+      const won = done && (isA ? m.sets1 > m.sets2 : m.sets2 > m.sets1), picked = t && (isA ? t.sets1 > t.sets2 : t.sets2 > t.sets1);
+      const chips = open ? `<div class="mc-chips" role="group" aria-label="${esc(f(W.wins, name))}">${Array.from({ length: need }, (_, i) => { const a = isA ? need : i, b = isA ? i : need, on = t && t.sets1 === a && t.sets2 === b; return `<button type="button" class="oc${on ? ' on' : ''}" data-pick="${m.id}:${a}:${b}" aria-pressed="${!!on}">${a}:${b}</button>`; }).join('')}</div>` : '';
+      return `<div class="mc-side${isA ? '' : ' b'}${picked ? ' pick' : ''}${won ? ' won' : ''}${done && !won ? ' lost' : ''}"><span class="mc-name">${esc(name)}</span>${chips}</div>`;
+    };
+    const mid = done ? `<span class="mc-res">${m.sets1}:${m.sets2}</span>` : open ? '<span class="mc-vs">:</span>' : `<span class="mc-live">${W.live}</span>`;
+    const oth = open ? [] : overview.filter(o => o.match_id === m.id).sort((a, b) => (b.points || 0) - (a.points || 0) || a.display_name.localeCompare(b.display_name));
+    const others = oth.length ? `<details class="mc-oth"><summary>${f(W.others, oth.length)}</summary><ul>${oth.map(o => `<li${o.display_name === myName() ? ' class="me"' : ''}><span>${esc(o.display_name)}</span><b>${o.sets1}:${o.sets2}</b>${o.points != null ? `<span class="kt-pts p${o.points}">+${o.points}</span>` : ''}</li>`).join('')}</ul></details>` : '';
+    const foot = open ? '' : `<div class="mc-foot">${t ? `<span>${W.yourTip} <b>${t.sets1}:${t.sets2}</b></span>` : `<span class="none">${W.noTip}</span>`}${p != null ? `<span class="kt-pts${pcls(p)}">+${p}</span>` : ''}</div>${others}`;
+    return `<article class="mc${open ? '' : ' closed'}${t ? ' tipped' : ''}${need > 4 ? ' many' : ''}" id="mc${m.id}"><div class="mc-body">${side(m.player1, true)}${mid}${side(m.player2, false)}</div>${foot}</article>`;
+  }
   function panelTipp() {
-    if (!matches.length) { const t = cur(); return needLogin() + (t ? `<p class="note">${f(W.soon, esc(tName(t)), dayLabel(t.starts_on, true))}</p>` : '') + (questions.length ? `<p><button class="tbtn" type="button" data-tab="bonus">${W.bonusNow}</button></p>` : ''); }
+    const bqN = profile ? bonusOpen().length : 0;
+    const pre = questions.length ? `<button type="button" class="dchip bq${tipDay === 'bonus' ? ' on' : ''}" data-tday="bonus" aria-pressed="${tipDay === 'bonus'}"><small>★</small><b>${W.bonusChip}</b>${bqN ? `<i>${bqN}</i>` : ''}</button>` : '';
     const ds = days();
-    if (!tipDay || !ds.includes(tipDay)) tipDay = ds.find(d => matches.some(m => dayOf(m.starts_at) === d && isOpen(m.starts_at))) || ds[ds.length - 1];
-    const rows = matches.filter(m => dayOf(m.starts_at) === tipDay);
+    if (!matches.length) { const t = cur(); return (questions.length ? pre && `<div class="kt-days">${pre}</div>` : '') + (t ? `<p class="tp-empty">${f(W.soon, esc(tName(t)), dayLabel(t.starts_on, true))}</p>` : '') + (questions.length ? panelBonus() : ''); }
+    if (tipDay !== 'bonus' && (!tipDay || !ds.includes(tipDay))) tipDay = ds.find(d => matches.some(m => dayOf(m.starts_at) === d && isOpen(m.starts_at))) || ds[ds.length - 1];
+    const marks = d => { const r = matches.filter(m => dayOf(m.starts_at) === d), o = r.filter(m => isOpen(m.starts_at)); if (!o.length) return 'past'; const n = o.filter(m => !tipOf(m.id)).length; return n ? (profile ? String(n) : '') : 'ok'; };
+    const chips = dayChips(ds, tipDay, 'data-tday', marks, pre);
+    if (tipDay === 'bonus') return chips + panelBonus();
+    const rows = matches.filter(m => dayOf(m.starts_at) === tipDay), openRows = rows.filter(m => isOpen(m.starts_at));
     let lastHead = '';
     const body = rows.map(m => {
-      const need = (m.best_of + 1) / 2, t = myM[m.id], open = isOpen(m.starts_at), dis = (!profile || !open) ? 'disabled' : '';
-      const head = `${timeOf(m.starts_at)} Uhr · ${m.round} · Best of ${m.best_of} ${uWord(m)}`;
-      const h = head !== lastHead ? `<div class="kt-sess">${esc(head)}</div>` : ''; lastHead = head;
-      const done = m.sets1 != null && m.sets2 != null, p = done && t ? pts(t.sets1, t.sets2, m.sets1, m.sets2) : null;
-      const status = done ? `<span class="kt-res">${m.sets1}:${m.sets2}</span>${t ? `<span class="kt-pts${pcls(p)}">+${p}</span>` : ''}` : open ? `<span class="kt-saved" id="ok${m.id}">${t ? '✓' : ''}</span>` : '<span class="note">läuft</span>';
-      return `${h}<div class="kt-row${open ? '' : ' closed'}"><span class="kt-p1">${esc(m.player1)}</span>
-        <span class="kt-in"><input aria-label="${uWord(m)} ${esc(m.player1)}" data-m="${m.id}" data-s="1" type="number" inputmode="numeric" min="0" max="${need}" value="${t ? t.sets1 : ''}" ${dis}><b>:</b><input aria-label="${uWord(m)} ${esc(m.player2)}" data-m="${m.id}" data-s="2" type="number" inputmode="numeric" min="0" max="${need}" value="${t ? t.sets2 : ''}" ${dis}></span>
-        <span class="kt-p2">${esc(m.player2)}</span><span class="kt-st">${status}</span></div>`;
+      const head = `${timeOf(m.starts_at)}|${m.round}|${m.best_of}|${m.unit || ''}`;
+      const h = head !== lastHead ? `<h4 class="kt-sess"><b>${timeOf(m.starts_at)}</b><span>${esc(tr(m.round))}, ${f(W.bestOf, m.best_of, uWord(m))}</span></h4>` : ''; lastHead = head;
+      return h + matchCard(m);
     }).join('');
-    const anyOpen = rows.some(m => isOpen(m.starts_at));
-    return needLogin() + dayChips(ds, tipDay, 'data-tday') + `<h3 class="kt-h">${dayLabel(tipDay, true)}</h3><div class="kt-list">${body}</div>`
-      + (profile && anyOpen ? `<div class="kt-save"><button class="btn-r" id="ktSave" type="button">Tipps speichern</button><span class="note">Tippschluss ist jeweils der Anwurf.</span></div>` : '');
+    const tipped = openRows.filter(m => tipOf(m.id)).length;
+    const prog = openRows.length ? `<div class="tp-prog"><span id="tProgT">${f(W.progress, tipped, openRows.length)}</span><div class="tp-bar"><i id="tProgB" style="width:${Math.round(tipped / openRows.length * 100)}%"></i></div></div>` : `<div class="tp-prog"><span>${W.dayDone}</span></div>`;
+    const nd = ds[ds.indexOf(tipDay) + 1], dn = Object.keys(drafts).length;
+    return chips
+      + `<div class="tp-dayhead"><h3 class="kt-h">${dayLabel(tipDay, true)}</h3>${prog}</div>`
+      + (openRows.length ? `<p class="tp-hint">${profile ? W.tapHint : W.tapHintOut} ${f(W.lockAt, fmt(openRows[0].starts_at))}.</p>` : '')
+      + `<div class="mc-list">${body}</div>`
+      + (nd ? `<p class="tp-next"><button class="tbtn" type="button" data-tday="${nd}">${f(W.nextDay, dayLabel(nd))} →</button></p>` : '')
+      + (!profile && dn ? `<div class="draftbar"><span>${pl(W.draftN, dn)}</span><button class="btn-r" type="button" data-asklogin>${W.draftBtn}</button></div>` : '');
+  }
+  function panelBonus() {
+    if (!questions.length) return `<p class="tp-empty">${W.noBonus}</p>`;
+    const html = questions.map(q => {
+      const open = isOpen(q.locks_at), v = myB[q.id] ?? '', dis = !open ? 'disabled' : '';
+      const opts = Array.isArray(q.options) ? q.options : [];
+      const input = q.kind === 'select'
+        ? `<select id="bq${q.id}" ${dis}><option value="">${W.choose}</option>${opts.map(o => `<option value="${esc(o)}"${o === v ? ' selected' : ''}>${esc(tr(o))}</option>`).join('')}</select>`
+        : (() => { // Dropdown auch für Spieler- und Zahlenfragen
+            let list = q.kind === 'number' ? Array.from({ length: 16 }, (_, i) => String(i)).concat(['16+'])
+              : [...new Set([...matches.flatMap(m => [m.player1, m.player2]), ...[...document.querySelectorAll('#tPlayers option')].map(o => o.value || o.textContent)].filter(n => n && !/^(tbd|tba|offen)$/i.test(n)))];
+            if (q.kind !== 'number') list = list.sort((a, b) => a.localeCompare(b, 'de'));
+            if (v && !list.includes(v)) list.unshift(v);
+            return `<select id="bq${q.id}" ${dis}><option value="">${q.kind === 'number' ? W.chooseNum : W.choosePlayer}</option>${list.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+          })();
+      const res = q.answer ? `<span class="tres">${f(W.answer, esc(tr(q.answer.split('|')[0])))}</span>` : '';
+      return `<div class="tq${v ? ' has' : ''}"><div class="tq-top"><label for="bq${q.id}">${esc(tr(q.question))}</label><span class="tpts">${f(W.qPts, q.points)}</span></div>${input}<span class="tq-lock">${open ? f(W.closes, fmt(q.locks_at)) : W.closed}</span>${res}</div>`;
+    }).join('');
+    return `<div class="tp-dayhead"><h3 class="kt-h">${W.tkBonus}</h3></div><p class="tp-hint">${W.bonusHint}</p><div class="tq-grid">${html}</div>`;
   }
 
-  function panelUebersicht() {
+  /* ---------- Tabelle: Gesamt oder Spieltag ---------- */
+  function tableHead() {
+    const mode = `<div class="seg" role="group"><button type="button" class="${tblMode === 'gesamt' ? 'on' : ''}" data-tmode="gesamt" aria-pressed="${tblMode === 'gesamt'}">${W.tmAll}</button><button type="button" class="${tblMode === 'tag' ? 'on' : ''}" data-tmode="tag" aria-pressed="${tblMode === 'tag'}">${W.tmDay}</button></div>`;
+    const sw = tours.length && tblMode === 'gesamt' ? `<div class="seg" role="group"><button type="button" class="${overallBoard ? '' : 'on'}" data-scope="t" aria-pressed="${!overallBoard}">${esc(tName(cur()))}</button><button type="button" class="${overallBoard ? 'on' : ''}" data-scope="all" aria-pressed="${overallBoard}">${W.overall}</button></div>` : '';
+    return `<div class="tp-filter">${mode}${sw}</div>`;
+  }
+  function panelSpieltag() {
     const sd = startedDays();
-    if (!sd.length) return `<p class="note">Hier siehst du die Tipps aller Mitspieler – sichtbar, sobald das jeweilige Spiel angepfiffen ist. Spieltag für Spieltag, wie bei Kicktipp.</p>`;
+    if (!sd.length) return tableHead() + `<p class="tp-empty">${W.ovIntro}</p>`;
     if (!ovDay || !sd.includes(ovDay)) ovDay = sd[sd.length - 1];
     const ms = matches.filter(m => dayOf(m.starts_at) === ovDay && !isOpen(m.starts_at));
     const names = [...new Set(overview.map(o => o.display_name))];
@@ -247,77 +477,64 @@
       const cells = ms.map(m => { const o = (by[n] || {})[m.id]; if (o && o.points != null) sum += o.points; return `<td class="c${o ? pcls(o.points) : ''}">${o ? `${o.sets1}:${o.sets2}${o.points != null ? `<sup>${o.points}</sup>` : ''}` : '–'}</td>`; }).join('');
       return { n, sum, html: cells };
     }).filter(r => ms.some(m => (by[r.n] || {})[m.id])).sort((a, b) => b.sum - a.sum || a.n.localeCompare(b.n));
-    return `<p class="note">${esc(viewName())}${view ? '' : ' (Top 50)'} · Tipps werden mit dem Anwurf sichtbar.</p>` + dayChips(sd, ovDay, 'data-oday')
-      + `<div class="kt-scroll"><table class="kt-ov"><thead><tr><th class="sticky">Spieler</th>${ms.map(m => `<th title="${esc(m.player1)} – ${esc(m.player2)}">${esc(last(m.player1))}<br>${esc(last(m.player2))}<br><span class="kt-res">${m.sets1 != null ? `${m.sets1}:${m.sets2}` : 'live'}</span></th>`).join('')}<th>Pkt</th></tr></thead>
-      <tbody>${rows.map(r => `<tr${r.n === myName() ? ' class="me"' : ''}><td class="sticky">${esc(r.n)}</td>${r.html}<td class="sum">${r.sum}</td></tr>`).join('') || `<tr><td class="note" colspan="${ms.length + 2}">Noch keine Tipps für diesen Spieltag.</td></tr>`}</tbody></table></div>
-      <p class="note kt-legend"><span class="c p4">4</span> exakt <span class="c p3">3</span> knapp <span class="c p2">2</span> Sieger <span class="c p0">0</span> daneben</p>`;
+    return tableHead() + dayChips(sd, ovDay, 'data-oday')
+      + `<div class="tp-dayhead"><h3 class="kt-h">${dayLabel(ovDay, true)}</h3><div class="tp-prog"><span>${esc(viewName())}${view ? '' : ', ' + W.top50}</span></div></div>`
+      + `<div class="kt-scroll"><table class="kt-ov"><thead><tr><th class="sticky">${W.player}</th>${ms.map(m => `<th title="${esc(m.player1)} – ${esc(m.player2)}">${esc(last(m.player1))}<br>${esc(last(m.player2))}<br><span class="kt-res">${m.sets1 != null ? `${m.sets1}:${m.sets2}` : W.live}</span></th>`).join('')}<th>${W.pts}</th></tr></thead>
+      <tbody>${rows.map(r => `<tr${r.n === myName() ? ' class="me"' : ''}><td class="sticky">${esc(r.n)}</td>${r.html}<td class="sum">${r.sum}</td></tr>`).join('') || `<tr><td class="note" colspan="${ms.length + 2}">${W.noTipsDay}</td></tr>`}</tbody></table></div>
+      <p class="kt-legend">${[4, 3, 2, 0].map((p, i) => `<span><span class="c p${p}">${p}</span> ${W.legend[i]}</span>`).join('')}<span class="lg-note">${W.ovNote}</span></p>`;
   }
-
   function panelTabelle() {
-    const list = view && viewBoard ? viewBoard : board;
-    const sw = tours.length ? `<div class="kt-days kt-scope" role="group"><button type="button" class="dchip${overallBoard ? '' : ' on'}" data-scope="t" aria-pressed="${!overallBoard}">${esc(tName(cur()))}</button><button type="button" class="dchip${overallBoard ? ' on' : ''}" data-scope="all" aria-pressed="${overallBoard}">${W.overall}</button></div>` : '';
-    if (!list.length) return sw + `<p class="note">Noch keine Mitspieler – sei die oder der Erste!</p>`;
-    // Spieltagspunkte aus der Tippübersicht: Spieltagssieger, Punkte am letzten Spieltag, Bewegung gegenüber vorher
-    const done = days().filter(d => matches.some(m => dayOf(m.starts_at) === d && m.sets1 != null));
-    const dayPts = {};
-    overview.forEach(o => { if (o.points == null) return; const m = matches.find(x => x.id === o.match_id); if (!m) return; const d = dayOf(m.starts_at); const x = dayPts[o.display_name] = dayPts[o.display_name] || {}; x[d] = (x[d] || 0) + o.points; });
-    const wins = {};
-    done.forEach(d => { const best = Math.max(0, ...Object.values(dayPts).map(x => x[d] || 0)); if (best > 0) Object.entries(dayPts).forEach(([n, x]) => { if ((x[d] || 0) === best) wins[n] = (wins[n] || 0) + 1; }); });
+    if (tblMode === 'tag') return panelSpieltag();
+    const list = curBoard(), sw = tableHead();
+    if (!list.length) return sw + `<p class="tp-empty">${W.noPlayers}</p>`;
+    const { dayPts, wins, done } = dayStats();
     const lastD = overallBoard ? null : done[done.length - 1];
     const before = list.map(r => ({ n: r.display_name, p: r.points - ((dayPts[r.display_name] || {})[lastD] || 0) })).sort((a, b) => b.p - a.p);
     const prevRank = {}; before.forEach((r, i) => { prevRank[r.n] = i === 0 || r.p !== before[i - 1].p ? i + 1 : prevRank[before[i - 1].n]; });
     const known = n => !view ? Object.prototype.hasOwnProperty.call(dayPts, n) : true;
-    return sw + `<p class="note">${esc(viewName())} · ${esc(overallBoard ? W.overall : tName(cur()))} · ${list.length} Mitspieler${lastD ? ` · letzter Spieltag: ${dayLabel(lastD)}` : ''}</p>
-      <div class="kt-scroll"><table class="kt-tab-t"><thead><tr><th class="r">Pl.</th>${lastD ? '<th></th>' : ''}<th>Spieler</th>${lastD ? '<th class="r" title="Punkte am letzten Spieltag">Spieltag</th><th class="r" title="Spieltagssiege">Siege</th>' : ''}<th class="r" title="Exakte Treffer">Exakt</th><th class="r">Bonus</th><th class="r">Punkte</th></tr></thead><tbody>${list.map(r => {
-        const mv = lastD && known(r.display_name) ? prevRank[r.display_name] - r.rank : 0;
-        const arrow = mv > 0 ? `<span class="up" title="${mv} Plätze besser">▲${mv}</span>` : mv < 0 ? `<span class="down" title="${-mv} Plätze schlechter">▼${-mv}</span>` : '<span class="same">•</span>';
-        return `<tr${r.display_name === myName() ? ' class="me"' : ''}><td class="r">${r.rank}.</td>${lastD ? `<td class="mv">${arrow}</td>` : ''}<td>${esc(r.display_name)}</td>${lastD ? `<td class="r">${known(r.display_name) ? (dayPts[r.display_name] || {})[lastD] || 0 : '–'}</td><td class="r">${wins[r.display_name] || ''}</td>` : ''}<td class="r">${r.exact_hits}</td><td class="r">${r.bonus_points}</td><td class="r"><b>${r.points}</b></td></tr>`;
+    const pod = list.length >= 3 && list[0].points > 0 ? `<ol class="podium">${[1, 0, 2].map(i => { const r = list[i]; return `<li class="pd${i + 1}${r.display_name === myName() ? ' me' : ''}"><span class="pd-av">${initial(r.display_name)}</span><b>${esc(r.display_name)}</b><span class="pd-p">${r.points} ${W.pointsL}</span><i>${r.rank}</i></li>`; }).join('')}</ol>` : '';
+    return sw + `<p class="tp-meta"><b>${esc(viewName())}</b><span>${esc(overallBoard ? W.overall : tName(cur()))}</span><span>${f(W.nPlayers, list.length)}</span>${lastD ? `<span>${f(W.lastDay, dayLabel(lastD))}</span>` : ''}</p>${pod}
+      <div class="kt-scroll"><table class="kt-tab-t"><thead><tr><th class="r">${W.thRank}</th>${lastD ? '<th></th>' : ''}<th>${W.player}</th>${lastD ? `<th class="r" title="${W.thDayT}">${W.thDay}</th><th class="r hm" title="${W.thWinsT}">${W.thWins}</th>` : ''}<th class="r hm" title="${W.thExactT}">${W.thExact}</th><th class="r hm">${W.thBonus}</th><th class="r">${W.thPoints}</th></tr></thead><tbody>${list.map(r => {
+        const mv = lastD && known(r.display_name) ? prevRank[r.display_name] - r.rank : 0, me = r.display_name === myName();
+        const arrow = mv > 0 ? `<span class="up" title="${f(W.up, mv)}">▲${mv}</span>` : mv < 0 ? `<span class="down" title="${f(W.down, -mv)}">▼${-mv}</span>` : '<span class="same">–</span>';
+        return `<tr${me ? ' class="me"' : ''}><td class="r rk">${r.rank}</td>${lastD ? `<td class="mv">${arrow}</td>` : ''}<td class="nm">${esc(r.display_name)}${me ? `<em>${W.you}</em>` : ''}</td>${lastD ? `<td class="r">${known(r.display_name) ? (dayPts[r.display_name] || {})[lastD] || 0 : '–'}</td><td class="r hm">${wins[r.display_name] || ''}</td>` : ''}<td class="r hm">${r.exact_hits}</td><td class="r hm">${r.bonus_points}</td><td class="r"><b>${r.points}</b></td></tr>`;
       }).join('')}</tbody></table></div>`;
   }
 
-  function panelBonus() {
-    const can = !!profile;
-    if (!questions.length) return `<p class="note">${W.noBonus}</p>`;
-    const html = questions.map(q => {
-      const open = isOpen(q.locks_at), v = myB[q.id] ?? '', dis = (!can || !open) ? 'disabled' : '';
-      const opts = Array.isArray(q.options) ? q.options : [];
-      const input = q.kind === 'select'
-        ? `<select id="bq${q.id}" ${dis}><option value="">Bitte wählen</option>${opts.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
-        : (() => { // Dropdown auch für Spieler- und Zahlenfragen
-            let list = q.kind === 'number' ? Array.from({ length: 16 }, (_, i) => String(i)).concat(['16+'])
-              : [...new Set([...matches.flatMap(m => [m.player1, m.player2]), ...[...document.querySelectorAll('#tPlayers option')].map(o => o.value || o.textContent)].filter(n => n && !/^(tbd|tba|offen)$/i.test(n)))];
-            if (q.kind !== 'number') list = list.sort((a, b) => a.localeCompare(b, 'de'));
-            if (v && !list.includes(v)) list.unshift(v);
-            return `<select id="bq${q.id}" ${dis}><option value="">${q.kind === 'number' ? 'Anzahl wählen' : 'Spieler wählen'}</option>${list.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
-          })();
-      const res = q.answer ? `<span class="tres">Lösung: ${esc(q.answer.split('|')[0])}</span>` : '';
-      return `<div class="tq"><label for="bq${q.id}">${esc(q.question)} <span class="tpts">${q.points} P.</span></label>${input}<span class="note">${open ? 'Tippschluss ' + fmt(q.locks_at) : 'Tippschluss vorbei'}</span>${res}</div>`;
-    }).join('');
-    return needLogin() + html + `<div class="kt-save"><button class="btn-r" id="tBonusSave" type="button"${!can || !questions.some(q => isOpen(q.locks_at)) ? ' disabled' : ''}>Bonus-Tipps speichern</button></div>`;
-  }
-
+  /* ---------- Tipprunden ---------- */
   function panelRunden() {
-    if (!LIVE) return '<p class="note">Im Demo-Modus nicht verfügbar.</p>';
-    if (!groupsOk) return '<p class="note">Tipprunden sind gerade nicht erreichbar.</p>';
-    const intro = '<p class="note" style="margin:0 0 12px">Eigene Tabelle mit Freunden, Familie, Kollegen oder Verein: Runde erstellen, Link per WhatsApp teilen, fertig. Alle tippen ganz normal – Tippübersicht und Tabelle zeigen dann nur eure Runde.</p>';
-    if (!profile) return intro + (invite ? `<p class="tinvite">Du bist zur Tipprunde <b>${esc(invite.name)}</b> eingeladen. Melde dich oben an – danach bist du automatisch dabei.</p>` : needLogin());
+    if (!LIVE) return `<p class="tp-empty">${W.demoNo}</p>`;
+    if (!groupsOk) return `<p class="tp-empty">${W.groupsDown}</p>`;
+    const intro = `<h3 class="kt-h">${W.tabs.runden}</h3><p class="tp-lead">${W.groupsIntro}</p>`;
+    if (!profile) return intro + (invite ? `<p class="tp-note-box">${f(W.inviteMsg, esc(invite.name), invite.members)}</p>` : '') + `<p><button class="btn-r" type="button" data-asklogin>${W.signIn}</button> <span class="tp-lock">${W.gLogin}</span></p>`;
     const share = !!navigator.share;
-    return intro + (groups.length ? `<ul class="tglist">${groups.map(g => `<li><div><b>${esc(g.name)}</b><span class="note"> · ${g.members} Mitspieler · Code ${esc(g.code)}</span></div>
-      <div class="trow"><a class="tbtn twa" href="${waHref(g.code, g.name)}" target="_blank" rel="noopener">WhatsApp</a><button class="tbtn" type="button" data-gshare="${esc(g.code)}" data-gname="${esc(g.name)}">${share ? 'Einladen' : 'Link kopieren'}</button><button class="tbtn" type="button" data-gview="${esc(g.code)}">Tabelle</button><button class="tbtn" type="button" data-gleave="${esc(g.code)}">Verlassen</button></div></li>`).join('')}</ul>` : '')
-      + `<form id="tgNew" class="trow"><label for="tgName" class="note" style="flex-basis:100%">Neue Tipprunde</label><input id="tgName" maxlength="40" minlength="3" required placeholder="z. B. Dartclub Oelde"><button class="btn-r" type="submit">Erstellen</button></form>
-         <form id="tgJoin" class="trow"><label for="tgCode" class="note" style="flex-basis:100%">Code einer Tipprunde</label><input id="tgCode" maxlength="8" minlength="8" required placeholder="8 Zeichen" style="text-transform:uppercase"><button class="tbtn" type="submit">Beitreten</button></form>`;
+    return intro + (groups.length ? `<ul class="tglist">${groups.map(g => `<li${g.code === view ? ' class="on"' : ''}><div class="tg-h"><span class="tp-av sm" aria-hidden="true">${initial(g.name)}</span><div><b>${esc(g.name)}</b><span>${f(W.gMembers, g.members)}, ${f(W.gCode, esc(g.code))}</span></div></div>
+      <div class="tg-a"><a class="tbtn twa" href="${waHref(g.code, g.name)}" target="_blank" rel="noopener">WhatsApp</a><button class="tbtn" type="button" data-gshare="${esc(g.code)}" data-gname="${esc(g.name)}">${share ? W.gInvite : W.gCopy}</button><button class="tbtn" type="button" data-gview="${esc(g.code)}">${W.gTable}</button><button class="tbtn quiet" type="button" data-gleave="${esc(g.code)}">${W.gLeave}</button></div></li>`).join('')}</ul>` : '')
+      + `<div class="tg-forms"><form id="tgNew" class="tp-form"><label for="tgName">${W.gNew}</label><div class="frow"><input id="tgName" maxlength="40" minlength="3" required placeholder="${W.gNewPh}"><button class="btn-r" type="submit">${W.gCreate}</button></div></form>
+         <form id="tgJoin" class="tp-form"><label for="tgCode">${W.gJoin}</label><div class="frow"><input id="tgCode" maxlength="8" minlength="8" required placeholder="${W.gJoinPh}" style="text-transform:uppercase"><button class="tbtn" type="submit">${W.gJoinBtn}</button></div></form></div>`;
   }
 
-  function panelRegeln() {
-    return `<ul class="trules">${W.rules.map(r => `<li>${r}</li>`).join('')}</ul>
-      <p class="note" style="margin:0">Teilnahme kostenlos, kein Einsatz, keine Gewinne. <a href="/teilnahmebedingungen.html">Teilnahmebedingungen</a></p>`;
+  /* ---------- Profil & Regeln ---------- */
+  function panelKonto() {
+    const rules = `<h3 class="kt-h st-h">${W.rulesTitle}</h3><div class="rule-pts">${[4, 3, 2, 0].map((p, i) => `<div><span class="c p${p}">${p}</span><b>${W.legend[i]}</b></div>`).join('')}</div>
+      <ul class="trules">${W.rules.map(r => `<li>${r}</li>`).join('')}</ul><p class="tp-legal">${W.rulesFoot}</p>`;
+    if (!profile) return rules.replace(' st-h', '');
+    return `<h3 class="kt-h">${W.accTitle}</h3><div class="acc">
+      ${LIVE ? `<form id="tRename" class="tp-form"><label for="tRn">${W.accName}</label><div class="frow"><input id="tRn" maxlength="24" minlength="2" required value="${esc(myName())}"><button class="tbtn" type="submit">${W.accRename}</button></div></form>` : `<p><b>${W.accName}:</b> ${esc(myName())}</p>`}
+      ${LIVE && user && user.email ? `<p class="acc-row"><span>${W.accMail}</span><b>${esc(user.email)}</b></p>` : ''}
+      ${LIVE && user && remind !== null ? `<label class="kt-remind"><input type="checkbox" id="tRemind"${remind ? ' checked' : ''}> <span>${W.remindLabel}</span></label>` : ''}
+      <div class="acc-btns"><button class="tbtn" id="tOut" type="button">${LIVE ? W.signOut : W.changeName}</button></div></div>` + rules;
   }
 
   function renderPanel() {
-    const P = { tipp: panelTipp, uebersicht: panelUebersicht, tabelle: panelTabelle, bonus: panelBonus, runden: panelRunden, regeln: panelRegeln };
-    $('ktPanel').innerHTML = (P[tab] || panelTipp)();
+    const P = { start: panelStart, tipp: panelTipp, tabelle: panelTabelle, runden: panelRunden, konto: panelKonto };
+    const el = $('ktPanel'); el.dataset.tab = tab;
+    el.innerHTML = loaded ? (P[tab] || panelStart)() : '<div class="tp-skel tall" aria-hidden="true"></div>';
+    const on = el.querySelector('.kt-days .on'); if (on) { const b = on.parentNode; b.scrollLeft = Math.max(0, on.offsetLeft - b.clientWidth / 2 + on.clientWidth / 2); }
   }
-  function render() { $('tMode').hidden = LIVE; renderAccount(); renderTours(); renderTabs(); renderPanel(); }
+  function render() { if (!APP) { renderNav(); renderHome(); return; } $('tMode').hidden = LIVE; renderAccount(); renderTours(); renderTabs(); renderPanel(); }
+  const toApp = () => { const k = document.querySelector('.kt'); if (k) k.scrollIntoView({ block: 'start' }); };
+  function goTab(k, scroll) { tab = k; tabAuto = false; renderTabs(); renderPanel(); if (scroll) toApp(); }
 
   /* ---------- Aktionen ---------- */
   const inviteText = name => f(W.invite, name);
@@ -325,162 +542,192 @@
   async function shareGroup(code, name) {
     const url = INVITE_URL(code), text = inviteText(name);
     if (navigator.share) { try { await navigator.share({ title: W.inviteTitle, text, url }); } catch (e) {} return; }
-    try { await navigator.clipboard.writeText(`${text} ${url}`); say('Einladungslink kopiert – jetzt z. B. in WhatsApp einfügen.'); }
-    catch (e) { prompt('Diesen Link teilen:', url); }
+    try { await navigator.clipboard.writeText(`${text} ${url}`); say(W.copied); }
+    catch (e) { prompt(W.sharePrompt, url); }
   }
 
   async function shareImage() {
-    const me = (view && viewBoard ? viewBoard : board).find(r => r.display_name === myName()); if (!me) return;
-    const total = (view && viewBoard ? viewBoard : board).length, league = viewName(), scope = overallBoard ? W.overall : tName(cur()) || W.overall;
+    const list = curBoard(), me = list.find(r => r.display_name === myName()); if (!me) return;
+    const total = list.length, league = viewName(), scope = overallBoard ? W.overall : tName(cur()) || W.overall;
     const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
-    const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, '#0b4426'); g.addColorStop(1, '#06301b'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
-    [[540, 470, 360, '#0b4426'], [540, 470, 300, '#efe3c4'], [540, 470, 230, '#0b4426'], [540, 470, 170, '#efe3c4']].forEach(([cx, cy, r, f]) => { x.globalAlpha = .12; x.fillStyle = f; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); });
+    const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, '#17211c'); g.addColorStop(1, '#0b0f0d'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    [[540, 470, 360, '#2bd67b'], [540, 470, 300, '#0b0f0d'], [540, 470, 230, '#2bd67b'], [540, 470, 170, '#0b0f0d']].forEach(([cx, cy, r, fl]) => { x.globalAlpha = .07; x.fillStyle = fl; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); });
     x.globalAlpha = 1; x.textAlign = 'center'; const F = 'Oswald, Impact, Arial Narrow, sans-serif';
-    x.fillStyle = '#f3c63f'; x.font = `700 46px ${F}`; x.fillText(W.shareHead, 540, 130);
+    x.fillStyle = '#ffc83d'; x.font = `700 46px ${F}`; x.fillText(W.shareHead, 540, 130);
     x.fillStyle = '#ffffff'; x.font = `600 40px ${F}`; const sub = view ? `${scope} · ${league}` : scope; x.fillText(sub.length > 40 ? sub.slice(0, 39) + '…' : sub, 540, 200);
     x.fillStyle = '#ffffff'; x.font = `700 300px ${F}`; x.fillText(me.rank + '.', 540, 570);
-    x.fillStyle = '#efe3c4'; x.font = `500 44px ${F}`; x.fillText(`von ${total} Tippern`, 540, 650);
-    x.fillStyle = '#e1262f'; x.beginPath(); x.roundRect ? x.roundRect(300, 720, 480, 130, 65) : x.rect(300, 720, 480, 130); x.fill();
-    x.fillStyle = '#fff'; x.font = `700 76px ${F}`; x.fillText(`${me.points} Punkte`, 540, 812);
+    x.fillStyle = '#c4cdc8'; x.font = `500 44px ${F}`; x.fillText(f(W.shareOf, total), 540, 650);
+    x.fillStyle = '#2bd67b'; x.beginPath(); x.roundRect ? x.roundRect(300, 720, 480, 130, 65) : x.rect(300, 720, 480, 130); x.fill();
+    x.fillStyle = '#04140b'; x.font = `700 76px ${F}`; x.fillText(f(W.sharePts, me.points), 540, 812);
     x.fillStyle = '#ffffff'; x.font = `600 52px ${F}`; x.fillText(me.display_name, 540, 960);
-    x.fillStyle = '#efe3c4'; x.font = `400 36px ${F}`; x.fillText(`${me.exact_hits} exakte Treffer · ${me.bonus_points} Bonuspunkte`, 540, 1020);
-    x.fillStyle = '#f3c63f'; x.font = `700 44px ${F}`; x.fillText('Tipp mit: dartsaktuell.com/darts-tippspiel', 540, 1220);
+    x.fillStyle = '#c4cdc8'; x.font = `400 36px ${F}`; x.fillText(f(W.shareSub, me.exact_hits, me.bonus_points), 540, 1020);
+    x.fillStyle = '#ffc83d'; x.font = `700 44px ${F}`; x.fillText(W.shareCta, 540, 1220);
     x.fillStyle = 'rgba(255,255,255,.6)'; x.font = `400 26px ${F}`; x.fillText(f(W.shareFoot, scope), 540, 1280);
     const blob = await new Promise(r => c.toBlob(r, 'image/png')); if (!blob) return;
-    const file = new File([blob], 'mein-platz-darts-tippspiel.png', { type: 'image/png' });
-    const text = f(W.shareText, me.rank, total, view ? `${scope} · ${league}` : scope), url = location.origin + '/darts-tippspiel/';
+    const file = new File([blob], W.shareFile, { type: 'image/png' });
+    const text = f(W.shareText, me.rank, total, view ? `${scope} · ${league}` : scope), url = location.origin + W.cfg.base;
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: `${text} ${url}` }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    say('Bild gespeichert – jetzt z. B. in WhatsApp oder Instagram teilen.');
+    say(W.shareSaved);
   }
   async function saveRemind(on) {
-    const lang = 'de';
-    const { error } = await sb.from('reminder_prefs').upsert({ user_id: user.id, enabled: on, lang }, { onConflict: 'user_id' });
-    if (error) { say('Speichern fehlgeschlagen: ' + error.message, true); return; }
+    const { error } = await sb.from('reminder_prefs').upsert({ user_id: user.id, enabled: on, lang: W.cfg.lang }, { onConflict: 'user_id' });
+    if (error) { say(f(W.saveFail, error.message), true); return; }
     remind = on; say(on ? W.remindOn : W.remindOff);
   }
 
-  async function saveBonus() {
-    if (busy) return; busy = true; say('Speichere …');
-    const rows = questions.filter(q => isOpen(q.locks_at)).map(q => ({ q, v: (($('bq' + q.id) || {}).value || '').trim() })).filter(x => x.v !== '');
+  // Bonusfrage: jede Antwort wird sofort gespeichert
+  async function saveBonus(q, el) {
+    const v = (el.value || '').trim(), old = myB[q.id] ?? '';
+    if (!profile) { el.value = old; return askLogin(LIVE && user ? W.needName : W.needLoginTip); }
+    if (!isOpen(q.locks_at) || v === '' || v === old) { if (v === '') el.value = old; return; }
     try {
-      if (!LIVE) { const d = store.get(); d.b = d.b || {}; rows.forEach(x => d.b[x.q.id] = x.v); store.set(d); }
-      else if (rows.length) {
-        const { error } = await sb.from('bonus_tips').upsert(rows.map(x => ({ user_id: user.id, question_id: x.q.id, value: x.v })), { onConflict: 'user_id,question_id' });
-        if (error) throw error;
-      }
-      busy = false;
-      say(rows.length ? `${rows.length} Bonus-Tipps gespeichert.` : 'Noch nichts ausgefüllt.');
-      await refresh(); return;
-    } catch (e) { say('Speichern fehlgeschlagen: ' + (e.message || e), true); }
-    busy = false;
+      if (!LIVE) { const d = store.get(); d.b = d.b || {}; d.b[q.id] = v; store.set(d); }
+      else { const { error } = await sb.from('bonus_tips').upsert([{ user_id: user.id, question_id: q.id, value: v }], { onConflict: 'user_id,question_id' }); if (error) throw error; }
+      myB[q.id] = v; const box = el.closest('.tq'); if (box) box.classList.add('has');
+      say(W.bonusSavedOne); renderTabs();
+    } catch (e) { el.value = old; say(f(W.saveFail, e.message || e), true); }
   }
 
-  // Tipps sammeln und prüfen (ein Spiel oder der ganze Spieltag)
-  function collectTips(onlyMid) {
-    const ok = [], bad = [];
-    matches.filter(m => isOpen(m.starts_at) && (onlyMid ? m.id === onlyMid : dayOf(m.starts_at) === tipDay)).forEach(m => {
-      const i1 = $('ktPanel').querySelector(`input[data-m="${m.id}"][data-s="1"]`), i2 = $('ktPanel').querySelector(`input[data-m="${m.id}"][data-s="2"]`);
-      if (!i1 || !i2 || i1.value === '' || i2.value === '') return;
-      const s1 = +i1.value, s2 = +i2.value, need = (m.best_of + 1) / 2;
-      const t = myM[m.id]; if (t && t.sets1 === s1 && t.sets2 === s2) return;
-      if ((s1 === need && s2 < need) || (s2 === need && s1 < need)) ok.push({ m, s1, s2 });
-      else bad.push(f(W.needUnit, last(m.player1), last(m.player2), need, uWord(m)));
-    });
-    return { ok, bad };
-  }
-  async function saveTips(onlyMid, silent) {
-    if (busy || !profile) return;
-    const { ok, bad } = collectTips(onlyMid);
-    if (bad.length) say(bad.join(' · '), true);
-    if (!ok.length) { if (!onlyMid && !bad.length && !silent) say('Keine neuen Tipps zum Speichern.'); return; }
-    busy = true;
-    try {
-      if (!LIVE) { const d = store.get(); d.m = d.m || {}; ok.forEach(x => d.m[x.m.id] = { sets1: x.s1, sets2: x.s2 }); store.set(d); }
-      else {
-        const { error } = await sb.from('match_tips').upsert(ok.map(x => ({ user_id: user.id, match_id: x.m.id, sets1: x.s1, sets2: x.s2 })), { onConflict: 'user_id,match_id' });
-        if (error) throw error;
-      }
-      ok.forEach(x => { myM[x.m.id] = { sets1: x.s1, sets2: x.s2 }; const s = $('ok' + x.m.id); if (s) s.textContent = '✓'; });
-      if (!bad.length) say(ok.length === 1 ? `Tipp ${last(ok[0].m.player1)} ${ok[0].s1}:${ok[0].s2} ${last(ok[0].m.player2)} gespeichert.` : `${ok.length} Tipps gespeichert.`);
-      renderAccount();
-    } catch (e) { say('Tipps nicht gespeichert: ' + (e.message || e), true); }
-    busy = false;
-  }
-
-  document.addEventListener('submit', async e => {
-    if (e.target.id === 'tLogin') {
-      e.preventDefault();
-      const email = $('tE').value.trim();
-      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/darts-tippspiel/' } });
-      say(error ? 'Link konnte nicht gesendet werden: ' + error.message : `Check dein Postfach: Der Login-Link ist an ${email} unterwegs.`, !!error);
+  // Ein Tipp = ein Fingertipp auf das Ergebnis; sofort speichern, bei Fehler zurücknehmen
+  async function pickTip(mid, s1, s2) {
+    const m = matches.find(x => x.id === mid); if (!m) return;
+    if (!isOpen(m.starts_at)) { renderPanel(); return; }
+    if (!profile) { // Gast: Tipp vormerken, gespeichert wird nach der Anmeldung
+      const first = !Object.keys(drafts).length;
+      drafts[mid] = { sets1: s1, sets2: s2 }; saveDrafts(); renderPanel();
+      if (first) askLogin(LIVE && user ? W.needName : W.draftFirst);
+      return;
     }
-    if (e.target.id === 'tgNew') {
+    const old = myM[mid]; if (old && old.sets1 === s1 && old.sets2 === s2) return;
+    myM[mid] = { sets1: s1, sets2: s2 };
+    const card = $('mc' + mid); if (card) { const tmp = document.createElement('div'); tmp.innerHTML = matchCard(m); card.replaceWith(tmp.firstChild); const n = $('mc' + mid); if (n) n.classList.add('just'); }
+    softUpdate();
+    try {
+      if (!LIVE) { const d = store.get(); d.m = d.m || {}; d.m[mid] = myM[mid]; store.set(d); }
+      else { const { error } = await sb.from('match_tips').upsert([{ user_id: user.id, match_id: mid, sets1: s1, sets2: s2 }], { onConflict: 'user_id,match_id' }); if (error) throw error; }
+      say(f(W.tipSaved, last(m.player1), s1, s2, last(m.player2)));
+    } catch (e) {
+      if (old) myM[mid] = old; else delete myM[mid];
+      say(f(W.tipFail, e.message || e), true); renderPanel(); softUpdate();
+    }
+  }
+  // Vorgemerkte Tipps eines Gastes nach der Anmeldung speichern
+  async function flushDrafts() {
+    const rows = Object.entries(drafts).map(([id, t]) => ({ m: matches.find(x => x.id === +id) || allM.find(x => x.id === +id), t })).filter(x => x.m && isOpen(x.m.starts_at));
+    drafts = {}; saveDrafts();
+    if (!rows.length || !profile) return;
+    try {
+      if (!LIVE) { const d = store.get(); d.m = d.m || {}; rows.forEach(x => d.m[x.m.id] = x.t); store.set(d); }
+      else { const { error } = await sb.from('match_tips').upsert(rows.map(x => ({ user_id: user.id, match_id: x.m.id, sets1: x.t.sets1, sets2: x.t.sets2 })), { onConflict: 'user_id,match_id' }); if (error) throw error; }
+      rows.forEach(x => myM[x.m.id] = x.t); say(pl(W.draftFlushed, rows.length));
+    } catch (e) { say(f(W.tipFail, e.message || e), true); }
+  }
+  // Zähler aktualisieren, ohne die Spielkarten neu zu zeichnen
+  function softUpdate() {
+    renderTours(); renderTabs(); renderNav();
+    const rows = matches.filter(m => dayOf(m.starts_at) === tipDay && isOpen(m.starts_at)), n = rows.filter(m => tipOf(m.id)).length;
+    const t = $('tProgT'), b = $('tProgB'); if (t) t.textContent = f(W.progress, n, rows.length); if (b && rows.length) b.style.width = Math.round(n / rows.length * 100) + '%';
+    const chip = $('ktPanel').querySelector('.kt-days .on i'); const left = rows.length - n;
+    if (chip) { chip.textContent = left ? left : '✓'; chip.className = left ? '' : 'ok'; }
+  }
+  async function pickTour(id) {
+    if (id === tid) return; tid = id; const c = cur(); if (c) tKeep.set(c.slug);
+    tipDay = null; ovDay = null; overview = []; applyTour(); render(); await refresh();
+  }
+
+  if (APP) {
+  document.addEventListener('submit', async e => {
+    const id = e.target.id;
+    if (id === 'tLogin') {
+      e.preventDefault();
+      const email = $('tE').value.trim(), btn = e.target.querySelector('button'); if (btn) { btn.disabled = true; btn.textContent = W.sending; }
+      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + W.cfg.base } });
+      if (error) { say(f(W.linkFail, error.message), true); if (btn) { btn.disabled = false; btn.textContent = W.sendLink; } return; }
+      sentTo = email; openDlg('sent');
+    }
+    if (id === 'tgNew') {
       e.preventDefault();
       const n = $('tgName').value.trim();
       const r = await sb.rpc('create_tip_group', { p_name: n });
       if (r.error) { say(r.error.message, true); return; }
-      say(`Tipprunde „${n}“ erstellt. Jetzt Link teilen!`); setView(r.data); await refresh(); shareGroup(r.data, n);
+      say(f(W.gCreated, n)); setView(r.data); await refresh(); shareGroup(r.data, n);
     }
-    if (e.target.id === 'tgJoin') {
+    if (id === 'tgJoin') {
       e.preventDefault();
       const c = $('tgCode').value.trim().toUpperCase();
       const r = await sb.rpc('join_tip_group', { p_code: c });
       if (r.error) { say(r.error.message, true); return; }
-      say(`Du bist jetzt in der Tipprunde „${r.data}“.`); setView(c); tab = 'tabelle'; await refresh();
+      say(f(W.joined, r.data)); setView(c); tab = 'tabelle'; tblMode = 'gesamt'; await refresh();
     }
-    if (e.target.id === 'tName') {
+    if (id === 'tName') {
       e.preventDefault();
       const n = $('tN').value.trim();
       if (n.length < 2) return;
       if (!LIVE) { const d = store.get(); d.name = n; store.set(d); await refresh(); return; }
       const { error } = await sb.from('profiles').insert({ id: user.id, display_name: n });
-      if (error) say(error.code === '23505' ? 'Dieser Name ist schon vergeben.' : 'Fehler: ' + error.message, true);
-      await refresh();
+      if (error) { say(error.code === '23505' ? W.nameTaken : f(W.error, error.message), true); return; }
+      closeDlg(); await refresh();
+    }
+    if (id === 'tRename') {
+      e.preventDefault();
+      const n = $('tRn').value.trim();
+      if (n.length < 2 || n === myName()) return;
+      const { error } = await sb.from('profiles').update({ display_name: n }).eq('id', user.id);
+      if (error) { say(error.code === '23505' ? W.nameTaken : f(W.error, error.message), true); return; }
+      say(W.accRenamed); await refresh();
     }
   });
   document.addEventListener('click', async e => {
+    const nav = e.target.closest ? e.target.closest('#navAcc') : null;
+    if (nav) { e.preventDefault(); if (!profile) return askLogin(); goTab('konto', true); return; } // Kopfzeile: hier direkt reagieren statt neu zu laden
+    if (e.target.id === 'tLoginDlg' && dlg !== 'name') return closeDlg(); // Klick neben den Dialog
     const t = e.target.closest ? e.target.closest('button') : null; if (!t) return;
     const d = t.dataset || {};
-    if (t.id === 'tOut') { if (LIVE) await sb.auth.signOut(); else { const s = store.get(); delete s.name; store.set(s); } await refresh(); return; }
-    if (t.id === 'tBonusSave') return saveBonus();
+    if ('dlgclose' in d) return closeDlg();
+    if (d.dlg) return openDlg(d.dlg);
+    if ('asklogin' in d) return askLogin();
+    if (d.pick) { const [mid, a, b] = d.pick.split(':').map(Number); return pickTip(mid, a, b); }
+    if ('gotip' in d) { const m = (profile ? missingTips() : openMatches().filter(x => !tipOf(x.id)))[0] || openMatches()[0]; tipDay = m ? dayOf(m.starts_at) : null; goTab('tipp', true); return; }
+    if ('gobonus' in d) { tipDay = 'bonus'; goTab('tipp', true); return; }
+    if (d.tmode) { tblMode = d.tmode; goTab('tabelle', tab !== 'tabelle'); return; }
+    if (t.id === 'tOut') { if (LIVE) { await sb.auth.signOut(); ls.set('tippName', ''); } else { const s = store.get(); delete s.name; store.set(s); } tab = 'tipp'; await refresh(); return; }
     if (t.id === 'tShareImg') return shareImage();
-    if (t.id === 'ktSave') return saveTips();
-    if (d.tab) { tab = d.tab; renderTabs(); renderPanel(); if (t.classList.contains('tbtn')) $('ktTabs').scrollIntoView({ block: 'nearest' }); return; }
-    if (d.tday) { await saveTips(null, true); tipDay = d.tday; renderPanel(); return; }
-    if (d.tour) { if (+d.tour === tid) return; await saveTips(null, true); tid = +d.tour; const t = cur(); if (t) tKeep.set(t.slug); tipDay = null; ovDay = null; overview = []; applyTour(); render(); await refresh(); return; }
+    if (d.tab) { goTab(d.tab, !t.classList.contains('kt-tab') || matchMedia('(max-width:700px)').matches); return; }
+    if (d.tday) { tipDay = d.tday; renderPanel(); if (t.classList.contains('tbtn')) toApp(); return; }
     if (d.scope) { const all = d.scope === 'all'; if (all === overallBoard) return; overallBoard = all; await refresh(); return; }
     if (d.oday) { ovDay = d.oday; renderPanel(); return; }
     if (d.oauth && LIVE) {
-      const { error } = await sb.auth.signInWithOAuth({ provider: d.oauth, options: { redirectTo: location.origin + '/darts-tippspiel/' } });
-      if (error) say('Anmeldung nicht möglich: ' + error.message, true);
+      const { error } = await sb.auth.signInWithOAuth({ provider: d.oauth, options: { redirectTo: location.origin + W.cfg.base } });
+      if (error) say(f(W.oauthFail, error.message), true);
       return;
     }
     if (d.gshare) return shareGroup(d.gshare, d.gname);
-    if (d.gview) { setView(d.gview); tab = 'tabelle'; await loadView(); render(); return; }
-    if (d.gleave && confirm('Tipprunde wirklich verlassen? Deine Tipps bleiben erhalten.')) {
+    if (d.gview) { setView(d.gview); tab = 'tabelle'; tblMode = 'gesamt'; await loadView(); render(); toApp(); return; }
+    if (d.gleave && confirm(W.gLeaveQ)) {
       const r = await sb.rpc('leave_tip_group', { p_code: d.gleave });
-      if (r.error) say(r.error.message, true); else { if (view === d.gleave) setView(''); say('Tipprunde verlassen.'); await refresh(); }
+      if (r.error) say(r.error.message, true); else { if (view === d.gleave) setView(''); say(W.gLeft); await refresh(); }
     }
   });
   document.addEventListener('change', async e => {
-    if (e.target.id === 'tRemind' && LIVE && user) { await saveRemind(e.target.checked); return; }
-    if (e.target.id === 'tRunde') { setView(e.target.value); await loadView(); render(); return; }
-    const m = e.target.dataset && e.target.dataset.m;
-    if (m) { // automatisch speichern, sobald beide Felder eines Spiels ausgefüllt sind
-      const mid = +m, i1 = $('ktPanel').querySelector(`input[data-m="${mid}"][data-s="1"]`), i2 = $('ktPanel').querySelector(`input[data-m="${mid}"][data-s="2"]`);
-      if (i1 && i2 && i1.value !== '' && i2.value !== '') saveTips(mid);
-    }
+    const id = e.target.id || '';
+    if (id === 'tRemind' && LIVE && user) { await saveRemind(e.target.checked); return; }
+    if (id === 'tRunde') { setView(e.target.value); await loadView(); render(); return; }
+    if (id === 'tTour') { await pickTour(+e.target.value); return; }
+    const q = /^bq(\d+)$/.exec(id); if (q) { const qq = questions.find(x => x.id === +q[1]); if (qq) await saveBonus(qq, e.target); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.m) { e.preventDefault(); saveTips(); } });
+  const dl = $('tLoginDlg'); if (dl) { dl.addEventListener('close', () => { dlg = ''; dlgNote = ''; }); dl.addEventListener('cancel', e => { if (dlg === 'name') e.preventDefault(); }); }
+  addEventListener('hashchange', () => { const h = hashTab(); if (h) goTab(h, true); else if (location.hash === '#login' && !profile) askLogin(); });
+  }
 
   /* ---------- Start ---------- */
-  if (authError) say(/expired|invalid/i.test(authError.get('error_code') || authError.get('error_description') || '') ? 'Der Login-Link ist abgelaufen oder wurde schon benutzt. Bitte fordere oben einen neuen an.' : 'Anmeldung fehlgeschlagen: ' + (authError.get('error_description') || 'unbekannter Fehler'), true);
-  if (TAB_KEYS.includes(location.hash.slice(1))) setTimeout(() => { const s = $('ktTabs'); if (s) s.scrollIntoView({ block: 'start' }); }, 600);
-  if (cameFromLink || authError) setTimeout(() => { const s = $('tAccount'); if (s) s.scrollIntoView({ block: 'center' }); }, 1200);
+  render();
+  if (APP && authError) say(/expired|invalid/i.test(authError.get('error_code') || authError.get('error_description') || '') ? W.linkExpired : f(W.authFail, authError.get('error_description') || '?'), true);
+  if (APP && (hashTab() || cameFromLink || authError)) setTimeout(toApp, 900);
+  const wantLogin = APP && location.hash === '#login';
   if (LIVE) {
     sb.auth.onAuthStateChange((_ev, session) => { const u = session?.user || null; if ((u && u.id) !== (user && user.id)) { user = u; refresh(); } });
-    sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; refresh(); });
-    setInterval(() => { if (document.hidden) return; loadPublic().then(loadView).then(() => { renderAccount(); if (tab !== 'tipp' && tab !== 'bonus') renderPanel(); }).catch(() => {}); }, 60000);
+    sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; return refresh(); }).then(() => { if (wantLogin && !profile) askLogin(); });
+    if (APP) setInterval(() => { if (document.hidden || busy || dlg) return; loadPublic().then(loadView).then(() => { renderAccount(); renderTours(); renderTabs(); const a = document.activeElement; if (!(a && $('ktPanel').contains(a) && /^(INPUT|SELECT)$/.test(a.tagName)) && !$('ktPanel').querySelector('details[open]')) renderPanel(); }).catch(() => {}); }, 60000);
   } else refresh();
 })();
