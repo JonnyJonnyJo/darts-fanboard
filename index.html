@@ -34,32 +34,9 @@
 <body>
 <nav><div class="wrap">
   <a class="logo" href="/" aria-label="Darts aktuell – Startseite"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b4426"/><g transform="rotate(-45 30 34)"><path d="M6 34 L16 32.6 L16 35.4 Z" fill="#efe3c4"/><rect x="16" y="30.5" width="16" height="7" rx="3" fill="#f3c63f"/><rect x="32" y="32.3" width="7" height="3.4" fill="#efe3c4"/><path d="M38 34 L47 25 L53 25 L46.5 34 L53 43 L47 43 Z" fill="#e1262f"/></g><circle cx="50" cy="50" r="5.5" fill="#e1262f"/></svg>Darts <span style="color:var(--gold)">aktuell</span></a>
-  <a class="navacc" id="navAcc" href="/darts-tippspiel/#login" rel="nofollow"><span class="navacc-i" aria-hidden="true"></span><span class="navacc-t">Anmelden</span></a>
-  <script>(function(){try{var n=localStorage.getItem('tippName');if(n){var a=document.getElementById('navAcc');a.classList.add('in');a.href=a.href.replace('#login','#konto');a.querySelector('.navacc-t').textContent=n;a.querySelector('.navacc-i').textContent=n.trim().charAt(0).toUpperCase()}}catch(e){}})()</script>
   <button type="button" class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu" onclick="var o=document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen')"><span></span><span></span><span></span></button>
-  <div class="links" id="menu" onclick="if(event.target.closest('a')){document.body.classList.remove('menu-open');var b=document.querySelector('.burger');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menü öffnen')}"><a href="/darts-tippspiel/" class="navtip">Tippspiel</a><a href="/news/">News</a><a href="/#turniere">Turniere</a><a href="/darts-wm-spielplan/">WM-Spielplan</a><a href="/liveticker/" class="navlive">Liveticker</a><a href="/darts-punkte-rechner/">Punkte-Rechner</a><a href="/checkout-rechner/">Checkout</a><a href="/pdc-weltrangliste/">Weltrangliste</a><a href="/#geschichte">Weltmeister</a></div>
+  <div class="links" id="menu" onclick="if(event.target.closest('a')){document.body.classList.remove('menu-open');var b=document.querySelector('.burger');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menü öffnen')}"><a href="/news/">News</a><a href="/#turniere">Turniere</a><a href="/darts-wm-spielplan/">WM-Spielplan</a><a href="/liveticker/" class="navlive">Liveticker</a><a href="/darts-tippspiel/">Tippspiel</a><a href="/darts-punkte-rechner/">Punkte-Rechner</a><a href="/checkout-rechner/">Checkout</a><a href="/pdc-weltrangliste/">Weltrangliste</a><a href="/#geschichte">Weltmeister</a></div>
 </div></nav>
-
-<section class="band tphero" id="start"><div class="wrap">
-  <div class="tph">
-    <div class="tph-l">
-      <p class="eyebrow">Oche-Liga, das kostenlose Darts Tippspiel</p>
-      <h2 class="tph-t">Tipp die Darts-WM. <span>Schlag deine Kumpels.</span></h2>
-      <p class="tph-s">Ein Fingertipp pro Spiel, Punkte für jedes richtige Ergebnis und eine eigene Tabelle für Dartclub, Büro oder Familie.</p>
-      <div class="tph-cta"><a class="btn-r big" id="tHomeCta" href="/darts-tippspiel/">Jetzt mittippen</a><a class="btn-ghost" href="/darts-tippspiel/#gruenden">Tipprunde gründen</a></div>
-      <div class="tph-count">
-        <p id="countLabel">Countdown bis zum ersten Pfeil am 11. Dezember im Alexandra Palace.</p>
-        <div class="count" id="count" aria-live="polite">
-          <div><b id="cd">–</b><small>Tage</small></div><div><b id="ch">–</b><small>Std</small></div><div><b id="cm">–</b><small>Min</small></div><div><b id="cs">–</b><small>Sek</small></div>
-        </div>
-      </div>
-    </div>
-    <div class="tph-r">
-      <!--WMTODAY-->
-      <div class="hb" id="tHome" hidden></div>
-    </div>
-  </div>
-</div></section>
 
 <section class="hero band" id="news"><div class="wrap">
   <div class="newshead">
@@ -70,6 +47,10 @@
     <article class="lead" id="newsLead"><!--PRERENDER:lead--></article>
     <aside class="wmbox" aria-label="WM kompakt">
       <h2>WM kompakt</h2>
+      <p id="countLabel">Countdown bis zum ersten Pfeil am 11. Dezember im Alexandra Palace.</p>
+      <div class="count" id="count" aria-live="polite">
+        <div><b id="cd">–</b><small>Tage</small></div><div><b id="ch">–</b><small>Std</small></div><div><b id="cm">–</b><small>Min</small></div><div><b id="cs">–</b><small>Sek</small></div>
+      </div>
       <ul class="wmfacts">
         <li><b>Teilnehmer</b><span>128 Spieler</span></li>
         <li><b>Eröffnung</b><span>Fr 11.12., 20:00</span></li>
@@ -77,30 +58,14 @@
         <li><b>Titelverteidiger</b><span>Luke Littler</span></li>
         <li><b>Preisgeld</b><span>£5 Mio.</span></li>
       </ul>
-      <div class="row"><a class="btn-y" href="#spielplan">Spielplan</a><a class="btn-y" href="/darts-tippspiel/">Jetzt tippen</a></div>
+      <div class="row"><a class="btn-y" href="#spielplan">Spielplan</a><a class="btn-y" href="#tippspiel">Jetzt tippen</a></div>
     </aside>
   </div>
   <div class="newslist" id="newsList"><!--PRERENDER:list--></div>
   <p style="margin:18px 0 0"><a class="btn-y" href="/news/">Alle News</a></p>
 </div></section>
 
-<section class="band tp" id="tippspiel"><div class="wrap">
-  <div class="tp-head">
-    <h2>Oche-Liga – das Darts-Tippspiel</h2>
-    <p class="tp-sub">Kostenlos mittippen wie bei Kicktipp, nur für Darts: jetzt die WM, danach World Series, World Masters und Premier League. Spieltag für Spieltag tippen, Tipps der anderen nach dem Anwurf sehen, Spieltagssieger werden und mit Freunden in der eigenen Tipprunde um die Tabellenspitze kämpfen.</p>
-  </div>
-  <div class="tmode" id="tMode" hidden>Demo-Modus: Deine Tipps werden nur in diesem Browser gespeichert.</div>
-  <div class="tp-acc" id="tAccount"></div>
-  <div class="kt-tours" id="ktTours" role="group" hidden></div>
-  <div class="kt">
-    <div class="kt-tabs" id="ktTabs" role="tablist" aria-label="Tippspiel"></div>
-    <div class="kt-panel" id="ktPanel" role="tabpanel"></div>
-  </div>
-  <div class="tp-toast" id="tMsg" role="status" aria-live="polite"></div>
-  <dialog class="tp-dlg" id="tLoginDlg" aria-label="Anmelden"></dialog>
-  <datalist id="tPlayers"><option>Luke Littler</option><option>Luke Humphries</option><option>Gian van Veen</option><option>Michael van Gerwen</option><option>Gerwyn Price</option><option>Gary Anderson</option><option>Ryan Searle</option><option>Peter Wright</option><option>Michael Smith</option><option>Martin Schindler</option></datalist>
-</div></section>
-
+<section class="band promo-band"><div class="wrap"><aside class="promo"><div><b>🎯 WM-Tippspiel: Mach deine eigene Tipprunde auf</b><span>Für Dartclub, Kumpels oder Familie – kostenlos, in einer Minute erstellt, Link per WhatsApp teilen. Eigene Tabelle und Tippübersicht wie bei Kicktipp.</span></div><a class="btn-r" href="/darts-tippspiel/#runden">Tipprunde erstellen</a></aside></div></section>
 <section class="band" id="rangliste"><div class="wrap">
   <div class="trow" style="justify-content:space-between;align-items:baseline"><h2>Darts-Weltrangliste</h2><a href="/pdc-weltrangliste/">Alle 128 Spieler →</a></div>
   <p class="note" style="color:var(--soft)"><!--PRERENDER:oomstand--> · PDC Order of Merit nach Preisgeld</p>
@@ -131,6 +96,20 @@
     <div class="days scroll" id="wmDays" role="group" aria-label="Spieltag wählen"></div>
     <ol class="games" id="wmList"></ol>
   </div>
+</div></section>
+
+<section class="band" id="tippspiel" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Oche-Liga – das Darts-Tippspiel</h2>
+  <p style="color:var(--soft);max-width:70ch;margin:8px 0 0">Kostenlos mittippen wie bei Kicktipp, nur für Darts: jetzt die WM, danach World Series, World Masters und Premier League. Spieltag für Spieltag tippen, Tipps der anderen nach dem Anwurf sehen, Spieltagssieger werden und mit Freunden in der eigenen Tipprunde um die Tabellenspitze kämpfen.</p>
+  <div class="tmode" id="tMode" hidden style="margin-top:16px">Demo-Modus: Deine Tipps werden nur in diesem Browser gespeichert.</div>
+  <div class="kt">
+    <div class="tcard kt-acc"><div id="tAccount"></div><div class="msg" id="tMsg" aria-live="polite" style="color:var(--green)"></div>
+      <div class="trow kt-runde" id="tRundeBox" hidden><label for="tRunde">Tipprunde:</label><select id="tRunde"></select></div></div>
+    <div class="kt-day" id="ktDay" hidden></div>
+    <div class="kt-tabs" id="ktTabs" role="tablist" aria-label="Tippspiel"></div>
+    <div class="tcard kt-panel" id="ktPanel" role="tabpanel"></div>
+  </div>
+  <datalist id="tPlayers"><option>Luke Littler</option><option>Luke Humphries</option><option>Gian van Veen</option><option>Michael van Gerwen</option><option>Gerwyn Price</option><option>Gary Anderson</option><option>Ryan Searle</option><option>Peter Wright</option><option>Michael Smith</option><option>Martin Schindler</option></datalist>
 </div></section>
 
 <section class="hero band" id="spiel"><div class="wrap">
