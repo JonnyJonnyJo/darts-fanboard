@@ -923,3 +923,71 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
 { const names = [...new Set([...oom.slice(0, 160).map(r => r.player), ...data.matches.flatMap(m => [m.player1, m.player2])].filter(n => n && !/^(tbd|tba|offen)$/i.test(n)))];
   for (const f of ['index.html', 'en/index.html', 'nl/index.html']) { const ip0 = path.join(OUT, f); if (!fs.existsSync(ip0)) continue;
     const h0 = fs.readFileSync(ip0, 'utf8'); fs.writeFileSync(ip0, h0.replace(/<datalist id="tPlayers">[\s\S]*?<\/datalist>/, `<datalist id="tPlayers">${names.map(n => `<option>${esc(n)}</option>`).join('')}</datalist>`)); } }
+
+/* ---------- Startseite im „App“-Stil (angelehnt an kompakte Tippspiel-Startseiten):
+   dunkel, Werkzeuge als Kacheln statt eingebettet, Wochenleiste und Tipprunden in drei Schritten ---------- */
+{
+  const HL = {
+    de: { file: 'index.html', loc: 'de-DE', tz: TZ, tipp: '/darts-tippspiel/', sched: '/darts-wm-spielplan/', wm: 'WM', rounds: true,
+      openT: 'Nächster Tippschluss: {0}', openN: '{0} Partien warten auf deinen Tipp.', openOne: '1 Partie wartet auf deinen Tipp.', openGo: 'Jetzt tippen', tour: 'Darts-WM 2026/27',
+      weekH: 'Diese <span>Woche</span>', weekS: 'Was in der Darts-Welt gerade läuft – alle Zeiten deutsche Zeit.', weekA: 'Zum Spielplan', today: 'Heute', free: 'Spielfrei',
+      stepsH: 'Tipp<span>runden</span>', stepsS: 'Gründe eine Runde für Verein, Stammtisch oder Büro – eure eigene Tabelle, kostenlos und ohne Einsatz.',
+      steps: [['Runde gründen', 'Namen eingeben, fertig. Dauert keine Minute.'], ['Link teilen', 'Per WhatsApp an Verein, Kumpels oder Kollegen schicken.'], ['Gegeneinander tippen', 'Nach jedem Spiel siehst du, wer vorne liegt.']],
+      stepsC: 'Tipprunde gründen', toolsH: 'Selbst <span>werfen</span>', toolsS: 'Die Werkzeuge für dein eigenes Board.',
+      tools: [['/darts-punkte-rechner/', 'Punkte-Rechner', 'Board antippen, Rest und Average laufen mit – für 1 bis 4 Spieler.'], ['/checkout-rechner/', 'Checkout-Rechner', 'Der beste Weg zum Finish, von 170 bis 2.'], ['/darts-scorer/', 'Darts-Scorer', 'Zähl dein Spiel am Handy mit, mit Statistik.'], ['/darts-regeln/', 'Darts-Regeln', '501, Double-Out, Sätze und Legs einfach erklärt.']] },
+    en: { file: 'en/index.html', loc: 'en-GB', tz: 'Europe/London', tipp: '/en/darts-predictor/', sched: '/en/darts-world-championship-schedule/', wm: 'Worlds', rounds: false,
+      openT: 'Next deadline: {0}', openN: '{0} matches waiting for your prediction.', openOne: '1 match waiting for your prediction.', openGo: 'Predict now', tour: 'World Darts Championship 2026/27',
+      weekH: 'This <span>week</span>', weekS: 'What’s on in the darts world – all times UK time.', weekA: 'Full schedule', today: 'Today', free: 'No play',
+      stepsH: 'Private <span>leagues</span>', stepsS: 'Start a league for your club, pub team or office – your own table, free and with no stakes.',
+      steps: [['Start a league', 'Pick a name, done. Takes less than a minute.'], ['Share the link', 'Send it to your club, mates or colleagues on WhatsApp.'], ['Predict head to head', 'After every match you see who’s on top.']],
+      stepsC: 'Start a league', toolsH: 'Throw <span>yourself</span>', toolsS: 'Tools for your own board.',
+      tools: [['/en/darts-scorer/', 'Darts scorer', 'Tap the board, remaining score and average update live.'], ['/en/darts-checkout-chart/', 'Checkout chart', 'The best route to the finish, from 170 down to 2.'], ['/en/darts-rules/', 'Darts rules', '501, double-out, sets and legs explained simply.']] },
+    nl: { file: 'nl/index.html', loc: 'nl-NL', tz: TZ, tipp: '/nl/wk-darts-poule/', sched: '/nl/wk-darts-speelschema/', wm: 'WK', rounds: false,
+      openT: 'Volgende deadline: {0}', openN: '{0} wedstrijden wachten op je voorspelling.', openOne: '1 wedstrijd wacht op je voorspelling.', openGo: 'Nu voorspellen', tour: 'WK darts 2026/27',
+      weekH: 'Deze <span>week</span>', weekS: 'Wat er nu speelt in de dartswereld – alle tijden Nederlandse tijd.', weekA: 'Naar het speelschema', today: 'Vandaag', free: 'Geen wedstrijden',
+      stepsH: 'Eigen <span>poules</span>', stepsS: 'Start een poule voor je club, café of kantoor – jullie eigen stand, gratis en zonder inzet.',
+      steps: [['Poule starten', 'Naam invullen, klaar. Kost nog geen minuut.'], ['Link delen', 'Stuur hem via WhatsApp naar je club, vrienden of collega’s.'], ['Tegen elkaar voorspellen', 'Na elke wedstrijd zie je wie bovenaan staat.']],
+      stepsC: 'Poule starten', toolsH: 'Zelf <span>gooien</span>', toolsS: 'Handige tools voor je eigen bord.',
+      tools: [['/nl/darts-scorebord/', 'Darts-scorebord', 'Tik op het bord, rest en gemiddelde lopen mee.'], ['/nl/darts-uitgooi-tabel/', 'Uitgooitabel', 'De beste route naar de finish, van 170 tot 2.'], ['/nl/darts-regels/', 'Dartsregels', '501, double-out, sets en legs simpel uitgelegd.']] }
+  };
+  const isoIn = (d, tz) => d.toLocaleDateString('sv-SE', { timeZone: tz });
+  const cut = (h, id) => h.replace(new RegExp(`<section[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/div><\\/section>\\n?`), '');
+  for (const [lang, L] of Object.entries(HL)) {
+    const fp = path.join(OUT, L.file); if (!fs.existsSync(fp)) continue;
+    let h = fs.readFileSync(fp, 'utf8');
+    // Woche Mo–So (heute im Blick)
+    const now = new Date(), todayIso = isoIn(now, L.tz), dow = (new Date(todayIso + 'T12:00:00Z').getUTCDay() + 6) % 7;
+    const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(todayIso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - dow + i); return d; });
+    const cells = days.map(d => {
+      const iso = d.toISOString().slice(0, 10);
+      const ms = data.matches.filter(m => m.starts_at && isoIn(new Date(m.starts_at), L.tz) === iso);
+      const times = [...new Set(ms.map(m => new Date(m.starts_at).toLocaleTimeString(L.loc, { timeZone: L.tz, hour: '2-digit', minute: '2-digit' })))].sort();
+      const rounds = [...new Set(ms.map(m => m.round))];
+      const ev = data.events.filter(e => e.start <= iso && (e.end || e.start) >= iso && !(ms.length && e.flag === 'wm'));
+      const items = (ms.length ? [`<li class="wk-wm"><b>${L.wm}</b>${L.rounds && rounds.length === 1 ? ` · ${esc(rounds[0])}` : ''}<span>${times.join(' · ')}</span></li>`] : [])
+        .concat(ev.slice(0, 2).map(e => `<li><b>${esc(e.name)}</b>${e.location && !/Uhr/.test(e.location) ? `<span>${esc(e.location)}</span>` : ''}</li>`));
+      const isT = iso === todayIso;
+      return `<div class="wk-d${isT ? ' on' : ''}${items.length ? '' : ' off'}"><p class="wk-h"><span>${d.toLocaleDateString(L.loc, { weekday: 'short', timeZone: 'UTC' })}</span><b>${d.getUTCDate()}</b>${isT ? `<em>${L.today}</em>` : ''}</p>${items.length ? `<ul>${items.join('')}</ul>` : `<p class="wk-free">${L.free}</p>`}</div>`;
+    }).join('');
+    const week = `<section class="band hmx" id="woche"><div class="wrap"><div class="hm-head"><div><h2>${L.weekH}</h2><p>${L.weekS}</p></div><a class="hm-more" href="${L.sched}">${L.weekA} →</a></div><div class="wk" id="wk">${cells}</div><script>(function(){var w=document.getElementById('wk'),o=w&&w.querySelector('.on');if(o&&w.scrollWidth>w.clientWidth)w.scrollLeft=o.offsetLeft-w.offsetLeft-8})()</script></div></section>\n`;
+    const steps = `<section class="band hmx" id="tipprunden"><div class="wrap"><div class="hm-head"><div><h2>${L.stepsH}</h2><p>${L.stepsS}</p></div></div><ol class="steps3">${L.steps.map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join('')}</ol><p style="margin:22px 0 0"><a class="btn-r big" href="${L.tipp}#gruenden">${L.stepsC} →</a></p></div></section>\n`;
+    const tools = `<section class="band hmx" id="tools"><div class="wrap"><div class="hm-head"><div><h2>${L.toolsH}</h2><p>${L.toolsS}</p></div></div><div class="tiles">${L.tools.filter(([u]) => fs.existsSync(path.join(OUT, u.slice(1), 'index.html'))).map(([u, t, x]) => `<a class="tile" href="${u}"><b>${t}</b><span>${x}</span><i aria-hidden="true">→</i></a>`).join('')}</div></div></section>\n`;
+    // Tippspiel-Karte: nächster Tippschluss und offene Partien
+    const open = data.matches.filter(m => m.starts_at && new Date(m.starts_at) > now && m.player1 && m.player2 && m.sets1 == null).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+    if (open.length) {
+      const first = new Date(open[0].starts_at), rnd = open[0].round;
+      const when = first.toLocaleDateString(L.loc, { weekday: 'short', day: 'numeric', month: lang === 'de' ? 'numeric' : 'short', timeZone: L.tz }) + ', ' + first.toLocaleTimeString(L.loc, { hour: '2-digit', minute: '2-digit', timeZone: L.tz }) + (lang === 'de' ? ' Uhr' : '');
+      const n = open.filter(m => m.round === rnd).length;
+      const card = `<div class="tcard"><p class="tc-k">${L.tour}${L.rounds ? ` · ${esc(rnd)}` : ''}</p><p class="tc-t"><i aria-hidden="true"></i>${L.openT.replace('{0}', when)}</p><p class="tc-n">${n === 1 ? L.openOne : L.openN.replace('{0}', n)}</p><a class="btn-r" href="${L.tipp}">${L.openGo} →</a></div>`;
+      h = h.replace('<div class="tph-r">', '<div class="tph-r">' + card);
+    }
+    // Werkzeuge raus (haben eigene Seiten), neue Blöcke rein
+    h = cut(cut(h, 'spiel'), 'checkout');
+    const newsEnd = h.match(/<section[^>]*\bid="news"[^>]*>[\s\S]*?<\/div><\/section>\n?/);
+    if (newsEnd) h = h.replace(newsEnd[0], newsEnd[0] + week + steps);
+    const wmSec = h.match(/<section[^>]*\bid="wm"[^>]*>/);
+    if (wmSec) h = h.replace(wmSec[0], tools + wmSec[0]);
+    h = h.replace(/<html([^>]*)>/, (m, a) => a.includes('data-theme') ? m : `<html${a} data-theme="dark">`).replace('<body>', '<body class="home">');
+    fs.writeFileSync(fp, h);
+  }
+}
