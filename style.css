@@ -1131,3 +1131,4 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .newslist .tci-t .tci-n,.ncard .tci-t .tci-n{font-size:clamp(20px,2.4vw,28px)}
 .pl-ch .fl{width:1.1em;height:.74em}
 @media(min-width:1200px){nav .nv-x{display:none}nav ul.nv-l{gap:2px}}
+.tb-dl{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}.tb-dl a{text-decoration:none}
