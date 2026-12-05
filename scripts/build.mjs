@@ -996,3 +996,10 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
     fs.writeFileSync(fp, h);
   }
 }
+
+/* ---------- Struktur 2.0: Navigation, Spielerlinks & Flaggen, schlanke Startseite (scripts/v2.mjs) ---------- */
+{
+  const { runV2 } = await import('./v2.mjs');
+  const countries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8'));
+  runV2({ OUT, oom, matches: data.matches, countries, playerNames: players.map(p => p.name), drawNames: DRAW ? DRAW.ties.flatMap(t => [t.p1, t.p2]) : [], slugify });
+}
