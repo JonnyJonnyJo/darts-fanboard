@@ -41,9 +41,9 @@
   }
   function renderNews() {
     if (!$('newsLead')) return;
-    const all = [...fileNews].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const all = [...fileNews].sort((a, b) => (a.tag === 'Hintergrund') - (b.tag === 'Hintergrund') || String(b.date).localeCompare(String(a.date)));
     if (!all.length) { $('newsLead').innerHTML = '<h2>News werden geladen …</h2>'; return; }
-    const li = Math.max(0, all.findIndex(n => n.top));
+    const li = Math.max(0, all.findIndex(n => n.top && n.tag !== 'Hintergrund'));
     $('newsLead').innerHTML = card(all[li], true);
     $('newsList').innerHTML = all.filter((_, i) => i !== li).slice(0, 6).map(n => card(n, false)).join('');
   }
