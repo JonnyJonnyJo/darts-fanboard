@@ -218,11 +218,12 @@ const localize = html => {
 if (fs.existsSync(path.join(OUT, 'admin.html'))) fs.writeFileSync(path.join(OUT, 'admin.html'), localize(fs.readFileSync(path.join(OUT, 'admin.html'), 'utf8')));
 
 // Startseite: News fest einbauen
-const li = Math.max(0, data.news.findIndex(n => n.top));
-const lead = data.news[li];
+const homeNews = [...data.news].sort((a, b) => (a.tag === 'Hintergrund') - (b.tag === 'Hintergrund'));
+const li = Math.max(0, homeNews.findIndex(n => n.top && n.tag !== 'Hintergrund'));
+const lead = homeNews[li];
 index = index.replace('<!--PRERENDER:oom-->', oom.slice(0, 10).map(oomRow).join('')).replace('<!--PRERENDER:oomstand-->', oomStand);
 index = index.replace('<!--PRERENDER:lead-->', lead ? leadHtml(lead) : '')
-  .replace('<!--PRERENDER:list-->', data.news.filter((_, i) => i !== li).slice(0, 6).map(n => cardHtml(n)).join(''));
+  .replace('<!--PRERENDER:list-->', homeNews.filter((_, i) => i !== li).slice(0, 6).map(n => cardHtml(n)).join(''));
 index = index.replace(navStart >= 0 ? index.slice(navStart, navEnd) : '', nav.replace('<!--LANGSW-->', langSwitch('/', 'de'))).replace('<link rel="canonical" href="https://dartsaktuell.com/">', '<link rel="canonical" href="https://dartsaktuell.com/">\n' + altLinks('/'));
 // Die Startseite zeigt das Tippspiel nur als Bühne; gespielt wird auf /darts-tippspiel/
 write('index.html', index.replace(section('tippspiel'), ''));
@@ -261,7 +262,7 @@ ${tippPromo}
 const dayOf = iso => new Date(iso).toLocaleDateString('sv-SE', { timeZone: TZ });
 const timeOf = iso => new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
 // Deutsche Spieler (für Hervorhebung in Spielplan/Startseite)
-const GER = new Set([...oom.filter(r => r.country === 'de').map(r => r.player), 'Martin Schindler', 'Niko Springer', 'Ricardo Pietreczko', 'Gabriel Clemens', 'Max Hopp', 'Lukas Wenig', 'Kai Gotthardt', 'Dominik Gruellich', 'Arno Merk', 'Maximilian Czerwinski', 'Florian Hempel', 'Dragutin Horvat', 'Pascal Rupprecht', 'Leon Weber']);
+const GER = new Set([...oom.filter(r => r.country === 'de').map(r => r.player), 'Martin Schindler', 'Niko Springer', 'Ricardo Pietreczko', 'Gabriel Clemens', 'Max Hopp', 'Lukas Wenig', 'Kai Gotthardt', 'Dominik Gruellich', 'Arno Merk', 'Maximilian Czerwinski', 'Florian Hempel', 'Dragutin Horvat', 'Pascal Rupprecht', 'Leon Weber', 'Daniel Klose', 'Paul Krohne']);
 let staticMatches = '';
 const TV_DE = 'Sport1 (Free-TV) & DAZN';
 const SESS_L = { Nachmittag: 'Nachmittags-Session', Abend: 'Abend-Session' };
@@ -534,9 +535,11 @@ for (const L of Object.values(LANGS)) {
   }
 
   // Startseite
-  const li2 = Math.max(0, news.findIndex(n => n.top));
+  const bg = n => ['Hintergrund', 'Background', 'Achtergrond'].includes(n.tag);
+  const newsH = [...news].sort((a, b) => bg(a) - bg(b));
+  const li2 = Math.max(0, newsH.findIndex(n => n.top && !bg(n)));
   let h = tpl.replace(tSection('tippspiel'), '').replace('<!--PRERENDER:oom-->', oom.slice(0, 10).map(tOomRow).join('')).replace('<!--PRERENDER:oomstand-->', tStand)
-    .replace('<!--PRERENDER:lead-->', news[li2] ? tLead(news[li2]) : '').replace('<!--PRERENDER:list-->', news.filter((_, i) => i !== li2).slice(0, 6).map(n => tCard(n)).join(''));
+    .replace('<!--PRERENDER:lead-->', newsH[li2] ? tLead(newsH[li2]) : '').replace('<!--PRERENDER:list-->', newsH.filter((_, i) => i !== li2).slice(0, 6).map(n => tCard(n)).join(''));
   h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(P.home.title)}</title>`).replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(P.home.desc)}">`)
     .replace('<link rel="canonical" href="https://dartsaktuell.com/">', `<link rel="canonical" href="${SITE}${home}">\n${altLinks('/')}`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(P.home.title)}">`).replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(P.home.desc)}">`)
@@ -981,10 +984,12 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
       const card = `<div class="tcard"><p class="tc-k">${L.tour}${L.rounds ? ` · ${esc(rnd)}` : ''}</p><p class="tc-t"><i aria-hidden="true"></i>${L.openT.replace('{0}', when)}</p><p class="tc-n">${n === 1 ? L.openOne : L.openN.replace('{0}', n)}</p><a class="btn-r" href="${L.tipp}">${L.openGo} →</a></div>`;
       h = h.replace('<div class="tph-r">', '<div class="tph-r">' + card);
     }
-    // Werkzeuge raus (haben eigene Seiten), neue Blöcke rein
+    // Werkzeuge raus (haben eigene Seiten), neue Blöcke rein; News weniger präsent: hinter Woche und Weltrangliste
     h = cut(cut(h, 'spiel'), 'checkout');
-    const newsEnd = h.match(/<section[^>]*\bid="news"[^>]*>[\s\S]*?<\/div><\/section>\n?/);
-    if (newsEnd) h = h.replace(newsEnd[0], newsEnd[0] + week + steps);
+    const newsSec = h.match(/<section[^>]*\bid="news"[^>]*>[\s\S]*?<\/div><\/section>\n?/);
+    const rankSec = h.match(/<section[^>]*\bid="rangliste"[^>]*>[\s\S]*?<\/div><\/section>\n?/);
+    if (newsSec && rankSec) { h = h.replace(newsSec[0], week).replace(rankSec[0], rankSec[0] + newsSec[0] + steps); }
+    else if (newsSec) h = h.replace(newsSec[0], newsSec[0] + week + steps);
     const wmSec = h.match(/<section[^>]*\bid="wm"[^>]*>/);
     if (wmSec) h = h.replace(wmSec[0], tools + wmSec[0]);
     h = h.replace(/<html([^>]*)>/, (m, a) => a.includes('data-theme') ? m : `<html${a} data-theme="dark">`).replace('<body>', '<body class="home">');
