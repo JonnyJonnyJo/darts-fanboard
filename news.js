@@ -40,7 +40,7 @@
     (all || top).innerHTML = data.map(row).join('');
   }
   function renderNews() {
-    if (!$('newsLead')) return;
+    if (!$('newsLead') || $('newsLead').dataset.ssr) return;
     const all = [...fileNews].sort((a, b) => (a.tag === 'Hintergrund') - (b.tag === 'Hintergrund') || String(b.date).localeCompare(String(a.date)));
     if (!all.length) { $('newsLead').innerHTML = '<h2>News werden geladen …</h2>'; return; }
     const li = Math.max(0, all.findIndex(n => n.top && n.tag !== 'Hintergrund'));

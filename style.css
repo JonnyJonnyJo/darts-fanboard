@@ -1068,3 +1068,66 @@ body.home{background:var(--night)}
 @media(prefers-reduced-motion:reduce){.tc-t i{animation:none}}
 .tcard .btn-r{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;text-decoration:none;font-weight:700}
 .tcard .btn-r{background:var(--gold);color:#1a1300}
+/* ---------- Struktur 2.0 ---------- */
+nav ul.nv-l{list-style:none;margin:0 0 0 auto;padding:0;overflow:visible}
+nav .nv{position:relative;display:flex;align-items:center}
+nav .nv>.nv-a{color:var(--nink);font-weight:600}
+nav .nv.on>.nv-a{color:var(--gold)}
+nav .nv-x{border:0;background:transparent;color:var(--nsoft);width:22px;height:36px;margin-left:-8px;cursor:pointer;border-radius:6px}
+nav .nv-x::after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+nav .nv-s{list-style:none;margin:0;padding:8px;position:absolute;top:100%;left:0;min-width:230px;background:var(--night);border:1px solid var(--edge);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.4);display:none;z-index:120}
+nav .nv-s a{display:block;padding:9px 12px;border-radius:8px;color:var(--nsoft);font-weight:500;white-space:nowrap}
+nav .nv-s a:hover{background:var(--night2);color:var(--nink)}
+@media(min-width:1200px){nav .nv:hover>.nv-s,nav .nv:focus-within>.nv-s,nav .nv.open>.nv-s{display:block}nav .nv-l a{padding:10px 10px}}
+@media(max-width:1199px){
+  nav ul.nv-l{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;margin:0;padding:6px max(5vw,16px) 14px;background:var(--night);border-bottom:1px solid var(--edge);box-shadow:0 14px 24px rgba(0,0,0,.25);max-height:calc(100vh - 60px);overflow-y:auto}
+  .menu-open nav ul.nv-l{display:flex}
+  nav .nv{flex-wrap:wrap;border-bottom:1px solid var(--edge)}nav .nv:last-child{border-bottom:0}
+  nav .nv>.nv-a{flex:1;padding:14px 4px;font-size:18px;border-bottom:0}
+  nav .nv-x{width:48px;height:48px;margin:0}
+  nav .nv.open .nv-x::after{transform:translateY(2px) rotate(-135deg)}
+  nav .nv-s{position:static;display:none;width:100%;min-width:0;border:0;box-shadow:none;background:transparent;padding:0 0 10px 10px}
+  nav .nv.open>.nv-s{display:block}
+  nav .nv-s a{border-bottom:0!important;padding:10px 12px!important;font-size:16px!important}
+}
+/* Flaggen */
+svg.fl{display:inline-block;width:1.25em;height:.84em;vertical-align:-.08em;margin-right:.35em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none}
+a.pl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+a.pl:hover{color:var(--gold)}
+/* Titelkarten (News, Instagram-Look) */
+.has-tci{position:relative}
+.tci{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;min-height:118px;margin:0 0 14px;padding:18px 20px;border-radius:14px;color:#fff;background:radial-gradient(circle at 88% 12%,color-mix(in srgb,var(--c1,#1f6d45) 55%,transparent),transparent 55%),repeating-linear-gradient(-60deg,rgba(255,255,255,.03) 0 26px,transparent 26px 52px),#121412}
+.tci-tag{position:absolute;top:12px;left:14px;font:700 11px/1 Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#e1262f;color:#fff;padding:5px 8px;border-radius:999px}
+.tci-av{flex:none;width:62px;height:62px;margin-top:14px;border-radius:50%;display:grid;place-items:center;font:700 24px Oswald,sans-serif;background:linear-gradient(135deg,var(--c1,#1f6d45),color-mix(in srgb,var(--c1,#1f6d45) 40%,#000));border:3px solid var(--gold);color:#fff}
+.tci-n{margin-top:14px;font:700 clamp(26px,4vw,40px)/1 Oswald,sans-serif;text-transform:uppercase;color:#fff;letter-spacing:.01em}
+.tci-f{width:34px;height:23px;margin-top:14px;border-radius:3px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.tci-vs{margin:14px 0 0 auto;font:600 15px Oswald,sans-serif;color:var(--gold);text-transform:uppercase}
+.tci-t .tci-n{color:var(--gold)}
+.tci-b{position:absolute;right:-14px;bottom:-14px;width:110px;height:110px;color:rgba(255,255,255,.08)}
+.lead .tci{min-height:170px}.lead .tci-n{font-size:clamp(34px,5vw,56px)}.lead .tci-av{width:84px;height:84px;font-size:32px}
+.newslist .ncard .tci{min-height:92px}
+.nmore{margin:10px 0 0}
+/* Spielerprofil */
+.plc{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:0 0 28px;padding:22px;border-radius:18px;background:radial-gradient(circle at 92% 0%,color-mix(in srgb,var(--c1) 45%,transparent),transparent 60%),#121412;color:#fff;border:1px solid rgba(255,255,255,.08)}
+.plc-av{position:relative;flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font:700 40px Oswald,sans-serif;background:linear-gradient(135deg,var(--c1),color-mix(in srgb,var(--c1) 35%,#000));border:4px solid var(--gold)}
+.plc-f{position:absolute;right:-6px;bottom:2px;width:38px;height:26px;border-radius:4px;box-shadow:0 0 0 3px #121412}
+.plc-d{flex:1;min-width:220px}.plc-n{display:block;font:700 clamp(26px,4vw,38px)/1.05 Oswald,sans-serif;text-transform:uppercase}
+.plc-c{display:block;margin-top:4px;color:var(--nsoft)}
+.plc-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 0}
+.plc-s div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px}.plc-s dt{font-size:12px;color:var(--nsoft);text-transform:uppercase;letter-spacing:.04em}.plc-s dd{margin:4px 0 0;font:700 22px Oswald,sans-serif;color:var(--gold)}
+.plc-s small{font-size:13px}.plc-s .up{color:#2bd47a}.plc-s .down{color:#ff6b6b}
+@media(max-width:560px){.plc-s{grid-template-columns:none}}
+/* Spieler A–Z */
+.pl-jump{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px}.pl-jump a{text-decoration:none;font-weight:600;white-space:nowrap}
+.pl-ch{margin-top:32px;display:flex;align-items:center;gap:6px}
+.pl-grid{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.pl-grid a{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none}
+.pl-grid a:hover{border-color:var(--gold)}.pg-r{min-width:38px;font:700 14px Oswald,sans-serif;color:var(--soft)}
+/* Bereichs-Kacheln */
+.tiles.areas .tile{padding-top:56px}.tiles.areas em{position:absolute;left:20px;top:16px;font-style:normal;font-size:26px}
+a.pl{background:none!important;border:0!important;border-bottom:1px dotted currentColor!important;padding:0!important;border-radius:0!important;box-shadow:none!important;display:inline!important;min-height:0!important;font:inherit!important;color:inherit!important;text-transform:none!important}
+.tiles.areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:820px){.tiles.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.areas .tile{padding:52px 14px 16px}.tiles.areas .tile span{font-size:14px}.tiles.areas .tile b{font-size:18px}}
+.newslist .tci-t .tci-n,.ncard .tci-t .tci-n{font-size:clamp(20px,2.4vw,28px)}
+.pl-ch .fl{width:1.1em;height:.74em}
+@media(min-width:1200px){nav .nv-x{display:none}nav ul.nv-l{gap:2px}}
