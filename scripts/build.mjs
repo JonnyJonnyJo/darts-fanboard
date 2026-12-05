@@ -314,7 +314,8 @@ if (DRAW) {
   pages.push({ url: '/darts-wm-auslosung/', pri: '0.9', freq: 'daily' });
 }
 const { wmExtra } = await import('./wm-extra.mjs');
-const WMX = wmExtra({ DRAW, data, oom, GER, esc, slugify, write, page, intro, crumbNav, crumbs, pages, tippPromo, TV_DE, TZ, SITE, money });
+const { flagSvg } = await import('./v2.mjs');
+const WMX = wmExtra({ DRAW, data, oom, GER, esc, slugify, write, page, intro, crumbNav, crumbs, pages, tippPromo, TV_DE, TZ, SITE, money, flagSvg, countries: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8')) });
 
 // Darts-Adventskalender (data/advent.json): Türchen öffnen sich nach deutschem Datum
 try {

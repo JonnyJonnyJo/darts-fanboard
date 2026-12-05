@@ -91,9 +91,36 @@ ${tippPromo}</div></section>`;
       ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM Turnierbaum', '/darts-wm-turnierbaum/']])] },
     intro('Darts-WM 2027 <span>Turnierbaum</span>', 'Alle 128 Spieler von der 1. Runde bis zum Finale am 3. Januar – die Sieger rücken automatisch weiter, sobald gespielt ist.', crumbNav([['Startseite', '/'], ['Darts-WM Turnierbaum', '/darts-wm-turnierbaum/']]), ['/darts-wm-turnierbaum/', 'Darts-WM 2027: der Turnierbaum'])
     + `<section class="band"><div class="wrap"><h2>Die vier Viertel</h2><div class="tb-q">${qSeeds.map((s, q) => `<div><h3>${qTitle(q)}</h3><p>${s.map(t => `${plA(t.p1)} (${t.seed})`).join(' · ')}</p></div>`).join('')}</div>
+<p class="tb-dl"><a class="btn-r" href="/darts-wm-turnierbaum/darts-wm-2027-turnierbaum.pdf" download>📄 Turnierbaum als PDF</a> <a class="btn-y" href="/darts-wm-turnierbaum/druck/">🖨️ Druckansicht</a></p>
 <p class="note">Wischen bzw. scrollen, um alle Runden zu sehen. Ein Klick auf ein Erstrunden-Duell öffnet die Spielseite mit Uhrzeit, TV und Vorschau.</p></div>
 <div class="tb-wrap"><div class="tb">${cols}</div></div><div class="wrap">${tippPromo}</div></section>`, ['app']));
   pages.push({ url: '/darts-wm-turnierbaum/', pri: '0.9', freq: 'hourly' });
+
+  /* ---------- 2b) Turnierbaum zum Ausdrucken (A4 quer, 5 Seiten) – daraus baut der Workflow die PDF ---------- */
+  {
+    const tbPdf = '/darts-wm-turnierbaum/darts-wm-2027-turnierbaum.pdf';
+    const res = (a, b) => { const m = a && b ? mOf(a, b) : null; return m && m.sets1 != null && m.sets2 != null ? (m.player1 === a ? [m.sets1, m.sets2] : [m.sets2, m.sets1]) : ['', '']; };
+    const nm = n => n ? `${c.flagSvg && c.countries[n] ? c.flagSvg(c.countries[n], 'de', 'f') : ''}${esc(n)}${seedOf(n) ? ` <i>(${seedOf(n)})</i>` : ''}` : '';
+    const box = (pr, r) => { const [a, b] = pr; const [x, y] = res(a, b); return `<div class="m"><div class="p${a && winOf(a, b) === a ? ' w' : ''}"><span>${nm(a)}</span><b>${x}</b></div><div class="p${b && winOf(a, b) === b ? ' w' : ''}"><span>${nm(b)}</span><b>${y}</b></div></div>`; };
+    const col = (r, from, n) => `<div class="c"><h3>${ROUNDS[r]}<small>Bo${BEST[r]}</small></h3><div class="cb">${slots[r].slice(from, from + n).map(pr => box(pr, r)).join('')}</div></div>`;
+    const qPage = q => `<section class="pg"><header><h1>Darts-WM 2027 · Turnierbaum</h1><h2>${q + 1}. Viertel</h2></header><div class="tb">${col(0, q * 16, 16)}${col(1, q * 8, 8)}${col(2, q * 4, 4)}${col(3, q * 2, 2)}${col(4, q, 1)}</div><footer>dartsaktuell.com/darts-wm-turnierbaum · Stand ${new Date().toLocaleDateString('de-DE', { timeZone: TZ })}</footer></section>`;
+    const champ = slots[6][0] && slots[6][0][0] && slots[6][0][1] ? winOf(slots[6][0][0], slots[6][0][1]) : null;
+    const fin = `<section class="pg"><header><h1>Darts-WM 2027 · Turnierbaum</h1><h2>Halbfinale & Finale</h2></header><div class="tb fin">${col(5, 0, 2)}${col(6, 0, 1)}<div class="c"><h3>Weltmeister 2027<small>3. Januar</small></h3><div class="cb"><div class="champ">${champ ? nm(champ) : ''}</div></div></div></div><footer>dartsaktuell.com/darts-wm-turnierbaum · Tippe alle Spiele kostenlos: dartsaktuell.com/darts-tippspiel</footer></section>`;
+    const css = `@page{size:A4 landscape;margin:8mm}*{box-sizing:border-box}body{margin:0;font:8.2pt/1.15 Arial,Helvetica,sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{height:193mm;display:flex;flex-direction:column;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}
+header{display:flex;align-items:baseline;gap:12px;border-bottom:2.5px solid #111;padding-bottom:3px;margin-bottom:4px}h1{margin:0;font-size:14pt;text-transform:uppercase;letter-spacing:.02em}h2{margin:0;font-size:12pt;color:#b8860b;text-transform:uppercase}
+footer{margin-top:auto;padding-top:3px;border-top:1px solid #bbb;font-size:7pt;color:#555}
+.tb{flex:1;display:grid;grid-template-columns:1.35fr 1.2fr 1.1fr 1fr 1fr;gap:5mm;min-height:0}.tb.fin{grid-template-columns:1fr 1fr 1fr;gap:12mm;padding:0 10mm}
+.c{display:flex;flex-direction:column;min-height:0}h3{margin:0 0 2px;font-size:8.5pt;text-transform:uppercase;display:flex;justify-content:space-between}h3 small{font-weight:400;color:#666}
+.cb{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.m{border:1px solid #888;border-radius:2px;background:#fff}.p{display:flex;justify-content:space-between;align-items:center;height:4.9mm;padding:0 3px;gap:3px}.p+.p{border-top:1px solid #ccc}
+.p span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p b{min-width:6mm;height:4mm;border-left:1px solid #ccc;text-align:center;line-height:4mm}.p.w{background:#fff6cf;font-weight:700}.p i{font-style:normal;color:#777;font-size:7pt}
+.fin .p{height:9mm;font-size:11pt}.fin .p b{height:7mm;line-height:7mm;min-width:10mm}.champ{border:2px solid #b8860b;border-radius:4px;height:16mm;display:flex;align-items:center;justify-content:center;font:700 15pt Arial;background:#fff6cf}
+svg.f{width:10px;height:7px;margin-right:3px;vertical-align:-1px;box-shadow:0 0 0 .5px #999}
+@media screen{body{background:#555}.pg{width:281mm;height:194mm;margin:8mm auto;background:#fff;padding:8mm;box-shadow:0 4px 18px rgba(0,0,0,.4)}.bar{position:sticky;top:0;background:#111;color:#fff;padding:10px;text-align:center;font:14px Arial}.bar a,.bar button{color:#111;background:#f3c63f;border:0;padding:8px 14px;border-radius:6px;font:700 14px Arial;margin:0 6px;text-decoration:none;cursor:pointer}}
+@media print{.bar{display:none}}`;
+    write('darts-wm-turnierbaum/druck/index.html', `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Darts-WM 2027 Turnierbaum zum Ausdrucken | Darts aktuell</title><link rel="canonical" href="${SITE}/darts-wm-turnierbaum/"><style>${css}</style></head><body><div class="bar"><a href="${tbPdf}" download>PDF herunterladen</a><button onclick="print()">Drucken</button><a href="/darts-wm-turnierbaum/">Zurück zum Turnierbaum</a></div>${[0, 1, 2, 3].map(qPage).join('')}${fin}</body></html>`);
+  }
 
   /* ---------- 3) Preisgeld ---------- */
   const pr = [['Weltmeister', 1, PRIZE[7]], ['Finalist', 1, PRIZE[6]], ['Halbfinale', 2, PRIZE[5]], ['Viertelfinale', 4, PRIZE[4]], ['Achtelfinale', 8, PRIZE[3]], ['3. Runde', 16, PRIZE[2]], ['2. Runde', 32, PRIZE[1]], ['1. Runde', 64, PRIZE[0]]];
