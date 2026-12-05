@@ -38,6 +38,9 @@ jobs:
         run: node scripts/build.mjs
         env:
           INDEXNOW_ALL: ${{ inputs.alle_melden }}
+      - name: Turnierbaum als PDF (zum Download und Ausdrucken)
+        continue-on-error: true
+        run: google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --print-to-pdf=_site/darts-wm-turnierbaum/darts-wm-2027-turnierbaum.pdf "file://$GITHUB_WORKSPACE/_site/darts-wm-turnierbaum/druck/index.html"
       - uses: actions/upload-artifact@v4
         with:
           name: indexnow
