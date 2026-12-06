@@ -263,7 +263,7 @@ const dayOf = iso => new Date(iso).toLocaleDateString('sv-SE', { timeZone: TZ })
 const timeOf = iso => new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
 // Deutsche Spieler (für Hervorhebung in Spielplan/Startseite)
 const GER = new Set([...oom.filter(r => r.country === 'de').map(r => r.player), 'Martin Schindler', 'Niko Springer', 'Ricardo Pietreczko', 'Gabriel Clemens', 'Max Hopp', 'Lukas Wenig', 'Kai Gotthardt', 'Dominik Gruellich', 'Arno Merk', 'Maximilian Czerwinski', 'Florian Hempel', 'Dragutin Horvat', 'Pascal Rupprecht', 'Leon Weber', 'Daniel Klose', 'Paul Krohne']);
-let staticMatches = '';
+let staticMatches = '', gerStatic = '';
 const TV_DE = 'Sport1 (Free-TV) & DAZN';
 const SESS_L = { Nachmittag: 'Nachmittags-Session', Abend: 'Abend-Session' };
 const sessOf = iso => (+new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', hour12: false, timeZone: TZ }).slice(0, 2)) < 17 ? 'Nachmittag' : 'Abend';
@@ -277,7 +277,8 @@ if (data.matches.length) {
   const gerM = data.matches.filter(m => GER.has(m.player1) || GER.has(m.player2));
   const gerBox = gerM.length ? `<div class="wm-ger"><h2>Die Deutschen bei der WM</h2><table class="stack"><thead><tr><th>Tag</th><th>Zeit</th><th>Runde</th><th>Spieler 1</th><th>Ergebnis</th><th>Spieler 2</th></tr></thead><tbody>${gerM.map(m => matchRow(m).replace('<td>', `<td>${new Date(m.starts_at).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: TZ })}</td><td>`)).join('')}</tbody></table><p class="wm-tv">TV: ${TV_DE}</p></div>` : '';
   const nav = `<nav class="wm-days" aria-label="Spieltage">${days.map(d => `<a href="#tag-${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' })}</a>`).join('')}</nav>`;
-  staticMatches = `<div class="wrap">${gerBox}<h2>Alle Paarungen nach Sessions</h2><p>Alle Zeiten in deutscher Zeit. Live im TV: <b>${TV_DE}</b>. Deutsche Spieler sind markiert.</p>${nav}${days.map(d => {
+  gerStatic = gerBox ? `<div class="wrap">${gerBox}</div>` : '';
+  staticMatches = `<div class="wrap"><h2>Alle Paarungen nach Sessions</h2><p>Alle Zeiten in deutscher Zeit. Live im TV: <b>${TV_DE}</b>. Deutsche Spieler sind markiert.</p>${nav}${days.map(d => {
     const rows = data.matches.filter(m => dayOf(m.starts_at) === d).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
     const sess = ['Nachmittag', 'Abend'].map(S => [S, rows.filter(m => sessOf(m.starts_at) === S)]).filter(([, r]) => r.length);
     return `<h3 id="tag-${d}">${dayLabel(d)}</h3>${sess.map(([S, r]) => `<h4 class="wm-sess">${SESS_L[S]} ab ${timeOf(r[0].starts_at)} Uhr · ${TV_DE}</h4>${sessTable(r)}`).join('')}`;
@@ -337,7 +338,7 @@ try {
       { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2026/27', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', sport: 'Darts',
         location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' } }] },
   intro('Darts-WM 2026/27 <span>Spielplan</span>', 'Alle Runden, Sessions und Uhrzeiten (deutsche Zeit) der Weltmeisterschaft im Alexandra Palace – mit Paarungen und Ergebnissen, sobald sie feststehen.', crumbNav([['Startseite', '/'], ['Darts-WM Spielplan', '/darts-wm-spielplan/']]), ['/darts-wm-spielplan/', 'Darts-WM 2026/27: kompletter Spielplan mit deutschen Uhrzeiten und Ergebnissen 🎯'])
-  + wmFirst(section('spielplan')) + `<section class="band"><div class="wrap">${tippPromo}</div></section>` + (staticMatches ? `<section class="band">${staticMatches}</section>` : '') + section('turniere'),
+  + (staticMatches ? `<section class="band" id="sessions">${staticMatches}</section>` : '') + wmFirst(section('spielplan')) + (gerStatic ? `<section class="band">${gerStatic}</section>` : '') + `<section class="band"><div class="wrap">${tippPromo}</div></section>` + section('turniere'),
   ['app', 'db', 'news']
 ));
 pages.push({ url: '/darts-wm-spielplan/', pri: '0.9', freq: 'hourly' });
