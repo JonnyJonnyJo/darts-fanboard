@@ -1137,3 +1137,11 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .btn-wa{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;background:#1fa855;color:#fff!important;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .btn-wa:hover{filter:brightness(1.08)}
 .btn-wa svg{flex:none}
+
+/* Über uns */
+.ueber .team{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 22px}
+.ueber .ub-tm{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:120px}
+.ueber .ub-av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#111;color:#f3c63f;font-size:38px;font-weight:800;line-height:1;border:3px solid #f3c63f}
+.ueber .ub-tm small{opacity:.7}
+.ueber .lead{font-size:1.15em;font-weight:600}
+.ueber .ueber-end{font-weight:700;font-size:1.1em}
