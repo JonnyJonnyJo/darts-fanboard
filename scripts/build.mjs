@@ -130,6 +130,13 @@ const shareBar = (url, text) => { const u = SITE + url; return `<div class="shar
 <a class="sh sh-wa" href="https://wa.me/?text=${enc(text + ' ' + u)}" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-x" href="https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(u)}" target="_blank" rel="noopener">X</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=${enc(u)}" target="_blank" rel="noopener">Facebook</a><a class="sh sh-tg" href="https://t.me/share/url?url=${enc(u)}&text=${enc(text)}" target="_blank" rel="noopener">Telegram</a><button type="button" class="sh sh-more" data-u="${esc(u)}" data-t="${esc(text)}" onclick="var b=this;(navigator.share?navigator.share({title:document.title,text:b.dataset.t,url:b.dataset.u}):navigator.clipboard.writeText(b.dataset.u).then(function(){b.textContent='Link kopiert ✓'})).catch(function(){})">Link teilen</button></div>`; };
 const tippPromo = `<aside class="promo"><div><b>Darts Tippspiel: Tipprunde für deinen Dartclub, die Kumpels oder die Familie</b><span>Kostenlos, in einer Minute erstellt – eigene Tabelle, Tipps der anderen nach dem Anwurf, wie bei Kicktipp.</span></div><a class="btn-r" href="/darts-tippspiel/#gruenden">Tipprunde erstellen</a></aside>`;
 const intro = (h1, text, crumbHtml = '', share = null) => `<section class="hero band"><div class="wrap">${crumbHtml}<div class="newshead"><h1>${h1}</h1><p>${text}</p></div>${share ? shareBar(share[0], share[1]) : ''}</div></section>`;
+// WhatsApp-Einladung zum Tippspiel (gut sichtbar, auch am Handy – dort sind die Teilen-Knöpfe im Kopf ausgeblendet)
+const WA_INV = {
+  de: ['Freunde per WhatsApp einladen', 'Tipp mit mir bei der Darts-WM – kostenloses Tippspiel mit eigener Tipprunde 🎯', '/darts-tippspiel/'],
+  en: ['Invite friends on WhatsApp', 'Play the free World Darts Championship predictor with me 🎯', '/en/darts-predictor/'],
+  nl: ['Vrienden uitnodigen via WhatsApp', 'Speel mee in de gratis WK-darts poule 🎯', '/nl/wk-darts-poule/']
+};
+const waInvite = c => { const [l, t, u] = WA_INV[c]; return `<a class="btn-wa" href="https://wa.me/?text=${encodeURIComponent(t + ' https://dartsaktuell.com' + u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>${l}</a>`; };
 const crumbNav = items => `<nav aria-label="Brotkrumen" class="crumbs">${items.map((it, i) => i < items.length - 1 ? `<a href="${it[1]}">${esc(it[0])}</a>` : `<span>${esc(it[0])}</span>`).join(' › ')}</nav>`;
 const SCRIPTS = {
   app: '<script src="/app.js"></script>',
@@ -415,7 +422,7 @@ const tpLd = [crumbs([['Darts aktuell', '/'], ['Darts Tippspiel', '/darts-tippsp
 
 write('darts-tippspiel/index.html', page(
   { title: 'Darts Tippspiel WM 2026/27 – kostenlos tippen | Darts aktuell', desc: 'Kostenloses Darts Tippspiel zur WM 2026/27: Ergebnisse tippen, Punkte sammeln und eine eigene Tipprunde für Dartclub, Büro oder Familie gründen. Ohne Einsatz.', url: '/darts-tippspiel/', ld: tpLd },
-  intro('Darts Tippspiel zur WM 2026/27: die <span>Oche-Liga</span>', 'Kostenloses Darts Tippspiel zur WM im Ally Pally: Ergebnis mit einem Fingertipp tippen, Punkte sammeln und in der eigenen Tipprunde gegen Freunde, Dartclub oder Kollegen antreten. Ohne Einsatz, ohne Passwort.', crumbNav([['Startseite', '/'], ['Darts Tippspiel', '/darts-tippspiel/']]), ['/darts-tippspiel/', 'Tipp mit mir in der Oche-Liga – Darts-WM 2026/27 und mehr, kostenloses Tippspiel mit eigener Tipprunde 🎯'])
+  intro('Darts Tippspiel zur WM 2026/27: die <span>Oche-Liga</span>', 'Kostenloses Darts Tippspiel zur WM im Ally Pally: Ergebnis mit einem Fingertipp tippen, Punkte sammeln und in der eigenen Tipprunde gegen Freunde, Dartclub oder Kollegen antreten. Ohne Einsatz, ohne Passwort.', crumbNav([['Startseite', '/'], ['Darts Tippspiel', '/darts-tippspiel/']]), ['/darts-tippspiel/', 'Tipp mit mir in der Oche-Liga – Darts-WM 2026/27 und mehr, kostenloses Tippspiel mit eigener Tipprunde 🎯']).replace('</p></div>', `</p><div class="cta-join">${waInvite('de')}</div></div>`)
   + section('tippspiel') + tpGuide,
   ['db', 'tipp']
 ));
@@ -594,7 +601,7 @@ ${tPromo}
   if (Pr.faq) prLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Pr.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const prGuide = Pr.guide ? `<section class="band"><div class="wrap">${Pr.guide}<h2>${Pr.faqH || 'FAQ'}</h2><div class="faq">${(Pr.faq || []).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
   out(`${pUrl.slice(4)}index.html`, tPage({ title: Pr.title, desc: Pr.desc, url: pUrl, de: '/darts-tippspiel/', ld: prLd },
-    (Pr.cta ? tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p><div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div></div>`) : tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share])) + tSection('tippspiel') + prGuide, ['db', 'tipp']));
+    (Pr.cta ? tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p><div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div><div class="cta-join">${waInvite(C)}</div></div>`) : tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p><div class="cta-join">${waInvite(C)}</div></div>`)) + tSection('tippspiel') + prGuide, ['db', 'tipp']));
   pages.push({ url: pUrl, pri: '0.8', freq: 'daily' });
 
   // Punkte-Rechner
