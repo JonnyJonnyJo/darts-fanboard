@@ -227,6 +227,18 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     if (h2.includes('id="turniere"')) mk(T.tour[0], derive(h2, C, T.tour, ['turniere']));
     if (h2.includes('id="wm"')) mk(T.champ[0], derive(h2, C, T.champ, ['wm']));
     mk(T.plIdx[0], plIndex(h2, C));
+    // WM-Übersicht (Ziel des Menüpunkts „WM 2026/27“)
+    { const [lab, hubU, subs] = T.menu[0];
+      if (!fs.existsSync(outP(hubU))) {
+        const HT = { de: ['Darts-WM 2026/27: Spielplan, Turnierbaum, Auslosung & alle Spiele | Darts aktuell', 'Alles zur Darts-WM 2026/27 im Ally Pally: Spielplan mit Anwurfzeiten, Turnierbaum, Auslosung, Deutsche, Preisgeld und alle 64 Erstrundenspiele.', 'Darts-WM <span>2026/27</span>', '11. Dezember 2026 bis 3. Januar 2027 im Alexandra Palace, London. Wähle deinen Bereich.', 'Alle Spiele der 1. Runde'],
+          en: ['World Darts Championship 2026/27: schedule, bracket, draw & every match | Darts aktuell', 'Everything on the 2026/27 World Darts Championship at Ally Pally: schedule with start times, bracket, draw, prize money and all 64 first-round matches.', 'World Championship <span>2026/27</span>', '11 December 2026 to 3 January 2027 at Alexandra Palace, London. Pick your section.', 'Every first-round match'],
+          nl: ['WK darts 2026/27: speelschema, toernooischema, loting & alle wedstrijden | Darts aktuell', 'Alles over het WK darts 2026/27 in Ally Pally: speelschema met aanvangstijden, toernooischema, loting, prijzengeld en alle 64 eersterondewedstrijden.', 'WK darts <span>2026/27</span>', '11 december 2026 tot 3 januari 2027 in Alexandra Palace, Londen. Kies je onderdeel.', 'Alle wedstrijden van de eerste ronde'] }[C];
+        const tl = subs.filter(([, u]) => exists(u)).map(([l, u]) => `<a class="tile" href="${u}"><b>${l}</b><i aria-hidden="true">→</i></a>`).join('');
+        const dir = path.join(OUT, hubU.replace(/^\//, ''));
+        const games = fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(dir, d.name, 'index.html'))).map(d => { const x = fs.readFileSync(path.join(dir, d.name, 'index.html'), 'utf8').match(/<h1>([\s\S]*?)<\/h1>/); return [hubU + d.name + '/', x ? x[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : d.name]; }).sort((a, b) => a[1].localeCompare(b[1])) : [];
+        const body = `<section class="band"><div class="wrap"><div class="tiles areas">${tl}</div>${games.length ? `<h2 style="margin-top:34px">${HT[4]}</h2><ul class="wm-hub-l">${games.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>` : ''}</div></section>`;
+        mk(hubU, derive(h2, C, [hubU, HT[0], HT[1], HT[2], HT[3]], []).replace('</div></div></section>\n\n', '</div></div></section>\n' + body + '\n'));
+      } }
     let s = h2.replace('<article class="lead has-tci" id="newsLead"', '<article class="lead has-tci" id="newsLead" data-ssr="1"');
     const cut = id => { s = s.replace(new RegExp(`<section[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/div><\\/section>\\n?`), ''); };
     ['rangliste', 'turniere', 'spielplan', 'tools', 'wm', 'tipprunden'].forEach(cut);
@@ -238,6 +250,6 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
   }
   // Sitemap ergänzen
   const sm = path.join(OUT, 'sitemap.xml');
-  if (fs.existsSync(sm)) { let x = fs.readFileSync(sm, 'utf8'); const add = Object.values(L).flatMap(T => [T.tour[0], T.champ[0], T.plIdx[0]]).filter(u => !x.includes(`dartsaktuell.com${u}<`)).map(u => `<url><loc>https://dartsaktuell.com${u}</loc><changefreq>daily</changefreq><priority>0.7</priority></url>`).join('\n'); if (add) fs.writeFileSync(sm, x.replace('</urlset>', add + '\n</urlset>')); }
+  if (fs.existsSync(sm)) { let x = fs.readFileSync(sm, 'utf8'); const add = Object.values(L).flatMap(T => [T.tour[0], T.champ[0], T.plIdx[0], T.menu[0][1]]).filter(u => !x.includes(`dartsaktuell.com${u}<`)).map(u => `<url><loc>https://dartsaktuell.com${u}</loc><changefreq>daily</changefreq><priority>0.7</priority></url>`).join('\n'); if (add) fs.writeFileSync(sm, x.replace('</urlset>', add + '\n</urlset>')); }
   console.log(`Struktur 2.0: ${files.length} Seiten, ${PL.length} Spieler verlinkt`);
 }
