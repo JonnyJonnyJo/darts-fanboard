@@ -40,7 +40,7 @@ export function wmExtra(c) {
     const url = matchUrl(t), m = mOf(t.p1, t.p2), r1 = oomOf(t.p1), r2 = oomOf(t.p2);
     const done = m && m.sets1 != null && m.sets2 != null;
     const s1 = done ? (m.player1 === t.p1 ? m.sets1 : m.sets2) : null, s2 = done ? (m.player1 === t.p1 ? m.sets2 : m.sets1) : null;
-    const when = m ? `${fmtD(m.starts_at)}, ${fmtT(m.starts_at)} Uhr (${sessOf(m.starts_at)})` : 'folgt – die PDC veröffentlicht den Spielplan nach Sessions in den nächsten Tagen';
+    const when = m ? `${fmtD(m.starts_at)}, ca. ${fmtT(m.starts_at)} Uhr (${sessOf(m.starts_at)}${m.lock_at && m.lock_at !== m.starts_at ? ` ab ${fmtT(m.lock_at)} Uhr` : ''})` : 'folgt – die PDC veröffentlicht den Spielplan nach Sessions in den nächsten Tagen';
     const nb = T[i % 2 ? i - 1 : i + 1];
     const block = Math.floor(i / 4) * 4, rivalSeed = seedIn(i < block + 2 ? block + 2 : block, i < block + 2 ? block + 4 : block + 2);
     const fav = r1 && r2 ? (r1.rank < r2.rank ? t.p1 : t.p2) : r1 ? t.p1 : r2 ? t.p2 : null;

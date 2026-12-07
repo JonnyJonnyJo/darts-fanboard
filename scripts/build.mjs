@@ -273,6 +273,7 @@ const GER = new Set([...oom.filter(r => r.country === 'de').map(r => r.player), 
 let staticMatches = '', gerStatic = '';
 const TV_DE = 'Sport1 (Free-TV) & DAZN';
 const SESS_L = { Nachmittag: 'Nachmittags-Session', Abend: 'Abend-Session' };
+const lk = m => m.lock_at || m.starts_at; // Session-/Tippschluss-Zeit (Anwurfzeiten je Spiel sind nur ungefähr)
 const sessOf = iso => (+new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', hour12: false, timeZone: TZ }).slice(0, 2)) < 17 ? 'Nachmittag' : 'Abend';
 const plLink = n => { const de = GER.has(n) ? ' <span class="flag" title="Deutschland">DE</span>' : ''; return (n && !/^(tbd|tba)$/i.test(n) ? `<a class="pl-link" href="/spieler/${slugify(n)}/">${esc(n)}</a>` : esc(n || 'offen')) + de; };
 const dayLabel = d => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -285,10 +286,10 @@ if (data.matches.length) {
   const gerBox = gerM.length ? `<div class="wm-ger"><h2>Die Deutschen bei der WM</h2><table class="stack"><thead><tr><th>Tag</th><th>Zeit</th><th>Runde</th><th>Spieler 1</th><th>Ergebnis</th><th>Spieler 2</th></tr></thead><tbody>${gerM.map(m => matchRow(m).replace('<td>', `<td>${new Date(m.starts_at).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: TZ })}</td><td>`)).join('')}</tbody></table><p class="wm-tv">TV: ${TV_DE}</p></div>` : '';
   const nav = `<nav class="wm-days" aria-label="Spieltage">${days.map(d => `<a href="#tag-${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' })}</a>`).join('')}</nav>`;
   gerStatic = gerBox ? `<div class="wrap">${gerBox}</div>` : '';
-  staticMatches = `<div class="wrap"><h2>Alle Paarungen nach Sessions</h2><p>Alle Zeiten in deutscher Zeit. Live im TV: <b>${TV_DE}</b>. Deutsche Spieler sind markiert.</p>${nav}${days.map(d => {
+  staticMatches = `<div class="wrap"><h2>Alle Paarungen nach Sessions</h2><p>Alle Zeiten in deutscher Zeit. Die Anwurfzeiten der einzelnen Spiele sind ungefähre Angaben der PDC – je nach Spieldauer geht es etwas früher oder später los. Tippschluss ist für alle Spiele einer Session der Session-Beginn. Live im TV: <b>${TV_DE}</b>. Deutsche Spieler sind markiert.</p>${nav}${days.map(d => {
     const rows = data.matches.filter(m => dayOf(m.starts_at) === d).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
     const sess = ['Nachmittag', 'Abend'].map(S => [S, rows.filter(m => sessOf(m.starts_at) === S)]).filter(([, r]) => r.length);
-    return `<h3 id="tag-${d}">${dayLabel(d)}</h3>${sess.map(([S, r]) => `<h4 class="wm-sess">${SESS_L[S]} ab ${timeOf(r[0].starts_at)} Uhr · ${TV_DE}</h4>${sessTable(r)}`).join('')}`;
+    return `<h3 id="tag-${d}">${dayLabel(d)}</h3>${sess.map(([S, r]) => `<h4 class="wm-sess">${SESS_L[S]} ab ${timeOf(lk(r[0]))} Uhr · ${TV_DE}</h4>${sessTable(r)}`).join('')}`;
   }).join('')}</div>`;
 }
 // WM-Auslosung (data/draw.json) – solange noch kein Spielplan nach Sessions in `matches` steht
@@ -354,7 +355,7 @@ pages.push({ url: '/darts-wm-spielplan/', pri: '0.9', freq: 'hourly' });
 let tpTours = [], tpBonus = [];
 try { [tpTours, tpBonus] = await Promise.all([rest('tournaments?select=*&order=starts_on'), rest('bonus_questions?select=*&order=sort')]); } catch (err) { console.warn('Tippspiel-Infos nicht geladen:', err.message); }
 const tpNow = new Date().toISOString();
-const tpOpen = data.matches.filter(m => m.starts_at > tpNow && m.player1 && m.player2).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+const tpOpen = data.matches.filter(m => lk(m) > tpNow && m.player1 && m.player2).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
 const tpDay = tpOpen.length ? dayOf(tpOpen[0].starts_at) : null;
 const tpRows = tpDay ? tpOpen.filter(m => dayOf(m.starts_at) === tpDay) : [];
 const tpWm = tpTours.find(t => /wm/i.test(t.slug || '') || /WM/.test(t.name || '')) || tpTours[0];
@@ -395,7 +396,7 @@ ${tpWmBonus.length ? `<h2>Bonusfragen zur Darts-WM</h2>
 <ul>${tpWmBonus.map(q => `<li>${esc(q.question)} <b>${q.points} Punkte</b></li>`).join('')}</ul>
 <p><a href="#bonus">Bonusfragen beantworten</a></p>` : ''}
 ${tpRows.length ? `<h2>Nächste Spiele zum Tippen</h2>
-<p>${dayLabel(tpDay)}, Tippschluss ${timeOf(tpRows[0].starts_at)} Uhr (deutsche Zeit):</p>
+<p>${dayLabel(tpDay)}, Tippschluss ${timeOf(lk(tpRows[0]))} Uhr (deutsche Zeit):</p>
 <ul class="tp-nextl">${tpRows.map(m => `<li><span class="t">${timeOf(m.starts_at)}</span> ${plLink(m.player1)} gegen ${plLink(m.player2)} <small>${esc(m.round)}, Best of ${m.best_of}</small></li>`).join('')}</ul>
 <p><a class="btn-r" href="#tipp">Diese Spiele tippen</a> <a class="btn-y" href="/darts-wm-spielplan/">Kompletter Spielplan</a></p>` : ''}
 <h2>Tipprunde gründen: Darts Tippspiel mit Freunden, Dartclub oder Büro</h2>
@@ -874,7 +875,7 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
     const li = m => { const done = m.sets1 != null && m.sets2 != null, de = GER.has(m.player1) || GER.has(m.player2);
       return `<li${de ? ' class="de"' : ''}><span class="t">${timeOf(m.starts_at)}</span> ${plLink(m.player1)} <b>${done ? `${m.sets1}:${m.sets2}` : '–'}</b> ${plLink(m.player2)}</li>`; };
     const sessList = rows => ['Nachmittag', 'Abend'].map(S => [S, rows.filter(m => sessOf(m.starts_at) === S)]).filter(([, r]) => r.length)
-      .map(([S, r]) => `<h3>${S} · ab ${timeOf(r[0].starts_at)} Uhr</h3><ul>${r.map(li).join('')}</ul>`).join('');
+      .map(([S, r]) => `<h3>${S} · ab ${timeOf(lk(r[0]))} Uhr</h3><ul>${r.map(li).join('')}</ul>`).join('');
     const all = [...data.matches].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
     const todays = all.filter(m => dayOf(m.starts_at) === today);
     let head, body;
@@ -973,7 +974,7 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
     const cells = days.map(d => {
       const iso = d.toISOString().slice(0, 10);
       const ms = data.matches.filter(m => m.starts_at && isoIn(new Date(m.starts_at), L.tz) === iso);
-      const times = [...new Set(ms.map(m => new Date(m.starts_at).toLocaleTimeString(L.loc, { timeZone: L.tz, hour: '2-digit', minute: '2-digit' })))].sort();
+      const times = [...new Set(ms.map(m => new Date(lk(m)).toLocaleTimeString(L.loc, { timeZone: L.tz, hour: '2-digit', minute: '2-digit' })))].sort();
       const rounds = [...new Set(ms.map(m => m.round))];
       const ev = data.events.filter(e => e.start <= iso && (e.end || e.start) >= iso && !(ms.length && e.flag === 'wm'));
       const items = (ms.length ? [`<li class="wk-wm"><b>${L.wm}</b>${L.rounds && rounds.length === 1 ? ` · ${esc(rounds[0])}` : ''}<span>${times.join(' · ')}</span></li>`] : [])
@@ -985,9 +986,9 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
     const steps = `<section class="band hmx" id="tipprunden"><div class="wrap"><div class="hm-head"><div><h2>${L.stepsH}</h2><p>${L.stepsS}</p></div></div><ol class="steps3">${L.steps.map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join('')}</ol><p style="margin:22px 0 0"><a class="btn-r big" href="${L.tipp}#gruenden">${L.stepsC} →</a></p></div></section>\n`;
     const tools = `<section class="band hmx" id="tools"><div class="wrap"><div class="hm-head"><div><h2>${L.toolsH}</h2><p>${L.toolsS}</p></div></div><div class="tiles">${L.tools.filter(([u]) => fs.existsSync(path.join(OUT, u.slice(1), 'index.html'))).map(([u, t, x]) => `<a class="tile" href="${u}"><b>${t}</b><span>${x}</span><i aria-hidden="true">→</i></a>`).join('')}</div></div></section>\n`;
     // Tippspiel-Karte: nächster Tippschluss und offene Partien
-    const open = data.matches.filter(m => m.starts_at && new Date(m.starts_at) > now && m.player1 && m.player2 && m.sets1 == null).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+    const open = data.matches.filter(m => m.starts_at && new Date(lk(m)) > now && m.player1 && m.player2 && m.sets1 == null).sort((a, b) => lk(a).localeCompare(lk(b)));
     if (open.length) {
-      const first = new Date(open[0].starts_at), rnd = open[0].round;
+      const first = new Date(lk(open[0])), rnd = open[0].round;
       const when = first.toLocaleDateString(L.loc, { weekday: 'short', day: 'numeric', month: lang === 'de' ? 'numeric' : 'short', timeZone: L.tz }) + ', ' + first.toLocaleTimeString(L.loc, { hour: '2-digit', minute: '2-digit', timeZone: L.tz }) + (lang === 'de' ? ' Uhr' : '');
       const n = open.filter(m => m.round === rnd).length;
       const card = `<div class="tcard"><p class="tc-k">${L.tour}${L.rounds ? ` · ${esc(rnd)}` : ''}</p><p class="tc-t"><i aria-hidden="true"></i>${L.openT.replace('{0}', when)}</p><p class="tc-n">${n === 1 ? L.openOne : L.openN.replace('{0}', n)}</p><a class="btn-r" href="${L.tipp}">${L.openGo} →</a></div>`;

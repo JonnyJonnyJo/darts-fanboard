@@ -112,7 +112,8 @@
   const timeOf = iso => f(W.clock, new Date(iso).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit', timeZone: TZ }));
   const fmt = d => new Date(d).toLocaleString(LOC, { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: TZ });
   const shortDay = d => new Date(d + 'T12:00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'short' });
-  const isOpen = d => Date.now() < new Date(d).getTime();
+  const lockOf = m => m.lock_at || m.starts_at; // Tippschluss = Beginn der Session (Anwurfzeiten sind nur ungefähr)
+  const isOpen = d => Date.now() < new Date(d && d.starts_at ? lockOf(d) : d).getTime();
   const last = n => String(n || '').trim().split(/\s+/).pop();
   const rel = iso => { const m = Math.max(1, Math.round((new Date(iso) - Date.now()) / 6e4)); return m >= 2880 ? f(W.relDays, Math.floor(m / 1440)) : m >= 60 ? f(W.relHours, Math.floor(m / 60), m % 60) : f(W.relMin, m); };
   // Punkte wie in der Datenbank (public.tip_points): exakt 4, Sieger + Satzdifferenz knapp daneben 3, Sieger 2
@@ -263,7 +264,7 @@
       const gs = groups.slice(0, 8), rs = await Promise.all(gs.map(g => sb.rpc('group_leaderboard', { p_code: g.code, ...tp })));
       groupBoards = {}; gs.forEach((g, i) => { if (!rs[i].error) groupBoards[g.code] = rs[i].data || []; });
     } else groupBoards = {};
-    if (matches.some(m => !isOpen(m.starts_at))) {
+    if (matches.some(m => !isOpen(m))) {
       const o = await sb.rpc('tip_overview', view ? { p_code: view, ...tp } : tp);
       if (!o.error) overview = o.data || [];
     } else overview = [];
@@ -285,11 +286,11 @@
 
   /* ---------- Hilfen ---------- */
   const days = () => [...new Set(matches.map(m => dayOf(m.starts_at)))].sort();
-  const startedDays = () => days().filter(d => matches.some(m => dayOf(m.starts_at) === d && !isOpen(m.starts_at)));
+  const startedDays = () => days().filter(d => matches.some(m => dayOf(m.starts_at) === d && !isOpen(m)));
   const viewName = () => view ? (groups.find(g => g.code === view) || {}).name || W.group : W.allPlayers;
   const myName = () => profile && profile.display_name;
   const curBoard = () => view && viewBoard ? viewBoard : board;
-  const openMatches = () => matches.filter(m => isOpen(m.starts_at));
+  const openMatches = () => matches.filter(m => isOpen(m));
   const missingTips = () => profile ? openMatches().filter(m => !myM[m.id]) : [];
   const pcls = p => p == null ? '' : ` p${p}`;
   const initial = n => esc(String(n || '?').trim().charAt(0).toUpperCase());
@@ -420,7 +421,7 @@
   function nextDay() {
     const open = openMatches(); if (!open.length) return null;
     const d = dayOf(open[0].starts_at), rows = open.filter(m => dayOf(m.starts_at) === d);
-    return { d, rows, miss: rows.filter(m => !tipOf(m.id)).length, lock: rows[0].starts_at };
+    return { d, rows, miss: rows.filter(m => !tipOf(m.id)).length, lock: lockOf(rows[0]) };
   }
   const task = (ok, no, title, text, btn, attr) => `<li class="task${ok ? ' ok' : ''}"><span class="task-i" aria-hidden="true">${ok ? '✓' : no}</span><div><b>${title}</b><span>${text}</span></div>${btn ? `<button class="${ok ? 'tbtn' : 'btn-r'}" type="button" ${attr}>${btn}</button>` : ''}</li>`;
   function miniTable() {
@@ -455,7 +456,7 @@
 
   /* ---------- Tippen ---------- */
   function matchCard(m) {
-    const need = (m.best_of + 1) / 2, t = tipOf(m.id), open = isOpen(m.starts_at);
+    const need = (m.best_of + 1) / 2, t = tipOf(m.id), open = isOpen(m);
     const done = m.sets1 != null && m.sets2 != null, p = done && t ? pts(t.sets1, t.sets2, m.sets1, m.sets2) : null;
     const side = (name, isA) => {
       const won = done && (isA ? m.sets1 > m.sets2 : m.sets2 > m.sets1), picked = t && (isA ? t.sets1 > t.sets2 : t.sets2 > t.sets1);
@@ -466,22 +467,22 @@
     const oth = open ? [] : overview.filter(o => o.match_id === m.id).sort((a, b) => (b.points || 0) - (a.points || 0) || a.display_name.localeCompare(b.display_name));
     const others = oth.length ? `<details class="mc-oth"><summary>${f(W.others, oth.length)}</summary><ul>${oth.map(o => `<li${o.display_name === myName() ? ' class="me"' : ''}><span>${esc(o.display_name)}</span><b>${o.sets1}:${o.sets2}</b>${o.points != null ? `<span class="kt-pts p${o.points}">+${o.points}</span>` : ''}</li>`).join('')}</ul></details>` : '';
     const foot = open ? '' : `<div class="mc-foot">${t ? `<span>${W.yourTip} <b>${t.sets1}:${t.sets2}</b></span>` : `<span class="none">${W.noTip}</span>`}${p != null ? `<span class="kt-pts${pcls(p)}">+${p}</span>` : ''}</div>${others}`;
-    return `<article class="mc${open ? '' : ' closed'}${t ? ' tipped' : ''}${need > 4 ? ' many' : ''}" id="mc${m.id}"><div class="mc-body">${side(m.player1, true)}${mid}${side(m.player2, false)}</div>${foot}</article>`;
+    return `<article class="mc${open ? '' : ' closed'}${t ? ' tipped' : ''}${need > 4 ? ' many' : ''}" id="mc${m.id}">${m.lock_at && m.lock_at !== m.starts_at ? `<div class="mc-time">~${timeOf(m.starts_at)}</div>` : ''}<div class="mc-body">${side(m.player1, true)}${mid}${side(m.player2, false)}</div>${foot}</article>`;
   }
   function panelTipp() {
     const bqN = profile ? bonusOpen().length : 0;
     const pre = questions.length ? `<button type="button" class="dchip bq${tipDay === 'bonus' ? ' on' : ''}" data-tday="bonus" aria-pressed="${tipDay === 'bonus'}"><small>★</small><b>${W.bonusChip}</b>${bqN ? `<i>${bqN}</i>` : ''}</button>` : '';
     const ds = days();
     if (!matches.length) { const t = cur(); return (questions.length ? pre && `<div class="kt-days">${pre}</div>` : '') + (t ? `<p class="tp-empty">${f(W.soon, esc(tName(t)), dayLabel(t.starts_on, true))}</p>` : '') + (questions.length ? panelBonus() : ''); }
-    if (tipDay !== 'bonus' && (!tipDay || !ds.includes(tipDay))) tipDay = ds.find(d => matches.some(m => dayOf(m.starts_at) === d && isOpen(m.starts_at))) || ds[ds.length - 1];
-    const marks = d => { const r = matches.filter(m => dayOf(m.starts_at) === d), o = r.filter(m => isOpen(m.starts_at)); if (!o.length) return 'past'; const n = o.filter(m => !tipOf(m.id)).length; return n ? (profile ? String(n) : '') : 'ok'; };
+    if (tipDay !== 'bonus' && (!tipDay || !ds.includes(tipDay))) tipDay = ds.find(d => matches.some(m => dayOf(m.starts_at) === d && isOpen(m))) || ds[ds.length - 1];
+    const marks = d => { const r = matches.filter(m => dayOf(m.starts_at) === d), o = r.filter(m => isOpen(m)); if (!o.length) return 'past'; const n = o.filter(m => !tipOf(m.id)).length; return n ? (profile ? String(n) : '') : 'ok'; };
     const chips = dayChips(ds, tipDay, 'data-tday', marks, pre);
     if (tipDay === 'bonus') return chips + panelBonus();
-    const rows = matches.filter(m => dayOf(m.starts_at) === tipDay), openRows = rows.filter(m => isOpen(m.starts_at));
+    const rows = matches.filter(m => dayOf(m.starts_at) === tipDay), openRows = rows.filter(m => isOpen(m));
     let lastHead = '';
     const body = rows.map(m => {
-      const head = `${timeOf(m.starts_at)}|${m.round}|${m.best_of}|${m.unit || ''}`;
-      const h = head !== lastHead ? `<h4 class="kt-sess"><b>${timeOf(m.starts_at)}</b><span>${esc(tr(m.round))}, ${f(W.bestOf, m.best_of, uWord(m))}</span></h4>` : ''; lastHead = head;
+      const head = `${timeOf(lockOf(m))}|${m.round}|${m.best_of}|${m.unit || ''}`;
+      const h = head !== lastHead ? `<h4 class="kt-sess"><b>${timeOf(lockOf(m))}</b><span>${esc(tr(m.round))}, ${f(W.bestOf, m.best_of, uWord(m))}</span></h4>` : ''; lastHead = head;
       return h + matchCard(m);
     }).join('');
     const tipped = openRows.filter(m => tipOf(m.id)).length;
@@ -489,7 +490,7 @@
     const nd = ds[ds.indexOf(tipDay) + 1], dn = Object.keys(drafts).length;
     return chips
       + `<div class="tp-dayhead"><h3 class="kt-h">${dayLabel(tipDay, true)}</h3>${prog}</div>`
-      + (openRows.length ? `<p class="tp-hint">${profile ? W.tapHint : W.tapHintOut} ${f(W.lockAt, fmt(openRows[0].starts_at))}.</p>` : '')
+      + (openRows.length ? `<p class="tp-hint">${profile ? W.tapHint : W.tapHintOut} ${f(W.lockAt, fmt(lockOf(openRows[0])))}.</p>` : '')
       + `<div class="mc-list">${body}</div>`
       + (nd ? `<p class="tp-next"><button class="tbtn" type="button" data-tday="${nd}">${f(W.nextDay, dayLabel(nd))} →</button></p>` : '')
       + (!profile && dn ? `<div class="draftbar"><span>${pl(W.draftN, dn)}</span><button class="btn-r" type="button" data-asklogin>${W.draftBtn}</button></div>` : '');
@@ -524,7 +525,7 @@
     const sd = startedDays();
     if (!sd.length) return tableHead() + `<p class="tp-empty">${W.ovIntro}</p>`;
     if (!ovDay || !sd.includes(ovDay)) ovDay = sd[sd.length - 1];
-    const ms = matches.filter(m => dayOf(m.starts_at) === ovDay && !isOpen(m.starts_at));
+    const ms = matches.filter(m => dayOf(m.starts_at) === ovDay && !isOpen(m));
     const names = [...new Set(overview.map(o => o.display_name))];
     const by = {}; overview.forEach(o => { (by[o.display_name] = by[o.display_name] || {})[o.match_id] = o; });
     const rows = names.map(n => {
@@ -649,7 +650,7 @@
   // Ein Tipp = ein Fingertipp auf das Ergebnis; sofort speichern, bei Fehler zurücknehmen
   async function pickTip(mid, s1, s2) {
     const m = matches.find(x => x.id === mid); if (!m) return;
-    if (!isOpen(m.starts_at)) { renderPanel(); return; }
+    if (!isOpen(m)) { renderPanel(); return; }
     if (!profile) { // Gast: Tipp vormerken, gespeichert wird nach der Anmeldung
       const first = !Object.keys(drafts).length;
       drafts[mid] = { sets1: s1, sets2: s2 }; saveDrafts(); renderPanel();
@@ -671,7 +672,7 @@
   }
   // Vorgemerkte Tipps eines Gastes nach der Anmeldung speichern
   async function flushDrafts() {
-    const rows = Object.entries(drafts).map(([id, t]) => ({ m: matches.find(x => x.id === +id) || allM.find(x => x.id === +id), t })).filter(x => x.m && isOpen(x.m.starts_at));
+    const rows = Object.entries(drafts).map(([id, t]) => ({ m: matches.find(x => x.id === +id) || allM.find(x => x.id === +id), t })).filter(x => x.m && isOpen(x.m));
     drafts = {}; saveDrafts();
     if (!rows.length || !profile) return;
     try {
@@ -683,7 +684,7 @@
   // Zähler aktualisieren, ohne die Spielkarten neu zu zeichnen
   function softUpdate() {
     renderTours(); renderTabs(); renderNav();
-    const rows = matches.filter(m => dayOf(m.starts_at) === tipDay && isOpen(m.starts_at)), n = rows.filter(m => tipOf(m.id)).length;
+    const rows = matches.filter(m => dayOf(m.starts_at) === tipDay && isOpen(m)), n = rows.filter(m => tipOf(m.id)).length;
     const t = $('tProgT'), b = $('tProgB'); if (t) t.textContent = f(W.progress, n, rows.length); if (b && rows.length) b.style.width = Math.round(n / rows.length * 100) + '%';
     const chip = $('ktPanel').querySelector('.kt-days .on i'); const left = rows.length - n;
     if (chip) { chip.textContent = left ? left : '✓'; chip.className = left ? '' : 'ok'; }
