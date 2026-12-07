@@ -1132,3 +1132,8 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .pl-ch .fl{width:1.1em;height:.74em}
 @media(min-width:1200px){nav .nv-x{display:none}nav ul.nv-l{gap:2px}}
 .tb-dl{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}.tb-dl a{text-decoration:none}
+
+/* WhatsApp-Einladung Tippspiel */
+.btn-wa{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;background:#1fa855;color:#fff!important;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.btn-wa:hover{filter:brightness(1.08)}
+.btn-wa svg{flex:none}
