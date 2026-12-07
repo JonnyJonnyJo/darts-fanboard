@@ -61,7 +61,8 @@ const L = {
     ['Spieler', '/spieler/', [['Alle Spieler A–Z', '/spieler/'], ['Weltrangliste', '/pdc-weltrangliste/'], ['Deutsche Spieler', '/spieler/#ger']]],
     ['News', '/news/', [['Aktuelle News', '/news/'], ['Ergebnisse gestern', '/darts-ergebnisse-gestern/'], ['Ergebnisse heute', '/darts-ergebnisse-heute/']]],
     ['Turniere', '/darts-turniere/', [['Turnierkalender', '/darts-turniere/'], ['Darts heute', '/darts-heute/'], ['Weltmeister', '/darts-weltmeister/']]],
-    ['Selbst spielen', '/darts-punkte-rechner/', [['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/']]]
+    ['Selbst spielen', '/darts-punkte-rechner/', [['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/']]],
+    ['Über uns', '/ueber-uns/', [['Über uns', '/ueber-uns/'], ['Redaktion', '/redaktion/']]]
   ], open: 'Menü öffnen', close: 'Menü schließen', allPl: 'Alle Spieler', allPlH: 'Alle <span>Spieler</span>', allPlS: 'Profile mit Weltranglistenplatz, Preisgeld und WM-Weg – sortiert nach Ländern.',
     rank: 'Weltrangliste', prize: 'Preisgeld (2 Jahre)', wmS: 'WM 2026/27', inWm: 'dabei', notWm: 'nicht dabei', out: 'ausgeschieden', alive: 'noch im Rennen', noRank: 'ohne Platz',
     tiles: 'Alles rund um <span>Darts</span>', tilesS: 'Wähle deinen Bereich.', allNews: 'Alle News',
@@ -75,7 +76,8 @@ const L = {
     ['Players', '/en/players/', [['All players A–Z', '/en/players/'], ['Order of Merit', '/en/pdc-order-of-merit/']]],
     ['News', '/en/news/', [['Latest news', '/en/news/']]],
     ['Tournaments', '/en/darts-tournaments/', [['Calendar', '/en/darts-tournaments/'], ['World champions', '/en/world-champions/']]],
-    ['Play', '/en/darts-scorer/', [['Darts scorer', '/en/darts-scorer/'], ['Checkout chart', '/en/darts-checkout-chart/'], ['Darts rules', '/en/darts-rules/']]]
+    ['Play', '/en/darts-scorer/', [['Darts scorer', '/en/darts-scorer/'], ['Checkout chart', '/en/darts-checkout-chart/'], ['Darts rules', '/en/darts-rules/']]],
+    ['About us', '/ueber-uns/', [['About us (German)', '/ueber-uns/']]]
   ], open: 'Open menu', close: 'Close menu', allPl: 'All players', allPlH: 'All <span>players</span>', allPlS: 'Profiles with Order of Merit ranking, prize money and World Championship run – sorted by country.',
     rank: 'Order of Merit', prize: 'Prize money (2 yrs)', wmS: 'Worlds 2026/27', inWm: 'in the field', notWm: 'not in the field', out: 'eliminated', alive: 'still in', noRank: 'unranked',
     tiles: 'Everything <span>darts</span>', tilesS: 'Pick your section.', allNews: 'All news',
@@ -89,7 +91,8 @@ const L = {
     ['Spelers', '/nl/spelers/', [['Alle spelers A–Z', '/nl/spelers/'], ['Wereldranglijst', '/nl/pdc-wereldranglijst/']]],
     ['Nieuws', '/nl/nieuws/', [['Laatste nieuws', '/nl/nieuws/']]],
     ['Toernooien', '/nl/darts-toernooien/', [['Kalender', '/nl/darts-toernooien/'], ['Wereldkampioenen', '/nl/wereldkampioenen/']]],
-    ['Zelf spelen', '/nl/darts-scorebord/', [['Scorebord', '/nl/darts-scorebord/'], ['Uitgooitabel', '/nl/darts-uitgooi-tabel/'], ['Dartsregels', '/nl/darts-regels/']]]
+    ['Zelf spelen', '/nl/darts-scorebord/', [['Scorebord', '/nl/darts-scorebord/'], ['Uitgooitabel', '/nl/darts-uitgooi-tabel/'], ['Dartsregels', '/nl/darts-regels/']]],
+    ['Over ons', '/ueber-uns/', [['Over ons (Duits)', '/ueber-uns/']]]
   ], open: 'Menu openen', close: 'Menu sluiten', allPl: 'Alle spelers', allPlH: 'Alle <span>spelers</span>', allPlS: 'Profielen met ranking, prijzengeld en WK-route – per land.',
     rank: 'Wereldranglijst', prize: 'Prijzengeld (2 jaar)', wmS: 'WK 2026/27', inWm: 'doet mee', notWm: 'doet niet mee', out: 'uitgeschakeld', alive: 'nog in de race', noRank: 'geen ranking',
     tiles: 'Alles over <span>darts</span>', tilesS: 'Kies je onderdeel.', allNews: 'Al het nieuws',
@@ -229,7 +232,7 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     ['rangliste', 'turniere', 'spielplan', 'tools', 'wm', 'tipprunden'].forEach(cut);
     // News: Aufmacher + 2 Karten
     s = s.replace(/(<div class="newslist"[^>]*>)((?:\s*<article[\s\S]*?<\/article>)*)\s*(<\/div>)/, (m, o, inner, c) => { const cards = inner.match(/<article[\s\S]*?<\/article>/g) || []; return o + cards.slice(0, 2).join('') + c; });
-    const tiles = `<section class="band hmx" id="bereiche"><div class="wrap"><div class="hm-head"><div><h2>${T.tiles}</h2><p>${T.tilesS}</p></div></div><div class="tiles areas">${T.menu.map(([lab, href], i) => `<a class="tile" href="${href}"><em aria-hidden="true">${ICONS[i]}</em><b>${lab}</b><span>${T.tileTxt[i]}</span><i aria-hidden="true">→</i></a>`).join('')}</div></div></section>\n`;
+    const tiles = `<section class="band hmx" id="bereiche"><div class="wrap"><div class="hm-head"><div><h2>${T.tiles}</h2><p>${T.tilesS}</p></div></div><div class="tiles areas">${T.menu.slice(0, 6).map(([lab, href], i) => `<a class="tile" href="${href}"><em aria-hidden="true">${ICONS[i]}</em><b>${lab}</b><span>${T.tileTxt[i]}</span><i aria-hidden="true">→</i></a>`).join('')}</div></div></section>\n`;
     s = s.replace(/(<section[^>]*\bid="news"[^>]*>[\s\S]*?<\/div><\/section>\n?)/, `$1${tiles}`);
     fs.writeFileSync(fp, s);
   }
