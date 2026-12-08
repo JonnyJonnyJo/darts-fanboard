@@ -74,6 +74,7 @@
     accTitle: 'Dein Konto', accName: 'Spielername', accMail: 'Angemeldet mit', accRename: 'Ändern', accRenamed: 'Spielername geändert.', accLogin: 'Du bist nicht angemeldet.',
     shareHead: 'MEIN PLATZ IN DER OCHE-LIGA', shareFoot: '{0} · inoffizielle Fanseite', shareText: 'Ich bin {0}. von {1} in der Oche-Liga ({2}) – tipp mit:',
     shareOf: 'von {0} Tippern', sharePts: '{0} Punkte', shareSub: '{0} exakte Treffer · {1} Bonuspunkte', shareCta: 'Tipp mit: dartsaktuell.com/darts-tippspiel', shareFile: 'mein-platz-darts-tippspiel.png',
+    shareTipsBtn: 'Meine Tipps als Bild teilen', shareTipsHead: 'MEINE WM-TIPPS', shareTipsText: 'Meine Tipps für {0} – wer tippt besser? Mach mit:', shareTipsFile: 'meine-darts-tipps.png',
     shareSaved: 'Bild gespeichert. Jetzt zum Beispiel in WhatsApp oder Instagram teilen.',
     invite: 'Tipp mit mir in unserer Tipprunde „{0}“ in der Oche-Liga – Darts-WM, Premier League und mehr, kostenlos:', inviteTitle: 'Oche-Liga Tipprunde',
     linkExpired: 'Der Login-Link ist abgelaufen oder wurde schon benutzt. Bitte fordere einen neuen an.', authFail: 'Anmeldung fehlgeschlagen: {0}',
@@ -492,6 +493,7 @@
       + `<div class="tp-dayhead"><h3 class="kt-h">${dayLabel(tipDay, true)}</h3>${prog}</div>`
       + (openRows.length ? `<p class="tp-hint">${profile ? W.tapHint : W.tapHintOut} ${f(W.lockAt, fmt(lockOf(openRows[0])))}.</p>` : '')
       + `<div class="mc-list">${body}</div>`
+      + (rows.some(m => tipOf(m.id)) ? `<p class="tp-share"><button class="tp-ghost" id="tShareTips" type="button">📲 ${W.shareTipsBtn}</button></p>` : '')
       + (nd ? `<p class="tp-next"><button class="tbtn" type="button" data-tday="${nd}">${f(W.nextDay, dayLabel(nd))} →</button></p>` : '')
       + (!profile && dn ? `<div class="draftbar"><span>${pl(W.draftN, dn)}</span><button class="btn-r" type="button" data-asklogin>${W.draftBtn}</button></div>` : '');
   }
@@ -602,6 +604,33 @@
     if (navigator.share) { try { await navigator.share({ title: W.inviteTitle, text, url }); } catch (e) {} return; }
     try { await navigator.clipboard.writeText(`${text} ${url}`); say(W.copied); }
     catch (e) { prompt(W.sharePrompt, url); }
+  }
+
+  // Eigene Tipps des Spieltags als Bild (Story-Format) teilen
+  async function shareTips() {
+    const rows = matches.filter(m => dayOf(m.starts_at) === tipDay && tipOf(m.id)).slice(0, 8); if (!rows.length) return;
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#17211c'); g.addColorStop(1, '#0b0f0d'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+    const F = 'Oswald, Impact, Arial Narrow, sans-serif'; x.textAlign = 'center';
+    x.fillStyle = '#ffc83d'; x.font = `700 84px ${F}`; x.fillText(W.shareTipsHead, 540, 260);
+    x.fillStyle = '#ffffff'; x.font = `600 46px ${F}`; x.fillText(dayLabel(tipDay, true), 540, 340);
+    const top = 430, h = 150;
+    rows.forEach((m, i) => {
+      const y = top + i * (h + 18), t = tipOf(m.id);
+      x.fillStyle = 'rgba(255,255,255,.07)'; x.beginPath(); x.roundRect ? x.roundRect(80, y, 920, h, 28) : x.rect(80, y, 920, h); x.fill();
+      x.font = `600 42px ${F}`; x.fillStyle = '#ffffff';
+      x.textAlign = 'right'; x.fillText(last(m.player1).slice(0, 14), 420, y + 92);
+      x.textAlign = 'left'; x.fillText(last(m.player2).slice(0, 14), 660, y + 92);
+      x.textAlign = 'center'; x.fillStyle = '#2bd67b'; x.font = `700 72px ${F}`; x.fillText(`${t.sets1}:${t.sets2}`, 540, y + 100);
+    });
+    x.textAlign = 'center'; x.fillStyle = '#ffc83d'; x.font = `700 52px ${F}`; x.fillText(W.shareCta, 540, 1780);
+    x.fillStyle = 'rgba(255,255,255,.6)'; x.font = `400 30px ${F}`; x.fillText(f(W.shareFoot, W.overall), 540, 1840);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png')); if (!blob) return;
+    const file = new File([blob], W.shareTipsFile, { type: 'image/png' });
+    const text = f(W.shareTipsText, dayLabel(tipDay, true)), url = location.origin + W.cfg.base + '?utm_source=share';
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: `${text} ${url}` }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    say(W.shareSaved);
   }
 
   async function shareImage() {
@@ -754,6 +783,7 @@
     if (d.tmode) { tblMode = d.tmode; goTab('tabelle', tab !== 'tabelle'); return; }
     if (t.id === 'tOut') { if (LIVE) { await sb.auth.signOut(); ls.set('tippName', ''); } else { const s = store.get(); delete s.name; store.set(s); } tab = 'tipp'; await refresh(); return; }
     if (t.id === 'tShareImg') return shareImage();
+    if (t.id === 'tShareTips') return shareTips();
     if (d.tab) { goTab(d.tab, !t.classList.contains('kt-tab') || matchMedia('(max-width:700px)').matches); return; }
     if (d.tday) { tipDay = d.tday; renderPanel(); if (t.classList.contains('tbtn')) toApp(); return; }
     if (d.scope) { const all = d.scope === 'all'; if (all === overallBoard) return; overallBoard = all; await refresh(); return; }
