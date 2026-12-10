@@ -128,6 +128,11 @@ const enc = encodeURIComponent;
 // Teilen-Leiste: reine Links (keine Fremd-Skripte), dazu „Link teilen“ über das Handy-Menü bzw. Kopieren
 const shareBar = (url, text) => { const u = SITE + url; return `<div class="share" aria-label="Seite teilen"><span class="share-l">Teilen:</span>
 <a class="sh sh-wa" href="https://wa.me/?text=${enc(text + ' ' + u)}" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-x" href="https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(u)}" target="_blank" rel="noopener">X</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=${enc(u)}" target="_blank" rel="noopener">Facebook</a><a class="sh sh-tg" href="https://t.me/share/url?url=${enc(u)}&text=${enc(text)}" target="_blank" rel="noopener">Telegram</a><button type="button" class="sh sh-more" data-u="${esc(u)}" data-t="${esc(text)}" onclick="var b=this;(navigator.share?navigator.share({title:document.title,text:b.dataset.t,url:b.dataset.u}):navigator.clipboard.writeText(b.dataset.u).then(function(){b.textContent='Link kopiert ✓'})).catch(function(){})">Link teilen</button></div>`; };
+// Einzelspiele als Unter-Ereignisse für Google (SportsEvent je Partie)
+const wmSubEvents = (rt = x => x) => (data.matches || []).filter(m => m.starts_at && m.player1 && m.player2).slice(0, 140).map(m => ({ '@type': 'SportsEvent', name: `${m.player1} vs ${m.player2} – PDC World Darts Championship 2026/27, ${rt(m.round)}`, sport: 'Darts', startDate: m.starts_at,
+  eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', image: SITE + '/img/og.png',
+  location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } },
+  competitor: [m.player1, m.player2].map(n => ({ '@type': 'Person', name: n })) }));
 const tippPromo = `<aside class="promo"><div><b>Darts Tippspiel: Tipprunde für deinen Dartclub, die Kumpels oder die Familie</b><span>Kostenlos, in einer Minute erstellt – eigene Tabelle, Tipps der anderen nach dem Anwurf, wie bei Kicktipp.</span></div><a class="btn-r" href="/darts-tippspiel/#gruenden">Tipprunde erstellen</a></aside>`;
 const intro = (h1, text, crumbHtml = '', share = null) => `<section class="hero band"><div class="wrap">${crumbHtml}<div class="newshead"><h1>${h1}</h1><p>${text}</p></div>${share ? shareBar(share[0], share[1]) : ''}</div></section>`;
 // WhatsApp-Einladung zum Tippspiel (gut sichtbar, auch am Handy – dort sind die Teilen-Knöpfe im Kopf ausgeblendet)
@@ -344,7 +349,7 @@ try {
   { title: 'Darts-WM 2026/27 Spielplan: alle Termine, Uhrzeiten & Ergebnisse | Darts aktuell', desc: 'Der komplette Spielplan der PDC Darts-WM 2026/27 im Ally Pally (11.12.2026 – 3.1.2027): alle Runden, Sessions mit deutschen Uhrzeiten, Paarungen und Ergebnisse.', url: '/darts-wm-spielplan/',
     ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM Spielplan', '/darts-wm-spielplan/']]),
       { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2026/27', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', sport: 'Darts',
-        location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' } }] },
+        location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, image: SITE + '/img/og.png', subEvent: wmSubEvents() }] },
   intro('Darts-WM 2026/27 <span>Spielplan</span>', 'Alle Runden, Sessions und Uhrzeiten (deutsche Zeit) der Weltmeisterschaft im Alexandra Palace – mit Paarungen und Ergebnissen, sobald sie feststehen.', crumbNav([['Startseite', '/'], ['Darts-WM Spielplan', '/darts-wm-spielplan/']]), ['/darts-wm-spielplan/', 'Darts-WM 2026/27: kompletter Spielplan mit deutschen Uhrzeiten und Ergebnissen 🎯'])
   + (staticMatches ? `<section class="band" id="sessions">${staticMatches}</section>` : '') + wmFirst(section('spielplan')) + (gerStatic ? `<section class="band">${gerStatic}</section>` : '') + `<section class="band"><div class="wrap">${tippPromo}</div></section>` + section('turniere'),
   ['app', 'db', 'news']
@@ -590,7 +595,7 @@ ${tPromo}
   const S = P.schedule, sUrl = MAP['/darts-wm-spielplan/'];
   out(`${sUrl.slice(4)}index.html`, tPage({ title: S.title, desc: S.desc, url: sUrl, de: '/darts-wm-spielplan/', ld: [crumbs([['Darts aktuell', home], [S.crumb, sUrl]]),
     { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2026/27', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', sport: 'Darts',
-      location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' } }] },
+      location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, image: SITE + '/img/og.png', subEvent: wmSubEvents(r => L.rt[r] || r) }] },
     tIntro(S.h1, S.intro, tCrumbNav([[T.home, home], [S.crumb, sUrl]]), [sUrl, S.share]) + wmFirst(tSection('spielplan')) + `<section class="band"><div class="wrap">${tPromo}</div></section>` + (tMatches ? `<section class="band">${tMatches}</section>` : '') + tSection('turniere'),
     ['app', 'db', 'news']));
   pages.push({ url: sUrl, pri: '0.9', freq: 'hourly' });

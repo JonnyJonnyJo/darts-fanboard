@@ -60,7 +60,7 @@ export function wmExtra(c) {
     const ld = [crumbs([['Darts aktuell', '/'], ['Darts-WM Auslosung', '/darts-wm-auslosung/'], [`${t.p1} – ${t.p2}`, url]]),
       { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${t.p1} vs ${t.p2} – PDC World Darts Championship 2026/27, 1. Runde`, sport: 'Darts', ...(m ? { startDate: m.starts_at } : { startDate: '2026-12-11' }), eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } },
-        competitor: [t.p1, t.p2].map(n => ({ '@type': 'Person', name: n })), organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, url: SITE + url },
+        competitor: [t.p1, t.p2].map(n => ({ '@type': 'Person', name: n })), image: SITE + '/img/og.png', organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, url: SITE + url },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
     const cmp = (lab, a, b) => `<tr><th>${lab}</th><td>${a}</td><td>${b}</td></tr>`;
     const body = `<section class="band"><div class="wrap mt-page">

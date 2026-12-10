@@ -177,7 +177,7 @@ export function wmIntl(c) {
       const ld = [crumbs([['Darts aktuell', home], [x.draw.crumb, x.draw.url], [`${t.p1} ${x.v} ${t.p2}`, url]]),
         { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${t.p1} vs ${t.p2} – PDC World Darts Championship 2026/27, ${x.rounds[0]}`, sport: 'Darts', startDate: m ? m.starts_at : '2026-12-11', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
           location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } },
-          competitor: [t.p1, t.p2].map(n => ({ '@type': 'Person', name: n })), organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, url: SITE + url },
+          competitor: [t.p1, t.p2].map(n => ({ '@type': 'Person', name: n })), image: SITE + '/img/og.png', organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, url: SITE + url },
         faqLd(faq)];
       const cmp = (lab, a, b) => `<tr><th>${lab}</th><td>${a}</td><td>${b}</td></tr>`;
       const f = x.facts;
