@@ -40,6 +40,17 @@
   <div class="links" id="menu" onclick="if(event.target.closest('a')){document.body.classList.remove('menu-open');var b=document.querySelector('.burger');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menü öffnen')}"><a href="/darts-tippspiel/" class="navtip">Tippspiel</a><a href="/news/">News</a><a href="/#turniere">Turniere</a><a href="/darts-wm-spielplan/">WM-Spielplan</a><a href="/liveticker/" class="navlive">Liveticker</a><a href="/darts-punkte-rechner/">Punkte-Rechner</a><a href="/checkout-rechner/">Checkout</a><a href="/pdc-weltrangliste/">Weltrangliste</a><a href="/#geschichte">Weltmeister</a></div>
 </div></nav>
 
+<section class="band livehome" id="livehome" hidden><div class="wrap">
+  <div class="lh-head"><p class="eyebrow">Darts-WM 2026/27 · Alexandra Palace</p><h2>Live-Ergebnisse <span>&amp; Partien</span></h2><p class="note">Alle Spiele des Tages mit Zwischenstand in Sätzen und Legs – aktualisiert sich alle 30 Sekunden von selbst.</p></div>
+  <div id="live"></div>
+  <p class="lh-cta"><a class="btn-y" href="/liveticker/">Zum Liveticker</a> <a class="btn-y" href="/darts-wm-spielplan/">Kompletter Spielplan</a> <a class="btn-ghost" href="/darts-tippspiel/">Jetzt mittippen</a></p>
+</div></section>
+<script>/* Ab Fr 11.12.2026 20:00 (Berlin) bis zum Ende der WM: Live-Ergebnisse statt Tippspiel-Kopf oben auf der Startseite */
+(function(){var ON=Date.parse('2026-12-11T19:00:00Z'),OFF=Date.parse('2027-01-04T23:00:00Z'),go=0;
+function sw(){var n=Date.now(),on=n>=ON&&n<OFF,lh=document.getElementById('livehome'),st=document.getElementById('start');if(!lh)return;lh.hidden=!on;if(st)st.hidden=on;
+if(on&&!go&&document.readyState!=='loading'){go=1;var s=document.createElement('script');s.src='/live.js';document.body.appendChild(s)}}
+sw();document.addEventListener('DOMContentLoaded',sw);setInterval(sw,30000)})();</script>
+
 <section class="band tphero" id="start"><div class="wrap">
   <div class="tph">
     <div class="tph-l">
