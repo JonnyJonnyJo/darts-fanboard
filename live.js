@@ -7,9 +7,9 @@
   const RT = window.DARTS_RT || {};
   const tr = s => RT[s] || s;
   const TX = {
-    de: { tz: 'Europe/Berlin', loc: 'de-DE', live: 'LIVE', done: 'Beendet', next: 'Später', sets: 'Sätze', legs: 'Legs im Satz', upd: 'Aktualisiert', none: 'Der Liveticker startet am Freitag, 11. Dezember, um 20:00 Uhr mit dem Eröffnungsabend im Alexandra Palace. Ab dann siehst du hier alle Spiele des Tages mit Zwischenständen und Ergebnissen – die Seite aktualisiert sich von selbst.', noDay: 'An diesem Tag wird nicht gespielt.', err: 'Die Spielstände konnten gerade nicht geladen werden. Neuer Versuch in 30 Sekunden.', session: 'Session', uhr: ' Uhr', today: 'Heute', bo: 'Best of', sched: '/darts-wm-spielplan/', schedT: 'Zum kompletten Spielplan', tipp: '/darts-tippspiel/', tippT: 'Jetzt mittippen' },
-    en: { tz: 'Europe/London', loc: 'en-GB', live: 'LIVE', done: 'Finished', next: 'Later', sets: 'Sets', legs: 'Legs in set', upd: 'Updated', none: 'The live ticker starts on Friday 11 December at 7pm UK time with the opening night at Alexandra Palace. From then on you will see every match of the day here with live scores and results – the page updates itself.', noDay: 'No matches on this day.', err: 'The scores could not be loaded right now. Trying again in 30 seconds.', session: 'Session', uhr: '', today: 'Today', bo: 'Best of', sched: '/en/darts-world-championship-schedule/', schedT: 'Full schedule', tipp: '/en/darts-predictor/', tippT: 'Make your picks' },
-    nl: { tz: 'Europe/Amsterdam', loc: 'nl-NL', live: 'LIVE', done: 'Afgelopen', next: 'Later', sets: 'Sets', legs: 'Legs in de set', upd: 'Bijgewerkt', none: 'De liveticker start op vrijdag 11 december om 20:00 uur met de openingsavond in Alexandra Palace. Vanaf dan zie je hier alle partijen van de dag met tussenstanden en uitslagen – de pagina ververst vanzelf.', noDay: 'Op deze dag wordt niet gespeeld.', err: 'De standen konden nu niet worden geladen. Nieuwe poging over 30 seconden.', session: 'Sessie', uhr: ' uur', today: 'Vandaag', bo: 'Best of', sched: '/nl/wk-darts-speelschema/', schedT: 'Compleet speelschema', tipp: '/nl/wk-darts-poule/', tippT: 'Nu voorspellen' }
+    de: { tz: 'Europe/Berlin', loc: 'de-DE', live: 'LIVE', done: 'Beendet', next: 'Später', sets: 'Sätze', legs: 'Legs im Satz', upd: 'Aktualisiert', none: 'Der Liveticker startet am Freitag, 11. Dezember, um 20:00 Uhr mit dem Eröffnungsabend im Alexandra Palace. Ab dann siehst du hier alle Spiele des Tages mit Zwischenständen und Ergebnissen – die Seite aktualisiert sich von selbst.', noDay: 'An diesem Tag wird nicht gespielt.', err: 'Die Spielstände konnten gerade nicht geladen werden. Neuer Versuch in 30 Sekunden.', session: 'Session', uhr: ' Uhr', today: 'Heute', bo: 'Best of', sched: '/darts-wm-spielplan/', schedT: 'Zum kompletten Spielplan', tipp: '/darts-tippspiel/', tippT: 'Jetzt mittippen', rankH: 'Tippspiel live: <span>Top 10</span>', rankP: 'Pkt.', rankA: 'Ganze Tabelle', rankE: 'Die Tabelle füllt sich, sobald die ersten Spiele beendet sind.', rankU: 'Aktualisiert sich automatisch nach jedem Ergebnis.' },
+    en: { tz: 'Europe/London', loc: 'en-GB', live: 'LIVE', done: 'Finished', next: 'Later', sets: 'Sets', legs: 'Legs in set', upd: 'Updated', none: 'The live ticker starts on Friday 11 December at 7pm UK time with the opening night at Alexandra Palace. From then on you will see every match of the day here with live scores and results – the page updates itself.', noDay: 'No matches on this day.', err: 'The scores could not be loaded right now. Trying again in 30 seconds.', session: 'Session', uhr: '', today: 'Today', bo: 'Best of', sched: '/en/darts-world-championship-schedule/', schedT: 'Full schedule', tipp: '/en/darts-predictor/', tippT: 'Make your picks', rankH: 'Predictor live: <span>Top 10</span>', rankP: 'pts', rankA: 'Full table', rankE: 'The table fills up as soon as the first matches are finished.', rankU: 'Updates automatically after every result.' },
+    nl: { tz: 'Europe/Amsterdam', loc: 'nl-NL', live: 'LIVE', done: 'Afgelopen', next: 'Later', sets: 'Sets', legs: 'Legs in de set', upd: 'Bijgewerkt', none: 'De liveticker start op vrijdag 11 december om 20:00 uur met de openingsavond in Alexandra Palace. Vanaf dan zie je hier alle partijen van de dag met tussenstanden en uitslagen – de pagina ververst vanzelf.', noDay: 'Op deze dag wordt niet gespeeld.', err: 'De standen konden nu niet worden geladen. Nieuwe poging over 30 seconden.', session: 'Sessie', uhr: ' uur', today: 'Vandaag', bo: 'Best of', sched: '/nl/wk-darts-speelschema/', schedT: 'Compleet speelschema', tipp: '/nl/wk-darts-poule/', tippT: 'Nu voorspellen', rankH: 'Poule live: <span>top 10</span>', rankP: 'ptn', rankA: 'Volledige stand', rankE: 'De stand vult zich zodra de eerste partijen voorbij zijn.', rankU: 'Ververst automatisch na elke uitslag.' }
   }[LANG] || {};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dayOf = iso => new Date(iso).toLocaleDateString('sv-SE', { timeZone: TX.tz });
@@ -54,7 +54,22 @@
     if (!sb) { render(); return; }
     const { data, error } = await sb.from('matches').select('*').order('starts_at');
     if (error) { box.insertAdjacentHTML('afterbegin', `<p class="note">${TX.err}</p>`); return; }
-    matches = data || []; render();
+    matches = data || []; render(); loadRank();
+  }
+  // Tippspiel-Rangliste live (Top 10 der WM), lädt neu, sobald sich ein Endergebnis ändert, sonst jede Minute
+  const rbox = document.getElementById('liveRank'); let rankSig = '', rankAt = 0;
+  async function loadRank() {
+    if (!rbox || !sb) return;
+    const wm = matches.find(m => /^WM\d/.test(m.ext_key || '')) || matches[0]; if (!wm) return;
+    const sig = matches.filter(m => m.sets1 != null).map(m => m.id + ':' + m.sets1 + m.sets2).join(',');
+    if (sig === rankSig && Date.now() - rankAt < 60000) return;
+    const { data, error } = await sb.rpc('leaderboard', { p_tournament: wm.tournament_id });
+    if (error) return;
+    rankSig = sig; rankAt = Date.now();
+    const top = (data || []).filter(r => r.points > 0).slice(0, 10);
+    rbox.innerHTML = `<h3 class="lr-h">${TX.rankH}</h3>` + (top.length
+      ? `<ol class="lr-list">${top.map(r => `<li><span class="lr-r">${r.rank}.</span><span class="lr-n">${esc(r.display_name)}</span><b>${r.points} ${TX.rankP}</b></li>`).join('')}</ol>`
+      : `<p class="note">${TX.rankE}</p>`) + `<p class="note">${TX.rankU} <a href="${TX.tipp}">${TX.rankA} →</a></p>`;
   }
   load();
   setInterval(() => { if (!document.hidden) load(); }, 30000);
