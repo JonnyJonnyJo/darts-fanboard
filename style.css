@@ -768,6 +768,9 @@ tr.de td{background:rgba(243,198,63,.08)}
 @media (max-width:760px){.nlbox{grid-template-columns:1fr}}
 .nlbox-page .note{color:#44564c;opacity:1}.nlbox-page .note a{color:#0b4426}
 
+.join-now{margin:14px 0 0;font-family:Oswald,sans-serif;font-size:19px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.join-now a{color:#f5c518;text-decoration:none}
+.join-now a:hover{text-decoration:underline}
 .cta-join{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px}
 .cta-join .btn-r{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;font-family:Oswald,sans-serif;font-size:20px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .cta-join .btn-r:hover{filter:brightness(1.1)}

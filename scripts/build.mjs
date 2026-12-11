@@ -601,13 +601,15 @@ ${tPromo}
   pages.push({ url: sUrl, pri: '0.9', freq: 'hourly' });
 
   // Tippspiel
+  // EN: 'Join now'-Zeile ganz oben (Jonas 11.12.) – Text passt sich dem Datum an, nach der WM (ab 4.1.) ausgeblendet
+  const JOIN_NOW_EN = `<p class="join-now" id="joinNow" hidden><a href="#tAccount"></a></p><script>(function(){var n=new Date(),d=new Date(n.toLocaleString('en-US',{timeZone:'Europe/London'})),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),t='';if(k===20261211)t='Join now – first match tonight';else if(k>=20261212&&k<=20270103)t='Join now – World Championship matches every day until 3 January';if(t){var e=document.getElementById('joinNow');e.firstChild.textContent=t+' →';e.hidden=false}})()</script>`;
   const Pr = P.predictor, pUrl = MAP['/darts-tippspiel/'];
   const prLd = [crumbs([['Darts aktuell', home], [Pr.crumb, pUrl]]),
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: Pr.title.split(' – ')[0], url: SITE + pUrl, applicationCategory: 'GameApplication', operatingSystem: 'Browser', inLanguage: L.locale, offers: { '@type': 'Offer', price: '0', priceCurrency: C === 'nl' ? 'EUR' : 'GBP' } }];
   if (Pr.faq) prLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Pr.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const prGuide = Pr.guide ? `<section class="band"><div class="wrap">${Pr.guide}<h2>${Pr.faqH || 'FAQ'}</h2><div class="faq">${(Pr.faq || []).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
   out(`${pUrl.slice(4)}index.html`, tPage({ title: Pr.title, desc: Pr.desc, url: pUrl, de: '/darts-tippspiel/', ld: prLd },
-    (Pr.cta ? tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p><div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div><div class="cta-join">${waInvite(C)}</div></div>`) : tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p><div class="cta-join">${waInvite(C)}</div></div>`)) + tSection('tippspiel') + prGuide, ['db', 'tipp']));
+    (Pr.cta ? tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p>${C === 'en' ? JOIN_NOW_EN : ''}<div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div><div class="cta-join">${waInvite(C)}</div></div>`) : tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p><div class="cta-join">${waInvite(C)}</div></div>`)) + tSection('tippspiel') + prGuide, ['db', 'tipp']));
   pages.push({ url: pUrl, pri: '0.8', freq: 'daily' });
 
   // Punkte-Rechner
