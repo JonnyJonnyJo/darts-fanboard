@@ -9,8 +9,8 @@ const X = {
     whenOpen: 'to follow – the PDC confirms the times with the session schedule', v: 'v', seedNo: n => `seed ${n}`,
     // Spielseite
     mTitle: (a, b) => `${a} v ${b}: start time, TV & preview | World Darts Championship 2027`,
-    mDesc: (a, b) => `${a} v ${b} in the first round of the 2026/27 World Darts Championship: start time in UK time, TV channel, world ranking comparison and the route to round two.`,
-    mIntro: when => `World Darts Championship 2026/27, first round. ${when || 'Start time to follow'}. TV: Sky Sports.`,
+    mDesc: (a, b) => `${a} v ${b} in the first round of the 2027 World Darts Championship: start time in UK time, TV channel, world ranking comparison and the route to round two.`,
+    mIntro: when => `World Darts Championship 2027, first round. ${when || 'Start time to follow'}. TV: Sky Sports.`,
     mShare: (a, b) => `${a} v ${b} – World Darts Championship 2027`,
     facts: { round: 'Round', roundV: n => `First round, match ${n} of 64`, mode: 'Format', modeV: 'Best of 5 sets', date: 'Date and time', tv: 'TV', tvV: 'Sky Sports (UK)', venue: 'Venue', venueV: 'Alexandra Palace, London', prize: 'Prize money', prizeV: (l, w) => `${l} for the loser, at least ${w} for the winner` },
     hPrev: 'Preview', hCmp: 'Head to head on paper', hPath: 'What comes next', hFaq: 'Frequently asked questions',
@@ -26,14 +26,14 @@ const X = {
     pathEnd: url => ` The full route is on the <a href="${url}">bracket</a>.`,
     faq: (a, b, when, fav, rk, nb) => [
       [`When does ${a} play ${b}?`, when ? `The match is scheduled for ${when} at Alexandra Palace.` : 'The draw has been made. The PDC confirms the exact time with the session schedule, and we add it here as soon as it is known.'],
-      [`What channel is ${a} v ${b} on?`, 'In the UK, Sky Sports shows the 2026/27 World Darts Championship.'],
+      [`What channel is ${a} v ${b} on?`, 'In the UK, Sky Sports shows the 2027 World Darts Championship.'],
       [`Who is the favourite in ${a} v ${b}?`, fav ? `${fav} is the favourite on the PDC Order of Merit (world number ${rk}).` : 'Neither player is in the top 128 of the Order of Merit, so the match is seen as open.'],
       [`Who does the winner of ${a} v ${b} play next?`, `The winner of ${nb.p1} v ${nb.p2} in the second round.`]],
     navPrev: n => `← Match ${n}`, navAll: 'All 64 matches', navNext: n => `Match ${n} →`,
     // Auslosung
     draw: { url: '/en/world-darts-championship-draw/', crumb: 'World Championship draw',
       title: 'World Darts Championship 2027 draw: all 64 first-round matches | Darts aktuell',
-      desc: 'The full draw for the 2026/27 World Darts Championship: all 64 first-round matches, the seeds in each quarter and who Luke Littler, Luke Humphries and Michael van Gerwen play at Ally Pally.',
+      desc: 'The full draw for the 2027 World Darts Championship: all 64 first-round matches, the seeds in each quarter and who Luke Littler, Luke Humphries and Michael van Gerwen play at Ally Pally.',
       h1: 'World Darts Championship 2027 <span>draw</span>', intro: 'All 64 first-round matches at Alexandra Palace, with the seeds and a preview page for every match.',
       share: 'World Darts Championship 2027: the full draw', h2: 'The draw: all 64 first-round matches',
       lead: (date, sched) => `Drawn on ${date}. Seeds are shown with their seeding in brackets. Start times in UK time are on the <a href="${sched}">World Championship schedule</a>. TV: Sky Sports.`,
@@ -47,7 +47,7 @@ const X = {
     // Turnierbaum
     bracket: { url: '/en/world-darts-championship-bracket/', crumb: 'World Championship bracket',
       title: 'World Darts Championship 2027 bracket: every round to the final | Darts aktuell',
-      desc: 'The full bracket for the 2026/27 World Darts Championship: all 128 players, who can meet whom in each round, with winners filled in as matches are played.',
+      desc: 'The full bracket for the 2027 World Darts Championship: all 128 players, who can meet whom in each round, with winners filled in as matches are played.',
       h1: 'World Darts Championship 2027 <span>bracket</span>', intro: 'All 128 players from the first round to the final on 3 January. Winners move on automatically once a match has been played.',
       share: 'World Darts Championship 2027: the bracket', qH: 'The four quarters', q: n => `Quarter ${n}`,
       note: 'Swipe or scroll to see every round. Tap a first-round match to open its page with start time, TV and preview.',
@@ -55,23 +55,23 @@ const X = {
     // Preisgeld
     prize: { url: '/en/world-darts-championship-prize-money/', crumb: 'World Championship prize money',
       title: 'World Darts Championship 2027 prize money: £1 million for the winner | Darts aktuell',
-      desc: 'World Darts Championship 2026/27 prize money round by round: £1 million for the champion, £5 million in total and £15,000 for a first-round exit.',
+      desc: 'World Darts Championship 2027 prize money round by round: £1 million for the champion, £5 million in total and £15,000 for a first-round exit.',
       h1: 'World Darts Championship 2027 <span>prize money</span>', intro: '£1 million for the world champion and £5 million in total. This is what each round pays at Ally Pally.',
       share: 'World Darts Championship 2027: the prize money', th: ['Stage', 'Players', 'Prize money per player'], euro: false,
       rows: ['Winner', 'Runner-up', 'Semi-finalists', 'Quarter-finalists', 'Last 16', 'Third round', 'Second round', 'First round'],
-      note: 'Amounts as at the 2026 World Championship. The PDC has not announced a change for 2026/27.',
+      note: 'Amounts as at the 2026 World Championship. The PDC has not announced a change for 2027.',
       rankH: 'Why the World Championship moves the rankings', rankP: oom => `The <a href="${oom}">PDC Order of Merit</a> adds up prize money from the last two years. That is why the World Championship changes the rankings more than any other tournament.`,
       faq: [['How much does the World Darts Championship winner get?', 'The world champion receives £1 million, the biggest prize in darts. The winner\'s cheque was doubled from £500,000 for the 2026 World Championship.'],
         ['What is the total prize fund at the World Darts Championship?', 'A total of £5 million is paid out. A first-round exit is already worth £15,000.'],
-        ['Is there a bonus for a nine-darter?', 'At the 2026 World Championship there was a £60,000 bonus for a nine-darter. The PDC confirms before the tournament whether it stays the same for 2026/27.']] }
+        ['Is there a bonus for a nine-darter?', 'At the 2026 World Championship there was a £60,000 bonus for a nine-darter. The PDC confirms before the tournament whether it stays the same for 2027.']] }
   },
   nl: {
     tv: 'Viaplay', rounds: ['Eerste ronde', 'Tweede ronde', 'Derde ronde', 'Achtste finales', 'Kwartfinales', 'Halve finales', 'Finale'],
     sess: ['middagsessie', 'avondsessie'], when: (d, t, s) => `${d}, ${t} uur (${s})`,
     whenOpen: 'volgt – de PDC maakt de tijden bekend met het speelschema per sessie', v: '–', seedNo: n => `nummer ${n} van de plaatsingslijst`,
     mTitle: (a, b) => `${a} – ${b}: tijd, tv & voorbeschouwing | WK darts 2027`,
-    mDesc: (a, b) => `${a} tegen ${b} in de eerste ronde van het WK darts 2026/27: hoe laat de wedstrijd begint, op welke zender, de vergelijking op de wereldranglijst en de route naar de tweede ronde.`,
-    mIntro: when => `WK darts 2026/27, eerste ronde. ${when || 'Tijd volgt'}. Tv: Viaplay.`,
+    mDesc: (a, b) => `${a} tegen ${b} in de eerste ronde van het WK darts 2027: hoe laat de wedstrijd begint, op welke zender, de vergelijking op de wereldranglijst en de route naar de tweede ronde.`,
+    mIntro: when => `WK darts 2027, eerste ronde. ${when || 'Tijd volgt'}. Tv: Viaplay.`,
     mShare: (a, b) => `${a} tegen ${b} – WK darts 2027`,
     facts: { round: 'Ronde', roundV: n => `Eerste ronde, wedstrijd ${n} van 64`, mode: 'Format', modeV: 'Best of 5 sets', date: 'Datum en tijd', tv: 'Tv', tvV: 'Viaplay', venue: 'Locatie', venueV: 'Alexandra Palace, Londen', prize: 'Prijzengeld', prizeV: (l, w) => `${l} voor de verliezer, minimaal ${w} voor de winnaar` },
     hPrev: 'Voorbeschouwing', hCmp: 'Vergelijking', hPath: 'De route daarna', hFaq: 'Veelgestelde vragen',
@@ -87,13 +87,13 @@ const X = {
     pathEnd: url => ` De hele route staat in het <a href="${url}">toernooischema</a>.`,
     faq: (a, b, when, fav, rk, nb) => [
       [`Hoe laat speelt ${a} tegen ${b}?`, when ? `De wedstrijd staat gepland op ${when} in Alexandra Palace.` : 'De loting is bekend. De precieze tijd maakt de PDC bekend met het speelschema per sessie, we zetten hem hier neer zodra hij vaststaat.'],
-      [`Op welke zender is ${a} tegen ${b}?`, 'In Nederland zendt Viaplay het WK darts 2026/27 uit.'],
+      [`Op welke zender is ${a} tegen ${b}?`, 'In Nederland zendt Viaplay het WK darts 2027 uit.'],
       [`Wie is favoriet bij ${a} tegen ${b}?`, fav ? `${fav} is op basis van de PDC-wereldranglijst (nummer ${rk}) de favoriet.` : 'Geen van beiden staat in de top 128 van de wereldranglijst, de wedstrijd geldt als open.'],
       [`Tegen wie speelt de winnaar van ${a} tegen ${b}?`, `In de tweede ronde tegen de winnaar van ${nb.p1} – ${nb.p2}.`]],
     navPrev: n => `← Wedstrijd ${n}`, navAll: 'Alle 64 wedstrijden', navNext: n => `Wedstrijd ${n} →`,
     draw: { url: '/nl/wk-darts-loting/', crumb: 'Loting WK darts',
       title: 'Loting WK darts 2027: alle 64 wedstrijden van de eerste ronde | Darts aktuell',
-      desc: 'De complete loting van het WK darts 2026/27: alle 64 wedstrijden van de eerste ronde, de geplaatste spelers per kwart en de tegenstanders van Michael van Gerwen, Gian van Veen en Luke Littler.',
+      desc: 'De complete loting van het WK darts 2027: alle 64 wedstrijden van de eerste ronde, de geplaatste spelers per kwart en de tegenstanders van Michael van Gerwen, Gian van Veen en Luke Littler.',
       h1: 'Loting <span>WK darts 2027</span>', intro: 'Alle 64 wedstrijden van de eerste ronde in Alexandra Palace, met de geplaatste spelers en een voorbeschouwing per wedstrijd.',
       share: 'WK darts 2027: de complete loting', h2: 'De loting: alle 64 wedstrijden van de eerste ronde',
       lead: (date, sched) => `Geloot op ${date}. Bij geplaatste spelers staat de plaatsing tussen haakjes. De begintijden in Nederlandse tijd staan in het <a href="${sched}">speelschema van het WK darts</a>. Tv: Viaplay.`,
@@ -106,22 +106,22 @@ const X = {
       toSched: 'Speelschema WK darts', toBracket: 'Toernooischema', toPrize: 'Prijzengeld' },
     bracket: { url: '/nl/wk-darts-toernooischema/', crumb: 'Toernooischema WK darts',
       title: 'WK darts 2027 toernooischema: alle rondes tot de finale | Darts aktuell',
-      desc: 'Het complete toernooischema van het WK darts 2026/27: alle 128 spelers, wie in welke ronde tegen wie kan spelen, met de winnaars zodra er gespeeld is.',
+      desc: 'Het complete toernooischema van het WK darts 2027: alle 128 spelers, wie in welke ronde tegen wie kan spelen, met de winnaars zodra er gespeeld is.',
       h1: 'WK darts 2027 <span>toernooischema</span>', intro: 'Alle 128 spelers van de eerste ronde tot de finale op 3 januari. De winnaars schuiven automatisch door zodra er gespeeld is.',
       share: 'WK darts 2027: het toernooischema', qH: 'De vier kwarten', q: n => `Kwart ${n}`,
       note: 'Veeg of scroll om alle rondes te zien. Tik op een wedstrijd uit de eerste ronde voor de pagina met tijd, tv en voorbeschouwing.',
       best: n => `Best of ${n} sets`, winner: n => `Winnaar wedstrijd ${n}`, open: 'nog open' },
     prize: { url: '/nl/wk-darts-prijzengeld/', crumb: 'Prijzengeld WK darts',
       title: 'Prijzengeld WK darts 2027: 1 miljoen pond voor de wereldkampioen | Darts aktuell',
-      desc: 'Het prijzengeld van het WK darts 2026/27 per ronde: 1 miljoen pond voor de winnaar, 5 miljoen in totaal, in ponden en omgerekend naar euro.',
+      desc: 'Het prijzengeld van het WK darts 2027 per ronde: 1 miljoen pond voor de winnaar, 5 miljoen in totaal, in ponden en omgerekend naar euro.',
       h1: 'Prijzengeld <span>WK darts 2027</span>', intro: '1 miljoen pond voor de wereldkampioen en 5 miljoen in totaal. Dit levert elke ronde in Ally Pally op.',
       share: 'WK darts 2027: het prijzengeld', th: ['Fase', 'Spelers', 'Prijzengeld per speler', 'ca. in euro'], euro: true,
       rows: ['Wereldkampioen', 'Verliezend finalist', 'Halve finale', 'Kwartfinale', 'Achtste finale', 'Derde ronde', 'Tweede ronde', 'Eerste ronde'],
-      note: 'Euro-bedragen grof omgerekend (1 £ ≈ 1,17 €). Bedragen zoals bij het WK 2026; de PDC heeft voor 2026/27 geen wijziging aangekondigd.',
+      note: 'Euro-bedragen grof omgerekend (1 £ ≈ 1,17 €). Bedragen zoals bij het WK 2026; de PDC heeft voor 2027 geen wijziging aangekondigd.',
       rankH: 'Waarom het WK zo zwaar telt voor de ranglijst', rankP: oom => `De <a href="${oom}">PDC-wereldranglijst</a> telt het prijzengeld van de laatste twee jaar op. Daarom verandert het WK de ranglijst meer dan elk ander toernooi.`,
       faq: [['Hoeveel prijzengeld krijgt de wereldkampioen darts?', 'De wereldkampioen krijgt 1 miljoen pond, de hoogste prijs in het darts. Voor het WK 2026 is de hoofdprijs verdubbeld: daarvoor was die 500.000 pond.'],
         ['Hoe hoog is het totale prijzengeld van het WK darts?', 'In totaal wordt 5 miljoen pond uitgekeerd. Wie in de eerste ronde verliest, krijgt al 15.000 pond.'],
-        ['Is er een bonus voor een negendarter?', 'Bij het WK 2026 was er een bonus van 60.000 pond voor een negendarter. Of dat in 2026/27 zo blijft, bevestigt de PDC voor het begin van het toernooi.']] }
+        ['Is er een bonus voor een negendarter?', 'Bij het WK 2026 was er een bonus van 60.000 pond voor een negendarter. Of dat in 2027 zo blijft, bevestigt de PDC voor het begin van het toernooi.']] }
   }
 };
 
@@ -175,7 +175,7 @@ export function wmIntl(c) {
       const prev = fav ? `${t.seed && fav === t.p1 ? x.favSeed(esc(fav), t.seed, rk(fav)) : x.favRank(esc(fav), rk(fav))} ${oomOf(und) ? x.undRank(esc(und), rk(und)) + (diff > 40 ? x.gapBig : diff > 15 ? x.gapMid : x.gapSmall) : x.undQual(esc(und))}` : x.noFav;
       const faq = x.faq(t.p1, t.p2, when, fav, fav ? rk(fav) : null, nb);
       const ld = [crumbs([['Darts aktuell', home], [x.draw.crumb, x.draw.url], [`${t.p1} ${x.v} ${t.p2}`, url]]),
-        { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${t.p1} vs ${t.p2} – PDC World Darts Championship 2026/27, ${x.rounds[0]}`, sport: 'Darts', startDate: m ? m.starts_at : '2026-12-11', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${t.p1} vs ${t.p2} – PDC World Darts Championship 2027, ${x.rounds[0]}`, sport: 'Darts', startDate: m ? m.starts_at : '2026-12-11', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
           location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } },
           competitor: [t.p1, t.p2].map(n => ({ '@type': 'Person', name: n })), image: SITE + '/img/og.png', organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, url: SITE + url },
         faqLd(faq)];

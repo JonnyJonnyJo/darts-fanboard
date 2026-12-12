@@ -16,11 +16,11 @@ const strip = s => String(s ?? '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&
 // Bereiche: [Ordner unter _site, Kicker-Zeile]
 const AREAS = [
   ['news', 'Darts aktuell · News'],
-  ['darts-wm', 'Darts-WM 2026/27 · Duell'],
+  ['darts-wm', 'Darts-WM 2027 · Duell'],
   ['en/news', 'Darts aktuell · News'],
-  ['en/world-darts-championship', 'World Darts Championship 2026/27'],
+  ['en/world-darts-championship', 'World Darts Championship 2027'],
   ['nl/nieuws', 'Darts aktuell · Nieuws'],
-  ['nl/wk-darts', 'WK darts 2026/27'],
+  ['nl/wk-darts', 'WK darts 2027'],
 ];
 
 const card = (kicker, title, sub) => `<!DOCTYPE html><html><head><meta charset="utf-8"><style>

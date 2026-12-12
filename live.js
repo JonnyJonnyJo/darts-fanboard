@@ -18,6 +18,8 @@
   const C = window.DARTS_CONFIG || {};
   const sb = window.DARTS_SB || (window.supabase && C.supabaseUrl ? window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey) : null);
   let matches = [], day = null, picked = false;
+  const FL = window.DARTS_FLAGS || { P: {}, F: {}, N: {} };
+  const flag = n => { const c = FL.P[n], f = c && FL.F[c]; const nm = c ? ((FL.N[LANG] || {})[c] || c) : ''; return f ? `<svg class="lt-f" viewBox="0 0 30 20" role="img" aria-label="${esc(nm)}"><title>${esc(nm)}</title>${f}</svg>` : '<span class="lt-f lt-f0" aria-hidden="true"></span>'; };
 
   const state = m => {
     if (m.sets1 != null && m.sets2 != null) return 'done';
@@ -34,14 +36,16 @@
     let last = '';
     const list = rows.map(m => {
       const st = state(m), t = timeOf(m.starts_at);
-      const head = t !== last ? `<li class="lt-sess">${TX.session} ${t}${TX.uhr} · ${esc(tr(m.round))} · ${TX.bo} ${m.best_of}</li>` : ''; last = t;
+      const head = t !== last ? `<li class="lt-sess"><time>${t}${TX.uhr}</time><span>${esc(tr(m.round))} · ${TX.bo} ${m.best_of}</span></li>` : ''; last = t;
       const s1 = st === 'done' ? m.sets1 : m.live_s1, s2 = st === 'done' ? m.sets2 : m.live_s2;
       const w1 = st === 'done' && m.sets1 > m.sets2, w2 = st === 'done' && m.sets2 > m.sets1;
-      const score = s1 != null && s2 != null ? `${s1}:${s2}` : st === 'live' ? '0:0' : '–:–';
-      const legs = st === 'live' && m.live_l1 != null && m.live_l2 != null ? `<span class="lt-legs" title="${TX.legs}">${m.live_l1}:${m.live_l2}</span>` : '';
-      const badge = st === 'live' ? `<span class="lt-badge live">${TX.live}</span>` : st === 'done' ? `<span class="lt-badge done">${TX.done}</span>` : `<span class="lt-badge next">${t}</span>`;
-      const note = st === 'live' && m.live_note ? `<span class="lt-note">${esc(m.live_note)}</span>` : '';
-      return `${head}<li class="lt-m ${st}"><span class="lt-p1${w1 ? ' win' : ''}">${esc(m.player1)}</span><span class="lt-sc">${score}${legs}</span><span class="lt-p2${w2 ? ' win' : ''}">${esc(m.player2)}</span>${badge}${note}</li>`;
+      const legs = st === 'live' && m.live_l1 != null && m.live_l2 != null ? `<span class="lt-legs">${TX.legs}: <b>${m.live_l1}:${m.live_l2}</b></span>` : '';
+      const badge = st === 'live' ? `<span class="lt-badge live"><span class="lt-dot"></span>${TX.live}</span>` : st === 'done' ? `<span class="lt-badge done">${TX.done}</span>` : '';
+      const top = badge || legs ? `<div class="lt-top">${badge}${legs}</div>` : '';
+      const note = st === 'live' && m.live_note ? `<p class="lt-note">${esc(m.live_note)}</p>` : '';
+      const sc = v => v != null ? v : st === 'live' ? 0 : '–';
+      const row = (n, s, w) => `<div class="lt-pl${w ? ' win' : ''}">${flag(n)}<span class="lt-n">${esc(n)}</span><b class="lt-s">${sc(s)}</b></div>`;
+      return `${head}<li class="lt-m ${st}">${top}${row(m.player1, s1, w1)}${row(m.player2, s2, w2)}${note}</li>`;
     }).join('');
     const upd = matches.reduce((a, m) => m.live_at && m.live_at > a ? m.live_at : a, '');
     box.innerHTML = `<div class="days scroll lt-days" role="group">${days.map(d => `<button type="button" class="dchip${d === day ? ' on' : ''}" data-d="${d}">${d === today ? TX.today : dayLabel(d)}</button>`).join('')}</div>`

@@ -10,7 +10,7 @@ if($('count')){
 const START=new Date('2026-12-11T00:00:00+01:00'),END=new Date('2027-01-04T00:00:00+01:00');
 const tick=()=>{
   const now=new Date();
-  if(now>=END){$('count').style.display='none';$('countLabel').textContent='Die WM 2026/27 ist vorbei – danke fürs Mitfiebern!';return}
+  if(now>=END){$('count').style.display='none';$('countLabel').textContent='Die WM 2027 ist vorbei – danke fürs Mitfiebern!';return}
   if(now>=START){$('count').style.display='none';$('countLabel').textContent='Die WM läuft! Finale am Sonntag, 3. Januar, im Alexandra Palace.';return}
   let s=Math.floor((START-now)/1000);
   $('cd').textContent=Math.floor(s/86400);s%=86400;

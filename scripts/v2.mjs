@@ -16,7 +16,7 @@ const V3 = (a, b, c) => `<rect width="30" height="20" fill="${b}"/><rect width="
 const NORDIC = (bg, cr) => `<rect width="30" height="20" fill="${bg}"/><rect x="9" width="4" height="20" fill="${cr}"/><rect y="8" width="30" height="4" fill="${cr}"/>`;
 const STAR = (x, y, r, f) => { let p = ''; for (let i = 0; i < 10; i++) { const a = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; p += `${(x + rr * Math.cos(a)).toFixed(2)},${(y + rr * Math.sin(a)).toFixed(2)} `; } return `<polygon points="${p.trim()}" fill="${f}"/>`; };
 const UK_CANTON = `<rect width="15" height="10" fill="#012169"/><path d="M0 0L15 10M15 0L0 10" stroke="#fff" stroke-width="2"/><path d="M0 0L15 10M15 0L0 10" stroke="#C8102E" stroke-width=".8"/><path d="M7.5 0V10M0 5H15" stroke="#fff" stroke-width="3"/><path d="M7.5 0V10M0 5H15" stroke="#C8102E" stroke-width="1.6"/>`;
-const FLAGS = {
+export const FLAGS = {
   eng: `<rect width="30" height="20" fill="#fff"/><rect x="12.5" width="5" height="20" fill="#CE1124"/><rect y="7.5" width="30" height="5" fill="#CE1124"/>`,
   sco: `<rect width="30" height="20" fill="#005EB8"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="3.6"/>`,
   wal: `<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#00AB39"/><path d="M8 13c2-5 6-7 10-6l3-3 1 3 3 1-3 2c0 4-3 7-7 7l-2-2-3 1z" fill="#D30731"/>`,
@@ -45,7 +45,7 @@ const FLAGS = {
   por: `<rect width="30" height="20" fill="#FF0000"/><rect width="12" height="20" fill="#006600"/><circle cx="12" cy="10" r="3.6" fill="#FFE900"/><circle cx="12" cy="10" r="2.2" fill="#FF0000"/>`,
   rsa: `<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.7" fill="#E03C31"/><rect y="13.3" width="30" height="6.7" fill="#001489"/><path d="M0 0L13 10L0 20" fill="none" stroke="#007749" stroke-width="5"/><path d="M0 2.5L10 10L0 17.5Z" fill="#000"/><path d="M0 1.5L11.3 10L0 18.5" fill="none" stroke="#FFB81C" stroke-width="1"/><path d="M13 10H30" stroke="#007749" stroke-width="5"/>`
 };
-const CNAME = {
+export const CNAME = {
   de: { usa: 'USA', tur: 'Türkei', mac: 'Macau', arg: 'Argentinien', por: 'Portugal', rsa: 'Südafrika', eng: 'England', sco: 'Schottland', wal: 'Wales', nir: 'Nordirland', irl: 'Irland', ned: 'Niederlande', ger: 'Deutschland', bel: 'Belgien', fra: 'Frankreich', aut: 'Österreich', hun: 'Ungarn', ltu: 'Litauen', esp: 'Spanien', lat: 'Lettland', pol: 'Polen', cze: 'Tschechien', slo: 'Slowenien', swe: 'Schweden', sui: 'Schweiz', aus: 'Australien', nzl: 'Neuseeland', can: 'Kanada', jpn: 'Japan', chn: 'China', hkg: 'Hongkong', ind: 'Indien', phi: 'Philippinen', ken: 'Kenia' },
   en: { usa: 'USA', tur: 'Turkey', mac: 'Macau', arg: 'Argentina', por: 'Portugal', rsa: 'South Africa', eng: 'England', sco: 'Scotland', wal: 'Wales', nir: 'Northern Ireland', irl: 'Ireland', ned: 'Netherlands', ger: 'Germany', bel: 'Belgium', fra: 'France', aut: 'Austria', hun: 'Hungary', ltu: 'Lithuania', esp: 'Spain', lat: 'Latvia', pol: 'Poland', cze: 'Czechia', slo: 'Slovenia', swe: 'Sweden', sui: 'Switzerland', aus: 'Australia', nzl: 'New Zealand', can: 'Canada', jpn: 'Japan', chn: 'China', hkg: 'Hong Kong', ind: 'India', phi: 'Philippines', ken: 'Kenya' },
   nl: { usa: 'Verenigde Staten', tur: 'Turkije', mac: 'Macau', arg: 'Argentinië', por: 'Portugal', rsa: 'Zuid-Afrika', eng: 'Engeland', sco: 'Schotland', wal: 'Wales', nir: 'Noord-Ierland', irl: 'Ierland', ned: 'Nederland', ger: 'Duitsland', bel: 'België', fra: 'Frankrijk', aut: 'Oostenrijk', hun: 'Hongarije', ltu: 'Litouwen', esp: 'Spanje', lat: 'Letland', pol: 'Polen', cze: 'Tsjechië', slo: 'Slovenië', swe: 'Zweden', sui: 'Zwitserland', aus: 'Australië', nzl: 'Nieuw-Zeeland', can: 'Canada', jpn: 'Japan', chn: 'China', hkg: 'Hongkong', ind: 'India', phi: 'Filipijnen', ken: 'Kenia' }
@@ -56,7 +56,7 @@ export const flagSvg = (c, lang = 'de', cls = 'fl') => FLAGS[c] ? `<svg class="$
 /* ---------- Texte & Navigation ---------- */
 const L = {
   de: { home: '/', pl: '/spieler/', menu: [
-    ['WM 2026/27', '/darts-wm/', [['Spielplan & Ergebnisse', '/darts-wm-spielplan/'], ['Turnierbaum', '/darts-wm-turnierbaum/'], ['Auslosung', '/darts-wm-auslosung/'], ['Deutsche bei der WM', '/darts-wm-deutsche-spieler/'], ['Preisgeld', '/darts-wm-preisgeld/'], ['Heute im TV', '/darts-heute-im-tv/'], ['Liveticker', '/liveticker/']]],
+    ['WM 2027', '/darts-wm/', [['Spielplan & Ergebnisse', '/darts-wm-spielplan/'], ['Turnierbaum', '/darts-wm-turnierbaum/'], ['Auslosung', '/darts-wm-auslosung/'], ['Deutsche bei der WM', '/darts-wm-deutsche-spieler/'], ['Preisgeld', '/darts-wm-preisgeld/'], ['Heute im TV', '/darts-heute-im-tv/'], ['Liveticker', '/liveticker/']]],
     ['Tippspiel', '/darts-tippspiel/', [['Oche-Liga', '/darts-tippspiel/'], ['Tabelle', '/darts-tippspiel/tabelle/'], ['Tipprunde gründen', '/darts-tippspiel/#gruenden'], ['Teilnahmebedingungen', '/teilnahmebedingungen/']]],
     ['Spieler', '/spieler/', [['Alle Spieler A–Z', '/spieler/'], ['Weltrangliste', '/pdc-weltrangliste/'], ['Deutsche Spieler', '/spieler/#ger']]],
     ['News', '/news/', [['Aktuelle News', '/news/'], ['Ergebnisse gestern', '/darts-ergebnisse-gestern/'], ['Ergebnisse heute', '/darts-ergebnisse-heute/']]],
@@ -64,14 +64,14 @@ const L = {
     ['Selbst spielen', '/darts-punkte-rechner/', [['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/']]],
     ['Über uns', '/ueber-uns/', [['Über uns', '/ueber-uns/'], ['Redaktion', '/redaktion/']]]
   ], open: 'Menü öffnen', close: 'Menü schließen', allPl: 'Alle Spieler', allPlH: 'Alle <span>Spieler</span>', allPlS: 'Profile mit Weltranglistenplatz, Preisgeld und WM-Weg – sortiert nach Ländern.',
-    rank: 'Weltrangliste', prize: 'Preisgeld (2 Jahre)', wmS: 'WM 2026/27', inWm: 'dabei', notWm: 'nicht dabei', out: 'ausgeschieden', alive: 'noch im Rennen', noRank: 'ohne Platz',
+    rank: 'Weltrangliste', prize: 'Preisgeld (2 Jahre)', wmS: 'WM 2027', inWm: 'dabei', notWm: 'nicht dabei', out: 'ausgeschieden', alive: 'noch im Rennen', noRank: 'ohne Platz',
     tiles: 'Alles rund um <span>Darts</span>', tilesS: 'Wähle deinen Bereich.', allNews: 'Alle News',
     tileTxt: ['Spielplan, Ergebnisse, Turnierbaum, Deutsche, TV', 'Oche-Liga: tippen, Tipprunden, Tabelle', 'Profile, Weltrangliste, deutsche Spieler', 'Aktuelles, Ergebnisse von gestern und heute', 'Kalender, Darts heute, alle Weltmeister', 'Punkte-Rechner, Checkout, Scorer, Regeln'],
     tour: ['/darts-turniere/', 'Darts-Turniere 2026/27: Kalender & Sieger | Darts aktuell', 'Alle großen PDC-Turniere mit Terminen und die Sieger 2026 – vom Grand Slam bis zur WM.', 'Turnier<span>kalender</span>', 'Alle großen PDC-Turniere der nächsten Monate und wer 2026 die Titel geholt hat.'],
-    champ: ['/darts-weltmeister/', 'Darts-Weltmeister: Liste aller PDC-Sieger & WM in Zahlen | Darts aktuell', 'Alle PDC-Weltmeister seit 1994, Rekorde und die WM 2026/27 in Zahlen.', 'Die <span>Weltmeister</span>', 'Alle PDC-Weltmeister, Rekorde und die WM 2026/27 in Zahlen.'],
-    plIdx: ['/spieler/', 'Darts-Spieler A–Z: Profile, Weltrangliste & WM | Darts aktuell', 'Alle Darts-Profis mit Profil: Weltranglistenplatz, Preisgeld, Herkunft und Weg bei der Darts-WM 2026/27.'] },
+    champ: ['/darts-weltmeister/', 'Darts-Weltmeister: Liste aller PDC-Sieger & WM in Zahlen | Darts aktuell', 'Alle PDC-Weltmeister seit 1994, Rekorde und die WM 2027 in Zahlen.', 'Die <span>Weltmeister</span>', 'Alle PDC-Weltmeister, Rekorde und die WM 2027 in Zahlen.'],
+    plIdx: ['/spieler/', 'Darts-Spieler A–Z: Profile, Weltrangliste & WM | Darts aktuell', 'Alle Darts-Profis mit Profil: Weltranglistenplatz, Preisgeld, Herkunft und Weg bei der Darts-WM 2027.'] },
   en: { home: '/en/', pl: '/en/players/', menu: [
-    ['Worlds 2026/27', '/en/world-darts-championship/', [['Schedule & results', '/en/darts-world-championship-schedule/'], ['Bracket', '/en/world-darts-championship-bracket/'], ['Draw', '/en/world-darts-championship-draw/'], ['Prize money', '/en/world-darts-championship-prize-money/'], ['Live scores', '/en/live-scores/']]],
+    ['Worlds 2027', '/en/world-darts-championship/', [['Schedule & results', '/en/darts-world-championship-schedule/'], ['Bracket', '/en/world-darts-championship-bracket/'], ['Draw', '/en/world-darts-championship-draw/'], ['Prize money', '/en/world-darts-championship-prize-money/'], ['Live scores', '/en/live-scores/']]],
     ['Predictor', '/en/darts-predictor/', [['Oche League', '/en/darts-predictor/'], ['Leaderboard', '/en/darts-predictor/leaderboard/'], ['Start a league', '/en/darts-predictor/#gruenden']]],
     ['Players', '/en/players/', [['All players A–Z', '/en/players/'], ['Order of Merit', '/en/pdc-order-of-merit/']]],
     ['News', '/en/news/', [['Latest news', '/en/news/']]],
@@ -79,14 +79,14 @@ const L = {
     ['Play', '/en/darts-scorer/', [['Darts scorer', '/en/darts-scorer/'], ['Checkout chart', '/en/darts-checkout-chart/'], ['Darts rules', '/en/darts-rules/']]],
     ['About us', '/ueber-uns/', [['About us (German)', '/ueber-uns/']]]
   ], open: 'Open menu', close: 'Close menu', allPl: 'All players', allPlH: 'All <span>players</span>', allPlS: 'Profiles with Order of Merit ranking, prize money and World Championship run – sorted by country.',
-    rank: 'Order of Merit', prize: 'Prize money (2 yrs)', wmS: 'Worlds 2026/27', inWm: 'in the field', notWm: 'not in the field', out: 'eliminated', alive: 'still in', noRank: 'unranked',
+    rank: 'Order of Merit', prize: 'Prize money (2 yrs)', wmS: 'Worlds 2027', inWm: 'in the field', notWm: 'not in the field', out: 'eliminated', alive: 'still in', noRank: 'unranked',
     tiles: 'Everything <span>darts</span>', tilesS: 'Pick your section.', allNews: 'All news',
     tileTxt: ['Schedule, results, bracket, prize money', 'Oche League: predictions, private leagues, table', 'Profiles and the Order of Merit', 'The latest from the darts world', 'Calendar and all world champions', 'Scorer, checkout chart, rules'],
     tour: ['/en/darts-tournaments/', 'Darts tournaments 2026/27: calendar & winners | Darts aktuell', 'All major PDC tournaments with dates and the 2026 winners.', 'Tournament <span>calendar</span>', 'All major PDC events in the coming months and who won the titles in 2026.'],
-    champ: ['/en/world-champions/', 'PDC world champions: full list & Worlds in numbers | Darts aktuell', 'Every PDC world champion since 1994, records and the 2026/27 Worlds in numbers.', 'World <span>champions</span>', 'Every PDC world champion, records and the 2026/27 Worlds in numbers.'],
-    plIdx: ['/en/players/', 'Darts players A–Z: profiles, Order of Merit & Worlds | Darts aktuell', 'Every darts pro with a profile: ranking, prize money, country and World Championship run 2026/27.'] },
+    champ: ['/en/world-champions/', 'PDC world champions: full list & Worlds in numbers | Darts aktuell', 'Every PDC world champion since 1994, records and the 2027 Worlds in numbers.', 'World <span>champions</span>', 'Every PDC world champion, records and the 2027 Worlds in numbers.'],
+    plIdx: ['/en/players/', 'Darts players A–Z: profiles, Order of Merit & Worlds | Darts aktuell', 'Every darts pro with a profile: ranking, prize money, country and World Championship run 2027.'] },
   nl: { home: '/nl/', pl: '/nl/spelers/', menu: [
-    ['WK 2026/27', '/nl/wk-darts/', [['Speelschema & uitslagen', '/nl/wk-darts-speelschema/'], ['Toernooischema', '/nl/wk-darts-toernooischema/'], ['Loting', '/nl/wk-darts-loting/'], ['Prijzengeld', '/nl/wk-darts-prijzengeld/'], ['Live', '/nl/live-uitslagen/']]],
+    ['WK 2027', '/nl/wk-darts/', [['Speelschema & uitslagen', '/nl/wk-darts-speelschema/'], ['Toernooischema', '/nl/wk-darts-toernooischema/'], ['Loting', '/nl/wk-darts-loting/'], ['Prijzengeld', '/nl/wk-darts-prijzengeld/'], ['Live', '/nl/live-uitslagen/']]],
     ['WK-poule', '/nl/wk-darts-poule/', [['Oche League', '/nl/wk-darts-poule/'], ['Stand', '/nl/wk-darts-poule/stand/'], ['Poule starten', '/nl/wk-darts-poule/#gruenden']]],
     ['Spelers', '/nl/spelers/', [['Alle spelers A–Z', '/nl/spelers/'], ['Wereldranglijst', '/nl/pdc-wereldranglijst/']]],
     ['Nieuws', '/nl/nieuws/', [['Laatste nieuws', '/nl/nieuws/']]],
@@ -94,12 +94,12 @@ const L = {
     ['Zelf spelen', '/nl/darts-scorebord/', [['Scorebord', '/nl/darts-scorebord/'], ['Uitgooitabel', '/nl/darts-uitgooi-tabel/'], ['Dartsregels', '/nl/darts-regels/']]],
     ['Over ons', '/ueber-uns/', [['Over ons (Duits)', '/ueber-uns/']]]
   ], open: 'Menu openen', close: 'Menu sluiten', allPl: 'Alle spelers', allPlH: 'Alle <span>spelers</span>', allPlS: 'Profielen met ranking, prijzengeld en WK-route – per land.',
-    rank: 'Wereldranglijst', prize: 'Prijzengeld (2 jaar)', wmS: 'WK 2026/27', inWm: 'doet mee', notWm: 'doet niet mee', out: 'uitgeschakeld', alive: 'nog in de race', noRank: 'geen ranking',
+    rank: 'Wereldranglijst', prize: 'Prijzengeld (2 jaar)', wmS: 'WK 2027', inWm: 'doet mee', notWm: 'doet niet mee', out: 'uitgeschakeld', alive: 'nog in de race', noRank: 'geen ranking',
     tiles: 'Alles over <span>darts</span>', tilesS: 'Kies je onderdeel.', allNews: 'Al het nieuws',
     tileTxt: ['Speelschema, uitslagen, toernooischema, prijzengeld', 'Oche League: voorspellen, eigen poules, stand', 'Profielen en de wereldranglijst', 'Het laatste dartsnieuws', 'Kalender en alle wereldkampioenen', 'Scorebord, uitgooitabel, regels'],
     tour: ['/nl/darts-toernooien/', 'Dartstoernooien 2026/27: kalender & winnaars | Darts aktuell', 'Alle grote PDC-toernooien met data en de winnaars van 2026.', 'Toernooi<span>kalender</span>', 'Alle grote PDC-toernooien van de komende maanden en wie in 2026 won.'],
-    champ: ['/nl/wereldkampioenen/', 'PDC-wereldkampioenen: alle winnaars & het WK in cijfers | Darts aktuell', 'Alle PDC-wereldkampioenen sinds 1994, records en het WK 2026/27 in cijfers.', 'De <span>wereldkampioenen</span>', 'Alle PDC-wereldkampioenen, records en het WK 2026/27 in cijfers.'],
-    plIdx: ['/nl/spelers/', 'Dartsspelers A–Z: profielen, ranking & WK | Darts aktuell', 'Alle dartsprofs met profiel: ranking, prijzengeld, land en WK-route 2026/27.'] }
+    champ: ['/nl/wereldkampioenen/', 'PDC-wereldkampioenen: alle winnaars & het WK in cijfers | Darts aktuell', 'Alle PDC-wereldkampioenen sinds 1994, records en het WK 2027 in cijfers.', 'De <span>wereldkampioenen</span>', 'Alle PDC-wereldkampioenen, records en het WK 2027 in cijfers.'],
+    plIdx: ['/nl/spelers/', 'Dartsspelers A–Z: profielen, ranking & WK | Darts aktuell', 'Alle dartsprofs met profiel: ranking, prijzengeld, land en WK-route 2027.'] }
 };
 const ICONS = ['🏆', '🎯', '👤', '📰', '📅', '🧮'];
 
@@ -227,12 +227,12 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     if (h2.includes('id="turniere"')) mk(T.tour[0], derive(h2, C, T.tour, ['turniere']));
     if (h2.includes('id="wm"')) mk(T.champ[0], derive(h2, C, T.champ, ['wm']));
     mk(T.plIdx[0], plIndex(h2, C));
-    // WM-Übersicht (Ziel des Menüpunkts „WM 2026/27“)
+    // WM-Übersicht (Ziel des Menüpunkts „WM 2027“)
     { const [lab, hubU, subs] = T.menu[0];
       if (!fs.existsSync(outP(hubU))) {
-        const HT = { de: ['Darts-WM 2026/27: Spielplan, Turnierbaum, Auslosung & alle Spiele | Darts aktuell', 'Alles zur Darts-WM 2026/27 im Ally Pally: Spielplan mit Anwurfzeiten, Turnierbaum, Auslosung, Deutsche, Preisgeld und alle 64 Erstrundenspiele.', 'Darts-WM <span>2026/27</span>', '11. Dezember 2026 bis 3. Januar 2027 im Alexandra Palace, London. Wähle deinen Bereich.', 'Alle Spiele der 1. Runde'],
-          en: ['World Darts Championship 2026/27: schedule, bracket, draw & every match | Darts aktuell', 'Everything on the 2026/27 World Darts Championship at Ally Pally: schedule with start times, bracket, draw, prize money and all 64 first-round matches.', 'World Championship <span>2026/27</span>', '11 December 2026 to 3 January 2027 at Alexandra Palace, London. Pick your section.', 'Every first-round match'],
-          nl: ['WK darts 2026/27: speelschema, toernooischema, loting & alle wedstrijden | Darts aktuell', 'Alles over het WK darts 2026/27 in Ally Pally: speelschema met aanvangstijden, toernooischema, loting, prijzengeld en alle 64 eersterondewedstrijden.', 'WK darts <span>2026/27</span>', '11 december 2026 tot 3 januari 2027 in Alexandra Palace, Londen. Kies je onderdeel.', 'Alle wedstrijden van de eerste ronde'] }[C];
+        const HT = { de: ['Darts-WM 2027: Spielplan, Turnierbaum, Auslosung & alle Spiele | Darts aktuell', 'Alles zur Darts-WM 2027 im Ally Pally: Spielplan mit Anwurfzeiten, Turnierbaum, Auslosung, Deutsche, Preisgeld und alle 64 Erstrundenspiele.', 'Darts-WM <span>2027</span>', '11. Dezember 2026 bis 3. Januar 2027 im Alexandra Palace, London. Wähle deinen Bereich.', 'Alle Spiele der 1. Runde'],
+          en: ['World Darts Championship 2027: schedule, bracket, draw & every match | Darts aktuell', 'Everything on the 2027 World Darts Championship at Ally Pally: schedule with start times, bracket, draw, prize money and all 64 first-round matches.', 'World Championship <span>2027</span>', '11 December 2026 to 3 January 2027 at Alexandra Palace, London. Pick your section.', 'Every first-round match'],
+          nl: ['WK darts 2027: speelschema, toernooischema, loting & alle wedstrijden | Darts aktuell', 'Alles over het WK darts 2027 in Ally Pally: speelschema met aanvangstijden, toernooischema, loting, prijzengeld en alle 64 eersterondewedstrijden.', 'WK darts <span>2027</span>', '11 december 2026 tot 3 januari 2027 in Alexandra Palace, Londen. Kies je onderdeel.', 'Alle wedstrijden van de eerste ronde'] }[C];
         const tl = subs.filter(([, u]) => exists(u)).map(([l, u]) => `<a class="tile" href="${u}"><b>${l}</b><i aria-hidden="true">→</i></a>`).join('');
         const dir = path.join(OUT, hubU.replace(/^\//, ''));
         const games = fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(dir, d.name, 'index.html'))).map(d => { const x = fs.readFileSync(path.join(dir, d.name, 'index.html'), 'utf8').match(/<h1>([\s\S]*?)<\/h1>/); return [hubU + d.name + '/', x ? x[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : d.name]; }).sort((a, b) => a[1].localeCompare(b[1])) : [];

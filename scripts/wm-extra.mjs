@@ -51,14 +51,14 @@ export function wmExtra(c) {
     const de = GER.has(t.p1) || GER.has(t.p2) ? `<p>Aus deutscher Sicht ${GER.has(t.p1) && GER.has(t.p2) ? 'ist es ein deutsches Duell – ein Deutscher ist sicher in der 2. Runde' : `zählt es: ${esc(GER.has(t.p1) ? t.p1 : t.p2)} ist einer von neun deutschen Spielern im Feld`}.</p>` : '';
     const nbUrl = matchUrl(nb);
     const title = `${t.p1} – ${t.p2}: Uhrzeit, TV & Vorschau | Darts-WM 2027`;
-    const desc = `${t.p1} gegen ${t.p2} in der 1. Runde der Darts-WM 2026/27: wann das Spiel läuft, wo es im TV kommt, Weltranglisten-Vergleich und möglicher Weg in die 2. Runde.`;
+    const desc = `${t.p1} gegen ${t.p2} in der 1. Runde der Darts-WM 2027: wann das Spiel läuft, wo es im TV kommt, Weltranglisten-Vergleich und möglicher Weg in die 2. Runde.`;
     const faq = [
       [`Wann spielt ${t.p1} gegen ${t.p2}?`, m ? `Das Spiel ist für ${when} im Alexandra Palace angesetzt.` : 'Die Auslosung steht, die genaue Uhrzeit gibt die PDC mit dem Spielplan nach Sessions bekannt. Wir tragen sie hier ein, sobald sie feststeht.'],
-      [`Wo läuft ${t.p1} gegen ${t.p2} im TV?`, `In Deutschland zeigen Sport1 (Free-TV) und DAZN die Darts-WM 2026/27.`],
+      [`Wo läuft ${t.p1} gegen ${t.p2} im TV?`, `In Deutschland zeigen Sport1 (Free-TV) und DAZN die Darts-WM 2027.`],
       [`Wer ist Favorit bei ${t.p1} gegen ${t.p2}?`, fav ? `${fav} ist laut PDC-Weltrangliste (Platz ${rk(fav)}) der Favorit.` : 'Keiner der beiden steht in den Top 128 der Weltrangliste, das Duell gilt als offen.'],
       [`Gegen wen spielt der Sieger von ${t.p1} gegen ${t.p2}?`, `In der 2. Runde wartet der Sieger aus ${nb.p1} gegen ${nb.p2}.`]];
     const ld = [crumbs([['Darts aktuell', '/'], ['Darts-WM Auslosung', '/darts-wm-auslosung/'], [`${t.p1} – ${t.p2}`, url]]),
-      { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${t.p1} vs ${t.p2} – PDC World Darts Championship 2026/27, 1. Runde`, sport: 'Darts', ...(m ? { startDate: m.starts_at } : { startDate: '2026-12-11' }), eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${t.p1} vs ${t.p2} – PDC World Darts Championship 2027, 1. Runde`, sport: 'Darts', ...(m ? { startDate: m.starts_at } : { startDate: '2026-12-11' }), eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } },
         competitor: [t.p1, t.p2].map(n => ({ '@type': 'Person', name: n })), image: SITE + '/img/og.png', organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, url: SITE + url },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
@@ -74,7 +74,7 @@ ${cmp('Setzplatz', t.seed ? t.seed : '–', '–')}${cmp('PDC-Weltrangliste', r1
 <p class="mt-nav">${i > 0 ? `<a class="btn-y" href="${matchUrl(T[i - 1])}">← Duell ${i}</a>` : ''} <a class="btn-y" href="/darts-wm-auslosung/">Alle 64 Duelle</a> ${i < T.length - 1 ? `<a class="btn-y" href="${matchUrl(T[i + 1])}">Duell ${i + 2} →</a>` : ''}</p>
 ${tippPromo}</div></section>`;
     write(url.slice(1) + 'index.html', page({ title, desc, url, ld },
-      intro(`${esc(t.p1)} <span>vs</span> ${esc(t.p2)}`, `Darts-WM 2026/27 · 1. Runde · ${m ? esc(when) : 'Termin folgt'} · TV: ${TV_DE}`, crumbNav([['Startseite', '/'], ['Darts-WM Auslosung', '/darts-wm-auslosung/'], [`${t.p1} – ${t.p2}`, url]]), [url, `${t.p1} gegen ${t.p2} – Darts-WM 2027`]) + body, ['app']));
+      intro(`${esc(t.p1)} <span>vs</span> ${esc(t.p2)}`, `Darts-WM 2027 · 1. Runde · ${m ? esc(when) : 'Termin folgt'} · TV: ${TV_DE}`, crumbNav([['Startseite', '/'], ['Darts-WM Auslosung', '/darts-wm-auslosung/'], [`${t.p1} – ${t.p2}`, url]]), [url, `${t.p1} gegen ${t.p2} – Darts-WM 2027`]) + body, ['app']));
     pages.push({ url, pri: '0.7', freq: 'daily' });
   }
 
@@ -87,7 +87,7 @@ ${tippPromo}</div></section>`;
   const qTitle = q => `${q + 1}. Viertel`;
   const qSeeds = [0, 1, 2, 3].map(q => T.slice(q * 16, q * 16 + 16).filter(t => t.seed).sort((a, b) => a.seed - b.seed).slice(0, 4));
   write('darts-wm-turnierbaum/index.html', page(
-    { title: 'Darts-WM 2027 Turnierbaum: alle Runden bis zum Finale | Darts aktuell', desc: 'Der komplette Turnierbaum der Darts-WM 2026/27: alle 128 Spieler, wer in welcher Runde auf wen treffen kann – mit Ergebnissen, sobald gespielt wird.', url: '/darts-wm-turnierbaum/',
+    { title: 'Darts-WM 2027 Turnierbaum: alle Runden bis zum Finale | Darts aktuell', desc: 'Der komplette Turnierbaum der Darts-WM 2027: alle 128 Spieler, wer in welcher Runde auf wen treffen kann – mit Ergebnissen, sobald gespielt wird.', url: '/darts-wm-turnierbaum/',
       ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM Turnierbaum', '/darts-wm-turnierbaum/']])] },
     intro('Darts-WM 2027 <span>Turnierbaum</span>', 'Alle 128 Spieler von der 1. Runde bis zum Finale am 3. Januar – die Sieger rücken automatisch weiter, sobald gespielt ist.', crumbNav([['Startseite', '/'], ['Darts-WM Turnierbaum', '/darts-wm-turnierbaum/']]), ['/darts-wm-turnierbaum/', 'Darts-WM 2027: der Turnierbaum'])
     + `<section class="band"><div class="wrap"><h2>Die vier Viertel</h2><div class="tb-q">${qSeeds.map((s, q) => `<div><h3>${qTitle(q)}</h3><p>${s.map(t => `${plA(t.p1)} (${t.seed})`).join(' · ')}</p></div>`).join('')}</div>
@@ -126,13 +126,13 @@ svg.f{width:10px;height:7px;margin-right:3px;vertical-align:-1px;box-shadow:0 0 
   const pr = [['Weltmeister', 1, PRIZE[7]], ['Finalist', 1, PRIZE[6]], ['Halbfinale', 2, PRIZE[5]], ['Viertelfinale', 4, PRIZE[4]], ['Achtelfinale', 8, PRIZE[3]], ['3. Runde', 16, PRIZE[2]], ['2. Runde', 32, PRIZE[1]], ['1. Runde', 64, PRIZE[0]]];
   const pFaq = [['Wie viel Preisgeld bekommt der Darts-Weltmeister?', 'Der Weltmeister erhält 1 Million Pfund – so viel wie noch nie bei einer Darts-WM. Seit der WM 2026 ist das Preisgeld verdoppelt.'],
     ['Wie hoch ist das gesamte Preisgeld der Darts-WM?', 'Insgesamt werden 5 Millionen Pfund ausgeschüttet. Schon das Aus in der 1. Runde bringt 15.000 Pfund.'],
-    ['Gibt es einen Bonus für einen 9-Darter?', 'Bei der WM 2026 gab es einen Bonus von 60.000 Pfund für einen 9-Darter. Ob er 2026/27 gleich bleibt, bestätigt die PDC vor Turnierbeginn.']];
+    ['Gibt es einen Bonus für einen 9-Darter?', 'Bei der WM 2026 gab es einen Bonus von 60.000 Pfund für einen 9-Darter. Ob er 2027 gleich bleibt, bestätigt die PDC vor Turnierbeginn.']];
   write('darts-wm-preisgeld/index.html', page(
-    { title: 'Darts-WM 2027 Preisgeld: 1 Million für den Weltmeister | Darts aktuell', desc: 'Das Preisgeld der Darts-WM 2026/27 in der Übersicht: 1 Million Pfund für den Sieger, 5 Millionen insgesamt – was jede Runde bringt, in Pfund und Euro.', url: '/darts-wm-preisgeld/',
+    { title: 'Darts-WM 2027 Preisgeld: 1 Million für den Weltmeister | Darts aktuell', desc: 'Das Preisgeld der Darts-WM 2027 in der Übersicht: 1 Million Pfund für den Sieger, 5 Millionen insgesamt – was jede Runde bringt, in Pfund und Euro.', url: '/darts-wm-preisgeld/',
       ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM Preisgeld', '/darts-wm-preisgeld/']]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: pFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
     intro('Darts-WM 2027 <span>Preisgeld</span>', '1 Million Pfund für den Weltmeister, 5 Millionen insgesamt – so viel bringt jede Runde im Ally Pally.', crumbNav([['Startseite', '/'], ['Darts-WM Preisgeld', '/darts-wm-preisgeld/']]), ['/darts-wm-preisgeld/', 'Darts-WM 2027: das Preisgeld'])
     + `<section class="band"><div class="wrap"><div class="kt-scroll"><table class="stack"><thead><tr><th>Platzierung</th><th class="r">Spieler</th><th class="r">Preisgeld je Spieler</th><th class="r">ca. in Euro</th></tr></thead><tbody>${pr.map(([l, n, v]) => `<tr><td>${l}</td><td class="r">${n}</td><td class="r"><b>${gbp(v)}</b></td><td class="r">${(Math.round(v * 1.17 / 1000) * 1000).toLocaleString('de-DE')} €</td></tr>`).join('')}</tbody></table></div>
-<p class="note">Euro-Werte grob umgerechnet (1 £ ≈ 1,17 €). Beträge wie bei der WM 2026; die PDC hat für 2026/27 keine Änderung angekündigt.</p>
+<p class="note">Euro-Werte grob umgerechnet (1 £ ≈ 1,17 €). Beträge wie bei der WM 2026; die PDC hat für 2027 keine Änderung angekündigt.</p>
 <h2>Was die Deutschen mindestens verdienen</h2><p>Jeder der neun deutschen Spieler hat durch die Teilnahme schon ${gbp(PRIZE[0])} sicher. Für das deutsche Duell gilt: Ricardo Pietreczko oder Daniel Klose steht sicher in der 2. Runde und bekommt mindestens ${gbp(PRIZE[1])}.</p>
 <h2>Häufige Fragen</h2><div class="faq">${pFaq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <p><a class="btn-y" href="/darts-wm-turnierbaum/">Zum Turnierbaum</a> <a class="btn-y" href="/darts-wm-auslosung/">Zur Auslosung</a></p>${tippPromo}</div></section>`, ['app']));
@@ -155,7 +155,7 @@ svg.f{width:10px;height:7px;margin-right:3px;vertical-align:-1px;box-shadow:0 0 
     ['Gegen wen spielt Martin Schindler bei der WM?', 'Martin Schindler (gesetzt Nr. 12) trifft in der 1. Runde auf Mario Vandenbogaerde.'],
     ['Gibt es ein deutsches Duell bei der Darts-WM?', 'Ja, Ricardo Pietreczko und Daniel Klose treffen schon in der 1. Runde aufeinander.']];
   write('darts-wm-deutsche-spieler/index.html', page(
-    { title: 'Deutsche bei der Darts-WM 2027: Gegner, Termine & Weg ins Finale | Darts aktuell', desc: 'Alle neun deutschen Spieler bei der Darts-WM 2026/27: Schindler, Springer, Clemens, Pietreczko, Hopp und Co. – Gegner, Termine und der mögliche Weg bis ins Finale.', url: '/darts-wm-deutsche-spieler/',
+    { title: 'Deutsche bei der Darts-WM 2027: Gegner, Termine & Weg ins Finale | Darts aktuell', desc: 'Alle neun deutschen Spieler bei der Darts-WM 2027: Schindler, Springer, Clemens, Pietreczko, Hopp und Co. – Gegner, Termine und der mögliche Weg bis ins Finale.', url: '/darts-wm-deutsche-spieler/',
       ld: [crumbs([['Darts aktuell', '/'], ['Deutsche bei der Darts-WM', '/darts-wm-deutsche-spieler/']]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: gFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
     intro('Die Deutschen bei der <span>Darts-WM 2027</span>', 'Neun deutsche Spieler – so viele wie noch nie. Gegner, Termine und der mögliche Weg bis ins Finale.', crumbNav([['Startseite', '/'], ['Deutsche bei der Darts-WM', '/darts-wm-deutsche-spieler/']]), ['/darts-wm-deutsche-spieler/', 'Die Deutschen bei der Darts-WM 2027'])
     + `<section class="band"><div class="wrap"><nav class="wm-days">${gp.map(g => `<a href="#${slugify(g.n)}">${esc(g.n.split(' ').slice(-1)[0])}</a>`).join('')}</nav>
@@ -203,7 +203,7 @@ ${gp.map(g => { const m = mOf(g.t.p1, g.t.p2); return `<div class="dg" id="${slu
     ['Kann ich eine eigene Tipprunde für meinen Dartclub erstellen?', 'Ja. Du erstellst eine Tipprunde, teilst den Link per WhatsApp und alle sehen eine eigene Tabelle nur für eure Runde.'],
     ['Wie werden die Punkte vergeben?', 'Exaktes Satzergebnis 4 Punkte, richtiger Sieger mit knapp verfehlter Satzdifferenz 3 Punkte, richtiger Sieger 2 Punkte. Dazu Bonusfragen wie „Wer wird Weltmeister?“.']];
   write('darts-tippspiel-kostenlos/index.html', page(
-    { title: 'Darts-WM Tippspiel kostenlos – die Kicktipp-Alternative für Darts | Darts aktuell', desc: 'Kostenloses Tippspiel zur Darts-WM 2026/27 mit eigenen Tipprunden für Dartclub, Freunde und Familie: Satzergebnisse tippen, Bonusfragen, Tabelle – ohne Einsatz, ohne Passwort.', url: '/darts-tippspiel-kostenlos/',
+    { title: 'Darts-WM Tippspiel kostenlos – die Kicktipp-Alternative für Darts | Darts aktuell', desc: 'Kostenloses Tippspiel zur Darts-WM 2027 mit eigenen Tipprunden für Dartclub, Freunde und Familie: Satzergebnisse tippen, Bonusfragen, Tabelle – ohne Einsatz, ohne Passwort.', url: '/darts-tippspiel-kostenlos/',
       ld: [crumbs([['Darts aktuell', '/'], ['Darts-Tippspiel kostenlos', '/darts-tippspiel-kostenlos/']]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: kFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
     intro('Darts-Tippspiel <span>kostenlos</span>', 'Wie Kicktipp – nur gemacht für Darts: Satzergebnisse tippen, Bonusfragen beantworten und in deiner eigenen Tipprunde gewinnen.', crumbNav([['Startseite', '/'], ['Darts-Tippspiel kostenlos', '/darts-tippspiel-kostenlos/']]), ['/darts-tippspiel-kostenlos/', 'Kostenloses Darts-WM Tippspiel'])
     + `<section class="band"><div class="wrap prose"><h2>In 3 Schritten zur eigenen Tipprunde</h2><ol class="steps3"><li><b>Anmelden</b> – per E-Mail-Link, Google oder Apple, ohne Passwort.</li><li><b>Tipprunde erstellen</b> – z. B. „Dartclub Oelde“ oder „Stammtisch“.</li><li><b>Per WhatsApp einladen</b> – alle tippen, eure eigene Tabelle läuft automatisch.</li></ol>
