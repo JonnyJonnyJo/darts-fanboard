@@ -69,7 +69,7 @@
     const top = (data || []).filter(r => r.points > 0).slice(0, 10);
     rbox.innerHTML = `<h3 class="lr-h">${TX.rankH}</h3>` + (top.length
       ? `<ol class="lr-list">${top.map(r => `<li><span class="lr-r">${r.rank}.</span><span class="lr-n">${esc(r.display_name)}</span><b>${r.points} ${TX.rankP}</b></li>`).join('')}</ol>`
-      : `<p class="note">${TX.rankE}</p>`) + `<p class="note">${TX.rankU} <a href="${TX.tipp}">${TX.rankA} →</a></p>`;
+      : `<p class="note">${TX.rankE}</p>`) + `<p class="note">${TX.rankU}</p><a class="lr-all" href="${TX.tipp}#tabelle">${TX.rankA} →</a>`;
   }
   load();
   setInterval(() => { if (!document.hidden) load(); }, 30000);
