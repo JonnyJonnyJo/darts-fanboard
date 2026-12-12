@@ -148,7 +148,8 @@ const SCRIPTS = {
   db: '<script src="/config.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>',
   tipp: '<script src="/tippspiel.js"></script>',
   news: '<script src="/news.js"></script>',
-  live: '<script src="/live.js"></script>'
+  live: '<script src="/live.js"></script>',
+  tabelle: '<script src="/tabelle.js"></script>'
 };
 const pageFn = (meta, body, scripts = []) => `${headFor(meta)}${nav.replace('<!--LANGSW-->', langSwitch(meta.url, 'de'))}\n${body}\n${footer}\n${scripts.map(s => SCRIPTS[s]).join('\n')}\n</body>\n</html>\n`;
 
@@ -173,7 +174,7 @@ const cardHtml = (n, h = 'h3') => `<article class="ncard">${meta(n)}<${h}><a hre
 /* ---------- Ausgabe ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['admin.html', 'impressum.html', 'datenschutz.html', 'teilnahmebedingungen.html', 'config.js', 'tippspiel.js', 'news.js', 'app.js', 'live.js', 'nl.js', 'style.css', 'CNAME', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg'])
+for (const f of ['admin.html', 'impressum.html', 'datenschutz.html', 'teilnahmebedingungen.html', 'config.js', 'tippspiel.js', 'news.js', 'app.js', 'live.js', 'tabelle.js', 'nl.js', 'style.css', 'CNAME', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg'])
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 fs.cpSync(path.join(ROOT, 'data'), path.join(OUT, 'data'), { recursive: true });
 if (fs.existsSync(path.join(ROOT, 'img'))) fs.cpSync(path.join(ROOT, 'img'), path.join(OUT, 'img'), { recursive: true });
@@ -214,7 +215,7 @@ try {
 // Cache-Busting: geänderte Dateien bekommen eine neue Versionsnummer, damit Browser sofort die neue Fassung laden
 const crypto = await import('node:crypto');
 const VER = {};
-for (const f of ['style.css', 'app.js', 'news.js', 'tippspiel.js', 'live.js', 'nl.js', 'config.js']) {
+for (const f of ['style.css', 'app.js', 'news.js', 'tippspiel.js', 'live.js', 'tabelle.js', 'nl.js', 'config.js']) {
   const p = path.join(ROOT, f);
   if (fs.existsSync(p)) VER[f] = crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0, 8);
 }
@@ -359,6 +360,18 @@ write('darts-wm-spielplan/index.html', page(
   ['app', 'db', 'news']
 ));
 pages.push({ url: '/darts-wm-spielplan/', pri: '0.9', freq: 'hourly' });
+// Tippspiel-Tabelle: alle Mitspieler aus allen Tipprunden (12.12.2026, Wunsch Jonas)
+write('darts-tippspiel/tabelle/index.html', page(
+  { title: 'Darts Tippspiel Tabelle: alle Mitspieler der Oche-Liga | Darts aktuell', desc: 'Die komplette Tabelle des Darts-Tippspiels: alle Mitspieler aus allen Tipprunden mit Punkten, exakten Tipps und Bonuspunkten – live zur Darts-WM 2026/27.', url: '/darts-tippspiel/tabelle/',
+    ld: [crumbs([['Darts aktuell', '/'], ['Darts Tippspiel', '/darts-tippspiel/'], ['Tabelle', '/darts-tippspiel/tabelle/']])] },
+  intro('Tippspiel <span>Tabelle</span>', 'Alle Mitspieler der Oche-Liga aus allen Tipprunden in einer Rangliste – mit Punkten, exakten Ergebnissen und Bonuspunkten. Die Tabelle aktualisiert sich nach jedem Ergebnis von selbst.', crumbNav([['Startseite', '/'], ['Tippspiel', '/darts-tippspiel/'], ['Tabelle', '/darts-tippspiel/tabelle/']]), ['/darts-tippspiel/tabelle/', 'Darts Tippspiel: die komplette Tabelle aller Mitspieler 🎯'])
+  + `<section class="band"><div class="wrap"><div id="lbAll" class="lb-all"><p class="note">Tabelle wird geladen …</p></div>
+<p class="note lb-help">Punkte: exakt richtiges Ergebnis, richtiger Sieger und Bonusfragen – die Regeln stehen im <a href="/darts-tippspiel/#konto">Tippspiel unter „Profil“</a>. Eigene Tipprunden mit Freunden siehst du im Tippspiel unter „Tabelle“.</p>
+<p><a class="btn-r" href="/darts-tippspiel/">Jetzt mittippen</a> <a class="btn-y" href="/darts-wm-spielplan/">WM-Spielplan</a></p>${tippPromo}</div></section>`,
+  ['app', 'db', 'tabelle']
+));
+pages.push({ url: '/darts-tippspiel/tabelle/', pri: '0.7', freq: 'hourly' });
+
 
 // Tippspiel: fester Inhalt unter dem Spiel – zum Nachlesen und damit Suchmaschinen die Seite verstehen
 let tpTours = [], tpBonus = [];

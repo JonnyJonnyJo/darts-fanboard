@@ -1188,3 +1188,20 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .tipp-cta{margin-top:14px;border-color:#0b7a43;background:light-dark(#e9f7ef,#12301f)}
 .tipp-cta .btn-r{background:#0b7a43;font-size:17px;min-height:50px}
 @media (max-width:640px){.tipp-cta .btn-r{width:100%;justify-content:center}}
+/* Tippspiel-Tabelle aller Mitspieler (12.12.) */
+.lb-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lb-sw{display:inline-flex;background:var(--tint);border-radius:999px;padding:4px;gap:4px}
+.lb-sw button{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer}
+.lb-sw button.on{background:#0b7a43;color:#fff}
+#lbQ{min-width:220px;flex:1;max-width:340px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:light-dark(#fff,#141d18);color:inherit;font:inherit}
+.lb-meta{color:var(--soft);margin:0 0 12px}
+.lb-pod{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0;margin:0 0 14px;align-items:end}
+.lb-pod li{background:var(--tint);border-radius:14px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.lb-pod li.p1{background:light-dark(#fff4cf,#332b10);border:2px solid var(--gold);padding-top:22px}
+.lb-pod i{font-style:normal;font-weight:800;width:28px;height:28px;line-height:28px;border-radius:50%;background:#111;color:#fff;margin:0 auto}
+.lb-pod b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-pod span{color:var(--soft);font-size:14px}
+.lb-t td.n{font-weight:600;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.lb-t td.n em{font-style:normal;font-size:12px;background:#111;color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px}
+.lb-t td.p{font-weight:800}
+@media(max-width:640px){.lb-t .hm{display:none}#lbQ{max-width:none}}
