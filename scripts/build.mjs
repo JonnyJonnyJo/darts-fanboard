@@ -225,6 +225,7 @@ const localize = html => {
   if (!html.includes('/track.js') && !/<title>Admin/i.test(html) && !html.includes('id="admin')) html = html.replace('</head>', '<script defer src="/track.js"></script>\n</head>');
   html = html.split(CDN_SB).join(SB_SRC);
   for (const [f, v] of Object.entries(VER)) html = html.split(`"/${f}"`).join(`"/${f}?v=${v}"`);
+  for (const [f, v] of Object.entries(VER)) html = html.split(`'/${f}'`).join(`'/${f}?v=${v}'`);
   return html;
 };
 if (fs.existsSync(path.join(OUT, 'admin.html'))) fs.writeFileSync(path.join(OUT, 'admin.html'), localize(fs.readFileSync(path.join(OUT, 'admin.html'), 'utf8')));
