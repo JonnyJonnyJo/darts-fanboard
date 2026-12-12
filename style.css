@@ -1303,3 +1303,23 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .pgrid.psm{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin:0}
 .pgrid.psm .pcard{padding:10px 12px}.pgrid.psm .pcard b{font-size:20px}.pgrid.psm .pcard span{font-size:12px}
 .pgrid.pkey{grid-template-columns:repeat(2,1fr)}@media(min-width:760px){.pgrid.pkey{grid-template-columns:repeat(4,1fr)}}
+
+/* Weltrangliste: Flaggen + schöneres Design (12.12.2026) */
+.oom-wrap{border:1px solid var(--line);border-radius:18px;background:light-dark(#fff,#151f19);box-shadow:var(--shadow);overflow:hidden}
+.oom{font-size:16px}
+.oom th{background:var(--tint);color:var(--soft);font:600 12px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.07em;padding:12px 14px}
+.oom td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:middle}
+.oom tbody tr:first-child td{border-top:0}
+.oom-rk{width:46px}
+.oom-rk b{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 6px;border-radius:10px;background:light-dark(#edf1ef,#24332a);font:700 15px/1 Oswald,sans-serif}
+.oom-rk b.rk1{background:#e9bd3a;color:#2b2003}.oom-rk b.rk2{background:#c9d1d6;color:#1d2328}.oom-rk b.rk3{background:#cd8a4f;color:#2a1606}
+.oom .mv{width:34px;padding-left:0;padding-right:0}
+.oom .mv .up{color:var(--green-ink)}.oom .mv .down{color:light-dark(#b81d25,#ff6b70)}
+.oom-pl{font-weight:700}.oom-pn{display:flex;align-items:center;gap:10px}
+.oom-pl .lt-f{flex:none;width:28px;height:19px}
+.oom-pl a{color:inherit;text-decoration:none;border-bottom:0!important;background:none}.oom-pl a:hover{text-decoration:underline}.oom-pl a svg.fl{display:none}
+.oom-pz{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft);font-weight:600}
+.oom tbody tr:nth-child(-n+3) .oom-pz{color:var(--ink)}
+.oom tr.de td{background:light-dark(#fff8df,#2a2410)!important}
+.oom tr.de td:first-child{box-shadow:inset 4px 0 0 #e9bd3a}
+@media(max-width:560px){.oom{font-size:15px}.oom td{padding:10px 8px}.oom th{padding:10px 8px}.oom-rk{width:40px}.oom-pl{gap:8px}.oom-pl .lt-f{width:24px;height:16px}}

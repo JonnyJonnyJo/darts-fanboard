@@ -73,8 +73,10 @@ try {
   oomMeta = { as_of: '2026-11-22', note: 'nach dem Grand Slam of Darts', source: 'dartsrankings.com', source_url: 'https://www.dartsrankings.com/' };
 }
 const money = k => '£' + Math.round(Number(k) * 1000).toLocaleString('de-DE');
-const oomRow = (r, i) => { const mv = r.prev_rank ? r.prev_rank - r.rank : 0;
-  return `<tr${r.country === 'de' ? ' class="de"' : ''}><td class="r"><b>${r.rank}</b></td><td class="mv">${mv > 0 ? `<span class="up">▲${mv}</span>` : mv < 0 ? `<span class="down">▼${-mv}</span>` : ''}</td><td><a class="pl-link" href="/spieler/${slugify(r.player)}/">${esc(r.player)}</a>${r.country === 'de' ? ' <span class="flag" title="Deutschland">DE</span>' : ''}</td><td class="r">${money(r.prize_k)}</td></tr>`; };
+const { flagSvg: OSVG } = await import('./v2.mjs');
+const OOM_CTRY = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8'));
+const oomRow = (r, i) => { const mv = r.prev_rank ? r.prev_rank - r.rank : 0, cc = OOM_CTRY[r.player] || (r.country === 'de' ? 'ger' : null);
+  return `<tr${r.country === 'de' || cc === 'ger' ? ' class="de"' : ''}><td class="oom-rk"><b${r.rank <= 3 ? ` class="rk${r.rank}"` : ''}>${r.rank}</b></td><td class="mv">${mv > 0 ? `<span class="up">▲${mv}</span>` : mv < 0 ? `<span class="down">▼${-mv}</span>` : ''}</td><td class="oom-pl"><span class="oom-pn">${cc ? OSVG(cc, 'de', 'lt-f oom-f') : '<span class="lt-f lt-f0 oom-f" aria-hidden="true"></span>'}<a class="pl-link" href="/spieler/${slugify(r.player)}/">${esc(r.player)}</a></span></td><td class="r oom-pz">${money(r.prize_k)}</td></tr>`; };
 const oomStand = oomMeta ? `Stand: ${fmtDateLong(oomMeta.as_of)}${oomMeta.note ? ' (' + esc(oomMeta.note) + ')' : ''}` : '';
 function fmtDateLong(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' }); }
 

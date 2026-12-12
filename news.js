@@ -35,8 +35,11 @@
     const { data, error } = await sb.from('order_of_merit').select('*').order('rank').order('player').limit(all ? 200 : 10);
     if (error || !data || !data.length) return;
     const money = k => '£' + Math.round(Number(k) * 1000).toLocaleString('de-DE');
-    const row = r => { const mv = r.prev_rank ? r.prev_rank - r.rank : 0;
-      return `<tr${r.country === 'de' ? ' class="de"' : ''}><td class="r"><b>${r.rank}</b></td><td class="mv">${mv > 0 ? `<span class="up">▲${mv}</span>` : mv < 0 ? `<span class="down">▼${-mv}</span>` : ''}</td><td><a class="pl-link" href="/spieler/${slugify(r.player)}/">${esc(r.player)}</a>${r.country === 'de' ? ' <span class="flag" title="Deutschland">DE</span>' : ''}</td><td class="r">${money(r.prize_k)}</td></tr>`; };
+    const box = all || top, fm = {};
+    box.querySelectorAll('tr').forEach(tr => { const a = tr.querySelector('.pl-link'), f = tr.querySelector('.oom-f'); if (a && f) fm[a.textContent] = f.outerHTML; });
+    const plBase = (box.querySelector('.pl-link') || {}).getAttribute ? box.querySelector('.pl-link').getAttribute('href').replace(/[^/]+\/$/, '') : '/spieler/';
+    const row = r => { const mv = r.prev_rank ? r.prev_rank - r.rank : 0, f = fm[r.player] || '<span class="lt-f lt-f0 oom-f" aria-hidden="true"></span>', de = r.country === 'de' || /Deutschland|Germany|Duitsland/.test(f);
+      return `<tr${de ? ' class="de"' : ''}><td class="oom-rk"><b${r.rank <= 3 ? ` class="rk${r.rank}"` : ''}>${r.rank}</b></td><td class="mv">${mv > 0 ? `<span class="up">▲${mv}</span>` : mv < 0 ? `<span class="down">▼${-mv}</span>` : ''}</td><td class="oom-pl"><span class="oom-pn">${f}<a class="pl-link" href="${plBase}${slugify(r.player)}/">${esc(r.player)}</a></span></td><td class="r oom-pz">${money(r.prize_k)}</td></tr>`; };
     (all || top).innerHTML = data.map(row).join('');
   }
   function renderNews() {
