@@ -281,6 +281,27 @@ ${tippPromo}
 // WM-Spielplan (inkl. Turnierkalender) – Paarungen fest eingebaut, news.js aktualisiert live
 const dayOf = iso => new Date(iso).toLocaleDateString('sv-SE', { timeZone: TZ });
 const timeOf = iso => new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
+// Spiel-Karten wie auf der Startseite (Flaggen, Spieler untereinander) – für Spielplan DE/EN/NL (12.12.2026)
+const { flagSvg: FSVG } = await import('./v2.mjs');
+const CTRY_ALL = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8'));
+const MC_L = { de: { done: 'Beendet', live: 'Live', uhr: ' Uhr', day: { weekday: 'short', day: 'numeric', month: 'numeric' } }, en: { done: 'Finished', live: 'Live', uhr: '', day: { weekday: 'short', day: 'numeric', month: 'short' } }, nl: { done: 'Afgelopen', live: 'Live', uhr: ' uur', day: { weekday: 'short', day: 'numeric', month: 'short' } } };
+const mCards = (rows, o = {}) => {
+  const lang = o.lang || 'de', X = MC_L[lang], tz = o.tz || TZ, loc = o.locale || 'de-DE', rt = o.rt || {};
+  const tm = iso => new Date(iso).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', timeZone: tz });
+  const fl = n => CTRY_ALL[n] ? FSVG(CTRY_ALL[n], lang, 'lt-f') : '<span class="lt-f lt-f0" aria-hidden="true"></span>';
+  const nm = n => n && !/^(tbd|tba)$/i.test(n) ? `<a href="${PL_BASE[lang]}${slugify(n)}/">${esc(n)}</a>` : esc(n || '–');
+  return `<ol class="lt-list mc-list">${rows.map(m => {
+    const done = m.sets1 != null && m.sets2 != null, live = !done && m.live_s1 != null && m.live_s2 != null;
+    const st = done ? 'done' : live ? 'live' : 'next';
+    const s1 = done ? m.sets1 : live ? m.live_s1 : '–', s2 = done ? m.sets2 : live ? m.live_s2 : '–';
+    const w1 = done && m.sets1 > m.sets2, w2 = done && m.sets2 > m.sets1;
+    const de = lang === 'de' && (GER.has(m.player1) || GER.has(m.player2));
+    const when = (o.showDay ? new Date(m.starts_at).toLocaleDateString(loc, { ...X.day, timeZone: tz }) + ' · ' : '') + tm(m.starts_at) + X.uhr;
+    const badge = done ? `<span class="lt-badge done">${X.done}</span>` : live ? `<span class="lt-badge live"><span class="lt-dot"></span>${X.live}</span>` : '';
+    const row = (n, sc, w) => `<div class="lt-pl${w ? ' win' : ''}">${fl(n)}<span class="lt-n">${nm(n)}</span><b class="lt-s">${sc}</b></div>`;
+    return `<li class="lt-m ${st}${de ? ' de' : ''}"><div class="lt-top mc-top"><span><b>${when}</b> · ${esc(rt[m.round] || m.round || '')}</span>${badge}</div>${row(m.player1, s1, w1)}${row(m.player2, s2, w2)}</li>`;
+  }).join('')}</ol>`;
+};
 // Deutsche Spieler (für Hervorhebung in Spielplan/Startseite)
 const GER = new Set([...oom.filter(r => r.country === 'de').map(r => r.player), 'Martin Schindler', 'Niko Springer', 'Ricardo Pietreczko', 'Gabriel Clemens', 'Max Hopp', 'Lukas Wenig', 'Kai Gotthardt', 'Dominik Gruellich', 'Arno Merk', 'Maximilian Czerwinski', 'Florian Hempel', 'Dragutin Horvat', 'Pascal Rupprecht', 'Leon Weber', 'Daniel Klose', 'Paul Krohne']);
 let staticMatches = '', gerStatic = '';
@@ -292,11 +313,11 @@ const plLink = n => { const de = GER.has(n) ? ' <span class="flag" title="Deutsc
 const dayLabel = d => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const matchRow = m => { const done = m.sets1 != null && m.sets2 != null, de = GER.has(m.player1) || GER.has(m.player2);
   return `<tr${de ? ' class="de"' : ''}><td>${timeOf(m.starts_at)}</td><td>${esc(m.round)}</td><td>${plLink(m.player1)}</td><td>${done ? `${m.sets1}:${m.sets2}` : '–:–'}</td><td>${plLink(m.player2)}</td></tr>`; };
-const sessTable = rows => `<table class="stack"><thead><tr><th>Zeit</th><th>Runde</th><th>Spieler 1</th><th>Ergebnis</th><th>Spieler 2</th></tr></thead><tbody>${rows.map(matchRow).join('')}</tbody></table>`;
+const sessTable = rows => mCards(rows);
 if (data.matches.length) {
   const days = [...new Set(data.matches.map(m => dayOf(m.starts_at)))].sort();
   const gerM = data.matches.filter(m => GER.has(m.player1) || GER.has(m.player2));
-  const gerBox = gerM.length ? `<div class="wm-ger"><h2>Die Deutschen bei der WM</h2><table class="stack"><thead><tr><th>Tag</th><th>Zeit</th><th>Runde</th><th>Spieler 1</th><th>Ergebnis</th><th>Spieler 2</th></tr></thead><tbody>${gerM.map(m => matchRow(m).replace('<td>', `<td>${new Date(m.starts_at).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: TZ })}</td><td>`)).join('')}</tbody></table><p class="wm-tv">TV: ${TV_DE}</p></div>` : '';
+  const gerBox = gerM.length ? `<div class="wm-ger"><h2>Die Deutschen bei der WM</h2>${mCards(gerM, { showDay: true })}<p class="wm-tv">TV: ${TV_DE}</p></div>` : '';
   const nav = `<nav class="wm-days" aria-label="Spieltage">${days.map(d => `<a href="#tag-${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' })}</a>`).join('')}</nav>`;
   gerStatic = gerBox ? `<div class="wrap">${gerBox}</div>` : '';
   staticMatches = `<div class="wrap"><h2>Alle Paarungen nach Sessions</h2><p>Alle Zeiten in deutscher Zeit. Die Anwurfzeiten der einzelnen Spiele sind ungefähre Angaben der PDC – je nach Spieldauer geht es etwas früher oder später los. Tippschluss ist für alle Spiele einer Session der Session-Beginn. Live im TV: <b>${TV_DE}</b>. Deutsche Spieler sind markiert.</p>${nav}${days.map(d => {
@@ -611,9 +632,7 @@ ${tPromo}
   let tMatches = '';
   if (data.matches.length) {
     const days = [...new Set(data.matches.map(m => tDay(m.starts_at)))].sort();
-    tMatches = `<div class="wrap"><h2>${T.matchesH}</h2>${days.map(d => `<h3>${loc(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h3><table class="stack"><thead><tr><th>${T.time}</th><th>${T.round}</th><th>${T.p1}</th><th>${T.result}</th><th>${T.p2}</th></tr></thead><tbody>${data.matches.filter(m => tDay(m.starts_at) === d).map(m => {
-      const done = m.sets1 != null && m.sets2 != null;
-      return `<tr><td>${tTime(m.starts_at)}</td><td>${esc(L.rt[m.round] || m.round)}</td><td>${esc(m.player1)}</td><td>${done ? `${m.sets1}-${m.sets2}` : '–'}</td><td>${esc(m.player2)}</td></tr>`; }).join('')}</tbody></table>`).join('')}</div>`;
+    tMatches = `<div class="wrap"><h2>${T.matchesH}</h2>${days.map(d => `<h3>${loc(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h3>${mCards(data.matches.filter(m => tDay(m.starts_at) === d).sort((a, b) => a.starts_at.localeCompare(b.starts_at)), { lang: C, tz: L.tz, locale: L.locale, rt: L.rt })}`).join('')}</div>`;
   }
   const S = P.schedule, sUrl = MAP['/darts-wm-spielplan/'];
   out(`${sUrl.slice(4)}index.html`, tPage({ title: S.title, desc: S.desc, url: sUrl, de: '/darts-wm-spielplan/', ld: [crumbs([['Darts aktuell', home], [S.crumb, sUrl]]),

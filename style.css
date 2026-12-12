@@ -1264,3 +1264,11 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .bp-champ span{font:700 16px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}.bp-champ b{font-size:20px}
 .bp-champ svg.lt-f{display:inline-block;width:24px;height:16px;vertical-align:-2px}
 .bp-open .lt-f0{display:none}.bp-open{grid-template-columns:1fr auto}
+
+/* Spielplan als Karten (12.12.2026) */
+.mc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:8px 0 18px}
+.mc-top{font-size:13px;color:var(--soft)}.mc-top b{color:var(--ink);font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.02em}
+.lt-m.de::before{background:var(--gold,#e9bd3a)}
+.wm-days{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.wm-days a{flex:none;padding:8px 14px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:600}
+.wm-sess{display:flex;align-items:center;gap:10px;margin:18px 0 8px!important}
+@media(max-width:560px){.mc-list{grid-template-columns:1fr}}
