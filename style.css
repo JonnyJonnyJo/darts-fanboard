@@ -1183,3 +1183,6 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .lr-r{width:28px;font-weight:700;color:#7a8a80}
 .lr-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lr-list b{white-space:nowrap;color:#0b7a43}
+.tipp-cta{margin-top:14px;border-color:#0b7a43;background:light-dark(#e9f7ef,#12301f)}
+.tipp-cta .btn-r{background:#0b7a43;font-size:17px;min-height:50px}
+@media (max-width:640px){.tipp-cta .btn-r{width:100%;justify-content:center}}

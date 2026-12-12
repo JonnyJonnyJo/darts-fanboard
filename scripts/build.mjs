@@ -345,12 +345,15 @@ try {
     intro('Darts-<span>Adventskalender</span>', 'Jeden Tag im Dezember ein neues Türchen mit einem kuriosen oder überraschenden Darts-Fakt – bis Heiligabend.', crumbNav([['Startseite', '/'], ['Darts-Adventskalender', '/darts-adventskalender/']]), ['/darts-adventskalender/', 'Darts-Adventskalender: jeden Tag ein Darts-Fakt'])
     + `<section class="band"><div class="wrap"><div class="adv">${doors}</div><p class="note">Auch auf <a data-social="instagram" href="https://www.instagram.com/darts_aktuell_com/" target="_blank" rel="noopener">Instagram</a> und <a data-social="tiktok" href="https://www.tiktok.com/@darts_aktuell_com" target="_blank" rel="noopener">TikTok</a>: @darts_aktuell_com – jeden Tag ein neues Türchen.</p>${tippPromo}</div></section>`, ['app']));
   pages.push({ url: '/darts-adventskalender/', pri: '0.7', freq: 'daily' });
-} catch (e) { console.log('Adventskalender übersprungen:', e.message); }write('darts-wm-spielplan/index.html', page(
+} catch (e) { console.log('Adventskalender übersprungen:', e.message); }
+const tippCta = (href, b, sub, btn) => `<section class="band promo-band"><div class="wrap"><aside class="promo tipp-cta"><div><b>${b}</b><span>${sub}</span></div><a class="btn-r" href="${href}">${btn}</a></aside></div></section>`;
+write('darts-wm-spielplan/index.html', page(
   { title: 'Darts-WM 2026/27 Spielplan: alle Termine, Uhrzeiten & Ergebnisse | Darts aktuell', desc: 'Der komplette Spielplan der PDC Darts-WM 2026/27 im Ally Pally (11.12.2026 – 3.1.2027): alle Runden, Sessions mit deutschen Uhrzeiten, Paarungen und Ergebnisse.', url: '/darts-wm-spielplan/',
     ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM Spielplan', '/darts-wm-spielplan/']]),
       { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2026/27', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', sport: 'Darts',
         location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, image: SITE + '/img/og.png', subEvent: wmSubEvents() }] },
   intro('Darts-WM 2026/27 <span>Spielplan</span>', 'Alle Runden, Sessions und Uhrzeiten (deutsche Zeit) der Weltmeisterschaft im Alexandra Palace – mit Paarungen und Ergebnissen, sobald sie feststehen.', crumbNav([['Startseite', '/'], ['Darts-WM Spielplan', '/darts-wm-spielplan/']]), ['/darts-wm-spielplan/', 'Darts-WM 2026/27: kompletter Spielplan mit deutschen Uhrzeiten und Ergebnissen 🎯'])
+  + tippCta('/darts-tippspiel/', '🎯 Jetzt mittippen – die WM läuft!', 'Kostenlos und ohne Abo: Tipp die Spiele aus dem Spielplan und kletter ins Live-Ranking. Jeden Tag neue Spiele bis zum Finale am 3. Januar.', 'Jetzt mittippen')
   + (staticMatches ? `<section class="band" id="sessions">${staticMatches}</section>` : '') + wmFirst(section('spielplan')) + (gerStatic ? `<section class="band">${gerStatic}</section>` : '') + `<section class="band"><div class="wrap">${tippPromo}</div></section>` + section('turniere'),
   ['app', 'db', 'news']
 ));
@@ -596,7 +599,9 @@ ${tPromo}
   out(`${sUrl.slice(4)}index.html`, tPage({ title: S.title, desc: S.desc, url: sUrl, de: '/darts-wm-spielplan/', ld: [crumbs([['Darts aktuell', home], [S.crumb, sUrl]]),
     { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2026/27', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', sport: 'Darts',
       location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, image: SITE + '/img/og.png', subEvent: wmSubEvents(r => L.rt[r] || r) }] },
-    tIntro(S.h1, S.intro, tCrumbNav([[T.home, home], [S.crumb, sUrl]]), [sUrl, S.share]) + wmFirst(tSection('spielplan')) + `<section class="band"><div class="wrap">${tPromo}</div></section>` + (tMatches ? `<section class="band">${tMatches}</section>` : '') + tSection('turniere'),
+    tIntro(S.h1, S.intro, tCrumbNav([[T.home, home], [S.crumb, sUrl]]), [sUrl, S.share]) + (C === 'nl'
+      ? tippCta(MAP['/darts-tippspiel/'], '🎯 Doe nu mee met de WK-poule!', 'Gratis en zonder abonnement: voorspel de wedstrijden uit het speelschema en klim in de live ranglijst. Elke dag nieuwe wedstrijden tot de finale op 3 januari.', 'Nu meedoen')
+      : tippCta(MAP['/darts-tippspiel/'], '🎯 Join the predictor – the World Championship is on!', 'Free, no subscription: predict the matches on the schedule and climb the live leaderboard. New matches every day until the final on 3 January.', 'Join now')) + wmFirst(tSection('spielplan')) + `<section class="band"><div class="wrap">${tPromo}</div></section>` + (tMatches ? `<section class="band">${tMatches}</section>` : '') + tSection('turniere'),
     ['app', 'db', 'news']));
   pages.push({ url: sUrl, pri: '0.9', freq: 'hourly' });
 
