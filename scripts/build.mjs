@@ -367,7 +367,7 @@ write('darts-tippspiel/tabelle/index.html', page(
   intro('Tippspiel <span>Tabelle</span>', 'Alle Mitspieler der Oche-Liga aus allen Tipprunden in einer Rangliste – mit Punkten, exakten Ergebnissen und Bonuspunkten. Die Tabelle aktualisiert sich nach jedem Ergebnis von selbst.', crumbNav([['Startseite', '/'], ['Tippspiel', '/darts-tippspiel/'], ['Tabelle', '/darts-tippspiel/tabelle/']]), ['/darts-tippspiel/tabelle/', 'Darts Tippspiel: die komplette Tabelle aller Mitspieler 🎯'])
   + `<section class="band"><div class="wrap"><div id="lbAll" class="lb-all"><p class="note">Tabelle wird geladen …</p></div>
 <p class="note lb-help">Punkte: exakt richtiges Ergebnis, richtiger Sieger und Bonusfragen – die Regeln stehen im <a href="/darts-tippspiel/#konto">Tippspiel unter „Profil“</a>. Eigene Tipprunden mit Freunden siehst du im Tippspiel unter „Tabelle“.</p>
-<p><a class="btn-r" href="/darts-tippspiel/">Jetzt mittippen</a> <a class="btn-y" href="/darts-wm-spielplan/">WM-Spielplan</a></p>${tippPromo}</div></section>`,
+<p class="lb-cta"><a class="btn-r" href="/darts-tippspiel/">Jetzt mittippen</a> <a class="btn-y" href="/darts-wm-spielplan/">WM-Spielplan</a></p>${tippPromo}</div></section>`,
   ['app', 'db', 'tabelle']
 ));
 pages.push({ url: '/darts-tippspiel/tabelle/', pri: '0.7', freq: 'hourly' });
@@ -532,7 +532,7 @@ for (const L of Object.values(LANGS)) {
   const tBase = tHead.replace(/<title>[\s\S]*?<\/title>\n?/, '').replace(/<meta name="description"[^>]*>\n?/, '').replace(/<link rel="canonical"[^>]*>\n?/, '')
     .replace(/<meta property="og:(title|description|url|type)"[^>]*>\n?/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, '');
   const RTS = `<script>window.DARTS_RT=${JSON.stringify(L.rt)};window.DARTS_LANG='${C}';</script>`;
-  const tScripts = { app: `<script src="/${C}/app.js"></script>`, db: SCRIPTS.db, tipp: `<script src="/${C}/tippspiel.js"></script>`, news: `<script src="/${C}/news.js"></script>`, live: SCRIPTS.live };
+  const tScripts = { tabelle: SCRIPTS.tabelle, app: `<script src="/${C}/app.js"></script>`, db: SCRIPTS.db, tipp: `<script src="/${C}/tippspiel.js"></script>`, news: `<script src="/${C}/news.js"></script>`, live: SCRIPTS.live };
   const tHeadFor = ({ title, desc, url, de, type = 'website', ld }) => tBase.replace('<meta charset="utf-8">', `<meta charset="utf-8">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -618,6 +618,23 @@ ${tPromo}
       : tippCta(MAP['/darts-tippspiel/'], '🎯 Join the predictor – the World Championship is on!', 'Free, no subscription: predict the matches on the schedule and climb the live leaderboard. New matches every day until the final on 3 January.', 'Join now')) + wmFirst(tSection('spielplan')) + `<section class="band"><div class="wrap">${tPromo}</div></section>` + (tMatches ? `<section class="band">${tMatches}</section>` : '') + tSection('turniere'),
     ['app', 'db', 'news']));
   pages.push({ url: sUrl, pri: '0.9', freq: 'hourly' });
+
+  // Tippspiel-Tabelle (alle Mitspieler)
+  {
+    const TB = {
+      en: { t: 'Darts Predictor Leaderboard: all players of the Oche League | Darts aktuell', d: 'The full darts predictor leaderboard: every player from every league with points, exact scores and bonus points – live during the Darts World Championship 2026/27.', h: 'Predictor <span>Leaderboard</span>', i: 'Every player of the Oche League from all leagues in one ranking – with points, exact scores and bonus points. The table updates itself after every result.', n: 'Leaderboard', p: 'Predictor', load: 'Loading leaderboard …', help: 'Points: exact score, correct winner and bonus questions – the rules are in the <a href="/en/darts-predictor/#konto">predictor under “Profile”</a>. Your private leagues with friends are in the predictor under “Table”.', go: 'Play now', sp: 'WC schedule', share: 'Darts predictor: the full leaderboard 🎯' },
+      nl: { t: 'WK Darts Poule Stand: alle deelnemers van de Oche League | Darts aktuell', d: 'De volledige stand van de WK darts poule: alle deelnemers uit alle poules met punten, exacte uitslagen en bonuspunten – live tijdens het WK Darts 2026/27.', h: 'Poule <span>Stand</span>', i: 'Alle deelnemers van de Oche League uit alle poules in één ranglijst – met punten, exacte uitslagen en bonuspunten. De stand werkt zichzelf bij na elke uitslag.', n: 'Stand', p: 'WK-poule', load: 'Stand wordt geladen …', help: 'Punten: exacte uitslag, juiste winnaar en bonusvragen – de regels staan in de <a href="/nl/wk-darts-poule/#konto">poule onder „Profiel”</a>. Je eigen poules met vrienden zie je in de poule onder „Stand”.', go: 'Nu meedoen', sp: 'WK-speelschema', share: 'WK darts poule: de volledige stand 🎯' }
+    }[C];
+    const tbUrl = MAP['/darts-tippspiel/tabelle/'], tpUrl = MAP['/darts-tippspiel/'];
+    write(tbUrl.slice(1) + 'index.html', tPage(
+      { title: TB.t, desc: TB.d, url: tbUrl, de: '/darts-tippspiel/tabelle/', ld: [crumbs([['Darts aktuell', home], [TB.p, tpUrl], [TB.n, tbUrl]])] },
+      tIntro(TB.h, TB.i, tCrumbNav([[T.home, home], [TB.p, tpUrl], [TB.n, tbUrl]]), [tbUrl, TB.share])
+      + `<section class="band"><div class="wrap"><div id="lbAll" class="lb-all"><p class="note">${TB.load}</p></div>
+<p class="note lb-help">${TB.help}</p>
+<p class="lb-cta"><a class="btn-r" href="${tpUrl}">${TB.go}</a> <a class="btn-y" href="${MAP['/darts-wm-spielplan/']}">${TB.sp}</a></p>${tPromo}</div></section>`,
+      ['app', 'db', 'tabelle']));
+    pages.push({ url: tbUrl, pri: '0.6', freq: 'hourly' });
+  }
 
   // Tippspiel
   // EN: 'Join now'-Zeile ganz oben (Jonas 11.12.) – Text passt sich dem Datum an, nach der WM (ab 4.1.) ausgeblendet

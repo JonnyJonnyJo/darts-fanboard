@@ -1205,3 +1205,7 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .lb-t td.n em{font-style:normal;font-size:12px;background:#111;color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px}
 .lb-t td.p{font-weight:800}
 @media(max-width:640px){.lb-t .hm{display:none}#lbQ{max-width:none}}
+
+/* Tabelle: Buttons unter der Rangliste (12.12.2026) */
+.lb-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.lb-cta .btn-r,.lb-cta .btn-y{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:700}

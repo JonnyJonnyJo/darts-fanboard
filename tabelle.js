@@ -5,10 +5,16 @@
   const box = document.getElementById('lbAll'); if (!box) return;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const today = new Date().toISOString().slice(0, 10);
+  const LG = (document.documentElement.lang || 'de').slice(0, 2);
+  const TX = {
+    de: { loc: 'de-DE', err: 'Die Tabelle konnte nicht geladen werden.', retry: 'Die Tabelle konnte gerade nicht geladen werden. Neuer Versuch in einer Minute.', tour: 'Turnier', pts: 'Punkte', overall: 'Gesamtwertung', search: 'Spieler suchen …', players: n => `${n} Mitspieler`, from: 'aus allen Tipprunden', me: (r, p) => `Du bist auf Platz <b>${r}</b> mit ${p} Punkten`, at: t => `Stand ${t} Uhr`, rank: 'Pl.', player: 'Spieler', exact: 'Exakt', exactT: 'Exakte Ergebnisse', win: 'Sieger', winT: 'Richtiger Sieger', bonus: 'Bonus', tips: 'Tipps', you: 'Du', none: 'Kein Mitspieler mit diesem Namen gefunden.', empty: 'Noch keine Mitspieler in dieser Wertung.', group: 'Wertung' },
+    en: { loc: 'en-GB', err: 'The leaderboard could not be loaded.', retry: 'The leaderboard could not be loaded right now. Trying again in a minute.', tour: 'Tournament', pts: 'points', overall: 'Overall', search: 'Search player …', players: n => `${n} players`, from: 'from all leagues', me: (r, p) => `You are <b>${r}</b> with ${p} points`, at: t => `updated ${t}`, rank: 'Pos', player: 'Player', exact: 'Exact', exactT: 'Exact scores', win: 'Winner', winT: 'Correct winner', bonus: 'Bonus', tips: 'Picks', you: 'You', none: 'No player with that name.', empty: 'No players in this ranking yet.', group: 'Ranking' },
+    nl: { loc: 'nl-NL', err: 'De ranglijst kon niet worden geladen.', retry: 'De ranglijst kon nu niet worden geladen. Over een minuut opnieuw.', tour: 'Toernooi', pts: 'punten', overall: 'Totaalklassement', search: 'Speler zoeken …', players: n => `${n} deelnemers`, from: 'uit alle poules', me: (r, p) => `Je staat <b>${r}e</b> met ${p} punten`, at: t => `stand ${t} uur`, rank: 'Pl.', player: 'Speler', exact: 'Exact', exactT: 'Exacte uitslagen', win: 'Winnaar', winT: 'Juiste winnaar', bonus: 'Bonus', tips: 'Tips', you: 'Jij', none: 'Geen speler met deze naam gevonden.', empty: 'Nog geen deelnemers in dit klassement.', group: 'Klassement' }
+  }[LG] || null; const X = TX || {};
   let tours = [], tid = null, mode = 'tour', rows = [], q = '', me = '', at = null;
 
   async function init() {
-    if (!sb) { box.innerHTML = '<p class="note">Die Tabelle konnte nicht geladen werden.</p>'; return; }
+    if (!sb) { box.innerHTML = `<p class="note">${X.err}</p>`; return; }
     try {
       const t = await sb.from('tournaments').select('id,name,starts_on,ends_on').order('starts_on');
       tours = t.data || [];
@@ -26,26 +32,26 @@
 
   async function load() {
     const r = await sb.rpc('leaderboard', mode === 'tour' && tid ? { p_tournament: tid } : {});
-    if (r.error) { if (!rows.length) box.innerHTML = '<p class="note">Die Tabelle konnte gerade nicht geladen werden. Neuer Versuch in einer Minute.</p>'; return; }
+    if (r.error) { if (!rows.length) box.innerHTML = `<p class="note">${X.retry}</p>`; return; }
     rows = r.data || []; at = new Date(); render();
   }
 
   function render() {
-    const tName = (tours.find(x => x.id === tid) || {}).name || 'Turnier';
+    const tName = (tours.find(x => x.id === tid) || {}).name || X.tour;
     const f = q.trim().toLowerCase();
     const list = f ? rows.filter(x => String(x.display_name || '').toLowerCase().includes(f)) : rows;
     const meRow = me && rows.find(x => x.display_name === me);
     const pod = !f && rows.length >= 3 && rows[0].points > 0
-      ? `<ol class="lb-pod">${[1, 0, 2].map(i => { const x = rows[i]; return `<li class="p${i + 1}"><i>${x.rank}</i><b>${esc(x.display_name)}</b><span>${x.points} Punkte</span></li>`; }).join('')}</ol>` : '';
-    const body = list.map(x => `<tr${x.display_name === me ? ' class="me"' : ''}><td class="r">${x.rank}.</td><td class="n">${esc(x.display_name)}${x.display_name === me ? ' <em>Du</em>' : ''}</td><td class="r hm">${x.exact_hits || 0}</td><td class="r hm">${x.winner_hits || 0}</td><td class="r hm">${x.bonus_points || 0}</td><td class="r hm">${x.tips || 0}</td><td class="r p">${x.points}</td></tr>`).join('');
-    box.innerHTML = `<div class="lb-bar"><div class="lb-sw" role="group" aria-label="Wertung">
+      ? `<ol class="lb-pod">${[1, 0, 2].map(i => { const x = rows[i]; return `<li class="p${i + 1}"><i>${x.rank}</i><b>${esc(x.display_name)}</b><span>${x.points} ${X.pts}</span></li>`; }).join('')}</ol>` : '';
+    const body = list.map(x => `<tr${x.display_name === me ? ' class="me"' : ''}><td class="r">${x.rank}.</td><td class="n">${esc(x.display_name)}${x.display_name === me ? ` <em>${X.you}</em>` : ''}</td><td class="r hm">${x.exact_hits || 0}</td><td class="r hm">${x.winner_hits || 0}</td><td class="r hm">${x.bonus_points || 0}</td><td class="r hm">${x.tips || 0}</td><td class="r p">${x.points}</td></tr>`).join('');
+    box.innerHTML = `<div class="lb-bar"><div class="lb-sw" role="group" aria-label="${X.group}">
         <button type="button" data-m="tour" class="${mode === 'tour' ? 'on' : ''}">${esc(tName)}</button>
-        <button type="button" data-m="all" class="${mode === 'all' ? 'on' : ''}">Gesamtwertung</button></div>
-      <input type="search" id="lbQ" placeholder="Spieler suchen …" value="${esc(q)}" aria-label="Spieler suchen"></div>
-      <p class="lb-meta"><b>${rows.length} Mitspieler</b> aus allen Tipprunden${meRow ? ` · Du bist auf Platz <b>${meRow.rank}</b> mit ${meRow.points} Punkten` : ''}${at ? ` · Stand ${at.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr` : ''}</p>
+        <button type="button" data-m="all" class="${mode === 'all' ? 'on' : ''}">${X.overall}</button></div>
+      <input type="search" id="lbQ" placeholder="${X.search}" value="${esc(q)}" aria-label="${X.search}"></div>
+      <p class="lb-meta"><b>${X.players(rows.length)}</b> ${X.from}${meRow ? ` · ${X.me(meRow.rank, meRow.points)}` : ''}${at ? ` · ${X.at(at.toLocaleTimeString(X.loc, { hour: '2-digit', minute: '2-digit' }))}` : ''}</p>
       ${pod}
-      ${list.length ? `<div class="kt-scroll"><table class="kt-tab-t lb-t"><thead><tr><th class="r">Pl.</th><th>Spieler</th><th class="r hm" title="Exakte Ergebnisse">Exakt</th><th class="r hm" title="Richtiger Sieger">Sieger</th><th class="r hm">Bonus</th><th class="r hm">Tipps</th><th class="r">Punkte</th></tr></thead><tbody>${body}</tbody></table></div>`
-        : `<p class="note">${f ? 'Kein Mitspieler mit diesem Namen gefunden.' : 'Noch keine Mitspieler in dieser Wertung.'}</p>`}`;
+      ${list.length ? `<div class="kt-scroll"><table class="kt-tab-t lb-t"><thead><tr><th class="r">${X.rank}</th><th>${X.player}</th><th class="r hm" title="${X.exactT}">${X.exact}</th><th class="r hm" title="${X.winT}">${X.win}</th><th class="r hm">${X.bonus}</th><th class="r hm">${X.tips}</th><th class="r">${X.pts.charAt(0).toUpperCase() + X.pts.slice(1)}</th></tr></thead><tbody>${body}</tbody></table></div>`
+        : `<p class="note">${f ? X.none : X.empty}</p>`}`;
     box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (mode !== b.dataset.m) { mode = b.dataset.m; load(); } });
     const inp = box.querySelector('#lbQ');
     inp.oninput = () => { q = inp.value; const pos = inp.selectionStart; render(); const n = box.querySelector('#lbQ'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} };
