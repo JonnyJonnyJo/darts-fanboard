@@ -57,6 +57,7 @@ export const flagSvg = (c, lang = 'de', cls = 'fl') => FLAGS[c] ? `<svg class="$
 const L = {
   de: { home: '/', pl: '/spieler/', menu: [
     ['WM 2027', '/darts-wm/', [['Spielplan & Ergebnisse', '/darts-wm-spielplan/'], ['Turnierbaum', '/darts-wm-turnierbaum/'], ['Auslosung', '/darts-wm-auslosung/'], ['Deutsche bei der WM', '/darts-wm-deutsche-spieler/'], ['Preisgeld', '/darts-wm-preisgeld/'], ['Heute im TV', '/darts-heute-im-tv/'], ['Liveticker', '/liveticker/']]],
+    ['Liveticker', '/liveticker/', []],
     ['Tippspiel', '/darts-tippspiel/', [['Oche-Liga', '/darts-tippspiel/'], ['Tabelle', '/darts-tippspiel/tabelle/'], ['Tipprunde gründen', '/darts-tippspiel/#gruenden'], ['Teilnahmebedingungen', '/teilnahmebedingungen/']]],
     ['Spieler', '/spieler/', [['Alle Spieler A–Z', '/spieler/'], ['Weltrangliste', '/pdc-weltrangliste/'], ['Deutsche Spieler', '/spieler/#ger']]],
     ['News', '/news/', [['Aktuelle News', '/news/'], ['Ergebnisse gestern', '/darts-ergebnisse-gestern/'], ['Ergebnisse heute', '/darts-ergebnisse-heute/']]],
@@ -72,6 +73,7 @@ const L = {
     plIdx: ['/spieler/', 'Darts-Spieler A–Z: Profile, Weltrangliste & WM | Darts aktuell', 'Alle Darts-Profis mit Profil: Weltranglistenplatz, Preisgeld, Herkunft und Weg bei der Darts-WM 2027.'] },
   en: { home: '/en/', pl: '/en/players/', menu: [
     ['Worlds 2027', '/en/world-darts-championship/', [['Schedule & results', '/en/darts-world-championship-schedule/'], ['Bracket', '/en/world-darts-championship-bracket/'], ['Draw', '/en/world-darts-championship-draw/'], ['Prize money', '/en/world-darts-championship-prize-money/'], ['Live scores', '/en/live-scores/']]],
+    ['Live scores', '/en/live-scores/', []],
     ['Predictor', '/en/darts-predictor/', [['Oche League', '/en/darts-predictor/'], ['Leaderboard', '/en/darts-predictor/leaderboard/'], ['Start a league', '/en/darts-predictor/#gruenden']]],
     ['Players', '/en/players/', [['All players A–Z', '/en/players/'], ['Order of Merit', '/en/pdc-order-of-merit/']]],
     ['News', '/en/news/', [['Latest news', '/en/news/']]],
@@ -87,6 +89,7 @@ const L = {
     plIdx: ['/en/players/', 'Darts players A–Z: profiles, Order of Merit & Worlds | Darts aktuell', 'Every darts pro with a profile: ranking, prize money, country and World Championship run 2027.'] },
   nl: { home: '/nl/', pl: '/nl/spelers/', menu: [
     ['WK 2027', '/nl/wk-darts/', [['Speelschema & uitslagen', '/nl/wk-darts-speelschema/'], ['Toernooischema', '/nl/wk-darts-toernooischema/'], ['Loting', '/nl/wk-darts-loting/'], ['Prijzengeld', '/nl/wk-darts-prijzengeld/'], ['Live', '/nl/live-uitslagen/']]],
+    ['Liveticker', '/nl/live-uitslagen/', []],
     ['WK-poule', '/nl/wk-darts-poule/', [['Oche League', '/nl/wk-darts-poule/'], ['Stand', '/nl/wk-darts-poule/stand/'], ['Poule starten', '/nl/wk-darts-poule/#gruenden']]],
     ['Spelers', '/nl/spelers/', [['Alle spelers A–Z', '/nl/spelers/'], ['Wereldranglijst', '/nl/pdc-wereldranglijst/']]],
     ['Nieuws', '/nl/nieuws/', [['Laatste nieuws', '/nl/nieuws/']]],
@@ -122,7 +125,7 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     const items = T.menu.map(([lab, href, subs], i) => {
       const ok = subs.filter(([, u]) => exists(u));
       const act = cur && (cur === href || ok.some(([, u]) => u.replace(/#.*$/, '') === cur)) ? ' on' : '';
-      return `<li class="nv${act}"><a class="nv-a" href="${href}">${lab}</a>${ok.length > 1 ? `<button type="button" class="nv-x" aria-expanded="false" aria-label="${esc(lab)}"></button><ul class="nv-s">${ok.some(([, u]) => u === href) ? '' : `<li class="nv-ov"><a href="${href}">${lab}</a></li>`}${ok.map(([l, u]) => `<li><a href="${u}">${l}</a></li>`).join('')}</ul>` : ''}</li>`;
+      return `<li class="nv${act}${!subs.length ? ' nv-live' : ''}"><a class="nv-a${!subs.length ? ' navlive' : ''}" href="${href}">${lab}</a>${ok.length > 1 ? `<button type="button" class="nv-x" aria-expanded="false" aria-label="${esc(lab)}"></button><ul class="nv-s">${ok.some(([, u]) => u === href) ? '' : `<li class="nv-ov"><a href="${href}">${lab}</a></li>`}${ok.map(([l, u]) => `<li><a href="${u}">${l}</a></li>`).join('')}</ul>` : ''}</li>`;
     }).join('');
     return `<ul class="links nv-l" id="menu">${items}</ul>`;
   };
