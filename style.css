@@ -1323,3 +1323,11 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .oom tr.de td{background:light-dark(#fff8df,#2a2410)!important}
 .oom tr.de td:first-child{box-shadow:inset 4px 0 0 #e9bd3a}
 @media(max-width:560px){.oom{font-size:15px}.oom td{padding:10px 8px}.oom th{padding:10px 8px}.oom-rk{width:40px}.oom-pl{gap:8px}.oom-pl .lt-f{width:24px;height:16px}}
+
+/* Liveticker: laufendes Spiel oben, "Als Nächstes" statt falschem LIVE (12.12.2026) */
+.lt-now{margin:0 0 16px;padding:12px 14px 14px;border-radius:20px;background:color-mix(in srgb,var(--cta) 12%,transparent);border:1px solid color-mix(in srgb,var(--cta) 45%,transparent)}
+.lt-now-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--green-ink)}
+.lt-now-h .lt-dot{width:9px;height:9px;background:var(--cta)}
+.lt-now .lt-list{display:grid;gap:10px}
+.lt-badge.up{background:light-dark(#fff3cf,#3a3010);color:light-dark(#7a5a00,#f3cf63)}
+.lt-m.up::before{background:#e9bd3a}
