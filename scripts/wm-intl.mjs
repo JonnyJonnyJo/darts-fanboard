@@ -1,3 +1,4 @@
+import { bracketPages } from './bracket-pages.mjs';
 // WM-Seiten auf Englisch und Niederländisch: Auslosung, Turnierbaum, Preisgeld und eine Seite je Erstrunden-Duell.
 // Gegenstück zu wm-extra.mjs (deutsch). Wird aus build.mjs aufgerufen, nachdem PAGERS für en/nl gefüllt ist.
 export const WM_MATCH_BASE = { de: '/darts-wm/', en: '/en/world-darts-championship/', nl: '/nl/wk-darts/' };
@@ -223,11 +224,10 @@ ${PG.promo}</div></section>`;
       };
       const cols = slots.map((rnd, r) => `<div class="tb-col"><h3>${x.rounds[r]}<small>${b.best(BEST[r])}</small></h3><div class="tb-b">${rnd.map((pr, i) => `<div class="tb-m">${slotHtml(pr[0], r, i, 0)}${slotHtml(pr[1], r, i, 1)}</div>`).join('')}</div></div>`).join('');
       const qSeeds = [0, 1, 2, 3].map(q => T.slice(q * 16, q * 16 + 16).filter(t => t.seed).sort((a, b) => a.seed - b.seed).slice(0, 4));
+      const BP = bracketPages({ lang: C, base: b.url, T, slots, mOf, winOf, BEST, rounds: x.rounds, esc, slugify, plBase: PL_BASE[C], matchUrl, write, pages, page: PG.page, intro: PG.intro, crumbNav: PG.crumbs, crumbsLd: crumbs, home, homeLabel: PG.T.home, baseCrumb: b.crumb, promo: PG.promo, ger: null, locale: loc, tz });
       out(b.url, PG.page({ title: b.title, desc: b.desc, url: b.url, de: '/darts-wm-turnierbaum/', ld: [crumbs([['Darts aktuell', home], [b.crumb, b.url]])] },
         PG.intro(b.h1, b.intro, PG.crumbs([[PG.T.home, home], [b.crumb, b.url]]), [b.url, b.share])
-        + `<section class="band"><div class="wrap"><h2>${b.qH}</h2><div class="tb-q">${qSeeds.map((s, q) => `<div><h3>${b.q(q + 1)}</h3><p>${s.map(t => `${plA(t.p1)} (${t.seed})`).join(', ')}</p></div>`).join('')}</div>
-<p class="note">${b.note}</p></div>
-<div class="tb-wrap"><div class="tb">${cols}</div></div><div class="wrap">${PG.promo}${links}</div></section>`, ['app']));
+        + `<section class="band"><div class="wrap">${BP}${PG.promo}${links}</div></section>`, ['app']));
       pages.push({ url: b.url, pri: '0.9', freq: 'hourly' });
     }
 

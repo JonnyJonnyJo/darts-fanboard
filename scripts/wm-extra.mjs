@@ -1,3 +1,4 @@
+import { bracketPages } from './bracket-pages.mjs';
 // WM-Zusatzseiten: Spielseiten je Duell, Turnierbaum, Preisgeld, Weg der Deutschen, Über uns/Redaktion, Kicktipp-Alternative
 // Wird aus build.mjs aufgerufen: wmExtra(ctx) – ctx enthält die Helfer aus build.mjs.
 export function wmExtra(c) {
@@ -86,14 +87,14 @@ ${tippPromo}</div></section>`;
   const cols = slots.map((rnd, r) => `<div class="tb-col"><h3>${ROUNDS[r]}<small>Best of ${BEST[r]}</small></h3><div class="tb-b">${rnd.map((pr, i) => `<div class="tb-m">${slotHtml(pr[0], r, i, 0)}${slotHtml(pr[1], r, i, 1)}</div>`).join('')}</div></div>`).join('');
   const qTitle = q => `${q + 1}. Viertel`;
   const qSeeds = [0, 1, 2, 3].map(q => T.slice(q * 16, q * 16 + 16).filter(t => t.seed).sort((a, b) => a.seed - b.seed).slice(0, 4));
+  const BP = bracketPages({ lang: 'de', base: '/darts-wm-turnierbaum/', T, slots, mOf, winOf, BEST, rounds: ROUNDS, esc, slugify, plBase: '/spieler/', matchUrl, write, pages, page, intro, crumbNav, crumbsLd: crumbs, home: '/', homeLabel: 'Startseite', baseCrumb: 'Darts-WM Turnierbaum', promo: tippPromo, ger: GER, locale: 'de-DE', tz: TZ });
   write('darts-wm-turnierbaum/index.html', page(
     { title: 'Darts-WM 2027 Turnierbaum: alle Runden bis zum Finale | Darts aktuell', desc: 'Der komplette Turnierbaum der Darts-WM 2027: alle 128 Spieler, wer in welcher Runde auf wen treffen kann – mit Ergebnissen, sobald gespielt wird.', url: '/darts-wm-turnierbaum/',
       ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM Turnierbaum', '/darts-wm-turnierbaum/']])] },
     intro('Darts-WM 2027 <span>Turnierbaum</span>', 'Alle 128 Spieler von der 1. Runde bis zum Finale am 3. Januar – die Sieger rücken automatisch weiter, sobald gespielt ist.', crumbNav([['Startseite', '/'], ['Darts-WM Turnierbaum', '/darts-wm-turnierbaum/']]), ['/darts-wm-turnierbaum/', 'Darts-WM 2027: der Turnierbaum'])
-    + `<section class="band"><div class="wrap"><h2>Die vier Viertel</h2><div class="tb-q">${qSeeds.map((s, q) => `<div><h3>${qTitle(q)}</h3><p>${s.map(t => `${plA(t.p1)} (${t.seed})`).join(' · ')}</p></div>`).join('')}</div>
+    + `<section class="band"><div class="wrap">${BP}
 <p class="tb-dl"><a class="btn-y" href="/darts-wm-turnierbaum/darts-wm-2027-turnierbaum.pdf" download>Turnierbaum als PDF</a> <a class="btn-y" href="/darts-wm-turnierbaum/druck/">Druckansicht</a></p>
-<p class="note">Wischen bzw. scrollen, um alle Runden zu sehen. Ein Klick auf ein Erstrunden-Duell öffnet die Spielseite mit Uhrzeit, TV und Vorschau.</p></div>
-<div class="tb-wrap"><div class="tb">${cols}</div></div><div class="wrap">${tippPromo}</div></section>`, ['app']));
+${tippPromo}</div></section>`, ['app']));
   pages.push({ url: '/darts-wm-turnierbaum/', pri: '0.9', freq: 'hourly' });
 
   /* ---------- 2b) Turnierbaum zum Ausdrucken (A4 quer, 5 Seiten) – daraus baut der Workflow die PDF ---------- */
