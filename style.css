@@ -1224,3 +1224,7 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .lt-m.done .lt-pl:not(.win){opacity:.62}
 .lt-note{margin:0 0 10px;font-size:14px;color:var(--soft)}
 @media(max-width:560px){.lt-m{padding:4px 14px}.lt-n{font-size:16px}.lt-s{font-size:24px}}
+
+.lt-n a{color:inherit;text-decoration:none}.lt-n a:hover{text-decoration:underline}
+.dh-cards{margin:0 0 20px}.dh-cards .lt-sess:first-child{margin-top:8px}
+.lt-n svg.fl{display:none}

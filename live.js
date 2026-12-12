@@ -18,7 +18,8 @@
   const C = window.DARTS_CONFIG || {};
   const sb = window.DARTS_SB || (window.supabase && C.supabaseUrl ? window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey) : null);
   let matches = [], day = null, picked = false;
-  const FL = window.DARTS_FLAGS || { P: {}, F: {}, N: {} };
+  let FL = window.DARTS_FLAGS || { P: {}, F: {}, N: {} };
+  if (!window.DARTS_FLAGS) { const fs = document.createElement('script'); fs.src = '/flags.js?t=' + Date.now(); fs.onload = () => { FL = window.DARTS_FLAGS || FL; if (matches.length) render(); }; document.head.appendChild(fs); }
   const flag = n => { const c = FL.P[n], f = c && FL.F[c]; const nm = c ? ((FL.N[LANG] || {})[c] || c) : ''; return f ? `<svg class="lt-f" viewBox="0 0 30 20" role="img" aria-label="${esc(nm)}"><title>${esc(nm)}</title>${f}</svg>` : '<span class="lt-f lt-f0" aria-hidden="true"></span>'; };
 
   const state = m => {

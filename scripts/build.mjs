@@ -869,13 +869,21 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
   const nextEv = d => data.events.filter(e => e.start > d).sort((a, b) => a.start.localeCompare(b.start))[0];
   const pl = n => { const p = plMap.get(n); return p ? `<a href="/spieler/${slugify(n)}/">${esc(n)}</a>` : esc(n || 'N.N.'); };
   const done = r => r.s1 != null && r.s2 != null;
+  const CTRY = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8'));
+  const fl = n => CTRY[n] ? flagSvg(CTRY[n], 'de', 'lt-f') : '<span class="lt-f lt-f0" aria-hidden="true"></span>';
   const table = (rows, withRes) => {
     if (!rows.length) return '';
     const by = {}; rows.forEach(r => (by[r.event] = by[r.event] || []).push(r));
-    return Object.entries(by).map(([ev, rs]) => `<h3>${esc(ev)}</h3><table class="stack dh-t"><thead><tr><th>Zeit</th><th>Runde</th><th>Spiel</th><th>${withRes ? 'Ergebnis' : 'Stand'}</th></tr></thead><tbody>${rs.map(r => {
-      const w1 = done(r) && r.s1 > r.s2, w2 = done(r) && r.s2 > r.s1;
-      const res = done(r) ? `<b>${r.s1}:${r.s2}</b>` : (r.ls1 != null ? `live ${r.ls1}:${r.ls2}` : 'offen');
-      return `<tr><td>${r.starts_at ? tOf(r.starts_at) + ' Uhr' : (r.note && /Abend/.test(r.note) ? 'Abend' : r.note && /Nachmittag/.test(r.note) ? 'Nachmittag' : '–')}</td><td>${esc(r.round || '')}${r.fmt ? `<small> · ${esc(r.fmt)}</small>` : ''}</td><td>${w1 ? '<b>' : ''}${pl(r.player1)}${w1 ? '</b>' : ''} – ${w2 ? '<b>' : ''}${pl(r.player2)}${w2 ? '</b>' : ''}</td><td>${res}</td></tr>`; }).join('')}</tbody></table>`).join('');
+    return Object.entries(by).map(([ev, rs]) => { let last = ''; return `<h3>${esc(ev)}</h3><ol class="lt-list dh-cards">${rs.map(r => {
+      const st = done(r) ? 'done' : r.ls1 != null ? 'live' : 'next';
+      const w1 = st === 'done' && r.s1 > r.s2, w2 = st === 'done' && r.s2 > r.s1;
+      const t = r.starts_at ? tOf(r.starts_at) + ' Uhr' : (r.note && /Abend/.test(r.note) ? 'Abend' : r.note && /Nachmittag/.test(r.note) ? 'Nachmittag' : '');
+      const key = t + '|' + (r.round || '');
+      const head = key !== last ? `<li class="lt-sess">${t ? `<time>${t}</time>` : ''}<span>${esc(r.round || '')}${r.fmt ? ' · ' + esc(r.fmt) : ''}</span></li>` : ''; last = key;
+      const sc = (a, b) => st === 'done' ? a : st === 'live' ? b : '–';
+      const row = (n, s, w) => `<div class="lt-pl${w ? ' win' : ''}">${fl(n)}<span class="lt-n">${pl(n)}</span><b class="lt-s">${s}</b></div>`;
+      const top = st === 'live' ? '<div class="lt-top"><span class="lt-badge live"><span class="lt-dot"></span>Live</span></div>' : st === 'done' ? '<div class="lt-top"><span class="lt-badge done">Beendet</span></div>' : '';
+      return `${head}<li class="lt-m ${st}">${top}${row(r.player1, sc(r.s1, r.ls1), w1)}${row(r.player2, sc(r.s2, r.ls2), w2)}</li>`; }).join('')}</ol>`; }).join('');
   };
   const evInfo = d => { const ev = evOn(d); if (!ev.length) { const n = nextEv(d); return `<p>${d === D0 ? 'Heute' : 'An diesem Tag'} steht kein großes PDC-Turnier an.${n ? ` Weiter geht es mit <b>${esc(n.name)}</b> (${esc(n.location || '')}) ab ${dLbl(n.start)}.` : ''}</p>`; }
     return `<ul class="dh-ev">${ev.map(e => `<li><b>${esc(e.name)}</b>${e.location ? ` – ${esc(e.location)}` : ''} <span class="note">(${dShort(e.start)}${e.end && e.end !== e.start ? ' bis ' + dShort(e.end) : ''})</span></li>`).join('')}</ul>`; };
