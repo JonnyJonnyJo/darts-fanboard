@@ -318,7 +318,7 @@ if (data.matches.length) {
   const days = [...new Set(data.matches.map(m => dayOf(m.starts_at)))].sort();
   const gerM = data.matches.filter(m => GER.has(m.player1) || GER.has(m.player2));
   const gerBox = gerM.length ? `<div class="wm-ger"><h2>Die Deutschen bei der WM</h2>${mCards(gerM, { showDay: true })}<p class="wm-tv">TV: ${TV_DE}</p></div>` : '';
-  const nav = `<nav class="wm-days" aria-label="Spieltage">${days.map(d => `<a href="#tag-${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' })}</a>`).join('')}</nav>`;
+  const nav = `<div class="wm-days" role="navigation" aria-label="Spieltage">${days.map(d => `<a href="#tag-${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' })}</a>`).join('')}</div>`;
   gerStatic = gerBox ? `<div class="wrap">${gerBox}</div>` : '';
   staticMatches = `<div class="wrap"><h2>Alle Paarungen nach Sessions</h2><p>Alle Zeiten in deutscher Zeit. Die Anwurfzeiten der einzelnen Spiele sind ungefähre Angaben der PDC – je nach Spieldauer geht es etwas früher oder später los. Tippschluss ist für alle Spiele einer Session der Session-Beginn. Live im TV: <b>${TV_DE}</b>. Deutsche Spieler sind markiert.</p>${nav}${days.map(d => {
     const rows = data.matches.filter(m => dayOf(m.starts_at) === d).sort((a, b) => a.starts_at.localeCompare(b.starts_at));

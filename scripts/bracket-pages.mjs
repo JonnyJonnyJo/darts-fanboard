@@ -82,7 +82,7 @@ export function bracketPages(c) {
     return `<li class="lt-m ${st}">${top}${slot(a, 0)}${slot(b, 1)}</li>`;
   };
   const roundSec = (r, from, n) => `<section class="bp-r" id="r${r + 1}"><h2>${c.rounds[r]} <small>${L.bo(c.BEST[r])} · ${L.nM(n)}</small></h2><ol class="lt-list bp-grid">${S[r].slice(from, from + n).map((pr, j) => card(pr, r, from + j)).join('')}</ol></section>`;
-  const tabs = cur => `<nav class="bp-tabs scroll" aria-label="${esc(c.baseCrumb)}"><a href="${c.base}">${L.overview}</a>${[0, 1, 2, 3].map(q => `<a href="${url(q)}"${cur === q ? ' class="on" aria-current="page"' : ''}>${L.q(q + 1)}</a>`).join('')}<a href="${url(4)}"${cur === 4 ? ' class="on" aria-current="page"' : ''}>${L.fin}</a></nav>`;
+  const tabs = cur => `<div class="bp-tabs" role="navigation" aria-label="${esc(c.baseCrumb)}"><a href="${c.base}">${L.overview}</a>${[0, 1, 2, 3].map(q => `<a href="${url(q)}"${cur === q ? ' class="on" aria-current="page"' : ''}>${L.q(q + 1)}</a>`).join('')}<a href="${url(4)}"${cur === 4 ? ' class="on" aria-current="page"' : ''}>${L.fin}</a></div>`;
   const roundJump = r => `<p class="bp-jump">${r.map(i => `<a href="#r${i + 1}">${c.rounds[i]}</a>`).join('')}</p>`;
 
   // Unterseiten Viertel
