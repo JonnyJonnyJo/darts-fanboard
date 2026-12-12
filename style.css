@@ -1272,3 +1272,34 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .wm-days{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.wm-days a{flex:none;padding:8px 14px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:600}
 .wm-sess{display:flex;align-items:center;gap:10px;margin:18px 0 8px!important}
 @media(max-width:560px){.mc-list{grid-template-columns:1fr}}
+
+/* Meine Statistik: übersichtlicher, bessere Knöpfe (12.12.2026) */
+.ptop{display:flex;flex-direction:column;gap:12px;margin:16px 0 8px}
+.ptabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0;scrollbar-width:none}
+.pchip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 6px;border-radius:999px;border:1px solid var(--line);background:light-dark(#fff,#151f19);color:inherit;font:700 15px/1 inherit;cursor:pointer}
+.pchip i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--tint);color:var(--green-ink);font-weight:800}
+.pchip.on{background:var(--cta);color:var(--cta-ink);border-color:transparent}.pchip.on i{background:rgba(255,255,255,.25);color:inherit}
+.pnew{display:flex;gap:8px;margin:0}
+.pnew input{flex:1;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:light-dark(#fff,#0f1512);color:inherit;font-size:16px}
+.pnew-b{flex:none;min-height:46px;padding:0 16px;border-radius:12px;border:1px dashed var(--cta);background:transparent;color:var(--green-ink);font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+.phead{display:flex;align-items:flex-start;gap:12px;margin:22px 0 12px;padding:16px 18px;border-radius:18px;background:light-dark(#fff,#151f19);border:1px solid var(--line)}
+.phead-t{display:flex;flex-direction:column;gap:4px;min-width:0}.phead-t b{font:700 28px/1.05 Oswald,sans-serif;text-transform:uppercase}.phead-t .note{margin:0;font-size:14px}
+.pact{margin-left:auto;display:flex;gap:6px;flex:none}
+.picon{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.picon.del{color:light-dark(#b81d25,#ff6b70)}
+@media(max-width:560px){.picon span{display:none}.picon{width:40px;justify-content:center;padding:0;font-size:16px}}
+.pper-w{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.pseg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--tint)}
+.pseg button{min-height:42px;border:0;border-radius:10px;background:transparent;color:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:0 4px}
+.pseg button.on{background:light-dark(#fff,#24332a);color:var(--green-ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.pgames{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.pgame{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;text-align:left}
+.pgame b{font-size:14px}.pgame small{font-size:12px;color:var(--soft)}
+.pgame.on{border-color:var(--cta);box-shadow:0 0 0 1px var(--cta) inset}.pgame.on b{color:var(--green-ink)}
+.psum{font-weight:700;margin:6px 0 10px}
+.pins li{border-left-color:var(--cta);background:var(--tint)}
+
+.pgh{margin:18px 0 8px;font:600 12px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+.pgrid.psm{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin:0}
+.pgrid.psm .pcard{padding:10px 12px}.pgrid.psm .pcard b{font-size:20px}.pgrid.psm .pcard span{font-size:12px}
+.pgrid.pkey{grid-template-columns:repeat(2,1fr)}@media(min-width:760px){.pgrid.pkey{grid-template-columns:repeat(4,1fr)}}
