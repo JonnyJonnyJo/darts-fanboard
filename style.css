@@ -1331,3 +1331,35 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .lt-now .lt-list{display:grid;gap:10px}
 .lt-badge.up{background:light-dark(#fff3cf,#3a3010);color:light-dark(#7a5a00,#f3cf63)}
 .lt-m.up::before{background:#e9bd3a}
+/* Einladungs-Box nach gespeichertem Tipp */
+.tp-inv{position:fixed;left:50%;bottom:16px;z-index:300;width:min(440px,calc(100% - 24px));transform:translate(-50%,calc(100% + 40px));transition:transform .25s ease;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:16px 18px 18px;display:grid;gap:6px}
+.tp-inv.on{transform:translate(-50%,0)}
+.tp-inv b{font-family:Oswald,sans-serif;font-size:20px;text-transform:uppercase;padding-right:32px}
+.tp-inv p{margin:0;color:var(--soft);font-size:15px}
+.tp-inv-x{position:absolute;top:6px;right:6px;min-height:40px;width:40px;padding:0;background:none;color:var(--soft);font-size:26px;font-weight:400}
+.tp-inv-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tp-inv-a>*{flex:1 1 150px}
+.tp-inv-wa{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#25d366;color:#05210f;font-weight:700;text-decoration:none}
+/* Hell/Dunkel-Schalter */
+.themebtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:44px;padding:0;margin-left:8px;background:transparent;border:1px solid var(--edge);border-radius:10px;color:var(--nink)}
+.themebtn:hover{background:var(--night2)}
+.themebtn svg{width:20px;height:20px}
+.themebtn .th-sun{display:none}
+:root[data-theme=dark] .themebtn .th-sun{display:block}:root[data-theme=dark] .themebtn .th-moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .themebtn .th-sun{display:block}:root:not([data-theme=light]) .themebtn .th-moon{display:none}}
+.themebtn{order:2}@media(max-width:1199px){.themebtn{order:2;margin-left:4px;width:40px;min-height:40px}}
+/* Startseite im hellen Modus */
+:root[data-theme=light] body.home{background:var(--bg)}
+:root[data-theme=light] .home .band:not(.tphero):not(.hero){border-top-color:var(--line)}
+:root[data-theme=light] .home h2 span{color:#a87400}
+.nv-theme{display:none}
+@media(max-width:1199px){
+  nav .themebtn:not(.themebtn-m){display:none}
+  .nv-theme{display:block;border-top:1px solid var(--edge);margin-top:6px;padding-top:6px}
+  .themebtn.themebtn-m{display:flex;width:100%;justify-content:flex-start;gap:12px;margin:0;padding:0 12px;min-height:48px;border:0;font-weight:500;color:var(--nsoft);font-size:16px}
+}
+:root[data-theme=light] .home .band:not(.hero):not(.tphero) .eyebrow{color:#a87400}
+:root[data-theme=light] .home .band:not(.hero):not(.tphero) .btn-ghost{color:var(--ink);border-color:var(--ink)}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .home .band:not(.hero):not(.tphero) .eyebrow{color:#a87400}}
+.tp-inv-wa{text-align:center;padding:0 12px;line-height:1.2}
+@media(max-width:700px){.tp-inv{bottom:calc(76px + env(safe-area-inset-bottom))}.tp-inv-a>*{flex:1 1 100%}}

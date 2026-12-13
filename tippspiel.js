@@ -44,6 +44,7 @@
     bonusNow: 'Jetzt schon die Bonusfragen tippen', noBonus: 'Für dieses Turnier gibt es keine Bonusfragen.',
     progress: '{0} von {1} getippt', dayDone: 'Spieltag beendet', tapHint: 'Tippe auf das Ergebnis, das du erwartest. Gespeichert wird sofort, ändern kannst du bis zum Anwurf.',
     wins: '{0} gewinnt', yourTip: 'Dein Tipp', noTip: 'Kein Tipp', nextDay: 'Weiter zum {0}', lockAt: 'Tippschluss {0}',
+    invT: 'Zusammen tippen macht mehr Spaß', invS: 'Lade Freunde in deine Tipprunde „{0}“ ein – dann seht ihr, wer besser tippt.', invS0: 'Lade Freunde ein – mit einer eigenen Tipprunde habt ihr eure eigene Tabelle. Kostenlos.', invNew: 'Tipprunde gründen', invLater: 'Später', invGen: 'Ich tippe die Darts-WM 2027 in der Oche-Liga – kostenlos. Tipp mit:',
     tipSaved: 'Tipp gespeichert: {0} {1}:{2} {3}', tipFail: 'Tipp nicht gespeichert: {0}', loadFail: 'Daten konnten nicht geladen werden: {0}',
     ovIntro: 'Hier siehst du die Tipps aller Mitspieler. Sie werden sichtbar, sobald das jeweilige Spiel begonnen hat.', ovNote: 'Tipps werden mit dem Anwurf sichtbar.', top50: 'Top 50',
     player: 'Spieler', pts: 'Pkt', noTipsDay: 'Noch keine Tipps für diesen Spieltag.', legend: ['exakt', 'knapp', 'Sieger', 'daneben'],
@@ -606,6 +607,20 @@
     catch (e) { prompt(W.sharePrompt, url); }
   }
 
+  // Nach dem ersten gespeicherten Tipp des Tages: Freunde einladen (einmal pro Tag, wegklickbar)
+  const GEN_URL = () => `${location.origin}${W.cfg.base}?utm_source=invite&utm_medium=tipbox`;
+  function showInviteBox() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (ls.get('tippInvDay') === today || document.getElementById('tInvBox')) return;
+    ls.set('tippInvDay', today);
+    const g = groups.find(x => x.code);
+    const wa = g ? waHref(g.code, g.name) : 'https://wa.me/?text=' + encodeURIComponent(`${W.invGen} ${GEN_URL()}`);
+    const box = document.createElement('div'); box.id = 'tInvBox'; box.className = 'tp-inv'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', W.invT);
+    box.innerHTML = `<button type="button" class="tp-inv-x" data-invx aria-label="${W.invLater}">×</button><b>${W.invT}</b><p>${g ? f(W.invS, esc(g.name)) : W.invS0}</p><div class="tp-inv-a"><a class="tp-inv-wa" href="${wa}" target="_blank" rel="noopener" data-invx>${W.gdWa}</a>${g ? (navigator.share ? `<button type="button" class="tbtn" data-invshare="${esc(g.code)}">${W.gdShare}</button>` : `<button type="button" class="tbtn" data-ginvite="${esc(g.code)}" data-invx>${W.gdShare}</button>`) : (profile && LIVE ? `<button type="button" class="tbtn" data-newgroup data-invx>${W.invNew}</button>` : (navigator.share ? `<button type="button" class="tbtn" data-invgen>${W.gdShare}</button>` : ''))}</div>`;
+    document.body.appendChild(box); requestAnimationFrame(() => box.classList.add('on'));
+  }
+  const hideInviteBox = () => { const b = document.getElementById('tInvBox'); if (b) { b.classList.remove('on'); setTimeout(() => b.remove(), 250); } };
+
   // Eigene Tipps des Spieltags als Bild (Story-Format) teilen
   async function shareTips() {
     const rows = matches.filter(m => dayOf(m.starts_at) === tipDay && tipOf(m.id)).slice(0, 8); if (!rows.length) return;
@@ -694,6 +709,7 @@
       if (!LIVE) { const d = store.get(); d.m = d.m || {}; d.m[mid] = myM[mid]; store.set(d); }
       else { const { error } = await sb.from('match_tips').upsert([{ user_id: user.id, match_id: mid, sets1: s1, sets2: s2 }], { onConflict: 'user_id,match_id' }); if (error) throw error; }
       say(f(W.tipSaved, last(m.player1), s1, s2, last(m.player2)));
+      setTimeout(showInviteBox, 1200);
     } catch (e) {
       if (old) myM[mid] = old; else delete myM[mid];
       say(f(W.tipFail, e.message || e), true); renderPanel(); softUpdate();
@@ -772,6 +788,8 @@
     const nav = e.target.closest ? e.target.closest('#navAcc') : null;
     if (nav) { e.preventDefault(); if (!profile) return askLogin(); goTab('konto', true); return; } // Kopfzeile: hier direkt reagieren statt neu zu laden
     if (e.target.id === 'tLoginDlg' && dlg !== 'name') return closeDlg(); // Klick neben den Dialog
+    const ix = e.target.closest ? e.target.closest('[data-invx],[data-invshare],[data-invgen]') : null;
+    if (ix) { const dd = ix.dataset; hideInviteBox(); if (dd.invshare) { const g = groups.find(x => x.code === dd.invshare); if (g) shareGroup(g.code, g.name); return; } if ('invgen' in dd) { try { await navigator.share({ title: W.inviteTitle, text: W.invGen, url: GEN_URL() }); } catch (err) {} return; } if (ix.tagName === 'A') return; }
     const t = e.target.closest ? e.target.closest('button') : null; if (!t) return;
     const d = t.dataset || {};
     if ('dlgclose' in d) return closeDlg();

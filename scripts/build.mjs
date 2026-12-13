@@ -1091,3 +1091,21 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
   const countries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8'));
   runV2({ OUT, oom, matches: data.matches, countries, playerNames: players.map(p => p.name), drawNames: DRAW ? DRAW.ties.flatMap(t => [t.p1, t.p2]) : [], slugify });
 }
+
+/* ---------- Hell/Dunkel-Schalter in allen Seiten ---------- */
+{
+  const TL = { de: ['Hell/Dunkel umschalten'], en: ['Switch light/dark mode'], nl: ['Licht/donker wisselen'] };
+  const headJs = `<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>`;
+  const btn = lab => `<button type="button" class="themebtn" aria-label="${lab}" title="${lab}" onclick="var h=document.documentElement,c=h.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}"><svg class="th-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><svg class="th-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>`;
+  let n = 0;
+  const walkT = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name);
+    if (f.isDirectory()) { walkT(p); continue; } if (!f.name.endsWith('.html')) continue;
+    let h = fs.readFileSync(p, 'utf8'); if (h.includes('class="themebtn"')) continue;
+    const lang = (h.match(/<html[^>]*lang="(\w+)/) || [])[1] || 'de'; const lab = (TL[lang] || TL.de)[0];
+    const i = h.indexOf('<button type="button" class="burger"'); if (i < 0) continue;
+    h = h.slice(0, i) + btn(lab) + h.slice(i);
+    h = h.replace('</li></ul><span class="langsw">', `</li><li class="nv nv-theme">${btn(lab).replace('class="themebtn"', 'class="themebtn themebtn-m"').replace('</button>', `<span>${lab}</span></button>`)}</li></ul><span class="langsw">`);
+    h = h.replace(/<head>/, '<head>' + headJs);
+    fs.writeFileSync(p, h); n++; } };
+  walkT(OUT); console.log('Theme-Schalter:', n, 'Seiten');
+}
