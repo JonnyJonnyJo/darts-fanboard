@@ -406,14 +406,17 @@ pages.push({ url: '/darts-tippspiel/tabelle/', pri: '0.7', freq: 'hourly' });
 let tpTours = [], tpBonus = [];
 try { [tpTours, tpBonus] = await Promise.all([rest('tournaments?select=*&order=starts_on'), rest('bonus_questions?select=*&order=sort')]); } catch (err) { console.warn('Tippspiel-Infos nicht geladen:', err.message); }
 const tpNow = new Date().toISOString();
-const tpOpen = data.matches.filter(m => lk(m) > tpNow && m.player1 && m.player2).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
-const tpDay = tpOpen.length ? dayOf(tpOpen[0].starts_at) : null;
-const tpRows = tpDay ? tpOpen.filter(m => dayOf(m.starts_at) === tpDay) : [];
+// Live-Zahlen fürs Tippspiel (Mitspieler, Tipps, Top 10) – nur lesend; der 30-Minuten-Build hält sie aktuell
+const { loadTippLive, tippLiveBlocks } = await import('./tipp-live.mjs');
+let TP_LIVE = null;
+try { TP_LIVE = await loadTippLive({ URL_, KEY }); console.log(`Tippspiel live: ${TP_LIVE.players} Mitspieler, ${TP_LIVE.tips} Tipps, Top ${TP_LIVE.top.length}`); } catch (err) { console.warn('Tippspiel-Live-Zahlen nicht geladen:', err.message); }
+const tpLiveFor = (lang, rt, tableUrl, schedUrl) => tippLiveBlocks({ live: TP_LIVE, matches: data.matches, mCards, esc, lang, rt, wmId: tpWm ? tpWm.id : null, waInvite: waInvite(lang), tableUrl, schedUrl });
 const tpWm = tpTours.find(t => /wm/i.test(t.slug || '') || /WM/.test(t.name || '')) || tpTours[0];
 const tpWmBonus = tpWm ? tpBonus.filter(q => q.tournament_id === tpWm.id) : [];
 const tpLater = tpTours.filter(t => t !== tpWm && t.ends_on >= tpNow.slice(0, 10));
 const tpSpan = t => t.starts_on === t.ends_on ? fmtDate(t.starts_on) : `${fmtDate(t.starts_on)} bis ${fmtDate(t.ends_on)}`;
-const tpFaq = [
+const TPL_DE = tpLiveFor('de', {}, '/darts-tippspiel/tabelle/', '/darts-wm-spielplan/');
+const tpFaq = [...TPL_DE.faq,
   ['Ist das Darts Tippspiel kostenlos?', 'Ja. Die Teilnahme kostet nichts, es gibt keinen Einsatz und keine Geldgewinne. Es geht um die Ehre und um den Platz in der Tabelle.'],
   ['Wie melde ich mich an?', 'Mit deinem Google-Konto oder mit einem Login-Link, den du per E-Mail bekommst. Ein Passwort gibt es nicht. Danach wählst du einen Spielernamen für die Tabelle. Du kannst auch zuerst tippen und dich danach anmelden, deine Tipps bleiben so lange vorgemerkt.'],
   ['Bis wann kann ich tippen?', 'Bis zum Beginn der Session, in der das Spiel stattfindet. Bis dahin kannst du deinen Tipp beliebig oft ändern.'],
@@ -446,14 +449,9 @@ ${tpWmBonus.length ? `<h2>Bonusfragen zur Darts-WM</h2>
 <p>Zusätzlich zu den Spielen gibt es Bonusfragen. Die Punkte dafür werden am Ende des Turniers vergeben.</p>
 <ul>${tpWmBonus.map(q => `<li>${esc(q.question)} <b>${q.points} Punkte</b></li>`).join('')}</ul>
 <p><a href="#bonus">Bonusfragen beantworten</a></p>` : ''}
-${tpRows.length ? `<h2>Nächste Spiele zum Tippen</h2>
-<p>${dayLabel(tpDay)}, Tippschluss ${timeOf(lk(tpRows[0]))} Uhr (deutsche Zeit):</p>
-<ul class="tp-nextl">${tpRows.map(m => `<li><span class="t">${timeOf(m.starts_at)}</span> ${plLink(m.player1)} gegen ${plLink(m.player2)} <small>${esc(m.round)}, Best of ${m.best_of}</small></li>`).join('')}</ul>
-<p><a class="btn-r" href="#tipp">Diese Spiele tippen</a> <a class="btn-y" href="/darts-wm-spielplan/">Kompletter Spielplan</a></p>` : ''}
-<h2>Tipprunde gründen: Darts Tippspiel mit Freunden, Dartclub oder Büro</h2>
+<h2>So funktionieren Tipprunden</h2>
 <p>Eine Tipprunde ist deine private Liga. Du gibst ihr einen Namen und bekommst einen Einladungslink und einen Code mit acht Zeichen. Wer dem Link folgt und sich anmeldet, ist automatisch dabei. Tabelle und Spieltagsübersicht zeigen dann nur eure Runde.</p>
 <p>Getippt wird trotzdem nur einmal: Deine Tipps zählen in allen deinen Tipprunden und in der Wertung aller Mitspieler. Eine Tipprunde gilt für alle Turniere der Saison.</p>
-<p><a class="btn-r" href="#gruenden">Tipprunde gründen</a></p>
 ${tpTours.length ? `<h2>Diese Turniere kannst du tippen</h2>
 <div class="oom-wrap"><table class="oom"><thead><tr><th>Turnier</th><th>Zeitraum</th><th>Getippt wird in</th></tr></thead><tbody>${tpTours.filter(t => t.ends_on >= tpNow.slice(0, 10)).map(t => `<tr><td><b>${esc(t.name)}</b></td><td>${tpSpan(t)}</td><td>${t.unit === 'legs' ? 'Legs' : 'Sätzen'}</td></tr>`).join('')}</tbody></table></div>
 <p>Jedes Turnier hat eine eigene Tabelle. Die Gesamtwertung zählt alle Turniere zusammen.</p>` : ''}
@@ -470,12 +468,13 @@ ${tpTours.length ? `<h2>Diese Turniere kannst du tippen</h2>
 </div></section>`;
 const tpLd = [crumbs([['Darts aktuell', '/'], ['Darts Tippspiel', '/darts-tippspiel/']]),
   { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Oche-Liga – das Darts Tippspiel', url: SITE + '/darts-tippspiel/', applicationCategory: 'GameApplication', operatingSystem: 'Browser', inLanguage: 'de-DE', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: tpFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+  { '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: TPL_DE.dateModified, mainEntity: tpFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Darts Tippspiel WM 2027', url: SITE + '/darts-tippspiel/', inLanguage: 'de-DE', dateModified: TPL_DE.dateModified }];
 
 write('darts-tippspiel/index.html', page(
-  { title: 'Darts Tippspiel WM 2027 – kostenlos tippen | Darts aktuell', desc: 'Kostenloses Darts Tippspiel zur WM 2027: Ergebnisse tippen, Punkte sammeln und eine eigene Tipprunde für Dartclub, Büro oder Familie gründen. Ohne Einsatz.', url: '/darts-tippspiel/', ld: tpLd },
-  intro('Darts Tippspiel zur WM 2027: die <span>Oche-Liga</span>', 'Kostenloses Darts Tippspiel zur WM im Ally Pally: Ergebnis mit einem Fingertipp tippen, Punkte sammeln und in der eigenen Tipprunde gegen Freunde, Dartclub oder Kollegen antreten. Ohne Einsatz, ohne Passwort.', crumbNav([['Startseite', '/'], ['Darts Tippspiel', '/darts-tippspiel/']]), ['/darts-tippspiel/', 'Tipp mit mir in der Oche-Liga – Darts-WM 2027 und mehr, kostenloses Tippspiel mit eigener Tipprunde 🎯']).replace('</p></div>', `</p><div class="cta-join">${waInvite('de')}</div></div>`)
-  + section('tippspiel') + tpGuide,
+  { title: 'Darts Tippspiel WM 2027: kostenlos tippen mit Live-Tabelle | Darts aktuell', desc: `Kostenloses Darts Tippspiel zur WM 2026/27${TP_LIVE && TP_LIVE.players ? ` mit ${TP_LIVE.players} Mitspielern` : ''}: Ergebnisse tippen, Live-Tabelle verfolgen und eine eigene Tipprunde für Dartclub, Büro oder Freunde gründen. Ohne Einsatz.`, url: '/darts-tippspiel/', ld: tpLd },
+  intro('Darts Tippspiel zur WM 2027: die <span>Oche-Liga</span>', `${TPL_DE.introAdd ? esc(TPL_DE.introAdd) + ' ' : ''}Kostenloses Darts Tippspiel zur WM im Ally Pally: Ergebnis mit einem Fingertipp tippen, Punkte sammeln und in der eigenen Tipprunde gegen Freunde, Dartclub oder Kollegen antreten. Ohne Einsatz, ohne Passwort.`, crumbNav([['Startseite', '/'], ['Darts Tippspiel', '/darts-tippspiel/']]), ['/darts-tippspiel/', 'Tipp mit mir in der Oche-Liga – Darts-WM 2027 und mehr, kostenloses Tippspiel mit eigener Tipprunde 🎯']).replace('</p></div>', `</p><div class="cta-join">${waInvite('de')}</div>${TPL_DE.stats}</div>`)
+  + section('tippspiel') + TPL_DE.body + tpGuide,
   ['db', 'tipp']
 ));
 pages.push({ url: '/darts-tippspiel/', pri: '0.9', freq: 'daily' });
@@ -667,12 +666,17 @@ ${tPromo}
   // EN: 'Join now'-Zeile ganz oben (Jonas 11.12.) – Text passt sich dem Datum an, nach der WM (ab 4.1.) ausgeblendet
   const JOIN_NOW_EN = `<p class="join-now" id="joinNow" hidden><a href="#tAccount"></a></p><script>(function(){var n=new Date(),d=new Date(n.toLocaleString('en-US',{timeZone:'Europe/London'})),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),t='';if(k===20261211)t='Join now – first match tonight';else if(k>=20261212&&k<=20270103)t='Join now – World Championship matches every day until 3 January';if(t){var e=document.getElementById('joinNow');e.firstChild.textContent=t+' →';e.hidden=false}})()</script>`;
   const Pr = P.predictor, pUrl = MAP['/darts-tippspiel/'];
+  const TPL = tpLiveFor(C, L.rt, MAP['/darts-tippspiel/tabelle/'], MAP['/darts-wm-spielplan/']);
+  const prFaq = [...TPL.faq.map(([q, a]) => [esc(q), esc(a)]), ...(Pr.faq || [])];
+  const prIntro = (TPL.introAdd ? esc(TPL.introAdd) + ' ' : '') + Pr.intro;
   const prLd = [crumbs([['Darts aktuell', home], [Pr.crumb, pUrl]]),
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: Pr.title.split(' – ')[0], url: SITE + pUrl, applicationCategory: 'GameApplication', operatingSystem: 'Browser', inLanguage: L.locale, offers: { '@type': 'Offer', price: '0', priceCurrency: C === 'nl' ? 'EUR' : 'GBP' } }];
-  if (Pr.faq) prLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Pr.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  const prGuide = Pr.guide ? `<section class="band"><div class="wrap">${Pr.guide}<h2>${Pr.faqH || 'FAQ'}</h2><div class="faq">${(Pr.faq || []).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
-  out(`${pUrl.slice(4)}index.html`, tPage({ title: Pr.title, desc: Pr.desc, url: pUrl, de: '/darts-tippspiel/', ld: prLd },
-    (Pr.cta ? tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p>${C === 'en' ? JOIN_NOW_EN : ''}<div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div><div class="cta-join">${waInvite(C)}</div></div>`) : tIntro(Pr.h1, Pr.intro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${Pr.intro}</p></div>`, `<p>${Pr.intro}</p><div class="cta-join">${waInvite(C)}</div></div>`)) + tSection('tippspiel') + prGuide, ['db', 'tipp']));
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: Pr.title.split(/ [–:] /)[0], url: SITE + pUrl, applicationCategory: 'GameApplication', operatingSystem: 'Browser', inLanguage: L.locale, offers: { '@type': 'Offer', price: '0', priceCurrency: C === 'nl' ? 'EUR' : 'GBP' } },
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: Pr.title.split(' | ')[0], url: SITE + pUrl, inLanguage: L.locale, dateModified: TPL.dateModified }];
+  if (prFaq.length) prLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: TPL.dateModified, mainEntity: prFaq.map(([q, a]) => ({ '@type': 'Question', name: q.replace(/<[^>]+>/g, ''), acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
+  const prGuide = Pr.guide ? `<section class="band"><div class="wrap">${Pr.guide}<h2>${Pr.faqH || 'FAQ'}</h2><div class="faq">${prFaq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
+  const prDesc = TP_LIVE && TP_LIVE.players && Pr.descLive ? Pr.descLive(TP_LIVE.players) : Pr.desc;
+  out(`${pUrl.slice(4)}index.html`, tPage({ title: Pr.title, desc: prDesc, url: pUrl, de: '/darts-tippspiel/', ld: prLd },
+    (Pr.cta ? tIntro(Pr.h1, prIntro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${prIntro}</p></div>`, `<p>${prIntro}</p>${C === 'en' ? JOIN_NOW_EN : ''}<div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div><div class="cta-join">${waInvite(C)}</div>${TPL.stats}</div>`) : tIntro(Pr.h1, prIntro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${prIntro}</p></div>`, `<p>${prIntro}</p><div class="cta-join">${waInvite(C)}</div>${TPL.stats}</div>`)) + tSection('tippspiel') + TPL.body + prGuide, ['db', 'tipp']));
   pages.push({ url: pUrl, pri: '0.8', freq: 'daily' });
 
   // Punkte-Rechner
@@ -863,6 +867,18 @@ rulesPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc, SITE, tip
 wmIntl({ DRAW, data, oom, esc, slugify, write, crumbs, pages, PAGERS, PATHS, PL_BASE, SITE });
 const { newsletterPages } = await import('./newsletter.mjs');
 newsletterPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc });
+/* ---------- Dünne Vorlagen-Seiten: noindex,follow und raus aus der Sitemap (17.12.2026) ----------
+   Gemessen an den eindeutigen Wörtern je Seite (_site): Finish-Seiten 170–2 haben im Mittel nur ~7 eigene Wörter,
+   Spielerseiten von Spielern ohne WM-Teilnahme nur Platz + Nachbarn. Die Seiten bleiben erreichbar und verlinkt,
+   Google soll sie nur nicht mehr indexieren. WM-Spielseiten, Spielerseiten der WM-Teilnehmer und alles andere bleiben drin. */
+const WM_SLUGS = new Set([...data.matches.flatMap(m => [m.player1, m.player2]), ...(DRAW ? DRAW.ties.flatMap(t => [t.p1, t.p2]) : [])].filter(n => n && !/^(tbd|tba)$/i.test(n)).map(slugify));
+const STORY_SLUGS = new Set(data.news.map(n => n.slug0 || n.slug).filter(x => /-darts-wm-2027$/.test(x || '')).map(x => x.replace(/-darts-wm-2027$/, '')));
+const isThin = u => {
+  if (/^\/(?:checkout-rechner|en\/darts-checkout-chart|nl\/darts-uitgooi-tabel)\/\d+\/$/.test(u)) return true;
+  const m = u.match(/^\/(?:spieler|en\/players|nl\/spelers)\/([^/]+)\/$/);
+  return m ? !WM_SLUGS.has(m[1]) && !STORY_SLUGS.has(m[1]) : false;
+};
+{ const before = pages.length; for (let i = pages.length; i--;) if (isThin(pages[i].url)) pages.splice(i, 1); console.log(`noindex: ${before - pages.length} dünne Seiten aus der Sitemap genommen`); }
 /* ---------- sitemap.xml & robots.txt ---------- */
 const now = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
@@ -1108,4 +1124,18 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
     h = h.replace(/<head>/, '<head>' + headJs);
     fs.writeFileSync(p, h); n++; } };
   walkT(OUT); console.log('Theme-Schalter:', n, 'Seiten');
+}
+
+/* ---------- Dünne Seiten (isThin, siehe oben): robots-Meta auf noindex,follow setzen ---------- */
+{
+  let n = 0;
+  const walkN = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name);
+    if (f.isDirectory()) { walkN(p); continue; } if (f.name !== 'index.html') continue;
+    const u = '/' + path.relative(OUT, path.dirname(p)).split(path.sep).join('/') + '/';
+    if (!isThin(u)) continue;
+    let h = fs.readFileSync(p, 'utf8');
+    if (/<meta name="robots" content="[^"]*noindex/.test(h)) continue;
+    h = /<meta name="robots" content="[^"]*">/.test(h) ? h.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,follow">') : h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">');
+    fs.writeFileSync(p, h); n++; } };
+  walkN(OUT); console.log('noindex,follow:', n, 'dünne Seiten');
 }

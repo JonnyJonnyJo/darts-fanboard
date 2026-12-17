@@ -1,4 +1,5 @@
 import { bracketPages } from './bracket-pages.mjs';
+import { wmResult } from './wm-result.mjs';
 // WM-Zusatzseiten: Spielseiten je Duell, Turnierbaum, Preisgeld, Weg der Deutschen, Über uns/Redaktion, Kicktipp-Alternative
 // Wird aus build.mjs aufgerufen: wmExtra(ctx) – ctx enthält die Helfer aus build.mjs.
 export function wmExtra(c) {
@@ -51,13 +52,16 @@ export function wmExtra(c) {
       : 'Beide Spieler stehen nicht unter den Top 128 der PDC-Weltrangliste – ein offenes Duell zweier Qualifikanten.';
     const de = GER.has(t.p1) || GER.has(t.p2) ? `<p>Aus deutscher Sicht ${GER.has(t.p1) && GER.has(t.p2) ? 'ist es ein deutsches Duell – ein Deutscher ist sicher in der 2. Runde' : `zählt es: ${esc(GER.has(t.p1) ? t.p1 : t.p2)} ist einer von neun deutschen Spielern im Feld`}.</p>` : '';
     const nbUrl = matchUrl(nb);
-    const title = `${t.p1} – ${t.p2}: Uhrzeit, TV & Vorschau | Darts-WM 2027`;
-    const desc = `${t.p1} gegen ${t.p2} in der 1. Runde der Darts-WM 2027: wann das Spiel läuft, wo es im TV kommt, Weltranglisten-Vergleich und möglicher Weg in die 2. Runde.`;
-    const faq = [
+    // gespielt → Ergebnisseite (Sieger, nächstes Spiel), sonst Vorschau
+    const RES = wmResult({ lang: 'de', t, nb, data, mOf, esc, plUrl: n => `/spieler/${slugify(n)}/`, matchUrl, tipUrl: '/darts-tippspiel/', rn: r => r, sep: ':', gbp, prize: PRIZE[0] });
+    const title = RES ? RES.title : `${t.p1} – ${t.p2}: Uhrzeit, TV & Vorschau | Darts-WM 2027`;
+    const desc = RES ? RES.desc : `${t.p1} gegen ${t.p2} in der 1. Runde der Darts-WM 2027: wann das Spiel läuft, wo es im TV kommt, Weltranglisten-Vergleich und möglicher Weg in die 2. Runde.`;
+    const faq0 = [
       [`Wann spielt ${t.p1} gegen ${t.p2}?`, m ? `Das Spiel ist für ${when} im Alexandra Palace angesetzt.` : 'Die Auslosung steht, die genaue Uhrzeit gibt die PDC mit dem Spielplan nach Sessions bekannt. Wir tragen sie hier ein, sobald sie feststeht.'],
       [`Wo läuft ${t.p1} gegen ${t.p2} im TV?`, `In Deutschland zeigen Sport1 (Free-TV) und DAZN die Darts-WM 2027.`],
       [`Wer ist Favorit bei ${t.p1} gegen ${t.p2}?`, fav ? `${fav} ist laut PDC-Weltrangliste (Platz ${rk(fav)}) der Favorit.` : 'Keiner der beiden steht in den Top 128 der Weltrangliste, das Duell gilt als offen.'],
       [`Gegen wen spielt der Sieger von ${t.p1} gegen ${t.p2}?`, `In der 2. Runde wartet der Sieger aus ${nb.p1} gegen ${nb.p2}.`]];
+    const faq = RES ? [...RES.faq, faq0[2]] : faq0;
     const ld = [crumbs([['Darts aktuell', '/'], ['Darts-WM Auslosung', '/darts-wm-auslosung/'], [`${t.p1} – ${t.p2}`, url]]),
       { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${t.p1} vs ${t.p2} – PDC World Darts Championship 2027, 1. Runde`, sport: 'Darts', ...(m ? { startDate: m.starts_at } : { startDate: '2026-12-11' }), eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } },
@@ -67,7 +71,7 @@ export function wmExtra(c) {
     const body = `<section class="band"><div class="wrap mt-page">
 <div class="mt-head"><div class="mt-p">${t.seed ? `<span class="seed">(${t.seed})</span>` : ''}${plA(t.p1)}</div><div class="mt-s">${done ? `${s1}:${s2}` : 'vs'}</div><div class="mt-p">${plA(t.p2)}</div></div>
 <dl class="mt-facts"><div><dt>Runde</dt><dd>1. Runde · Duell ${t.n} von 64</dd></div><div><dt>Modus</dt><dd>Best of 5 Sätze</dd></div><div><dt>Termin</dt><dd>${esc(when)}</dd></div><div><dt>TV</dt><dd>${TV_DE}</dd></div><div><dt>Ort</dt><dd>Alexandra Palace, London</dd></div><div><dt>Preisgeld</dt><dd>${gbp(PRIZE[0])} für den Verlierer, mindestens ${gbp(PRIZE[1])} für den Sieger</dd></div></dl>
-<h2>Vorschau</h2><p>${prev}</p>${de}
+${RES ? RES.html : ''}<h2>${RES ? 'Vorschau vor dem Spiel' : 'Vorschau'}</h2><p>${prev}</p>${de}
 <h2>Vergleich</h2><div class="kt-scroll"><table class="mt-cmp"><thead><tr><th></th><th>${esc(t.p1)}</th><th>${esc(t.p2)}</th></tr></thead><tbody>
 ${cmp('Setzplatz', t.seed ? t.seed : '–', '–')}${cmp('PDC-Weltrangliste', r1 ? `Platz ${r1.rank}` : 'nicht in den Top 128', r2 ? `Platz ${r2.rank}` : 'nicht in den Top 128')}${cmp('Preisgeld (2 Jahre)', r1 ? money(r1.prize_k) : '–', r2 ? money(r2.prize_k) : '–')}</tbody></table></div>
 <h2>Der Weg danach</h2><p>Der Sieger trifft in der <b>2. Runde</b> auf den Sieger aus <a href="${nbUrl}">${esc(nb.p1)} gegen ${esc(nb.p2)}</a>.${rivalSeed ? ` In der <b>3. Runde</b> wartet dann wahrscheinlich ${plA(rivalSeed.p1)} (gesetzt Nr. ${rivalSeed.seed}).` : ''} Den ganzen Weg zeigt der <a href="/darts-wm-turnierbaum/">Turnierbaum</a>.</p>
@@ -75,7 +79,7 @@ ${cmp('Setzplatz', t.seed ? t.seed : '–', '–')}${cmp('PDC-Weltrangliste', r1
 <p class="mt-nav">${i > 0 ? `<a class="btn-y" href="${matchUrl(T[i - 1])}">← Duell ${i}</a>` : ''} <a class="btn-y" href="/darts-wm-auslosung/">Alle 64 Duelle</a> ${i < T.length - 1 ? `<a class="btn-y" href="${matchUrl(T[i + 1])}">Duell ${i + 2} →</a>` : ''}</p>
 ${tippPromo}</div></section>`;
     write(url.slice(1) + 'index.html', page({ title, desc, url, ld },
-      intro(`${esc(t.p1)} <span>vs</span> ${esc(t.p2)}`, `Darts-WM 2027 · 1. Runde · ${m ? esc(when) : 'Termin folgt'} · TV: ${TV_DE}`, crumbNav([['Startseite', '/'], ['Darts-WM Auslosung', '/darts-wm-auslosung/'], [`${t.p1} – ${t.p2}`, url]]), [url, `${t.p1} gegen ${t.p2} – Darts-WM 2027`]) + body, ['app']));
+      intro(`${esc(t.p1)} <span>vs</span> ${esc(t.p2)}`, RES ? `Ergebnis Darts-WM 2027, 1. Runde: ${esc(RES.winner)} gewinnt ${RES.score} gegen ${esc(RES.loser)}. Gespielt am ${esc(when)}.` : `Darts-WM 2027 · 1. Runde · ${m ? esc(when) : 'Termin folgt'} · TV: ${TV_DE}`, crumbNav([['Startseite', '/'], ['Darts-WM Auslosung', '/darts-wm-auslosung/'], [`${t.p1} – ${t.p2}`, url]]), [url, `${t.p1} gegen ${t.p2} – Darts-WM 2027`]) + body, ['app']));
     pages.push({ url, pri: '0.7', freq: 'daily' });
   }
 
