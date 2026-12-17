@@ -1363,3 +1363,30 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 @media(prefers-color-scheme:light){:root:not([data-theme]) .home .band:not(.hero):not(.tphero) .eyebrow{color:#a87400}}
 .tp-inv-wa{text-align:center;padding:0 12px;line-height:1.2}
 @media(max-width:700px){.tp-inv{bottom:calc(76px + env(safe-area-inset-bottom))}.tp-inv-a>*{flex:1 1 100%}}
+/* Tippspiel: Live-Zahlen, Top 10, nächste Spiele, Tipprunde (17.12.2026) */
+.tp-stats{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.tp-stats li{display:flex;align-items:baseline;gap:8px;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.05)}
+.tp-stats b{font:700 24px/1 Oswald,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.tp-stats span{font-size:14px;color:var(--nsoft)}
+.tp-stand{margin:8px 0 0;font-size:13px;color:var(--nsoft)}
+.tp-live .wrap>.tp-live-grid+.tp-live-grid{margin-top:8px}
+.tp-live-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 28px;align-items:start}
+.tp-live-col{min-width:0}
+.tp-live h2{font-size:clamp(22px,3vw,28px);margin:24px 0 10px}
+.tp-live .lt-list{margin-bottom:8px}
+.tp-live .btn-r,.tp-live .btn-y{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;margin:6px 8px 4px 0;text-decoration:none;font-weight:700}
+.tp-top td,.tp-top th{padding:9px 12px}
+.tp-nm{overflow-wrap:anywhere;font-weight:700}
+.tp-grp{margin:34px 0 0;padding:22px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:18px;background:var(--card)}
+.tp-grp h2{margin-top:0}
+.tp-grp .steps3{margin:16px 0}
+.tp-grp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.tp-grp-cta .btn-r.big{margin:0}
+@media(max-width:520px){.tp-grp{padding:16px}.tp-grp-cta>*{flex:1 1 100%;justify-content:center}}
+/* WM-Spielseiten: Ergebnis-Block (17.12.2026) */
+.mt-result{margin:0 0 22px;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:16px;background:var(--card)}
+.mt-result h2{margin:0 0 8px}.mt-result h3{margin:16px 0 8px;font-size:18px}
+.mt-result p{margin:8px 0}
+.mt-result a:not(.btn-r):not(.btn-y){color:var(--green-ink)}
+.mt-result .btn-r,.mt-result .btn-y{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;text-decoration:none;font-weight:700}
+.mt-next{font-size:17px}

@@ -1,4 +1,5 @@
 import { bracketPages } from './bracket-pages.mjs';
+import { wmResult } from './wm-result.mjs';
 // WM-Seiten auf Englisch und Niederländisch: Auslosung, Turnierbaum, Preisgeld und eine Seite je Erstrunden-Duell.
 // Gegenstück zu wm-extra.mjs (deutsch). Wird aus build.mjs aufgerufen, nachdem PAGERS für en/nl gefüllt ist.
 export const WM_MATCH_BASE = { de: '/darts-wm/', en: '/en/world-darts-championship/', nl: '/nl/wk-darts/' };
@@ -12,6 +13,7 @@ const X = {
     mTitle: (a, b) => `${a} v ${b}: start time, TV & preview | World Darts Championship 2027`,
     mDesc: (a, b) => `${a} v ${b} in the first round of the 2027 World Darts Championship: start time in UK time, TV channel, world ranking comparison and the route to round two.`,
     mIntro: when => `World Darts Championship 2027, first round. ${when || 'Start time to follow'}. TV: Sky Sports.`,
+    mIntroDone: (w, l, s, when) => `World Darts Championship 2027, first round result: ${w} beat ${l} ${s}. Played on ${when}.`,
     mShare: (a, b) => `${a} v ${b} – World Darts Championship 2027`,
     facts: { round: 'Round', roundV: n => `First round, match ${n} of 64`, mode: 'Format', modeV: 'Best of 5 sets', date: 'Date and time', tv: 'TV', tvV: 'Sky Sports (UK)', venue: 'Venue', venueV: 'Alexandra Palace, London', prize: 'Prize money', prizeV: (l, w) => `${l} for the loser, at least ${w} for the winner` },
     hPrev: 'Preview', hCmp: 'Head to head on paper', hPath: 'What comes next', hFaq: 'Frequently asked questions',
@@ -73,6 +75,7 @@ const X = {
     mTitle: (a, b) => `${a} – ${b}: tijd, tv & voorbeschouwing | WK darts 2027`,
     mDesc: (a, b) => `${a} tegen ${b} in de eerste ronde van het WK darts 2027: hoe laat de wedstrijd begint, op welke zender, de vergelijking op de wereldranglijst en de route naar de tweede ronde.`,
     mIntro: when => `WK darts 2027, eerste ronde. ${when || 'Tijd volgt'}. Tv: Viaplay.`,
+    mIntroDone: (w, l, s, when) => `Uitslag WK darts 2027, eerste ronde: ${w} wint met ${s} van ${l}. Gespeeld op ${when}.`,
     mShare: (a, b) => `${a} tegen ${b} – WK darts 2027`,
     facts: { round: 'Ronde', roundV: n => `Eerste ronde, wedstrijd ${n} van 64`, mode: 'Format', modeV: 'Best of 5 sets', date: 'Datum en tijd', tv: 'Tv', tvV: 'Viaplay', venue: 'Locatie', venueV: 'Alexandra Palace, Londen', prize: 'Prijzengeld', prizeV: (l, w) => `${l} voor de verliezer, minimaal ${w} voor de winnaar` },
     hPrev: 'Voorbeschouwing', hCmp: 'Vergelijking', hPath: 'De route daarna', hFaq: 'Veelgestelde vragen',
@@ -174,7 +177,9 @@ export function wmIntl(c) {
       const und = fav === t.p1 ? t.p2 : t.p1;
       const diff = r1 && r2 ? Math.abs(r1.rank - r2.rank) : null;
       const prev = fav ? `${t.seed && fav === t.p1 ? x.favSeed(esc(fav), t.seed, rk(fav)) : x.favRank(esc(fav), rk(fav))} ${oomOf(und) ? x.undRank(esc(und), rk(und)) + (diff > 40 ? x.gapBig : diff > 15 ? x.gapMid : x.gapSmall) : x.undQual(esc(und))}` : x.noFav;
-      const faq = x.faq(t.p1, t.p2, when, fav, fav ? rk(fav) : null, nb);
+      const RES = wmResult({ lang: C, t, nb, data, mOf, esc, plUrl: n => `${PL_BASE[C]}${slugify(n)}/`, matchUrl, tipUrl: MAP['/darts-tippspiel/'], rn: r => (PG.L.rt || {})[r] || r, sep: '-', gbp, prize: PRIZE[0] });
+      const faq0 = x.faq(t.p1, t.p2, when, fav, fav ? rk(fav) : null, nb);
+      const faq = RES ? [...RES.faq, faq0[2]] : faq0;
       const ld = [crumbs([['Darts aktuell', home], [x.draw.crumb, x.draw.url], [`${t.p1} ${x.v} ${t.p2}`, url]]),
         { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${t.p1} vs ${t.p2} – PDC World Darts Championship 2027, ${x.rounds[0]}`, sport: 'Darts', startDate: m ? m.starts_at : '2026-12-11', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
           location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } },
@@ -185,15 +190,15 @@ export function wmIntl(c) {
       const body = `<section class="band"><div class="wrap mt-page">
 <div class="mt-head"><div class="mt-p">${t.seed ? `<span class="seed">(${t.seed})</span>` : ''}${plA(t.p1)}</div><div class="mt-s">${done ? `${s1}-${s2}` : x.v}</div><div class="mt-p">${plA(t.p2)}</div></div>
 <dl class="mt-facts"><div><dt>${f.round}</dt><dd>${f.roundV(t.n)}</dd></div><div><dt>${f.mode}</dt><dd>${f.modeV}</dd></div><div><dt>${f.date}</dt><dd>${esc(when || x.whenOpen)}</dd></div><div><dt>${f.tv}</dt><dd>${f.tvV}</dd></div><div><dt>${f.venue}</dt><dd>${f.venueV}</dd></div><div><dt>${f.prize}</dt><dd>${f.prizeV(gbp(PRIZE[0]), gbp(PRIZE[1]))}</dd></div></dl>
-<h2>${x.hPrev}</h2><p>${prev}</p>
+${RES ? RES.html : ''}<h2>${x.hPrev}</h2><p>${prev}</p>
 <h2>${x.hCmp}</h2><div class="kt-scroll"><table class="mt-cmp"><thead><tr><th></th><th>${esc(t.p1)}</th><th>${esc(t.p2)}</th></tr></thead><tbody>
 ${cmp(x.cmp.seed, t.seed ? t.seed : '–', '–')}${cmp(x.cmp.oom, r1 ? x.cmp.oomV(r1.rank) : x.cmp.oomNone, r2 ? x.cmp.oomV(r2.rank) : x.cmp.oomNone)}${cmp(x.cmp.prize, r1 ? money(r1.prize_k) : '–', r2 ? money(r2.prize_k) : '–')}</tbody></table></div>
 <h2>${x.hPath}</h2><p>${x.path(`<a href="${matchUrl(nb)}">${esc(nb.p1)} ${x.v} ${esc(nb.p2)}</a>`)}${rivalSeed ? x.path3(plA(rivalSeed.p1), rivalSeed.seed) : ''}${x.pathEnd(x.bracket.url)}</p>
 <h2>${x.hFaq}</h2>${faqHtml(faq)}
 <p class="mt-nav">${i > 0 ? `<a class="btn-y" href="${matchUrl(T[i - 1])}">${x.navPrev(i)}</a>` : ''} <a class="btn-y" href="${x.draw.url}">${x.navAll}</a> ${i < T.length - 1 ? `<a class="btn-y" href="${matchUrl(T[i + 1])}">${x.navNext(i + 2)}</a>` : ''}</p>
 ${PG.promo}</div></section>`;
-      out(url, PG.page({ title: x.mTitle(t.p1, t.p2), desc: x.mDesc(t.p1, t.p2), url, de, ld },
-        PG.intro(`${esc(t.p1)} <span>${x.v === 'v' ? 'v' : 'vs'}</span> ${esc(t.p2)}`, esc(x.mIntro(when)), PG.crumbs([[PG.T.home, home], [x.draw.crumb, x.draw.url], [`${t.p1} ${x.v} ${t.p2}`, url]]), [url, x.mShare(t.p1, t.p2)]) + body, ['app']));
+      out(url, PG.page({ title: RES ? RES.title : x.mTitle(t.p1, t.p2), desc: RES ? RES.desc : x.mDesc(t.p1, t.p2), url, de, ld },
+        PG.intro(`${esc(t.p1)} <span>${x.v === 'v' ? 'v' : 'vs'}</span> ${esc(t.p2)}`, RES ? esc(x.mIntroDone(RES.winner, RES.loser, RES.score, when)) : esc(x.mIntro(when)), PG.crumbs([[PG.T.home, home], [x.draw.crumb, x.draw.url], [`${t.p1} ${x.v} ${t.p2}`, url]]), [url, x.mShare(t.p1, t.p2)]) + body, ['app']));
       pages.push({ url, pri: '0.7', freq: 'daily' });
     }
 
