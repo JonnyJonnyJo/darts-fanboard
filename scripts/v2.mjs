@@ -58,7 +58,7 @@ const L = {
   de: { home: '/', pl: '/spieler/', menu: [
     ['WM 2027', '/darts-wm/', [['Spielplan & Ergebnisse', '/darts-wm-spielplan/'], ['Turnierbaum', '/darts-wm-turnierbaum/'], ['Auslosung', '/darts-wm-auslosung/'], ['Deutsche bei der WM', '/darts-wm-deutsche-spieler/'], ['Preisgeld', '/darts-wm-preisgeld/'], ['Heute im TV', '/darts-heute-im-tv/'], ['Liveticker', '/liveticker/']]],
     ['Liveticker', '/liveticker/', []],
-    ['Tippspiel', '/darts-tippspiel/', [['Oche-Liga', '/darts-tippspiel/'], ['Tabelle', '/darts-tippspiel/tabelle/'], ['Tipprunde gründen', '/darts-tippspiel/#gruenden'], ['Teilnahmebedingungen', '/teilnahmebedingungen/']]],
+    ['Tippspiel', '/darts-tippspiel/', [['Tippabgabe', '/darts-tippspiel/tippabgabe/'], ['Oche-Liga', '/darts-tippspiel/'], ['Tabelle', '/darts-tippspiel/tabelle/'], ['Tipprunde gründen', '/darts-tippspiel/#gruenden'], ['Teilnahmebedingungen', '/teilnahmebedingungen/']]],
     ['Spieler', '/spieler/', [['Alle Spieler A–Z', '/spieler/'], ['Weltrangliste', '/pdc-weltrangliste/'], ['Deutsche Spieler', '/spieler/#ger']]],
     ['News', '/news/', [['Aktuelle News', '/news/'], ['Ergebnisse gestern', '/darts-ergebnisse-gestern/'], ['Ergebnisse heute', '/darts-ergebnisse-heute/']]],
     ['Turniere', '/darts-turniere/', [['Turnierkalender', '/darts-turniere/'], ['Darts heute', '/darts-heute/'], ['Weltmeister', '/darts-weltmeister/']]],

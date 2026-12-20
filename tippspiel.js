@@ -145,7 +145,8 @@
     if (h === 'bonus') { tipDay = 'bonus'; return 'tipp'; }
     if (h === 'regeln') return 'konto';
     return TAB_KEYS.includes(h) ? h : ''; };
-  let tab = hashTab(), tabAuto = !tab; if (!tab) tab = 'tipp';
+  const ONLY = !!document.querySelector('.tp-only'); // Seite /darts-tippspiel/tippabgabe/: nur Tippen + Anmeldung
+  let tab = ONLY ? 'tipp' : hashTab(), tabAuto = !ONLY && !tab; if (!tab) tab = 'tipp';
   // Tipps eines Gastes: im Browser vormerken, nach der Anmeldung speichern
   let drafts = {}; try { drafts = JSON.parse(localStorage.getItem('tippDraft')) || {}; } catch (e) {}
   const saveDrafts = () => { try { Object.keys(drafts).length ? localStorage.setItem('tippDraft', JSON.stringify(drafts)) : localStorage.removeItem('tippDraft'); } catch (e) {} };
@@ -641,7 +642,7 @@
   }
   function render() { if (!APP) { renderNav(); renderHome(); return; } $('tMode').hidden = LIVE; renderAccount(); renderTours(); renderTabs(); renderPanel(); saveBar(); }
   const toApp = () => { const k = document.querySelector('.kt'); if (k) k.scrollIntoView({ block: 'start' }); };
-  function goTab(k, scroll) { tab = k; tabAuto = false; renderTabs(); renderPanel(); if (scroll) toApp(); }
+  function goTab(k, scroll) { if (ONLY && k !== 'tipp') { location.href = W.cfg.base + '#' + k; return; } tab = k; tabAuto = false; renderTabs(); renderPanel(); if (scroll) toApp(); }
 
   /* ---------- Aktionen ---------- */
   const inviteText = name => f(W.invite, name);

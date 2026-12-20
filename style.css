@@ -1412,3 +1412,8 @@ nav .nv.nv-theme{display:none!important}
 .mt-result a:not(.btn-r):not(.btn-y){color:var(--green-ink)}
 .mt-result .btn-r,.mt-result .btn-y{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;text-decoration:none;font-weight:700}
 .mt-next{font-size:17px}
+
+/* Tippabgabe-Seite: nur Anmeldung + Tippen (20.12.2026) */
+.tp-only{padding-top:22px}
+.tpo-h{font:400 clamp(34px,6vw,52px)/1 Oswald,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}.tpo-h span{color:var(--green-ink)}
+.tp-only #ktTabs{display:none}

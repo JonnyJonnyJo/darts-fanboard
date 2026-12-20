@@ -478,6 +478,12 @@ write('darts-tippspiel/index.html', page(
   ['db', 'tipp']
 ));
 pages.push({ url: '/darts-tippspiel/', pri: '0.9', freq: 'daily' });
+// Tippabgabe: nur Anmeldung + Tippen, ohne Erklärungen drumherum (20.12.2026, Wunsch Jonas)
+write('darts-tippspiel/tippabgabe/index.html', page(
+  { title: 'Tippabgabe – Darts Tippspiel WM 2027 | Darts aktuell', desc: 'Schnell zur Tippabgabe: anmelden, Ergebnisse der Darts-WM tippen und mit einem Knopf speichern.', url: '/darts-tippspiel/tippabgabe/' },
+  section('tippspiel').replace('<section class="band tp" id="tippspiel"><div class="wrap">', '<section class="band tp tp-only" id="tippspiel"><div class="wrap"><h1 class="tpo-h">Tipp<span>abgabe</span></h1>').replace(/<div class="tp-head">[\s\S]*?<\/div>\n/, ''),
+  ['db', 'tipp']
+).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">'));
 
 // Scorer
 write('darts-punkte-rechner/index.html', page(
