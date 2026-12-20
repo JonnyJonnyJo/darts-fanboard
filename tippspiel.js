@@ -49,7 +49,8 @@
     progress: '{0} von {1} getippt', dayDone: 'Spieltag beendet', tapHint: 'Tippe auf das Ergebnis, das du erwartest. Gespeichert wird sofort, ändern kannst du bis zum Anwurf.',
     wins: '{0} gewinnt', yourTip: 'Dein Tipp', noTip: 'Kein Tipp', nextDay: 'Weiter zum {0}', lockAt: 'Tippschluss {0}',
     invT: 'Zusammen tippen macht mehr Spaß', invS: 'Lade Freunde in deine Tipprunde „{0}“ ein – dann seht ihr, wer besser tippt.', invS0: 'Lade Freunde ein – mit einer eigenen Tipprunde habt ihr eure eigene Tabelle. Kostenlos.', invNew: 'Tipprunde gründen', invLater: 'Später', invGen: 'Ich tippe die Darts-WM 2027 in der Oche-Liga – kostenlos. Tipp mit:',
-    tipSaved: 'Tipp gespeichert: {0} {1}:{2} {3}', tipFail: 'Tipp nicht gespeichert: {0}', loadFail: 'Daten konnten nicht geladen werden: {0}',
+    tipSaved: 'Tipp gespeichert: {0} {1}:{2} {3}', stSaved: 'Gespeichert', stSaving: 'Speichert …', stErr: 'Nicht gespeichert – bitte nochmal antippen', stNone: 'Noch nicht getippt', stDraft: 'Vorgemerkt – wird nach der Anmeldung gespeichert',
+    sumAll: 'Alle {0} Tipps gespeichert', sumSome: '{0} von {1} Tipps gespeichert', checkBtn: 'Gespeicherte Tipps prüfen', checking: 'Prüfe …', checkOk: 'Geprüft um {0} Uhr: Alle {1} Tipps liegen sicher auf dem Server.', checkMiss: 'Geprüft um {0} Uhr: {1} Tipps gespeichert, {2} fehlen noch.', checkFail: 'Prüfen hat nicht geklappt: {0}', tipFail: 'Tipp nicht gespeichert: {0}', loadFail: 'Daten konnten nicht geladen werden: {0}',
     ovIntro: 'Hier siehst du die Tipps aller Mitspieler. Sie werden sichtbar, sobald das jeweilige Spiel begonnen hat.', ovNote: 'Tipps werden mit dem Anwurf sichtbar.', top50: 'Top 50',
     player: 'Spieler', pts: 'Pkt', noTipsDay: 'Noch keine Tipps für diesen Spieltag.', legend: ['exakt', 'knapp', 'Sieger', 'daneben'],
     noPlayers: 'Noch keine Mitspieler. Sei die oder der Erste!', nPlayers: '{0} Mitspieler', lastDay: 'letzter Spieltag: {0}',
@@ -149,6 +150,7 @@
   let drafts = {}; try { drafts = JSON.parse(localStorage.getItem('tippDraft')) || {}; } catch (e) {}
   const saveDrafts = () => { try { Object.keys(drafts).length ? localStorage.setItem('tippDraft', JSON.stringify(drafts)) : localStorage.removeItem('tippDraft'); } catch (e) {} };
   const tipOf = id => profile ? myM[id] : drafts[id];
+  const tipSt = {}; // Speicherstatus je Spiel: 'saving' | 'ok' | 'err' (20.12.2026)
   const INVITE_URL = c => `${location.origin}${W.cfg.base}?runde=${c}`;
   const ls = { get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
   const pend = { get: () => ls.get('tippRunde'), set: v => ls.set('tippRunde', v) };
@@ -472,7 +474,8 @@
     const mid = done ? `<span class="mc-res">${m.sets1}:${m.sets2}</span>` : open ? '<span class="mc-vs">:</span>' : `<span class="mc-live">${W.live}</span>`;
     const oth = open ? [] : overview.filter(o => o.match_id === m.id).sort((a, b) => (b.points || 0) - (a.points || 0) || a.display_name.localeCompare(b.display_name));
     const others = oth.length ? `<details class="mc-oth"><summary>${f(W.others, oth.length)}</summary><ul>${oth.map(o => `<li${o.display_name === myName() ? ' class="me"' : ''}><span>${esc(o.display_name)}</span><b>${o.sets1}:${o.sets2}</b>${o.points != null ? `<span class="kt-pts p${o.points}">+${o.points}</span>` : ''}</li>`).join('')}</ul></details>` : '';
-    const foot = open ? '' : `<div class="mc-foot">${t ? `<span>${W.yourTip} <b>${t.sets1}:${t.sets2}</b></span>` : `<span class="none">${W.noTip}</span>`}${p != null ? `<span class="kt-pts${pcls(p)}">+${p}</span>` : ''}</div>${others}`;
+    const st = tipSt[m.id], stLine = !open ? '' : !profile ? (t ? `<div class="mc-st draft">🕓 ${W.stDraft}</div>` : '') : st === 'saving' ? `<div class="mc-st saving" role="status">⏳ ${W.stSaving}</div>` : st === 'err' ? `<div class="mc-st err" role="alert">⚠ ${W.stErr}</div>` : t ? `<div class="mc-st ok" role="status"><span class="mc-ok">✓</span> ${W.stSaved}: <b>${t.sets1}:${t.sets2}</b></div>` : `<div class="mc-st none">${W.stNone}</div>`;
+    const foot = open ? stLine : `<div class="mc-foot">${t ? `<span>${W.yourTip} <b>${t.sets1}:${t.sets2}</b></span>` : `<span class="none">${W.noTip}</span>`}${p != null ? `<span class="kt-pts${pcls(p)}">+${p}</span>` : ''}</div>${others}`;
     return `<article class="mc${open ? '' : ' closed'}${t ? ' tipped' : ''}${need > 4 ? ' many' : ''}" id="mc${m.id}">${m.lock_at && m.lock_at !== m.starts_at ? `<div class="mc-time">~${timeOf(m.starts_at)}</div>` : ''}<div class="mc-body">${side(m.player1, true)}${mid}${side(m.player2, false)}</div>${foot}</article>`;
   }
   function panelTipp() {
@@ -498,6 +501,7 @@
       + `<div class="tp-dayhead"><h3 class="kt-h">${dayLabel(tipDay, true)}</h3>${prog}</div>`
       + (openRows.length ? `<p class="tp-hint">${profile ? W.tapHint : W.tapHintOut} ${f(W.lockAt, fmt(lockOf(openRows[0])))}.</p>` : '')
       + `<div class="mc-list">${body}</div>`
+      + (profile && openRows.length ? `<div class="tp-saved${tipped === openRows.length ? ' all' : ''}" id="tSaved"><span id="tSavedT">${tipped === openRows.length ? '✓ ' + f(W.sumAll, tipped) : f(W.sumSome, tipped, openRows.length)}</span><button class="tbtn" type="button" id="tCheck">${W.checkBtn}</button><small id="tCheckR" aria-live="polite"></small></div>` : '')
       + (rows.some(m => tipOf(m.id)) ? `<p class="tp-share"><button class="tp-ghost" id="tShareTips" type="button">📲 ${W.shareTipsBtn}</button></p>` : '')
       + (nd ? `<p class="tp-next"><button class="tbtn" type="button" data-tday="${nd}">${f(W.nextDay, dayLabel(nd))} →</button></p>` : '')
       + (!profile && dn ? `<div class="draftbar"><span>${pl(W.draftN, dn)}</span><button class="btn-r" type="button" data-asklogin>${W.draftBtn}</button></div>` : '');
@@ -706,18 +710,34 @@
       return;
     }
     const old = myM[mid]; if (old && old.sets1 === s1 && old.sets2 === s2) return;
-    myM[mid] = { sets1: s1, sets2: s2 };
-    const card = $('mc' + mid); if (card) { const tmp = document.createElement('div'); tmp.innerHTML = matchCard(m); card.replaceWith(tmp.firstChild); const n = $('mc' + mid); if (n) n.classList.add('just'); }
+    myM[mid] = { sets1: s1, sets2: s2 }; tipSt[mid] = 'saving';
+    const redraw = just => { const card = $('mc' + mid); if (card) { const tmp = document.createElement('div'); tmp.innerHTML = matchCard(m); card.replaceWith(tmp.firstChild); const n = $('mc' + mid); if (n && just) n.classList.add('just'); } };
+    redraw(false);
     softUpdate();
     try {
       if (!LIVE) { const d = store.get(); d.m = d.m || {}; d.m[mid] = myM[mid]; store.set(d); }
       else { const { error } = await sb.from('match_tips').upsert([{ user_id: user.id, match_id: mid, sets1: s1, sets2: s2 }], { onConflict: 'user_id,match_id' }); if (error) throw error; }
+      if (myM[mid] && myM[mid].sets1 === s1 && myM[mid].sets2 === s2) { tipSt[mid] = 'ok'; redraw(true); softUpdate(); }
       say(f(W.tipSaved, last(m.player1), s1, s2, last(m.player2)));
       setTimeout(showInviteBox, 1200);
     } catch (e) {
       if (old) myM[mid] = old; else delete myM[mid];
-      say(f(W.tipFail, e.message || e), true); renderPanel(); softUpdate();
+      tipSt[mid] = 'err'; say(f(W.tipFail, e.message || e), true); renderPanel(); softUpdate();
     }
+  }
+  // Knopf „Gespeicherte Tipps prüfen“: holt die Tipps frisch vom Server und vergleicht (20.12.2026)
+  async function checkSaved(btn) {
+    const out = $('tCheckR'), rows = matches.filter(m => dayOf(m.starts_at) === tipDay && isOpen(m)); if (!out) return;
+    btn.disabled = true; out.className = ''; out.textContent = W.checking;
+    try {
+      let srv = {};
+      if (!LIVE) srv = (store.get().m) || {};
+      else { const { data, error } = await sb.from('match_tips').select('match_id,sets1,sets2').eq('user_id', user.id).in('match_id', rows.map(m => m.id)); if (error) throw error; (data || []).forEach(t => srv[t.match_id] = t); }
+      let ok = 0; rows.forEach(m => { const a = srv[m.id], b = myM[m.id]; if (a && b && a.sets1 === b.sets1 && a.sets2 === b.sets2) { ok++; tipSt[m.id] = 'ok'; } else if (a) { myM[m.id] = { sets1: a.sets1, sets2: a.sets2 }; ok++; tipSt[m.id] = 'ok'; } });
+      const tm = new Date().toLocaleTimeString(W.cfg.locale, { hour: '2-digit', minute: '2-digit', timeZone: W.cfg.tz });
+      renderPanel(); softUpdate();
+      const o2 = $('tCheckR'); if (o2) { o2.className = ok === rows.length ? 'ok' : 'miss'; o2.textContent = ok === rows.length ? f(W.checkOk, tm, ok) : f(W.checkMiss, tm, ok, rows.length - ok); }
+    } catch (e) { out.className = 'miss'; out.textContent = f(W.checkFail, e.message || e); btn.disabled = false; }
   }
   // Vorgemerkte Tipps eines Gastes nach der Anmeldung speichern
   async function flushDrafts() {
@@ -734,6 +754,7 @@
   function softUpdate() {
     renderTours(); renderTabs(); renderNav();
     const rows = matches.filter(m => dayOf(m.starts_at) === tipDay && isOpen(m)), n = rows.filter(m => tipOf(m.id)).length;
+    const sv = $('tSavedT'), box = $('tSaved'); if (sv && rows.length) { const k = rows.filter(m => myM[m.id] && tipSt[m.id] !== 'saving' && tipSt[m.id] !== 'err').length; sv.textContent = k === rows.length ? '✓ ' + f(W.sumAll, k) : f(W.sumSome, k, rows.length); box.classList.toggle('all', k === rows.length); }
     const t = $('tProgT'), b = $('tProgB'); if (t) t.textContent = f(W.progress, n, rows.length); if (b && rows.length) b.style.width = Math.round(n / rows.length * 100) + '%';
     const chip = $('ktPanel').querySelector('.kt-days .on i'); const left = rows.length - n;
     if (chip) { chip.textContent = left ? left : '✓'; chip.className = left ? '' : 'ok'; }
@@ -806,6 +827,7 @@
     if (t.id === 'tOut') { if (LIVE) { await sb.auth.signOut(); ls.set('tippName', ''); } else { const s = store.get(); delete s.name; store.set(s); } tab = 'tipp'; await refresh(); return; }
     if (t.id === 'tShareImg') return shareImage();
     if (t.id === 'tShareTips') return shareTips();
+    if (t.id === 'tCheck') return checkSaved(t);
     if (d.tab) { goTab(d.tab, !t.classList.contains('kt-tab') || matchMedia('(max-width:700px)').matches); return; }
     if (d.tday) { tipDay = d.tday; renderPanel(); if (t.classList.contains('tbtn')) toApp(); return; }
     if (d.scope) { const all = d.scope === 'all'; if (all === overallBoard) return; overallBoard = all; await refresh(); return; }
