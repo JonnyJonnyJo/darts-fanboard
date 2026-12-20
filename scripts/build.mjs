@@ -555,7 +555,7 @@ for (const L of Object.values(LANGS)) {
   const C = L.code, T = L.t, P = T.pages, MAP = PATHS[C];
   const loc = (d, o) => new Date(d + 'T12:00:00Z').toLocaleDateString(L.locale, { timeZone: L.tz, ...o });
   const dLong = d => loc(d, { day: 'numeric', month: 'long', year: 'numeric' });
-  const mapLinks = html => html.replace(/href="(\/[^"#?]*)([#?][^"]*)?"/g, (m, p, rest_ = '') => MAP[p] ? `href="${MAP[p]}${rest_}"` : m);
+  const mapLinks = html => html.replace(/href="(\/[^"#?]*)([#?][^"]*)?"( hreflang="de")?/g, (m, p, rest_ = '', de) => de ? m : MAP[p] ? `href="${MAP[p]}${rest_ || ''}"` : m); // DE-Link der Sprachauswahl nicht umschreiben (20.12.2026)
   // Vorlage übersetzen
   let tpl = applyPairs(rd('index.html'), L.tpl, `${C}/index.html`);
   const tHead = tpl.slice(0, tpl.indexOf('</head>'));
@@ -684,6 +684,13 @@ ${tPromo}
   out(`${pUrl.slice(4)}index.html`, tPage({ title: Pr.title, desc: prDesc, url: pUrl, de: '/darts-tippspiel/', ld: prLd },
     (Pr.cta ? tIntro(Pr.h1, prIntro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${prIntro}</p></div>`, `<p>${prIntro}</p>${C === 'en' ? JOIN_NOW_EN : ''}<div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div><div class="cta-join">${waInvite(C)}</div>${TPL.stats}</div>`) : tIntro(Pr.h1, prIntro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${prIntro}</p></div>`, `<p>${prIntro}</p><div class="cta-join">${waInvite(C)}</div>${TPL.stats}</div>`)) + tSection('tippspiel') + TPL.body + prGuide, ['db', 'tipp']));
   pages.push({ url: pUrl, pri: '0.8', freq: 'daily' });
+  { // Tippabgabe in der Sprache: nur Anmeldung + Tippen (20.12.2026)
+    const TA = { en: ['submit-picks/', 'Submit <span>picks</span>', 'Submit picks – Darts Predictor World Championship 2027 | Darts aktuell', 'Straight to your picks: sign in, predict the World Darts Championship and save them with one button.'],
+      nl: ['voorspellen/', 'Voorspellingen <span>invullen</span>', 'Voorspellingen invullen – WK darts poule 2027 | Darts aktuell', 'Direct naar je voorspellingen: inloggen, het WK darts voorspellen en alles met één knop opslaan.'] }[C];
+    if (TA) out(`${pUrl.slice(4)}${TA[0]}index.html`, tPage({ title: TA[2], desc: TA[3], url: pUrl + TA[0], de: '/darts-tippspiel/tippabgabe/' },
+      tSection('tippspiel').replace('<section class="band tp" id="tippspiel"><div class="wrap">', `<section class="band tp tp-only" id="tippspiel"><div class="wrap"><h1 class="tpo-h">${TA[1]}</h1>`).replace(/<div class="tp-head">[\s\S]*?<\/div>\n/, ''),
+      ['db', 'tipp']).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">'));
+  }
 
   // Punkte-Rechner
   const Sc = P.scorer, scUrl = MAP['/darts-punkte-rechner/'];

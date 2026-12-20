@@ -74,7 +74,7 @@ const L = {
   en: { home: '/en/', pl: '/en/players/', menu: [
     ['Worlds 2027', '/en/world-darts-championship/', [['Schedule & results', '/en/darts-world-championship-schedule/'], ['Bracket', '/en/world-darts-championship-bracket/'], ['Draw', '/en/world-darts-championship-draw/'], ['Prize money', '/en/world-darts-championship-prize-money/'], ['Live scores', '/en/live-scores/']]],
     ['Live scores', '/en/live-scores/', []],
-    ['Predictor', '/en/darts-predictor/', [['Oche League', '/en/darts-predictor/'], ['Leaderboard', '/en/darts-predictor/leaderboard/'], ['Start a league', '/en/darts-predictor/#gruenden']]],
+    ['Predictor', '/en/darts-predictor/', [['Submit picks', '/en/darts-predictor/submit-picks/'], ['Oche League', '/en/darts-predictor/'], ['Leaderboard', '/en/darts-predictor/leaderboard/'], ['Start a league', '/en/darts-predictor/#gruenden']]],
     ['Players', '/en/players/', [['All players A–Z', '/en/players/'], ['Order of Merit', '/en/pdc-order-of-merit/']]],
     ['News', '/en/news/', [['Latest news', '/en/news/']]],
     ['Tournaments', '/en/darts-tournaments/', [['Calendar', '/en/darts-tournaments/'], ['World champions', '/en/world-champions/']]],
@@ -90,7 +90,7 @@ const L = {
   nl: { home: '/nl/', pl: '/nl/spelers/', menu: [
     ['WK 2027', '/nl/wk-darts/', [['Speelschema & uitslagen', '/nl/wk-darts-speelschema/'], ['Toernooischema', '/nl/wk-darts-toernooischema/'], ['Loting', '/nl/wk-darts-loting/'], ['Prijzengeld', '/nl/wk-darts-prijzengeld/'], ['Live', '/nl/live-uitslagen/']]],
     ['Liveticker', '/nl/live-uitslagen/', []],
-    ['WK-poule', '/nl/wk-darts-poule/', [['Oche League', '/nl/wk-darts-poule/'], ['Stand', '/nl/wk-darts-poule/stand/'], ['Poule starten', '/nl/wk-darts-poule/#gruenden']]],
+    ['WK-poule', '/nl/wk-darts-poule/', [['Voorspellingen invullen', '/nl/wk-darts-poule/voorspellen/'], ['Oche League', '/nl/wk-darts-poule/'], ['Stand', '/nl/wk-darts-poule/stand/'], ['Poule starten', '/nl/wk-darts-poule/#gruenden']]],
     ['Spelers', '/nl/spelers/', [['Alle spelers A–Z', '/nl/spelers/'], ['Wereldranglijst', '/nl/pdc-wereldranglijst/']]],
     ['Nieuws', '/nl/nieuws/', [['Laatste nieuws', '/nl/nieuws/']]],
     ['Toernooien', '/nl/darts-toernooien/', [['Kalender', '/nl/darts-toernooien/'], ['Wereldkampioenen', '/nl/wereldkampioenen/']]],
