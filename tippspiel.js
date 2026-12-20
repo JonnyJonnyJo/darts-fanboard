@@ -637,7 +637,7 @@
     const P = { start: panelStart, tipp: panelTipp, tabelle: panelTabelle, runden: panelRunden, konto: panelKonto };
     const el = $('ktPanel'); el.dataset.tab = tab;
     el.innerHTML = loaded ? (P[tab] || panelStart)() : '<div class="tp-skel tall" aria-hidden="true"></div>';
-    const on = el.querySelector('.kt-days .on'); if (on) { const b = on.parentNode; b.scrollLeft = Math.max(0, on.offsetLeft - b.clientWidth / 2 + on.clientWidth / 2); }
+    const on = el.querySelector('.kt-days .on'); if (on) { const b = on.parentNode, r = b.getBoundingClientRect(), o = on.getBoundingClientRect(); b.scrollLeft += (o.left + o.width / 2) - (r.left + b.clientWidth / 2); } // gewählter Tag mittig (20.12.2026)
   }
   function render() { if (!APP) { renderNav(); renderHome(); return; } $('tMode').hidden = LIVE; renderAccount(); renderTours(); renderTabs(); renderPanel(); saveBar(); }
   const toApp = () => { const k = document.querySelector('.kt'); if (k) k.scrollIntoView({ block: 'start' }); };

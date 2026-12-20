@@ -64,6 +64,9 @@
     box.innerHTML = nowBox + `<div class="days scroll lt-days" role="group">${days.map(d => `<button type="button" class="dchip${d === day ? ' on' : ''}" data-d="${d}">${d === today ? TX.today : dayLabel(d)}</button>`).join('')}</div>`
             + `<ol class="lt-list">${list || `<li class="lt-sess">${TX.noDay}</li>`}</ol>`
       + (upd ? `<p class="note">${TX.upd}: ${new Date(upd).toLocaleString(TX.loc, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: TX.tz })}${TX.uhr}</p>` : '');
+    // gewählten Tag (sonst heute) in der Tagesleiste mittig anzeigen, auch nach dem automatischen Neuladen (20.12.2026)
+    const strip = box.querySelector('.lt-days'), on = strip && strip.querySelector('.dchip.on');
+    if (on) { const r = strip.getBoundingClientRect(), o = on.getBoundingClientRect(); strip.scrollLeft += (o.left + o.width / 2) - (r.left + strip.clientWidth / 2); }
   }
   box.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { day = b.dataset.d; picked = true; render(); } });
   async function load() {
