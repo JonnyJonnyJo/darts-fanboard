@@ -372,6 +372,7 @@ nav.crumbs{position:static;z-index:auto;background:none;border:0;color:inherit;f
 .mc-name{font-weight:700;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 .mc-side.pick .mc-name{color:var(--green-ink)}
 .mc-side.lost .mc-name{color:var(--soft);font-weight:500}
+.mc-ctry{display:flex;align-items:center;font:500 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--soft);margin-top:3px;letter-spacing:.01em}.mc-side.b .mc-ctry{justify-content:flex-end}.mc-ctry svg.fl{margin-right:.4em}
 .mc-chips{display:flex;gap:6px;flex:none}
 .mc.many .mc-chips{flex-wrap:wrap;flex:0 1 auto}
 .mc-side.b .mc-chips{flex-direction:row-reverse}
@@ -491,6 +492,7 @@ nav.crumbs{position:static;z-index:auto;background:none;border:0;color:inherit;f
   .mc:not(.closed) .mc-vs{display:none}
   .mc:not(.closed) .mc-side{flex-direction:row;text-align:left}
   .mc:not(.closed) .mc-chips{flex-direction:row}
+  .mc:not(.closed) .mc-side.b .mc-ctry{justify-content:flex-start}
   .mc.many:not(.closed) .mc-name{flex-basis:100%}
   .oc{min-width:48px}
   .mc-name{font-size:16px}

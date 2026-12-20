@@ -16,6 +16,10 @@
   const sb = LIVE ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
   window.DARTS_SB = sb;
   const APP = !!$('ktPanel'); // ohne Spielfläche (Startseite): nur Kopfzeile und kleine Tabelle
+  // Länder der Spieler (Flagge + Ländername unter dem Namen beim Tippen), Daten aus /flags.js wie beim Liveticker (20.12.2026)
+  let FL = window.DARTS_FLAGS || null;
+  if (APP && !FL) { const fs = document.createElement('script'); fs.src = '/flags.js'; fs.onload = () => { FL = window.DARTS_FLAGS || null; if (FL && typeof render === 'function') render(); }; document.head.appendChild(fs); }
+  const ctry = n => { if (!FL) return ''; const c = FL.P[n]; if (!c) return ''; const lg = (window.DARTS_LANG || (typeof W !== 'undefined' && W.cfg && W.cfg.lang) || 'de'), nm = (FL.N[lg] || FL.N.de || {})[c] || c, f = FL.F[c]; return `<small class="mc-ctry">${f ? `<svg class="fl" viewBox="0 0 30 20" aria-hidden="true">${f}</svg>` : ''}${esc(nm)}</small>`; };
   if (!APP && !$('tHome')) return;
 
   /*W*/const W = {
@@ -463,7 +467,7 @@
     const side = (name, isA) => {
       const won = done && (isA ? m.sets1 > m.sets2 : m.sets2 > m.sets1), picked = t && (isA ? t.sets1 > t.sets2 : t.sets2 > t.sets1);
       const chips = open ? `<div class="mc-chips" role="group" aria-label="${esc(f(W.wins, name))}">${Array.from({ length: need }, (_, i) => { const a = isA ? need : i, b = isA ? i : need, on = t && t.sets1 === a && t.sets2 === b; return `<button type="button" class="oc${on ? ' on' : ''}" data-pick="${m.id}:${a}:${b}" aria-pressed="${!!on}">${a}:${b}</button>`; }).join('')}</div>` : '';
-      return `<div class="mc-side${isA ? '' : ' b'}${picked ? ' pick' : ''}${won ? ' won' : ''}${done && !won ? ' lost' : ''}"><span class="mc-name">${esc(name)}</span>${chips}</div>`;
+      return `<div class="mc-side${isA ? '' : ' b'}${picked ? ' pick' : ''}${won ? ' won' : ''}${done && !won ? ' lost' : ''}"><span class="mc-name">${esc(name)}${ctry(name)}</span>${chips}</div>`;
     };
     const mid = done ? `<span class="mc-res">${m.sets1}:${m.sets2}</span>` : open ? '<span class="mc-vs">:</span>' : `<span class="mc-live">${W.live}</span>`;
     const oth = open ? [] : overview.filter(o => o.match_id === m.id).sort((a, b) => (b.points || 0) - (a.points || 0) || a.display_name.localeCompare(b.display_name));
