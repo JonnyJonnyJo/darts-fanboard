@@ -373,6 +373,9 @@ nav.crumbs{position:static;z-index:auto;background:none;border:0;color:inherit;f
 .mc-side.pick .mc-name{color:var(--green-ink)}
 .mc-side.lost .mc-name{color:var(--soft);font-weight:500}
 .mc-ctry{display:flex;align-items:center;font:500 12.5px/1.2 Inter,system-ui,sans-serif;color:var(--soft);margin-top:3px;letter-spacing:.01em}.mc-side.b .mc-ctry{justify-content:flex-end}.mc-ctry svg.fl{margin-right:.4em}
+/* schmale Tipp-Karten (z. B. Drei-Spalten-Raster am Desktop): Handy-Layout, sonst stehen die Namen buchstabenweise untereinander (20.12.2026) */
+.mc{container-type:inline-size}
+@container (max-width:560px){.mc:not(.closed) .mc-body{grid-template-columns:minmax(0,1fr);gap:8px}.mc:not(.closed) .mc-vs{display:none}.mc:not(.closed) .mc-side{flex-direction:row;text-align:left;flex-wrap:wrap}.mc:not(.closed) .mc-chips{flex-direction:row}.mc:not(.closed) .mc-name{flex:1 1 8em}.mc:not(.closed) .mc-side.b .mc-ctry{justify-content:flex-start}.oc{min-width:44px}.mc.closed .mc-name{overflow-wrap:normal}}
 .mc-chips{display:flex;gap:6px;flex:none}
 .mc.many .mc-chips{flex-wrap:wrap;flex:0 1 auto}
 .mc-side.b .mc-chips{flex-direction:row-reverse}
