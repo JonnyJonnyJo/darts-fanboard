@@ -19,7 +19,7 @@ h1,h2,h3,.big{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1
 h2{font-size:clamp(32px,4.5vw,48px);text-transform:uppercase;color:light-dark(#141714,#edf1ef)}
 a{color:inherit}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:1560px;margin:0 auto} /* vorher 1240px – weniger leerer Rand auf großen Bildschirmen (20.12.2026) */
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 button,input,select{font:inherit;font-size:16px}
@@ -29,7 +29,7 @@ button{min-height:44px;border-radius:10px;border:1px solid transparent;cursor:po
 
 /* nav */
 nav{position:sticky;top:0;z-index:100;background:var(--night);color:var(--nink);border-bottom:1px solid var(--edge)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);min-height:60px}
+nav .wrap{max-width:calc(1560px + 2 * max(5vw,16px));display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);min-height:60px}
 nav .logo{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:22px;white-space:nowrap;display:flex;align-items:center;gap:10px}
 nav .logo{flex:none;color:inherit;text-decoration:none}
 nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
@@ -1421,4 +1421,14 @@ nav .nv.nv-theme{display:none!important}
 /* Zeit-Überschriften im Tipp-Raster über die ganze Breite statt als eigene Kachel (keine Lücken mehr), Tippabgabe breiter (20.12.2026) */
 .mc-list>.kt-sess{grid-column:1/-1;margin:10px 0 -2px}
 .mc-list>.kt-sess:first-child{margin-top:0}
-.tp-only>.wrap{max-width:1560px}
+
+/* Handy-Kopfzeile: Menü-Knopf darf nie zusammengedrückt werden; Logo und Sprachwahl etwas kompakter (20.12.2026) */
+nav .burger{flex:none}
+@media(max-width:480px){
+  nav .wrap{gap:6px}
+  nav .logo{flex:none;font-size:15px;gap:6px}
+  nav .logo img,nav .logo svg{flex:none}
+  nav .langsw{gap:0}nav .langsw a,nav .langsw b{padding-inline:3px}
+}
+@media(max-width:480px){nav .wrap{gap:4px}nav .navacc{width:34px;height:34px;min-width:34px}nav .themebtn{width:28px!important;min-height:28px!important;height:28px;margin-left:0}nav .themebtn svg{width:14px;height:14px}nav .burger{width:40px}}
+@media(max-width:380px){nav .logo{font-size:13px;gap:5px}}
