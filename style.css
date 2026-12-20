@@ -1418,3 +1418,7 @@ nav .nv.nv-theme{display:none!important}
 .tpo-h{font:400 clamp(34px,6vw,52px)/1 Oswald,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}.tpo-h span{color:var(--green-ink)}
 .tp-only #ktTabs{display:none}
 .tp-only #ktDay,.tp-only #ktTours label.ctx:has(#tRunde),.tp-only #ktTours .ctx-me{display:none!important}
+/* Zeit-Überschriften im Tipp-Raster über die ganze Breite statt als eigene Kachel (keine Lücken mehr), Tippabgabe breiter (20.12.2026) */
+.mc-list>.kt-sess{grid-column:1/-1;margin:10px 0 -2px}
+.mc-list>.kt-sess:first-child{margin-top:0}
+.tp-only>.wrap{max-width:1560px}
