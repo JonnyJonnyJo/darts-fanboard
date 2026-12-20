@@ -430,7 +430,7 @@ const tpFaq = [...TPL_DE.faq,
 const tpGuide = `<section class="band tp-guide"><div class="wrap prose">
 <h2>So funktioniert das Darts Tippspiel</h2>
 <ol class="steps3">
-<li><b>Ergebnis tippen:</b> Für jedes Spiel wählst du das Ergebnis in Sätzen, zum Beispiel 3:1. Ein Fingertipp genügt, gespeichert wird sofort.</li>
+<li><b>Ergebnis tippen:</b> Für jedes Spiel wählst du das Ergebnis in Sätzen, zum Beispiel 3:1. Wähle die Ergebnisse des Spieltags und speichere alle mit einem Knopf.</li>
 <li><b>Anmelden:</b> Mit Google oder per Login-Link an deine E-Mail-Adresse, ganz ohne Passwort. Du kannst auch erst tippen und dich danach anmelden.</li>
 <li><b>Punkte sammeln:</b> Nach jedem Spiel rechnet die Tabelle automatisch neu. Wer an einem Turniertag die meisten Punkte holt, ist Spieltagssieger.</li>
 <li><b>Freunde einladen:</b> Gründe eine Tipprunde und teile den Link per WhatsApp. Ihr bekommt eure eigene Tabelle.</li>

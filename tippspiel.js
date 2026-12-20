@@ -46,11 +46,11 @@
     shareRank: 'Platz teilen', signOut: 'Abmelden', changeName: 'Name ändern',
     soon: 'Die Spiele für {0} werden eingetragen, sobald der Spielplan feststeht (Turnierstart: {1}). Dann tippst du hier Spieltag für Spieltag: exakt 4 Punkte, knapp daneben 3, richtiger Sieger 2.',
     bonusNow: 'Jetzt schon die Bonusfragen tippen', noBonus: 'Für dieses Turnier gibt es keine Bonusfragen.',
-    progress: '{0} von {1} getippt', dayDone: 'Spieltag beendet', tapHint: 'Tippe auf das Ergebnis, das du erwartest. Gespeichert wird sofort, ändern kannst du bis zum Anwurf.',
+    progress: '{0} von {1} getippt', dayDone: 'Spieltag beendet', tapHint: 'Wähle bei jedem Spiel das Ergebnis, das du erwartest, und tippe dann unten auf „Tipps speichern“. Ändern kannst du bis zum Anwurf.',
     wins: '{0} gewinnt', yourTip: 'Dein Tipp', noTip: 'Kein Tipp', nextDay: 'Weiter zum {0}', lockAt: 'Tippschluss {0}',
     invT: 'Zusammen tippen macht mehr Spaß', invS: 'Lade Freunde in deine Tipprunde „{0}“ ein – dann seht ihr, wer besser tippt.', invS0: 'Lade Freunde ein – mit einer eigenen Tipprunde habt ihr eure eigene Tabelle. Kostenlos.', invNew: 'Tipprunde gründen', invLater: 'Später', invGen: 'Ich tippe die Darts-WM 2027 in der Oche-Liga – kostenlos. Tipp mit:',
-    tipSaved: 'Tipp gespeichert: {0} {1}:{2} {3}', stSaved: 'Gespeichert', stSaving: 'Speichert …', stErr: 'Nicht gespeichert – bitte nochmal antippen', stNone: 'Noch nicht getippt', stDraft: 'Vorgemerkt – wird nach der Anmeldung gespeichert',
-    sumAll: 'Alle {0} Tipps gespeichert', sumSome: '{0} von {1} Tipps gespeichert', checkBtn: 'Gespeicherte Tipps prüfen', checking: 'Prüfe …', checkOk: 'Geprüft um {0} Uhr: Alle {1} Tipps liegen sicher auf dem Server.', checkMiss: 'Geprüft um {0} Uhr: {1} Tipps gespeichert, {2} fehlen noch.', checkFail: 'Prüfen hat nicht geklappt: {0}', tipFail: 'Tipp nicht gespeichert: {0}', loadFail: 'Daten konnten nicht geladen werden: {0}',
+    tipSaved: 'Tipp gespeichert: {0} {1}:{2} {3}', stSaved: 'Gespeichert', stSaving: 'Speichert …', stErr: 'Nicht gespeichert – bitte nochmal speichern', stNone: 'Noch nicht getippt', stDraft: 'Vorgemerkt – wird nach der Anmeldung gespeichert',
+    sumAll: 'Alle {0} Tipps gespeichert', sumSome: '{0} von {1} Tipps gespeichert', checkBtn: 'Gespeicherte Tipps prüfen', checking: 'Prüfe …', checkOk: 'Geprüft um {0} Uhr: Alle {1} Tipps liegen sicher auf dem Server.', checkMiss: 'Geprüft um {0} Uhr: {1} Tipps gespeichert, {2} fehlen noch.', checkFail: 'Prüfen hat nicht geklappt: {0}', stPend: 'Noch nicht gespeichert', saveBtn: 'Tipps speichern', saveBtnN: '{0} Tipps speichern', saveBtn1: '1 Tipp speichern', pendN: '{0} Tipps noch nicht gespeichert', pend1: '1 Tipp noch nicht gespeichert', savingAll: 'Speichert …', savedAll: '{0} Tipps gespeichert ✓', saved1: '1 Tipp gespeichert ✓', saveFail: 'Speichern hat nicht geklappt: {0}. Bitte nochmal auf „Tipps speichern“ tippen.', leaveWarn: 'Du hast Tipps, die noch nicht gespeichert sind.', pendHint: 'Erst Ergebnisse auswählen, dann unten auf „Tipps speichern“ tippen.', tipFail: 'Tipp nicht gespeichert: {0}', loadFail: 'Daten konnten nicht geladen werden: {0}',
     ovIntro: 'Hier siehst du die Tipps aller Mitspieler. Sie werden sichtbar, sobald das jeweilige Spiel begonnen hat.', ovNote: 'Tipps werden mit dem Anwurf sichtbar.', top50: 'Top 50',
     player: 'Spieler', pts: 'Pkt', noTipsDay: 'Noch keine Tipps für diesen Spieltag.', legend: ['exakt', 'knapp', 'Sieger', 'daneben'],
     noPlayers: 'Noch keine Mitspieler. Sei die oder der Erste!', nPlayers: '{0} Mitspieler', lastDay: 'letzter Spieltag: {0}',
@@ -149,7 +149,8 @@
   // Tipps eines Gastes: im Browser vormerken, nach der Anmeldung speichern
   let drafts = {}; try { drafts = JSON.parse(localStorage.getItem('tippDraft')) || {}; } catch (e) {}
   const saveDrafts = () => { try { Object.keys(drafts).length ? localStorage.setItem('tippDraft', JSON.stringify(drafts)) : localStorage.removeItem('tippDraft'); } catch (e) {} };
-  const tipOf = id => profile ? myM[id] : drafts[id];
+  let pendT = {}; // ausgewählte, noch nicht gespeicherte Tipps – gespeichert wird alles auf einmal per Knopf (20.12.2026)
+  const tipOf = id => profile ? (pendT[id] || myM[id]) : drafts[id];
   const tipSt = {}; // Speicherstatus je Spiel: 'saving' | 'ok' | 'err' (20.12.2026)
   const INVITE_URL = c => `${location.origin}${W.cfg.base}?runde=${c}`;
   const ls = { get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
@@ -239,6 +240,7 @@
     profile = p.data || null;
     try { const rp = await sb.from('reminder_prefs').select('enabled').eq('user_id', user.id).maybeSingle(); remind = rp.data ? rp.data.enabled : false; } catch (e) { remind = null; }
     (mt.data || []).forEach(t => myM[t.match_id] = { sets1: t.sets1, sets2: t.sets2 });
+    try { const pp = JSON.parse(localStorage.getItem('oche_pend_' + user.id) || '{}'); pendT = {}; Object.entries(pp).forEach(([k, v]) => { const mm = myM[k]; if (!mm || mm.sets1 !== v.sets1 || mm.sets2 !== v.sets2) pendT[k] = v; }); } catch (e) { pendT = {}; }
     (bt.data || []).forEach(t => myB[t.question_id] = t.value);
     if (profile) {
       const pc = pend.get();
@@ -463,6 +465,42 @@
   }
 
   /* ---------- Tippen ---------- */
+  const pendOpen = () => Object.keys(pendT).filter(id => { const m = matches.find(x => x.id === +id); return m && isOpen(m); });
+  function savedBox(rows) {
+    const pn = rows.filter(m => pendT[m.id]).length, ok = rows.filter(m => myM[m.id] && !pendT[m.id]).length, all = ok === rows.length;
+    const btn = pn ? `<button class="btn-r big tp-savebtn" type="button" data-saveall>💾 ${pn === 1 ? W.saveBtn1 : f(W.saveBtnN, pn)}</button>` : `<button class="tbtn" type="button" id="tCheck">${W.checkBtn}</button>`;
+    return `<div class="tp-saved${all ? ' all' : ''}${pn ? ' pend' : ''}" id="tSaved"><span id="tSavedT">${pn ? (pn === 1 ? W.pend1 : f(W.pendN, pn)) : all ? '✓ ' + f(W.sumAll, ok) : f(W.sumSome, ok, rows.length)}</span>${btn}<small id="tCheckR" aria-live="polite"></small></div>`;
+  }
+  // feste Leiste unten, solange Tipps nicht gespeichert sind
+  function saveBar() {
+    let bar = $('tSaveBar'); const n = profile ? pendOpen().length : 0;
+    try { if (user) { const keep = {}; pendOpen().forEach(id => keep[id] = pendT[id]); localStorage.setItem('oche_pend_' + user.id, JSON.stringify(keep)); } } catch (e) {}
+    if (!n) { if (bar) bar.remove(); document.body.classList.remove('has-savebar'); return; }
+    if (!bar) { bar = document.createElement('div'); bar.id = 'tSaveBar'; bar.className = 'savebar'; document.body.appendChild(bar); }
+    bar.innerHTML = `<span>● ${n === 1 ? W.pend1 : f(W.pendN, n)}</span><button class="btn-r" type="button" data-saveall>💾 ${n === 1 ? W.saveBtn1 : f(W.saveBtnN, n)}</button>`;
+    document.body.classList.add('has-savebar');
+  }
+  window.addEventListener('beforeunload', e => { if (profile && pendOpen().length) { e.preventDefault(); e.returnValue = W.leaveWarn; return W.leaveWarn; } });
+  async function saveAll(btn) {
+    const ids = pendOpen(); if (!ids.length || !profile) return;
+    Object.keys(pendT).forEach(id => { if (!ids.includes(id)) delete pendT[id]; });
+    document.querySelectorAll('[data-saveall]').forEach(b => { b.disabled = true; b.textContent = '⏳ ' + W.savingAll; });
+    ids.forEach(id => tipSt[id] = 'saving');
+    const rows = ids.map(id => ({ match_id: +id, sets1: pendT[id].sets1, sets2: pendT[id].sets2 }));
+    try {
+      if (!LIVE) { const d = store.get(); d.m = d.m || {}; rows.forEach(r => d.m[r.match_id] = { sets1: r.sets1, sets2: r.sets2 }); store.set(d); }
+      else { const { error } = await sb.from('match_tips').upsert(rows.map(r => ({ user_id: user.id, ...r })), { onConflict: 'user_id,match_id' }); if (error) throw error; }
+      rows.forEach(r => { myM[r.match_id] = { sets1: r.sets1, sets2: r.sets2 }; delete pendT[r.match_id]; tipSt[r.match_id] = 'ok'; });
+      renderPanel(); softUpdate();
+      rows.forEach(r => { const c = $('mc' + r.match_id); if (c) c.classList.add('just'); });
+      say(rows.length === 1 ? W.saved1 : f(W.savedAll, rows.length));
+      const sv = $('tSaved'); if (sv) sv.classList.add('flash');
+      setTimeout(showInviteBox, 1200);
+    } catch (e) {
+      ids.forEach(id => tipSt[id] = 'err');
+      say(f(W.saveFail, e.message || e), true); renderPanel(); softUpdate();
+    }
+  }
   function matchCard(m) {
     const need = (m.best_of + 1) / 2, t = tipOf(m.id), open = isOpen(m);
     const done = m.sets1 != null && m.sets2 != null, p = done && t ? pts(t.sets1, t.sets2, m.sets1, m.sets2) : null;
@@ -474,7 +512,7 @@
     const mid = done ? `<span class="mc-res">${m.sets1}:${m.sets2}</span>` : open ? '<span class="mc-vs">:</span>' : `<span class="mc-live">${W.live}</span>`;
     const oth = open ? [] : overview.filter(o => o.match_id === m.id).sort((a, b) => (b.points || 0) - (a.points || 0) || a.display_name.localeCompare(b.display_name));
     const others = oth.length ? `<details class="mc-oth"><summary>${f(W.others, oth.length)}</summary><ul>${oth.map(o => `<li${o.display_name === myName() ? ' class="me"' : ''}><span>${esc(o.display_name)}</span><b>${o.sets1}:${o.sets2}</b>${o.points != null ? `<span class="kt-pts p${o.points}">+${o.points}</span>` : ''}</li>`).join('')}</ul></details>` : '';
-    const st = tipSt[m.id], stLine = !open ? '' : !profile ? (t ? `<div class="mc-st draft">🕓 ${W.stDraft}</div>` : '') : st === 'saving' ? `<div class="mc-st saving" role="status">⏳ ${W.stSaving}</div>` : st === 'err' ? `<div class="mc-st err" role="alert">⚠ ${W.stErr}</div>` : t ? `<div class="mc-st ok" role="status"><span class="mc-ok">✓</span> ${W.stSaved}: <b>${t.sets1}:${t.sets2}</b></div>` : `<div class="mc-st none">${W.stNone}</div>`;
+    const st = tipSt[m.id], stLine = !open ? '' : !profile ? (t ? `<div class="mc-st draft">🕓 ${W.stDraft}</div>` : '') : st === 'saving' && pendT[m.id] ? `<div class="mc-st saving" role="status">⏳ ${W.stSaving}</div>` : st === 'err' && pendT[m.id] ? `<div class="mc-st err" role="alert">⚠ ${W.stErr}</div>` : pendT[m.id] ? `<div class="mc-st pend">● ${W.stPend}: <b>${t.sets1}:${t.sets2}</b></div>` : t ? `<div class="mc-st ok" role="status"><span class="mc-ok">✓</span> ${W.stSaved}: <b>${t.sets1}:${t.sets2}</b></div>` : `<div class="mc-st none">${W.stNone}</div>`;
     const foot = open ? stLine : `<div class="mc-foot">${t ? `<span>${W.yourTip} <b>${t.sets1}:${t.sets2}</b></span>` : `<span class="none">${W.noTip}</span>`}${p != null ? `<span class="kt-pts${pcls(p)}">+${p}</span>` : ''}</div>${others}`;
     return `<article class="mc${open ? '' : ' closed'}${t ? ' tipped' : ''}${need > 4 ? ' many' : ''}" id="mc${m.id}">${m.lock_at && m.lock_at !== m.starts_at ? `<div class="mc-time">~${timeOf(m.starts_at)}</div>` : ''}<div class="mc-body">${side(m.player1, true)}${mid}${side(m.player2, false)}</div>${foot}</article>`;
   }
@@ -501,7 +539,7 @@
       + `<div class="tp-dayhead"><h3 class="kt-h">${dayLabel(tipDay, true)}</h3>${prog}</div>`
       + (openRows.length ? `<p class="tp-hint">${profile ? W.tapHint : W.tapHintOut} ${f(W.lockAt, fmt(lockOf(openRows[0])))}.</p>` : '')
       + `<div class="mc-list">${body}</div>`
-      + (profile && openRows.length ? `<div class="tp-saved${tipped === openRows.length ? ' all' : ''}" id="tSaved"><span id="tSavedT">${tipped === openRows.length ? '✓ ' + f(W.sumAll, tipped) : f(W.sumSome, tipped, openRows.length)}</span><button class="tbtn" type="button" id="tCheck">${W.checkBtn}</button><small id="tCheckR" aria-live="polite"></small></div>` : '')
+      + (profile && openRows.length ? savedBox(openRows) : '')
       + (rows.some(m => tipOf(m.id)) ? `<p class="tp-share"><button class="tp-ghost" id="tShareTips" type="button">📲 ${W.shareTipsBtn}</button></p>` : '')
       + (nd ? `<p class="tp-next"><button class="tbtn" type="button" data-tday="${nd}">${f(W.nextDay, dayLabel(nd))} →</button></p>` : '')
       + (!profile && dn ? `<div class="draftbar"><span>${pl(W.draftN, dn)}</span><button class="btn-r" type="button" data-asklogin>${W.draftBtn}</button></div>` : '');
@@ -601,7 +639,7 @@
     el.innerHTML = loaded ? (P[tab] || panelStart)() : '<div class="tp-skel tall" aria-hidden="true"></div>';
     const on = el.querySelector('.kt-days .on'); if (on) { const b = on.parentNode; b.scrollLeft = Math.max(0, on.offsetLeft - b.clientWidth / 2 + on.clientWidth / 2); }
   }
-  function render() { if (!APP) { renderNav(); renderHome(); return; } $('tMode').hidden = LIVE; renderAccount(); renderTours(); renderTabs(); renderPanel(); }
+  function render() { if (!APP) { renderNav(); renderHome(); return; } $('tMode').hidden = LIVE; renderAccount(); renderTours(); renderTabs(); renderPanel(); saveBar(); }
   const toApp = () => { const k = document.querySelector('.kt'); if (k) k.scrollIntoView({ block: 'start' }); };
   function goTab(k, scroll) { tab = k; tabAuto = false; renderTabs(); renderPanel(); if (scroll) toApp(); }
 
@@ -709,21 +747,11 @@
       if (first) askLogin(LIVE && user ? W.needName : W.draftFirst);
       return;
     }
-    const old = myM[mid]; if (old && old.sets1 === s1 && old.sets2 === s2) return;
-    myM[mid] = { sets1: s1, sets2: s2 }; tipSt[mid] = 'saving';
-    const redraw = just => { const card = $('mc' + mid); if (card) { const tmp = document.createElement('div'); tmp.innerHTML = matchCard(m); card.replaceWith(tmp.firstChild); const n = $('mc' + mid); if (n && just) n.classList.add('just'); } };
-    redraw(false);
+    const saved = myM[mid];
+    if (saved && saved.sets1 === s1 && saved.sets2 === s2) delete pendT[mid]; else pendT[mid] = { sets1: s1, sets2: s2 };
+    delete tipSt[mid];
+    const card = $('mc' + mid); if (card) { const tmp = document.createElement('div'); tmp.innerHTML = matchCard(m); card.replaceWith(tmp.firstChild); }
     softUpdate();
-    try {
-      if (!LIVE) { const d = store.get(); d.m = d.m || {}; d.m[mid] = myM[mid]; store.set(d); }
-      else { const { error } = await sb.from('match_tips').upsert([{ user_id: user.id, match_id: mid, sets1: s1, sets2: s2 }], { onConflict: 'user_id,match_id' }); if (error) throw error; }
-      if (myM[mid] && myM[mid].sets1 === s1 && myM[mid].sets2 === s2) { tipSt[mid] = 'ok'; redraw(true); softUpdate(); }
-      say(f(W.tipSaved, last(m.player1), s1, s2, last(m.player2)));
-      setTimeout(showInviteBox, 1200);
-    } catch (e) {
-      if (old) myM[mid] = old; else delete myM[mid];
-      tipSt[mid] = 'err'; say(f(W.tipFail, e.message || e), true); renderPanel(); softUpdate();
-    }
   }
   // Knopf „Gespeicherte Tipps prüfen“: holt die Tipps frisch vom Server und vergleicht (20.12.2026)
   async function checkSaved(btn) {
@@ -754,7 +782,8 @@
   function softUpdate() {
     renderTours(); renderTabs(); renderNav();
     const rows = matches.filter(m => dayOf(m.starts_at) === tipDay && isOpen(m)), n = rows.filter(m => tipOf(m.id)).length;
-    const sv = $('tSavedT'), box = $('tSaved'); if (sv && rows.length) { const k = rows.filter(m => myM[m.id] && tipSt[m.id] !== 'saving' && tipSt[m.id] !== 'err').length; sv.textContent = k === rows.length ? '✓ ' + f(W.sumAll, k) : f(W.sumSome, k, rows.length); box.classList.toggle('all', k === rows.length); }
+    const box = $('tSaved'); if (box && rows.length) { const tmp = document.createElement('div'); tmp.innerHTML = savedBox(rows); box.replaceWith(tmp.firstChild); }
+    saveBar();
     const t = $('tProgT'), b = $('tProgB'); if (t) t.textContent = f(W.progress, n, rows.length); if (b && rows.length) b.style.width = Math.round(n / rows.length * 100) + '%';
     const chip = $('ktPanel').querySelector('.kt-days .on i'); const left = rows.length - n;
     if (chip) { chip.textContent = left ? left : '✓'; chip.className = left ? '' : 'ok'; }
@@ -828,6 +857,7 @@
     if (t.id === 'tShareImg') return shareImage();
     if (t.id === 'tShareTips') return shareTips();
     if (t.id === 'tCheck') return checkSaved(t);
+    if (t.closest && t.closest('[data-saveall]')) return saveAll(t.closest('[data-saveall]'));
     if (d.tab) { goTab(d.tab, !t.classList.contains('kt-tab') || matchMedia('(max-width:700px)').matches); return; }
     if (d.tday) { tipDay = d.tday; renderPanel(); if (t.classList.contains('tbtn')) toApp(); return; }
     if (d.scope) { const all = d.scope === 'all'; if (all === overallBoard) return; overallBoard = all; await refresh(); return; }
