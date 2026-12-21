@@ -1435,3 +1435,16 @@ nav .burger{flex:none}
 .lt-kick{margin-left:auto;font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap}
 
 .mc-wait{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(127,127,127,.14);color:var(--soft);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+
+/* Liveticker: Spiel-Details zum Aufklappen (21.12.2026) */
+.lt-m.can{cursor:pointer}.lt-m.can:hover{border-color:var(--green-ink)}
+.lt-more{display:block;text-align:center;font-size:12.5px;font-weight:700;color:var(--green-ink);padding:6px 0 2px;letter-spacing:.03em}
+.lt-det{border-top:1px solid var(--line);margin-top:8px;padding:10px 0 4px;cursor:default}
+.lt-dh{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:6px 0 8px}
+.lt-st{width:100%;border-collapse:collapse;font-size:15px}
+.lt-st thead th{font-size:12.5px;font-weight:700;color:var(--soft);padding:0 0 6px}.lt-st thead th:first-child{text-align:left}.lt-st thead th:last-child{text-align:right}
+.lt-st tbody th{font-weight:500;font-size:13px;color:var(--soft);text-align:center;padding:6px 4px}
+.lt-st td{font:600 17px Oswald,sans-serif;padding:6px 0;width:28%}.lt-st td:last-child{text-align:right}.lt-st td.w{color:var(--green-ink)}
+.lt-st tr+tr td,.lt-st tr+tr th{border-top:1px solid var(--line)}
+.lt-sets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 4px}.lt-sets span{font:600 15px Oswald,sans-serif;padding:3px 9px;border-radius:8px;background:rgba(127,127,127,.12)}.lt-sets i{color:var(--soft);font-style:normal}
+.lt-dw{font-size:14px;color:var(--soft);margin:0 0 4px}
