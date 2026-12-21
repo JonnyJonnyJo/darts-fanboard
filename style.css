@@ -1432,3 +1432,6 @@ nav .burger{flex:none}
 }
 @media(max-width:480px){nav .wrap{gap:4px}nav .navacc{width:34px;height:34px;min-width:34px}nav .themebtn{width:28px!important;min-height:28px!important;height:28px;margin-left:0}nav .themebtn svg{width:14px;height:14px}nav .burger{width:40px}}
 @media(max-width:380px){nav .logo{font-size:13px;gap:5px}}
+.lt-kick{margin-left:auto;font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap}
+
+.mc-wait{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(127,127,127,.14);color:var(--soft);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}

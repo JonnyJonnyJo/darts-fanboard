@@ -24,7 +24,7 @@
 
   /*W*/const W = {
     cfg: { lang: 'de', locale: 'de-DE', tz: 'Europe/Berlin', base: '/darts-tippspiel/', nameKey: '' },
-    unitSets: 'Sätze', unitLegs: 'Legs', live: 'läuft', from: 'ab {0}', ended: 'beendet', clock: '{0} Uhr', bestOf: 'Best of {0} {1}',
+    unitSets: 'Sätze', unitLegs: 'Legs', live: 'läuft', locked: 'Tipps zu', from: 'ab {0}', ended: 'beendet', clock: '{0} Uhr', bestOf: 'Best of {0} {1}',
     overall: 'Gesamtwertung', allPlayers: 'Alle Mitspieler', group: 'Tipprunde', viewLabel: 'Wertung',
     tabs: { start: 'Start', tipp: 'Tippen', tabelle: 'Tabelle', runden: 'Tipprunden', konto: 'Profil', regeln: 'Regeln' },
     joinTitle: 'Kostenlos mittippen', joinText: 'Anmelden dauert zehn Sekunden. Kein Passwort, kein Einsatz, keine Werbung.',
@@ -510,7 +510,7 @@
       const chips = open ? `<div class="mc-chips" role="group" aria-label="${esc(f(W.wins, name))}">${Array.from({ length: need }, (_, i) => { const a = isA ? need : i, b = isA ? i : need, on = t && t.sets1 === a && t.sets2 === b; return `<button type="button" class="oc${on ? ' on' : ''}" data-pick="${m.id}:${a}:${b}" aria-pressed="${!!on}">${a}:${b}</button>`; }).join('')}</div>` : '';
       return `<div class="mc-side${isA ? '' : ' b'}${picked ? ' pick' : ''}${won ? ' won' : ''}${done && !won ? ' lost' : ''}"><span class="mc-name">${esc(name)}${ctry(name)}</span>${chips}</div>`;
     };
-    const mid = done ? `<span class="mc-res">${m.sets1}:${m.sets2}</span>` : open ? '<span class="mc-vs">:</span>' : `<span class="mc-live">${W.live}</span>`;
+    const mid = done ? `<span class="mc-res">${m.sets1}:${m.sets2}</span>` : open ? '<span class="mc-vs">:</span>' : ((m.live_s1 || 0) + (m.live_s2 || 0) + (m.live_l1 || 0) + (m.live_l2 || 0) > 0) ? `<span class="mc-live">${W.live}</span>` : `<span class="mc-wait">${W.locked}</span>`; // „läuft“ nur beim Spiel mit Zwischenstand, sonst „Tipps zu“ (21.12.2026)
     const oth = open ? [] : overview.filter(o => o.match_id === m.id).sort((a, b) => (b.points || 0) - (a.points || 0) || a.display_name.localeCompare(b.display_name));
     const others = oth.length ? `<details class="mc-oth"><summary>${f(W.others, oth.length)}</summary><ul>${oth.map(o => `<li${o.display_name === myName() ? ' class="me"' : ''}><span>${esc(o.display_name)}</span><b>${o.sets1}:${o.sets2}</b>${o.points != null ? `<span class="kt-pts p${o.points}">+${o.points}</span>` : ''}</li>`).join('')}</ul></details>` : '';
     const st = tipSt[m.id], stLine = !open ? '' : !profile ? (t ? `<div class="mc-st draft">🕓 ${W.stDraft}</div>` : '') : st === 'saving' && pendT[m.id] ? `<div class="mc-st saving" role="status">⏳ ${W.stSaving}</div>` : st === 'err' && pendT[m.id] ? `<div class="mc-st err" role="alert">⚠ ${W.stErr}</div>` : pendT[m.id] ? `<div class="mc-st pend">● ${W.stPend}: <b>${t.sets1}:${t.sets2}</b></div>` : t ? `<div class="mc-st ok" role="status"><span class="mc-ok">✓</span> ${W.stSaved}: <b>${t.sets1}:${t.sets2}</b></div>` : `<div class="mc-st none">${W.stNone}</div>`;

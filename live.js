@@ -7,9 +7,9 @@
   const RT = window.DARTS_RT || {};
   const tr = s => RT[s] || s;
   const TX = {
-    de: { tz: 'Europe/Berlin', loc: 'de-DE', upN: 'Als Nächstes', nowH: 'Läuft gerade', live: 'LIVE', done: 'Beendet', next: 'Später', sets: 'Sätze', legs: 'Legs im Satz', upd: 'Aktualisiert', none: 'Der Liveticker startet am Freitag, 11. Dezember, um 20:00 Uhr mit dem Eröffnungsabend im Alexandra Palace. Ab dann siehst du hier alle Spiele des Tages mit Zwischenständen und Ergebnissen – die Seite aktualisiert sich von selbst.', noDay: 'An diesem Tag wird nicht gespielt.', err: 'Die Spielstände konnten gerade nicht geladen werden. Neuer Versuch in 30 Sekunden.', session: 'Session', uhr: ' Uhr', today: 'Heute', bo: 'Best of', sched: '/darts-wm-spielplan/', schedT: 'Zum kompletten Spielplan', tipp: '/darts-tippspiel/', tippT: 'Jetzt mittippen', rankH: 'Tippspiel live: <span>Top 10</span>', rankP: 'Pkt.', rankA: 'Ganze Tabelle', rankL: '/darts-tippspiel/tabelle/', rankE: 'Die Tabelle füllt sich, sobald die ersten Spiele beendet sind.', rankU: 'Aktualisiert sich automatisch nach jedem Ergebnis.' },
-    en: { tz: 'Europe/London', loc: 'en-GB', upN: 'Up next', nowH: 'On now', live: 'LIVE', done: 'Finished', next: 'Later', sets: 'Sets', legs: 'Legs in set', upd: 'Updated', none: 'The live ticker starts on Friday 11 December at 7pm UK time with the opening night at Alexandra Palace. From then on you will see every match of the day here with live scores and results – the page updates itself.', noDay: 'No matches on this day.', err: 'The scores could not be loaded right now. Trying again in 30 seconds.', session: 'Session', uhr: '', today: 'Today', bo: 'Best of', sched: '/en/darts-world-championship-schedule/', schedT: 'Full schedule', tipp: '/en/darts-predictor/', rankL: '/en/darts-predictor/leaderboard/', tippT: 'Make your picks', rankH: 'Predictor live: <span>Top 10</span>', rankP: 'pts', rankA: 'Full table', rankE: 'The table fills up as soon as the first matches are finished.', rankU: 'Updates automatically after every result.' },
-    nl: { tz: 'Europe/Amsterdam', loc: 'nl-NL', upN: 'Hierna', nowH: 'Nu bezig', live: 'LIVE', done: 'Afgelopen', next: 'Later', sets: 'Sets', legs: 'Legs in de set', upd: 'Bijgewerkt', none: 'De liveticker start op vrijdag 11 december om 20:00 uur met de openingsavond in Alexandra Palace. Vanaf dan zie je hier alle partijen van de dag met tussenstanden en uitslagen – de pagina ververst vanzelf.', noDay: 'Op deze dag wordt niet gespeeld.', err: 'De standen konden nu niet worden geladen. Nieuwe poging over 30 seconden.', session: 'Sessie', uhr: ' uur', today: 'Vandaag', bo: 'Best of', sched: '/nl/wk-darts-speelschema/', schedT: 'Compleet speelschema', tipp: '/nl/wk-darts-poule/', rankL: '/nl/wk-darts-poule/stand/', tippT: 'Nu voorspellen', rankH: 'Poule live: <span>top 10</span>', rankP: 'ptn', rankA: 'Volledige stand', rankE: 'De stand vult zich zodra de eerste partijen voorbij zijn.', rankU: 'Ververst automatisch na elke uitslag.' }
+    de: { tz: 'Europe/Berlin', loc: 'de-DE', upN: 'Als Nächstes', nowH: 'Läuft gerade', live: 'LIVE', kick: 'Anwurf', kickCa: 'Anwurf ca.', done: 'Beendet', next: 'Später', sets: 'Sätze', legs: 'Legs im Satz', upd: 'Aktualisiert', none: 'Der Liveticker startet am Freitag, 11. Dezember, um 20:00 Uhr mit dem Eröffnungsabend im Alexandra Palace. Ab dann siehst du hier alle Spiele des Tages mit Zwischenständen und Ergebnissen – die Seite aktualisiert sich von selbst.', noDay: 'An diesem Tag wird nicht gespielt.', err: 'Die Spielstände konnten gerade nicht geladen werden. Neuer Versuch in 30 Sekunden.', session: 'Session', uhr: ' Uhr', today: 'Heute', bo: 'Best of', sched: '/darts-wm-spielplan/', schedT: 'Zum kompletten Spielplan', tipp: '/darts-tippspiel/', tippT: 'Jetzt mittippen', rankH: 'Tippspiel live: <span>Top 10</span>', rankP: 'Pkt.', rankA: 'Ganze Tabelle', rankL: '/darts-tippspiel/tabelle/', rankE: 'Die Tabelle füllt sich, sobald die ersten Spiele beendet sind.', rankU: 'Aktualisiert sich automatisch nach jedem Ergebnis.' },
+    en: { tz: 'Europe/London', loc: 'en-GB', upN: 'Up next', nowH: 'On now', live: 'LIVE', kick: 'Start', kickCa: 'Start approx.', done: 'Finished', next: 'Later', sets: 'Sets', legs: 'Legs in set', upd: 'Updated', none: 'The live ticker starts on Friday 11 December at 7pm UK time with the opening night at Alexandra Palace. From then on you will see every match of the day here with live scores and results – the page updates itself.', noDay: 'No matches on this day.', err: 'The scores could not be loaded right now. Trying again in 30 seconds.', session: 'Session', uhr: '', today: 'Today', bo: 'Best of', sched: '/en/darts-world-championship-schedule/', schedT: 'Full schedule', tipp: '/en/darts-predictor/', rankL: '/en/darts-predictor/leaderboard/', tippT: 'Make your picks', rankH: 'Predictor live: <span>Top 10</span>', rankP: 'pts', rankA: 'Full table', rankE: 'The table fills up as soon as the first matches are finished.', rankU: 'Updates automatically after every result.' },
+    nl: { tz: 'Europe/Amsterdam', loc: 'nl-NL', upN: 'Hierna', nowH: 'Nu bezig', live: 'LIVE', kick: 'Aanvang', kickCa: 'Aanvang ca.', done: 'Afgelopen', next: 'Later', sets: 'Sets', legs: 'Legs in de set', upd: 'Bijgewerkt', none: 'De liveticker start op vrijdag 11 december om 20:00 uur met de openingsavond in Alexandra Palace. Vanaf dan zie je hier alle partijen van de dag met tussenstanden en uitslagen – de pagina ververst vanzelf.', noDay: 'Op deze dag wordt niet gespeeld.', err: 'De standen konden nu niet worden geladen. Nieuwe poging over 30 seconden.', session: 'Sessie', uhr: ' uur', today: 'Vandaag', bo: 'Best of', sched: '/nl/wk-darts-speelschema/', schedT: 'Compleet speelschema', tipp: '/nl/wk-darts-poule/', rankL: '/nl/wk-darts-poule/stand/', tippT: 'Nu voorspellen', rankH: 'Poule live: <span>top 10</span>', rankP: 'ptn', rankA: 'Volledige stand', rankE: 'De stand vult zich zodra de eerste partijen voorbij zijn.', rankU: 'Ververst automatisch na elke uitslag.' }
   }[LANG] || {};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dayOf = iso => new Date(iso).toLocaleDateString('sv-SE', { timeZone: TX.tz });
@@ -26,28 +26,53 @@
   // außer der Liveticker hat schon einen Zwischenstand gemeldet. Läuft das Spiel davor länger, steht beim nächsten „Als Nächstes“ statt „LIVE“.
   const started = m => Date.now() >= new Date(m.starts_at).getTime();
   const hasLive = m => (m.live_s1 || 0) + (m.live_s2 || 0) + (m.live_l1 || 0) + (m.live_l2 || 0) > 0;
-  const state = m => {
-    if (m.sets1 != null && m.sets2 != null) return 'done';
-    if (hasLive(m)) return 'live';
-    if (!started(m) || Date.now() - new Date(m.starts_at).getTime() > 6 * 3600e3) return 'next';
-    const d = dayOf(m.starts_at);
-    const before = matches.filter(o => o !== m && dayOf(o.starts_at) === d && o.starts_at < m.starts_at);
-    if (before.some(o => !(o.sets1 != null && o.sets2 != null))) return 'up';
-    return 'live';
+  const isDone = m => m.sets1 != null && m.sets2 != null;
+  // Reihenfolge innerhalb einer Session: alle Spiele haben dieselbe Startzeit, die Spielnummer (ext_key) gibt die Reihenfolge vor (21.12.2026)
+  const ord = (a, b) => a.starts_at < b.starts_at ? -1 : a.starts_at > b.starts_at ? 1 : String(a.ext_key || a.id).localeCompare(String(b.ext_key || b.id), 'en', { numeric: true });
+  const DUR = { 3: 25, 5: 40, 7: 55, 9: 70, 11: 85, 13: 100 }; // grobe Spieldauer in Minuten je Best of
+  // Status je Spiel: nur EIN Spiel ist live (das mit Zwischenstand, sonst das erste offene, sobald die Session begonnen hat), das nächste „Als Nächstes“, der Rest „später“
+  let ST = new Map(), EST = new Map();
+  const computeStates = () => {
+    ST = new Map(); EST = new Map();
+    const byDay = {}; matches.forEach(m => (byDay[dayOf(m.starts_at)] = byDay[dayOf(m.starts_at)] || []).push(m));
+    Object.values(byDay).forEach(list => {
+      list.sort(ord);
+      const open = list.filter(m => !isDone(m));
+      let live = open.filter(hasLive);
+      if (!live.length && open.length && started(open[0]) && Date.now() - new Date(open[0].starts_at).getTime() < 6 * 3600e3) live = [open[0]];
+      if (live.length > 1) live = [live.sort((x, y) => String(y.live_at || '').localeCompare(String(x.live_at || '')))[0]];
+      const liveM = live[0];
+      list.forEach(m => ST.set(m, isDone(m) ? 'done' : m === liveM ? 'live' : 'next'));
+      const after = liveM ? open.filter(m => m !== liveM && ord(m, liveM) > 0) : open;
+      if (liveM && after[0]) ST.set(after[0], 'up');
+      // geplante Anwurfzeit: Session-Beginn + vorherige Spiele der Session, nie früher als „jetzt + noch offene Spiele davor“
+      const sess = {}; list.forEach(m => (sess[m.starts_at] = sess[m.starts_at] || []).push(m));
+      Object.values(sess).forEach(sl => sl.forEach((m, i) => {
+        if (isDone(m) || m === liveM) return;
+        const d = (DUR[m.best_of] || 40) * 60e3;
+        let t = new Date(m.starts_at).getTime() + i * d;
+        const ahead = sl.filter(o => o !== m && !isDone(o) && ord(o, m) < 0).length;
+        if (ahead && started(sl[0])) t = Math.max(t, Date.now() + (ahead - (liveM ? 0.5 : 0)) * d);
+        EST.set(m, { t: Math.ceil(t / 300e3) * 300e3, exact: i === 0 && !ahead });
+      }));
+    });
   };
+  const state = m => ST.get(m) || (isDone(m) ? 'done' : 'next');
   function render() {
     if (!matches.length) { box.innerHTML = `<p class="lt-empty">${TX.none}</p><p><a class="btn-y" href="${TX.sched}">${TX.schedT}</a> <a class="btn-r" href="${TX.tipp}">${TX.tippT}</a></p>`; return; }
     const days = [...new Set(matches.map(m => dayOf(m.starts_at)))].sort();
     const today = new Date().toLocaleDateString('sv-SE', { timeZone: TX.tz });
     if (!picked || !days.includes(day)) day = days.includes(today) ? today : (days.find(d => d > today) || days[days.length - 1]);
-    const rows = matches.filter(m => dayOf(m.starts_at) === day);
+    computeStates();
+    const rows = matches.filter(m => dayOf(m.starts_at) === day).sort(ord);
     let last = '';
     const card = (m, st) => {
       const s1 = st === 'done' ? m.sets1 : m.live_s1, s2 = st === 'done' ? m.sets2 : m.live_s2;
       const w1 = st === 'done' && m.sets1 > m.sets2, w2 = st === 'done' && m.sets2 > m.sets1;
       const legs = st === 'live' && m.live_l1 != null && m.live_l2 != null ? `<span class="lt-legs">${TX.legs}: <b>${m.live_l1}:${m.live_l2}</b></span>` : '';
       const badge = st === 'live' ? `<span class="lt-badge live"><span class="lt-dot"></span>${TX.live}</span>` : st === 'done' ? `<span class="lt-badge done">${TX.done}</span>` : st === 'up' ? `<span class="lt-badge up">${TX.upN}</span>` : '';
-      const top = badge || legs ? `<div class="lt-top">${badge}${legs}</div>` : '';
+      const e = (st === 'up' || st === 'next') && EST.get(m), kick = e ? `<span class="lt-kick">${e.exact ? TX.kick : TX.kickCa} ${new Date(e.t).toLocaleTimeString(TX.loc, { hour: '2-digit', minute: '2-digit', timeZone: TX.tz })}${TX.uhr}</span>` : '';
+      const top = badge || legs || kick ? `<div class="lt-top">${badge}${legs}${kick}</div>` : '';
       const note = st === 'live' && m.live_note ? `<p class="lt-note">${esc(m.live_note)}</p>` : '';
       const sc = v => v != null ? v : st === 'live' ? 0 : '–';
       const row = (n, s, w) => `<div class="lt-pl${w ? ' win' : ''}">${flag(n)}<span class="lt-n">${esc(n)}</span><b class="lt-s">${sc(s)}</b></div>`;
