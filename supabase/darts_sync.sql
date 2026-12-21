@@ -184,8 +184,8 @@ begin
             order by (mt.starts_at > now() - interval '1 day') desc, mt.starts_at desc
             limit (case when active then 1 else 2 end) loop
     exit when used >= 90;
-    -- ältere Spiele (> 1 Tag) nur mit max. 12 Abfragen pro Tag nachladen
-    continue when r.old and used >= 12;
+    -- ältere Spiele (> 1 Tag) NUR an den spielfreien Tagen 24.–26.12. nachladen (Jonas 21.12.)
+    continue when r.old and (now() at time zone 'Europe/Berlin')::date not between date '2026-12-24' and date '2026-12-26';
     insert into darts_sync.requests(id, kind, match_id)
     values (net.http_get(url := base || 'matches/' || r.api_id || '/', headers := hdr), 'detail', r.match_id);
     update darts_sync.match_map set last_req = now(), tries = tries + 1 where match_id = r.match_id;
