@@ -63,7 +63,7 @@
   const num = (v, d = 0) => v == null ? '–' : Number(v).toLocaleString(TX.loc, { minimumFractionDigits: d, maximumFractionDigits: d });
   const details = m => {
     const lg = Array.isArray(m.set_log) ? m.set_log : [];
-    const sets = lg.length ? `<p class="lt-dh">${TX.setLog}</p><p class="lt-sets">${lg.map(x => `<span>${x.s1}:${x.s2}</span>`).join('<i>›</i>')}</p>` : '';
+    const sets = lg.length > 1 ? `<p class="lt-dh">${TX.setLog}</p><p class="lt-sets">${lg.map(x => `<span>${x.s1}:${x.s2}</span>`).join('<i>›</i>')}</p>` : '';
     const S = m.stats, p1 = S && S.p1, p2 = S && S.p2;
     let tab;
     if (p1 && p2) {
