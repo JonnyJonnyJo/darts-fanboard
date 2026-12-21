@@ -62,7 +62,7 @@ const L = {
     ['Spieler', '/spieler/', [['Alle Spieler A–Z', '/spieler/'], ['Weltrangliste', '/pdc-weltrangliste/'], ['Deutsche Spieler', '/spieler/#ger']]],
     ['News', '/news/', [['Aktuelle News', '/news/'], ['Ergebnisse gestern', '/darts-ergebnisse-gestern/'], ['Ergebnisse heute', '/darts-ergebnisse-heute/']]],
     ['Turniere', '/darts-turniere/', [['Turnierkalender', '/darts-turniere/'], ['Darts heute', '/darts-heute/'], ['Weltmeister', '/darts-weltmeister/']]],
-    ['Selbst spielen', '/darts-punkte-rechner/', [['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/']]],
+    ['Selbst spielen', '/darts-punkte-rechner/', [['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/'], ['Darts-Tipps: besser werden', '/darts-tipps/']]],
     ['Über uns', '/ueber-uns/', [['Über uns', '/ueber-uns/'], ['Redaktion', '/redaktion/']]]
   ], open: 'Menü öffnen', close: 'Menü schließen', allPl: 'Alle Spieler', allPlH: 'Alle <span>Spieler</span>', allPlS: 'Profile mit Weltranglistenplatz, Preisgeld und WM-Weg – sortiert nach Ländern.',
     rank: 'Weltrangliste', prize: 'Preisgeld (2 Jahre)', wmS: 'WM 2027', inWm: 'dabei', notWm: 'nicht dabei', out: 'ausgeschieden', alive: 'noch im Rennen', noRank: 'ohne Platz',
@@ -78,7 +78,7 @@ const L = {
     ['Players', '/en/players/', [['All players A–Z', '/en/players/'], ['Order of Merit', '/en/pdc-order-of-merit/']]],
     ['News', '/en/news/', [['Latest news', '/en/news/']]],
     ['Tournaments', '/en/darts-tournaments/', [['Calendar', '/en/darts-tournaments/'], ['World champions', '/en/world-champions/']]],
-    ['Play', '/en/darts-scorer/', [['Darts scorer', '/en/darts-scorer/'], ['Checkout chart', '/en/darts-checkout-chart/'], ['Darts rules', '/en/darts-rules/']]],
+    ['Play', '/en/darts-scorer/', [['Darts scorer', '/en/darts-scorer/'], ['Checkout chart', '/en/darts-checkout-chart/'], ['Darts rules', '/en/darts-rules/'], ['Darts tips: get better', '/en/darts-tips/']]],
     ['About us', '/ueber-uns/', [['About us (German)', '/ueber-uns/']]]
   ], open: 'Open menu', close: 'Close menu', allPl: 'All players', allPlH: 'All <span>players</span>', allPlS: 'Profiles with Order of Merit ranking, prize money and World Championship run – sorted by country.',
     rank: 'Order of Merit', prize: 'Prize money (2 yrs)', wmS: 'Worlds 2027', inWm: 'in the field', notWm: 'not in the field', out: 'eliminated', alive: 'still in', noRank: 'unranked',
@@ -94,7 +94,7 @@ const L = {
     ['Spelers', '/nl/spelers/', [['Alle spelers A–Z', '/nl/spelers/'], ['Wereldranglijst', '/nl/pdc-wereldranglijst/']]],
     ['Nieuws', '/nl/nieuws/', [['Laatste nieuws', '/nl/nieuws/']]],
     ['Toernooien', '/nl/darts-toernooien/', [['Kalender', '/nl/darts-toernooien/'], ['Wereldkampioenen', '/nl/wereldkampioenen/']]],
-    ['Zelf spelen', '/nl/darts-scorebord/', [['Scorebord', '/nl/darts-scorebord/'], ['Uitgooitabel', '/nl/darts-uitgooi-tabel/'], ['Dartsregels', '/nl/darts-regels/']]],
+    ['Zelf spelen', '/nl/darts-scorebord/', [['Scorebord', '/nl/darts-scorebord/'], ['Uitgooitabel', '/nl/darts-uitgooi-tabel/'], ['Dartsregels', '/nl/darts-regels/'], ['Darts tips: beter worden', '/nl/darts-tips/']]],
     ['Over ons', '/ueber-uns/', [['Over ons (Duits)', '/ueber-uns/']]]
   ], open: 'Menu openen', close: 'Menu sluiten', allPl: 'Alle spelers', allPlH: 'Alle <span>spelers</span>', allPlS: 'Profielen met ranking, prijzengeld en WK-route – per land.',
     rank: 'Wereldranglijst', prize: 'Prijzengeld (2 jaar)', wmS: 'WK 2027', inWm: 'doet mee', notWm: 'doet niet mee', out: 'uitgeschakeld', alive: 'nog in de race', noRank: 'geen ranking',

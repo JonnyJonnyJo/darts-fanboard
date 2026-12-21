@@ -1448,3 +1448,8 @@ nav .burger{flex:none}
 .lt-st tr+tr td,.lt-st tr+tr th{border-top:1px solid var(--line)}
 .lt-sets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 4px}.lt-sets span{font:600 15px Oswald,sans-serif;padding:3px 9px;border-radius:8px;background:rgba(127,127,127,.12)}.lt-sets i{color:var(--soft);font-style:normal}
 .lt-dw{font-size:14px;color:var(--soft);margin:0 0 4px}
+
+/* Darts-Tipps: Gruppen Einsteiger/Fortgeschrittene (21.12.2026) */
+.wm-days .tt-grp{flex:none;white-space:nowrap;align-self:center;padding:0 4px 0 8px;font:400 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--green-ink);margin:6px 0 0}
+.prose h2.tt-grp-h{margin-top:1.6em;padding-top:.4em;border-top:3px solid var(--green-ink)}
+.prose h3{scroll-margin-top:80px}
