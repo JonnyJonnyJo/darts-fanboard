@@ -117,10 +117,10 @@ const baseHead = head
   .replace(/<link rel="canonical"[^>]*>\n?/, '')
   .replace(/<meta property="og:(title|description|url|type)"[^>]*>\n?/g, '')
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/, '');
-const headFor = ({ title, desc, url, type = 'website', ld }) => baseHead.replace('<meta charset="utf-8">', `<meta charset="utf-8">
+const headFor = ({ title, desc, url, type = 'website', ld, canon }) => baseHead.replace('<meta charset="utf-8">', `<meta charset="utf-8">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}${url}">
+<link rel="canonical" href="${SITE}${canon || url}">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -263,22 +263,26 @@ write('news/index.html', page(
 pages.push({ url: '/news/', pri: '0.9', freq: 'hourly' });
 
 // News-Artikel
+// Ältere Erklär-Artikel zu „Darts heute“ & Co. und der WM-Ergebnis-Sammelartikel konkurrieren bei Google mit den Seiten,
+// die der 30-Minuten-Build immer aktuell hält → canonical auf diese Seite, nicht in die Sitemap, Hinweis oben im Artikel (22.12.2026)
+const NEWS_CANON = { 'darts-ergebnisse-heute': ['/darts-ergebnisse-heute/', 'Darts Ergebnisse heute'], 'darts-ergebnisse-gestern': ['/darts-ergebnisse-gestern/', 'Darts Ergebnisse von gestern'], 'darts-spielplan-heute': ['/darts-spielplan-heute/', 'Darts Spielplan heute'], 'darts-heute-live-tv-uebertragung': ['/darts-heute-im-tv/', 'Darts heute im TV'], 'darts-live-ticker-heute': ['/liveticker/', 'Darts Live-Ticker'], 'darts-wm-2027-ergebnisse': ['/darts-wm-ergebnisse/', 'Darts-WM 2027: alle Ergebnisse'] };
 for (const [i, n] of data.news.entries()) {
+  const cn = n.slug === 'darts-wm-2027-ergebnisse' && !(data.matches || []).some(m => m.sets1 != null && m.sets2 != null) ? null : NEWS_CANON[n.slug];
   const u = safeUrl(n.url);
   const more = data.news.filter(x => x !== n).slice(0, 3);
   const ld = [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title, description: n.teaser, ...(n.body ? { wordCount: String(n.body).split(/\s+/).length } : {}), datePublished: n.date, dateModified: n.date, inLanguage: 'de-DE', mainEntityOfPage: SITE + n.path,
     author: { '@type': 'Person', name: 'Jonas Rembrink', url: SITE + '/ueber-uns/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png', width: 512, height: 512 } }, image: [SITE + '/img/og.png'] },
     crumbs([['Darts aktuell', '/'], ['News', '/news/'], [n.title, n.path]])];
   write(`news/${n.slug}/index.html`, page(
-    { title: `${n.title} | Darts aktuell`, desc: String(n.teaser || n.title).slice(0, 158), url: n.path, type: 'article', ld },
+    { title: `${n.title} | Darts aktuell`, desc: String(n.teaser || n.title).slice(0, 158), url: n.path, type: 'article', ld, canon: cn ? cn[0] : null },
     `<section class="hero band"><div class="wrap">${crumbNav([['Startseite', '/'], ['News', '/news/'], [n.title, n.path]])}
-<article class="lead article">${meta(n)}<h1>${esc(n.title)}</h1><p class="date">Veröffentlicht am <time datetime="${esc(n.date)}">${fmtDate(n.date)}</time></p><p>${esc(n.teaser)}</p>${n.body ? `<div class="body">${bodyHtml(n.body)}</div>` : ''}${u ? `<p>Mehr dazu bei der Quelle: <a href="${esc(u)}" rel="noopener" target="_blank">${esc(n.source || u)}</a></p>` : ''}
+<article class="lead article">${meta(n)}<h1>${esc(n.title)}</h1><p class="date">Veröffentlicht am <time datetime="${esc(n.date)}">${fmtDate(n.date)}</time></p>${cn ? `<p class="aff-note"><b>Immer aktuell:</b> <a href="${cn[0]}">${esc(cn[1])}</a> – die Seite wird alle 30 Minuten neu berechnet.</p>` : ''}<p>${esc(n.teaser)}</p>${n.body ? `<div class="body">${bodyHtml(n.body)}</div>` : ''}${u ? `<p>Mehr dazu bei der Quelle: <a href="${esc(u)}" rel="noopener" target="_blank">${esc(n.source || u)}</a></p>` : ''}
 ${shareBar(n.path, n.title + ' – Darts aktuell')}<div class="row"><a class="btn-y" href="/darts-wm-spielplan/">WM-Spielplan</a><a class="btn-y" href="/darts-tippspiel/">Zum Tippspiel</a></div></article>
 ${tippPromo}
 </div></section>
 <section class="band"><div class="wrap"><h2>Weitere Darts-News</h2><div class="newslist">${more.map(x => cardHtml(x)).join('')}</div><p style="margin:18px 0 0"><a class="btn-y" href="/news/">Alle News</a></p></div></section>`
   ));
-  pages.push({ url: n.path, pri: '0.7', freq: 'weekly', mod: n.date });
+  if (!cn) pages.push({ url: n.path, pri: '0.7', freq: 'weekly', mod: n.date });
 }
 
 // WM-Spielplan (inkl. Turnierkalender) – Paarungen fest eingebaut, news.js aktualisiert live
@@ -893,6 +897,11 @@ const { rulesPages } = await import('./rules.mjs');
 rulesPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc, SITE, tippPromo });
 const { tippsPages } = await import('./tipps.mjs');
 tippsPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc, SITE, tippPromo });
+// Ratgeber & Kaufberatung (nur Deutsch): Aufhängen/Maße, Dartscheibe, Pfeile, E-Dart, Licht, Matte – Affiliate-Schalter in scripts/affiliate.mjs (aus)
+const { ratgeberPages } = await import('./ratgeber.mjs');
+ratgeberPages({ page, intro, crumbNav, crumbs, write, pages, esc, SITE, tippPromo });
+{ const { affPrivacy } = await import('./affiliate.mjs'); const dp = path.join(OUT, 'datenschutz.html'), add = affPrivacy();
+  if (add && fs.existsSync(dp)) { const h = fs.readFileSync(dp, 'utf8'); if (h.includes('<h2>6. Deine Rechte</h2>')) fs.writeFileSync(dp, h.replace('<h2>6. Deine Rechte</h2>', add + '\n<h2>6. Deine Rechte</h2>')); else console.warn('Datenschutz: Stelle für den Affiliate-Absatz nicht gefunden'); } }
 wmIntl({ DRAW, data, oom, esc, slugify, write, crumbs, pages, PAGERS, PATHS, PL_BASE, SITE });
 const { newsletterPages } = await import('./newsletter.mjs');
 newsletterPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc });
@@ -910,11 +919,7 @@ const isThin = u => {
 { const before = pages.length; for (let i = pages.length; i--;) if (isThin(pages[i].url)) pages.splice(i, 1); console.log(`noindex: ${before - pages.length} dünne Seiten aus der Sitemap genommen`); }
 /* ---------- sitemap.xml & robots.txt ---------- */
 const now = new Date().toISOString().slice(0, 10);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(p => `  <url><loc>${SITE}${p.url}</loc><lastmod>${p.mod || now}</lastmod><changefreq>${p.freq}</changefreq><priority>${p.pri}</priority></url>`).join('\n')}
-</urlset>
-`);
+// sitemap.xml wird weiter unten geschrieben (nach den Tagesseiten, sonst fehlen /darts-heute/ & Co.)
 write('robots.txt', `User-agent: *\nDisallow: /admin.html\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'Diese Seite gibt es nicht (mehr).', url: '/404.html' },
   intro('Daneben <span>geworfen</span>', 'Diese Seite gibt es nicht (mehr). <a href="/">Zur Startseite</a> · <a href="/news/">Alle News</a>')).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'));
@@ -959,7 +964,7 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
   const newsOn = d => data.news.filter(n => String(n.date).slice(0, 10) === d).slice(0, 8);
   const newsList = ns => ns.length ? `<ul class="dh-news">${ns.map(n => `<li><a href="/news/${n.slug}/">${esc(n.title)}</a></li>`).join('')}</ul>` : '';
   const stand = `<p class="note dh-stand">Stand: ${new Date().toLocaleString('de-DE', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: TZ })} Uhr – die Seite wird alle 30 Minuten aktualisiert.</p>`;
-  const links = cur => `<div class="dh-links" role="navigation" aria-label="Darts heute">${[['/darts-heute/', 'Darts heute'], ['/darts-ergebnisse-heute/', 'Ergebnisse heute'], ['/darts-ergebnisse-gestern/', 'Ergebnisse gestern'], ['/darts-heute-im-tv/', 'Darts heute im TV'], ['/darts-spielplan-heute/', 'Spielplan heute'], ['/liveticker/', 'Live-Ticker'], ['/darts-fragen/', 'Darts-Fragen']].map(([u, l]) => u === cur ? `<span>${l}</span>` : `<a href="${u}">${l}</a>`).join('')}</div>`;
+  const links = cur => `<div class="dh-links" role="navigation" aria-label="Darts heute">${[['/darts-heute/', 'Darts heute'], ['/darts-ergebnisse-heute/', 'Ergebnisse heute'], ['/darts-ergebnisse-gestern/', 'Ergebnisse gestern'], ['/darts-wm-ergebnisse/', 'WM-Ergebnisse'], ['/darts-heute-im-tv/', 'Darts heute im TV'], ['/darts-spielplan-heute/', 'Spielplan heute'], ['/liveticker/', 'Live-Ticker'], ['/darts-fragen/', 'Darts-Fragen']].map(([u, l]) => u === cur ? `<span>${l}</span>` : `<a href="${u}">${l}</a>`).join('')}</div>`;
   const evLD = rows => rows.slice(0, 40).map(r => ({ '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${r.player1} vs ${r.player2} – ${r.event}${r.round ? ' (' + r.round + ')' : ''}`, startDate: r.starts_at || r.day, sport: 'Darts', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'Place', name: r.wm ? 'Alexandra Palace, London' : (evOn(r.day || D0)[0] || {}).location || r.event }, competitor: [{ '@type': 'Person', name: r.player1 }, { '@type': 'Person', name: r.player2 }] }));
   const faq = qs => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const r0 = rowsFor(D0), r1 = rowsFor(D1), rp = rowsFor(DP);
@@ -1018,6 +1023,61 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
   }
 }
 
+/* ---------- WM-Ergebnisse: alle Resultate nach Runden, Ausgeschiedene, Statistik (22.12.2026, SEO „darts wm ergebnisse“) ----------
+   Wird bei jedem 30-Minuten-Build aus `matches` neu berechnet. Eigene Suchabsicht neben dem Spielplan (dort nach Tagen/Sessions). */
+{
+  const url = '/darts-wm-ergebnisse/';
+  const ROUNDS = ['Finale', 'Halbfinale', 'Viertelfinale', 'Achtelfinale', '3. Runde', '2. Runde', '1. Runde'];
+  const isDone = m => m.sets1 != null && m.sets2 != null;
+  const all = (data.matches || []).filter(m => m.player1 && m.player2 && m.starts_at);
+  const done = all.filter(isDone);
+  if (done.length) {
+    const loser = m => m.sets1 > m.sets2 ? m.player2 : m.player1, winner = m => m.sets1 > m.sets2 ? m.player1 : m.player2;
+    const out = new Map(); for (const m of done) out.set(loser(m), m);
+    const field = new Set(all.flatMap(m => [m.player1, m.player2]).filter(n => !/^(tbd|tba)$/i.test(n)));
+    const alive = [...field].filter(n => !out.has(n)).sort((a, b) => a.localeCompare(b));
+    const curRound = ROUNDS.find(r => all.some(m => m.round === r)) || '1. Runde';
+    const stand = new Date().toLocaleString('de-DE', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: TZ });
+    const gerDone = done.filter(m => GER.has(m.player1) || GER.has(m.player2)).sort((a, b) => b.starts_at.localeCompare(a.starts_at));
+    const gerAlive = alive.filter(n => GER.has(n)), gerOut = [...out.keys()].filter(n => GER.has(n));
+    const pLink = n => `<a href="/spieler/${slugify(n)}/">${esc(n)}</a>`;
+    const resTxt = m => `${m.player1} ${m.sets1}:${m.sets2} ${m.player2}`;
+    // Statistik nur aus Spielen, für die Werte vorliegen – offen kennzeichnen, wie viele das sind
+    const st = done.filter(m => m.stats && m.stats.p1 && m.stats.p2);
+    const perf = st.flatMap(m => [[m.player1, m.player2, m.stats.p1, m], [m.player2, m.player1, m.stats.p2, m]]);
+    const top = (k, n = 5) => perf.filter(p => p[2][k] != null).sort((a, b) => b[2][k] - a[2][k]).slice(0, n);
+    const statBox = st.length >= 8 ? `<h2 id="statistik">Statistik: höchste Averages, meiste 180er, höchste Finishes</h2><p class="note">Ausgewertet sind ${st.length} von ${done.length} beendeten Spielen, für die schon Statistiken vorliegen. Die Liste wird mit jedem Update vollständiger.</p>
+<table class="stack"><thead><tr><th>Wertung</th><th>Spieler</th><th>Wert</th><th>Spiel</th></tr></thead><tbody>${[['Average', 'average', v => v.toFixed(2).replace('.', ',')], ['180er', '180s', v => v], ['Höchstes Finish', 'highest_checkout', v => v]].flatMap(([lab, k, f]) => top(k, 3).map((p, i) => `<tr><td data-l="Wertung">${i ? '' : lab}</td><td data-l="Spieler">${pLink(p[0])}</td><td data-l="Wert"><b>${f(p[2][k])}</b></td><td data-l="Spiel">gegen ${esc(p[1])} (${esc(p[3].round)}, ${p[3].sets1}:${p[3].sets2})</td></tr>`)).join('')}</tbody></table>` : '';
+    const roundsHtml = ROUNDS.filter(r => done.some(m => m.round === r)).map(r => {
+      const rs = done.filter(m => m.round === r).sort((a, b) => b.starts_at.localeCompare(a.starts_at));
+      const open = all.filter(m => m.round === r && !isDone(m)).length;
+      return `<h2 id="${slugify(r)}">${esc(r)}: ${rs.length} Ergebnis${rs.length === 1 ? '' : 'se'}${open ? ` (${open} Spiel${open === 1 ? '' : 'e'} offen)` : ''}</h2>${mCards(rs, { showDay: true })}`;
+    }).join('');
+    const toc = `<div class="wm-days" role="navigation" aria-label="Runden">${gerDone.length ? '<a href="#deutsche">Deutsche</a>' : ''}${ROUNDS.filter(r => done.some(m => m.round === r)).map(r => `<a href="#${slugify(r)}">${esc(r)}</a>`).join('')}<a href="#ausgeschieden">Ausgeschieden</a>${statBox ? '<a href="#statistik">Statistik</a>' : ''}</div>`;
+    const inR = r => /Runde/.test(r) ? `in der ${r}` : `im ${r}`, artR = r => /Runde/.test(r) ? `die ${r}` : `das ${r}`;
+    const outList = ROUNDS.slice().reverse().map(r => [r, [...out.entries()].filter(([, m]) => m.round === r).map(([n]) => n).sort((a, b) => a.localeCompare(b))]).filter(([, l]) => l.length);
+    const body = `<section class="band"><div class="wrap dh"><p class="note dh-stand">Stand: ${stand} Uhr – ${done.length} von ${all.length} eingetragenen Spielen beendet. Die Seite wird alle 30 Minuten aktualisiert.</p>${toc}
+${gerDone.length ? `<div class="wm-ger" id="deutsche"><h2>Ergebnisse der Deutschen</h2>${mCards(gerDone, { showDay: true })}<p>${gerAlive.length ? `Noch im Rennen: ${gerAlive.map(pLink).join(', ')}.` : 'Kein deutscher Spieler ist mehr im Turnier.'}${gerOut.length ? ` Ausgeschieden: ${gerOut.map(pLink).join(', ')}.` : ''} Mehr auf der Seite <a href="/darts-wm-deutsche-spieler/">Deutsche bei der WM</a>.</p></div>` : ''}
+${roundsHtml}
+<h2 id="ausgeschieden">Wer ist bei der Darts-WM 2027 ausgeschieden?</h2><p>${out.size} Spieler sind raus, ${alive.length} sind noch im Rennen (aktuell läuft ${esc(artR(curRound))}).</p>${outList.map(([r, l]) => `<h3>Aus ${esc(inR(r))}</h3><p>${l.map(pLink).join(', ')}</p>`).join('')}
+<h3>Noch im Rennen</h3><p>${alive.map(pLink).join(', ')}</p>
+${statBox}
+<p class="co-near"><a href="/darts-wm-spielplan/">Spielplan mit Uhrzeiten</a><a href="/darts-wm-turnierbaum/">Turnierbaum</a><a href="/darts-heute/">Darts heute</a><a href="/liveticker/">Live-Ticker</a><a href="/darts-wm-preisgeld/">Preisgeld</a></p>
+${tippPromo}</div></section>`;
+    const lastDone = [...done].sort((a, b) => b.starts_at.localeCompare(a.starts_at)).slice(0, 6);
+    const faqQ = [
+      ['Wie sind die letzten Ergebnisse der Darts-WM 2027?', lastDone.map(resTxt).join(', ') + '.'],
+      ['Wer ist bei der Darts-WM 2027 ausgeschieden?', `Bisher sind ${out.size} Spieler ausgeschieden, zuletzt ${lastDone.map(loser).slice(0, 5).join(', ')}. Noch im Rennen sind ${alive.length} Spieler.`],
+      ['Wie haben die Deutschen bei der Darts-WM 2027 gespielt?', gerDone.length ? gerDone.map(resTxt).join(', ') + '.' + (gerAlive.length ? ` Noch dabei: ${gerAlive.join(', ')}.` : ' Kein Deutscher ist mehr dabei.') : 'Die deutschen Spieler haben noch keine Partie beendet.'],
+      ['Wann ist das Finale der Darts-WM 2027?', 'Das Finale steigt am Sonntag, 3. Januar 2027, im Alexandra Palace in London. Der Weltmeister bekommt 1 Million Pfund.']];
+    const evLd = { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2027', alternateName: 'Darts-WM 2027', sport: 'Darts', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, url: SITE + url };
+    write(url.slice(1) + 'index.html', pageFn({ title: 'Darts-WM 2027 Ergebnisse: alle Resultate & wer ausgeschieden ist | Darts aktuell', desc: `Alle Ergebnisse der Darts-WM 2027 (Stand ${stand.split(',')[0]}): ${done.length} Spiele beendet, Resultate der Deutschen, wer ausgeschieden ist und wer noch im Rennen ist – nach Runden, aktualisiert alle 30 Minuten.`, url,
+      ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM 2027', '/darts-wm/'], ['Ergebnisse', url]]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, evLd] },
+      intro('Darts-WM 2027 <span>Ergebnisse</span>', `Alle Resultate der PDC-WM im Ally Pally nach Runden – die neuesten zuerst. Aktuell läuft ${esc(artR(curRound))}; ${alive.length} von ${field.size} Spielern sind noch dabei.`, crumbNav([['Startseite', '/'], ['Darts-WM 2027', '/darts-wm/'], ['Ergebnisse', url]]), [url, 'Darts-WM 2027: alle Ergebnisse 🎯']) + body, []));
+    pages.push({ url, pri: '0.9', freq: 'hourly' });
+  }
+}
+
 /* ---------- Darts-Fragen (häufige Google-Fragen) ---------- */
 {
   const QA = [
@@ -1035,6 +1095,13 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
     intro('Darts-<span>Fragen</span>', 'Kurze, belegte Antworten auf die Fragen, die Darts-Fans am häufigsten googeln.', crumbNav([['Startseite', '/'], ['Darts-Fragen', url]])) + body, []));
   pages.push({ url, pri: '0.7', freq: 'weekly' });
 }
+
+/* ---------- sitemap.xml (erst hier, damit auch Tagesseiten, WM-Ergebnisse, Darts-Fragen und Ratgeber drinstehen) ---------- */
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(p => `  <url><loc>${SITE}${p.url}</loc><lastmod>${p.mod || now}</lastmod><changefreq>${p.freq}</changefreq><priority>${p.pri}</priority></url>`).join('\n')}
+</urlset>
+`);
 
 /* ---------- IndexNow: neue/geänderte Seiten sofort an Bing, Yandex, Seznam … melden (nur auf GitHub) ---------- */
 const INDEXNOW_KEY = 'c688bc4ac501d6b8a3510cda87c3f894';

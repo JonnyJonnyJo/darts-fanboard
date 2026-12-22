@@ -56,13 +56,13 @@ export const flagSvg = (c, lang = 'de', cls = 'fl') => FLAGS[c] ? `<svg class="$
 /* ---------- Texte & Navigation ---------- */
 const L = {
   de: { home: '/', pl: '/spieler/', menu: [
-    ['WM 2027', '/darts-wm/', [['Spielplan & Ergebnisse', '/darts-wm-spielplan/'], ['Turnierbaum', '/darts-wm-turnierbaum/'], ['Auslosung', '/darts-wm-auslosung/'], ['Deutsche bei der WM', '/darts-wm-deutsche-spieler/'], ['Preisgeld', '/darts-wm-preisgeld/'], ['Heute im TV', '/darts-heute-im-tv/'], ['Liveticker', '/liveticker/']]],
+    ['WM 2027', '/darts-wm/', [['Spielplan', '/darts-wm-spielplan/'], ['Ergebnisse', '/darts-wm-ergebnisse/'], ['Turnierbaum', '/darts-wm-turnierbaum/'], ['Auslosung', '/darts-wm-auslosung/'], ['Deutsche bei der WM', '/darts-wm-deutsche-spieler/'], ['Preisgeld', '/darts-wm-preisgeld/'], ['Heute im TV', '/darts-heute-im-tv/'], ['Liveticker', '/liveticker/']]],
     ['Liveticker', '/liveticker/', []],
     ['Tippspiel', '/darts-tippspiel/', [['Tippabgabe', '/darts-tippspiel/tippabgabe/'], ['Oche-Liga', '/darts-tippspiel/'], ['Tipprunden-Forum', '/darts-tippspiel/forum/'], ['Tabelle', '/darts-tippspiel/tabelle/'], ['Tipprunde gründen', '/darts-tippspiel/#gruenden'], ['Teilnahmebedingungen', '/teilnahmebedingungen/']]],
     ['Spieler', '/spieler/', [['Alle Spieler A–Z', '/spieler/'], ['Weltrangliste', '/pdc-weltrangliste/'], ['Deutsche Spieler', '/spieler/#ger']]],
     ['News', '/news/', [['Aktuelle News', '/news/'], ['Ergebnisse gestern', '/darts-ergebnisse-gestern/'], ['Ergebnisse heute', '/darts-ergebnisse-heute/']]],
     ['Turniere', '/darts-turniere/', [['Turnierkalender', '/darts-turniere/'], ['Darts heute', '/darts-heute/'], ['Weltmeister', '/darts-weltmeister/']]],
-    ['Selbst spielen', '/darts-punkte-rechner/', [['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/'], ['Darts-Tipps: besser werden', '/darts-tipps/']]],
+    ['Selbst spielen', '/darts-punkte-rechner/', [['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/'], ['Darts-Tipps: besser werden', '/darts-tipps/'], ['Dartscheibe aufhängen', '/dartscheibe-aufhaengen/'], ['Ausrüstung & Kaufberatung', '/dart-ausruestung/']]],
     ['Über uns', '/ueber-uns/', [['Über uns', '/ueber-uns/'], ['Redaktion', '/redaktion/'], ['Verbesserungsvorschläge', '/forum/']]]
   ], open: 'Menü öffnen', close: 'Menü schließen', allPl: 'Alle Spieler', allPlH: 'Alle <span>Spieler</span>', allPlS: 'Profile mit Weltranglistenplatz, Preisgeld und WM-Weg – sortiert nach Ländern.',
     rank: 'Weltrangliste', prize: 'Preisgeld (2 Jahre)', wmS: 'WM 2027', inWm: 'dabei', notWm: 'nicht dabei', out: 'ausgeschieden', alive: 'noch im Rennen', noRank: 'ohne Platz',
@@ -240,7 +240,11 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
         const dir = path.join(OUT, hubU.replace(/^\//, ''));
         const games = fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(dir, d.name, 'index.html'))).map(d => { const x = fs.readFileSync(path.join(dir, d.name, 'index.html'), 'utf8').match(/<h1>([\s\S]*?)<\/h1>/); return [hubU + d.name + '/', x ? x[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : d.name]; }).sort((a, b) => a[1].localeCompare(b[1])) : [];
         const body = `<section class="band"><div class="wrap"><div class="tiles areas">${tl}</div>${games.length ? `<h2 style="margin-top:34px">${HT[4]}</h2><ul class="wm-hub-l">${games.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>` : ''}</div></section>`;
-        mk(hubU, derive(h2, C, [hubU, HT[0], HT[1], HT[2], HT[3]], []).replace('</div></div></section>\n\n', '</div></div></section>\n' + body + '\n'));
+        // Strukturierte Daten für die WM-Übersicht: Turnier als SportsEvent + Brotkrumen (22.12.2026)
+        const hubName = { de: 'Darts-WM 2027', en: 'World Darts Championship 2027', nl: 'WK darts 2027' }[C];
+        const hubLd = [{ '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2027', alternateName: hubName, sport: 'Darts', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, url: 'https://dartsaktuell.com' + hubU },
+          { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Darts aktuell', item: 'https://dartsaktuell.com' + L[C].home }, { '@type': 'ListItem', position: 2, name: hubName, item: 'https://dartsaktuell.com' + hubU }] }];
+        mk(hubU, derive(h2, C, [hubU, HT[0], HT[1], HT[2], HT[3]], []).replace('</div></div></section>\n\n', '</div></div></section>\n' + body + '\n').replace('</head>', `<script type="application/ld+json">${JSON.stringify(hubLd)}</script>\n</head>`));
       } }
     let s = h2.replace('<article class="lead has-tci" id="newsLead"', '<article class="lead has-tci" id="newsLead" data-ssr="1"');
     const cut = id => { s = s.replace(new RegExp(`<section[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/div><\\/section>\\n?`), ''); };

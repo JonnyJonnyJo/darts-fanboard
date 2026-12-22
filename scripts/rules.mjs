@@ -2,25 +2,29 @@
 const C = {
   de: {
     url: '/darts-regeln/', crumb: 'Darts Regeln', home: 'Startseite',
-    title: 'Darts Regeln einfach erklärt: 501, Double Out, Legs & Sätze | Darts aktuell',
+    title: 'Darts Regeln einfach erklärt: 501, Double Out, Cricket, Legs & Sätze | Darts aktuell',
     desc: 'Darts Regeln für Einsteiger: Wie 501 funktioniert, was Double Out heißt, Abstand und Höhe der Dartscheibe, Legs und Sätze, Überwerfen und Checkouts – kurz und verständlich.',
     h1: 'Darts <span>Regeln</span>', intro: 'Alles, was du für dein erstes Spiel und zum Mitreden bei der Darts-WM brauchst – kurz und verständlich.',
     s: [
       ['Darts in einem Satz', 'Jeder Spieler startet bei <b>501 Punkten</b> und wirft pro Aufnahme drei Pfeile. Die geworfenen Punkte werden abgezogen. Wer zuerst genau auf <b>0</b> kommt – und dabei mit einem <b>Doppel</b> abschließt –, gewinnt das Leg.'],
       ['Die Dartscheibe', 'Die Scheibe hat 20 Zahlenfelder, oben steht die 20. Jedes Feld besteht aus zwei Single-Bereichen, dem schmalen äußeren <b>Doppelring</b> (doppelte Punkte) und dem inneren <b>Triple-Ring</b> (dreifache Punkte). In der Mitte liegt das <b>Bull</b>: außen 25 Punkte, innen (Bullseye) 50 Punkte. Das Bullseye zählt als Doppel. Profi-Scheiben bestehen aus gepressten Sisalfasern.'],
-      ['Höhe und Abstand', 'Die Mitte des Bullseyes hängt <b>1,73 m</b> über dem Boden. Die Abwurflinie (Oche) ist beim Steeldart <b>2,37 m</b> von der Scheibe entfernt, diagonal vom Bull bis zur Linie sind es 2,93 m. Beim E-Dart (Soft-Dart) beträgt der Abstand 2,44 m.'],
+      ['Höhe und Abstand', 'Die Mitte des Bullseyes hängt <b>1,73 m</b> über dem Boden. Die Abwurflinie (Oche) ist beim Steeldart <b>2,37 m</b> von der Scheibe entfernt, diagonal vom Bull bis zur Linie sind es 2,93 m. Beim E-Dart (Soft-Dart) beträgt der Abstand 2,44 m. Alle Maße und eine Anleitung zum Aufhängen findest du unter <a href="/dartscheibe-aufhaengen/">Dartscheibe aufhängen</a>.'],
       ['Eine Aufnahme', 'Pro Aufnahme wirft man drei Pfeile. Das Maximum sind <b>180 Punkte</b> (dreimal Triple 20). Pfeile, die abprallen oder neben der Scheibe landen, zählen 0 Punkte und dürfen nicht nachgeworfen werden.'],
       ['Double Out und Überwerfen', 'Das Leg muss mit einem Doppel (oder dem Bullseye) beendet werden – das nennt man <b>Double Out</b>. Wirft man mehr Punkte, als man noch hat, landet auf genau 1 oder auf 0 ohne Doppel, ist die Aufnahme <b>überworfen</b> („Bust“): Der Rest bleibt wie vor der Aufnahme.'],
       ['Legs und Sätze', 'Ein Spiel von 501 auf 0 heißt <b>Leg</b>. Bei vielen Turnieren gewinnt, wer zuerst eine bestimmte Zahl Legs holt. Bei der Darts-WM wird in <b>Sätzen</b> gespielt: Ein Satz geht an den, der zuerst 3 Legs gewinnt. Das WM-Finale geht über Best of 13 Sätze.'],
       ['Wer fängt an?', 'Vor dem Spiel wird <b>ausgebullt</b>: Beide werfen einen Pfeil aufs Bull, wer näher dran ist, beginnt das erste Leg. Danach wechselt der Anwurf von Leg zu Leg.'],
       ['Checkout', 'Das höchste mögliche Finish ist die <b>170</b> (T20, T20, Bull). Einige Reste unter 170 lassen sich mit drei Pfeilen nicht auschecken: 169, 168, 166, 165, 163, 162 und 159. Den besten Weg für jeden Rest zeigt unser <a href="/checkout-rechner/">Checkout-Rechner</a>.'],
+      ['Cricket', 'Neben 501 ist <b>Cricket</b> das beliebteste Spiel. Gespielt wird nur auf die Zahlen <b>15 bis 20</b> und das Bull. Jede Zahl muss man dreimal treffen, um sie zu „schließen“ – ein Doppel zählt zwei, ein Triple drei Treffer. Wer eine Zahl geschlossen hat, die der Gegner noch offen hat, bekommt für weitere Treffer darauf Punkte. Gewonnen hat, wer alle Zahlen und das Bull geschlossen hat und mindestens so viele Punkte hat wie der Gegner.'],
       ['Wichtige Begriffe', '<b>Average</b>: Durchschnitt pro Aufnahme (drei Pfeile). <b>Neun-Darter</b>: ein Leg mit der Mindestzahl von 9 Pfeilen. <b>Madhouse</b>: Rest von 2, nur noch Doppel 1. <b>High Finish</b>: Checkout ab 100 Punkten. <b>Shanghai</b>: Single, Doppel und Triple derselben Zahl in einer Aufnahme.']],
     faq: [['Wie funktioniert Darts 501?', 'Beide Spieler starten bei 501 Punkten und ziehen ihre Würfe ab. Wer zuerst genau 0 erreicht und mit einem Doppel abschließt, gewinnt das Leg.'],
       ['Wie hoch hängt eine Dartscheibe?', 'Die Mitte des Bullseyes hängt 1,73 Meter über dem Boden. Der Abstand zur Abwurflinie beträgt beim Steeldart 2,37 Meter.'],
       ['Was bedeutet Double Out?', 'Das Leg muss mit einem Wurf ins Doppelfeld oder ins Bullseye beendet werden.'],
       ['Was passiert, wenn man sich überwirft?', 'Wer unter 0, auf genau 1 oder ohne Doppel auf 0 kommt, hat sich überworfen. Die Aufnahme zählt nicht, der Rest bleibt wie vorher.'],
-      ['Wie viele Punkte kann man mit drei Darts maximal werfen?', '180 Punkte – dreimal die Triple 20.']],
-    more: 'Mehr zum Weiterlesen', links: [['/darts-punkte-rechner/', 'Punkte-Rechner fürs eigene Board'], ['/checkout-rechner/', 'Checkout-Tabelle 170 bis 2'], ['/darts-wm-spielplan/', 'Darts-WM Spielplan'], ['/darts-tippspiel/', 'Kostenloses Tippspiel']]
+      ['Wie viele Punkte kann man mit drei Darts maximal werfen?', '180 Punkte – dreimal die Triple 20.'],
+      ['Warum werfen Dartspieler auf die 19?', 'Wenn ein Pfeil die Triple 20 verdeckt, weichen viele Profis auf die Triple 19 aus. Außerdem sind die Nachbarfelder der 19 die 7 und die 3 – ein Fehlwurf kostet dort weniger Punkte als neben der 20, wo die 1 und die 5 liegen.'],
+      ['Warum beginnt man beim Darts mit 501 Punkten?', 'Das ist historisch gewachsen: In Kneipen wurde oft 301 gespielt, im Profisport hat sich 501 durchgesetzt. Ein Leg dauert so mindestens neun Pfeile – lang genug, damit Können statt Glück entscheidet.'],
+      ['Wie funktioniert Cricket beim Darts?', 'Gespielt wird auf die Zahlen 15 bis 20 und das Bull. Jede Zahl muss dreimal getroffen werden, um sie zu schließen. Treffer auf eigene geschlossene Zahlen, die der Gegner noch offen hat, bringen Punkte. Wer zuerst alles geschlossen hat und nicht weniger Punkte hat, gewinnt.']],
+    more: 'Mehr zum Weiterlesen', links: [['/dartscheibe-aufhaengen/', 'Dartscheibe aufhängen: Höhe, Abstand & Maße'], ['/darts-tipps/', 'Darts-Tipps: besser werden'], ['/darts-punkte-rechner/', 'Punkte-Rechner fürs eigene Board'], ['/checkout-rechner/', 'Checkout-Tabelle 170 bis 2'], ['/darts-wm-spielplan/', 'Darts-WM Spielplan'], ['/darts-tippspiel/', 'Kostenloses Tippspiel']]
   },
   en: {
     url: '/en/darts-rules/', crumb: 'Darts rules', home: 'Home',

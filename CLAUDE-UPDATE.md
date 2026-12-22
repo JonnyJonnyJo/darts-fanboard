@@ -42,6 +42,7 @@ Nie `drop`, `truncate` oder `delete` ohne `where`.
 - Genau **eine** Meldung hat `is_top = true` – die wichtigste aktuelle Geschichte (während der WM fast immer WM). Vor dem Setzen einer neuen Top-Meldung: `update news set is_top = false where is_top;`
 - Pro Lauf höchstens 5 neue Meldungen. Entwickelt sich eine Geschichte weiter, die bestehende Zeile aktualisieren statt eine zweite anzulegen.
 - Höchstens 30 Meldungen behalten: `delete from news where id not in (select id from news order by published_at desc, id desc limit 30);`
+- Keine eigenen News für Themen, die die Seite selbst baut und alle 30 Minuten aktualisiert: Darts heute, Ergebnisse heute/gestern, Spielplan heute, TV heute, Live-Ticker und **WM-Ergebnisse** (`/darts-wm-ergebnisse/`). Solche Artikel konkurrieren bei Google mit diesen Seiten; vorhandene zeigen per canonical dorthin (`NEWS_CANON` in `scripts/build.mjs`). Tagesberichte zu einzelnen Spielen sind weiter erwünscht.
 - Keine Wettanbieter, Quoten, Werbung, Privatleben-Themen oder Fotos. Bei Texten in SQL einfache Anführungszeichen verdoppeln (`''`).
 
 ## Regeln für `events` und `winners`
