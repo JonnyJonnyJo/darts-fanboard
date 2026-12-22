@@ -19,13 +19,13 @@ export const RG = [
       ['Höhe und Abstand auf einen Blick', `Gemessen wird immer bis zur <b>Mitte des Bullseyes</b> und waagerecht ab der <b>Vorderseite der Scheibe</b> – nicht ab der Wand.
 ${tbl(['Maß', 'Steeldart', 'E-Dart (Soft)'], [
         ['Höhe: Boden bis Mitte Bullseye', '<b>1,73 m</b>', '<b>1,73 m</b> (einige Hersteller nennen 1,72 m)'],
-        ['Abstand: Scheibenvorderseite bis Abwurflinie, waagerecht', '<b>2,37 m</b>', '<b>2,44 m</b> (Ligastandard, z. B. DSAB)'],
+        ['Abstand: Scheibenvorderseite bis Abwurflinie, waagerecht', '<b>2,37 m</b>', '<b>2,44 m</b> (E-Dart-Standard, z. B. beim DEDSV)'],
         ['Diagonale: Mitte Bullseye bis Abwurflinie am Boden', '<b>2,93 m</b>', 'ca. 2,99 m'],
-        ['Abwurflinie (Oche)', 'Leiste oder Markierung; bei Turnieren meist eine erhöhte Leiste von rund 3,8 cm Höhe', 'Markierung oder Leiste']])}
+        ['Abwurflinie (Oche)', 'Leiste oder Markierung; nach WDF-Regeln eine erhöhte Leiste, 38 mm hoch und 61 cm lang', 'Markierung oder Leiste']])}
 <p>Die Diagonale ist der beste Kontrollwert: Stimmen Höhe und Diagonale, stimmt automatisch auch der waagerechte Abstand. Im englischen Maß sind es 5 Fuß 8 Zoll Höhe und 7 Fuß 9¼ Zoll Abstand.</p>`],
       ['So groß ist die Dartscheibe', `Eine regelgerechte Steeldartscheibe aus Sisal ist größer, als viele denken – der Zahlenring und der Rand gehören dazu.
 ${tbl(['Teil', 'Maß'], [
-        ['Durchmesser der ganzen Scheibe', '451 mm (±10 mm), also rund <b>45 cm</b>'],
+        ['Durchmesser der ganzen Scheibe', '451 mm, also rund <b>45 cm</b> (WDF-Toleranz ±3 mm)'],
         ['Punktebereich bis Außenkante Doppelring', '340 mm Durchmesser (170 mm von der Mitte)'],
         ['Mitte bis Außenkante Triple-Ring', '107 mm'],
         ['Innenbreite Doppel- und Triple-Ring', '8 mm'],
@@ -81,11 +81,10 @@ ${tbl(['Teil', 'Maß'], [
     prodH: 'Bauarten und Beispiele',
     prod: [
       ['Einsteiger-Sisalscheibe', 'Sisal, einfache Spinne', 'Gelegenheitsspieler', 'ca. 25–45 €', 'Steeldartscheibe Sisal'],
-      ['Winmau Diamond Plus', 'Sisal, klammerlose Spinne', 'günstiger Einstieg mit Turniermaß', 'ca. 35–45 €', 'Winmau Diamond Plus Dartscheibe'],
+      ['Winmau Diamond Plus', 'Sisal, klammerloses Bull, Drahtsystem gegen Abpraller', 'günstiger Einstieg mit Turniermaß', 'ca. 35–45 €', 'Winmau Diamond Plus Dartscheibe'],
       ['Winmau Blade 6', 'Sisal, klammerlos, Klingen-Drähte', 'Hobby und Verein', 'ca. 50–70 €', 'Winmau Blade 6 Dartscheibe'],
       ['Unicorn Eclipse Pro 2', 'Sisal, klammerlos, dünne Drähte', 'Hobby und Verein', 'ca. 55–75 €', 'Unicorn Eclipse Pro 2'],
-      ['Target Pro Tour', 'Sisal, klammerlos, dünne Drähte', 'Hobby und Verein', 'ca. 60–80 €', 'Target Pro Tour Dartscheibe'],
-      ['Winmau Blade 6 Triple Core', 'drei Faserdichten, Klingen-Drähte', 'viel Training, Liga', 'ca. 75–100 €', 'Winmau Blade 6 Triple Core']],
+      ['Winmau Blade 6 Triple Core', 'drei Faserdichten, Klingen-Drähte; laut Hersteller die offizielle PDC-Scheibe', 'viel Training, Liga', 'ca. 75–100 €', 'Winmau Blade 6 Triple Core']],
     faq: [
       ['Welche Dartscheibe ist für Anfänger gut?', 'Eine Sisal-Steeldartscheibe im Turniermaß mit klammerloser Spinne. Solche Scheiben gibt es ab etwa 35 bis 45 Euro; zwischen 45 und 75 Euro bekommst du dünne Klingen-Drähte und deutlich weniger Abpraller.'],
       ['Wie lange hält eine Dartscheibe?', 'Eine gute Sisalscheibe hält bei normalem Hobbytraining mehrere Jahre, wenn du sie regelmäßig drehst und nicht nass machst. Bei täglichem Training im Verein ist sie früher durch.'],
@@ -145,7 +144,7 @@ ${tbl(['Teil', 'Maß'], [
       ['Lochraster und Abpraller', 'Die Segmente bestehen aus Kunststoff mit vielen kleinen Löchern. Je <b>feiner das Raster</b> und je schmaler die Stege zwischen den Löchern, desto seltener prallen Pfeile ab. Achte auch darauf, dass Segmente einzeln ausgetauscht werden können – sie sind Verschleißteile.'],
       ['Lautstärke', 'Jeder Treffer klackt, dazu kommen Töne und Ansagen. Ton abschalten können die meisten Scheiben, das Klacken bleibt. In Mietwohnungen hilft eine weiche Platte zwischen Scheibe und Wand. Einige Hersteller werben mit besonders leisen Segmenten – verlass dich aber nicht auf „flüsterleise“.'],
       ['Spiele, Spieler und Strom', 'Wichtig sind 501 und 301 mit wählbarem Double-In und Double-Out, Cricket und ein paar Partyspiele. Für Familien zählt, wie viele Spieler gleichzeitig angezeigt werden (oft bis 8 oder 16). Ein <b>Netzteil</b> ist auf Dauer bequemer als Batterien; denk an die Steckdose in der Nähe der Scheibe.'],
-      ['Smartboards mit App', 'Smartboards wie die verbreitete Granboard-Reihe haben kein eigenes Display, sondern verbinden sich per Bluetooth mit Handy oder Tablet. Die App zählt, speichert Statistiken und vermittelt Online-Spiele gegen Gegner aus aller Welt. Prüfe vor dem Kauf, ob die App kostenlos ist oder ein Abo braucht und ob sie für dein Handy verfügbar ist.'],
+      ['Smartboards mit App', 'Smartboards wie die verbreitete Granboard-Reihe (Granboard 3s: 15,5 Zoll, Granboard 132: 13,2 Zoll) haben kein eigenes Display, sondern verbinden sich per Bluetooth mit Handy oder Tablet. Die App zählt, speichert Statistiken und vermittelt Online-Spiele gegen Gegner aus aller Welt. Prüfe vor dem Kauf, ob die App kostenlos ist oder ein Abo braucht und ob sie für dein Handy verfügbar ist.'],
       ['Softdarts und Ersatzspitzen', 'Softdarts wiegen meist 16 bis 18 Gramm. Die Kunststoffspitzen brechen ab und zu ab; Ersatzspitzen (meist mit 2BA-Gewinde) kosten wenig – kauf gleich eine Packung mit. Und noch einmal: keine Steeldarts auf eine E-Dartscheibe.'],
       ['Aufhängen', 'Bullseye-Mitte auf <b>1,73 m</b>, Abwurflinie in den meisten E-Dart-Ligen <b>2,44 m</b>. Alle Maße stehen in der Anleitung <a href="/dartscheibe-aufhaengen/">Dartscheibe aufhängen</a>.']],
     prodH: 'Bauarten im Überblick',
@@ -169,11 +168,11 @@ ${tbl(['Teil', 'Maß'], [
     desc: 'Dart-Beleuchtung ohne Schatten: LED-Ringlicht, Strahler oder Dartschrank-Licht im Vergleich, Lichtfarbe, Stromversorgung und Kompatibilität – plus was ein Surround bringt.',
     h1: 'Dart-Beleuchtung <span>& Surround</span>', intro: 'Gutes Licht verbessert dein Spiel mehr als ein teurer Pfeil – und ein Surround rettet Wand und Spitzen. So findest du die passende Lösung.',
     s: [
-      ['Kurz gesagt', 'Ziel ist eine <b>helle, gleichmäßig ausgeleuchtete Scheibe ohne Schatten</b>. Am einfachsten geht das mit einem <b>LED-Ringlicht</b>, das um die Scheibe montiert wird (etwa 30 bis 100 €). Ein <b>Surround</b> (15 bis 30 €) schützt die Wand vor Fehlwürfen. Vor dem Kauf prüfen: passt das Licht zu deiner Scheibe, zum Surround und gegebenenfalls in deinen Dartschrank?'],
+      ['Kurz gesagt', 'Ziel ist eine <b>helle, gleichmäßig ausgeleuchtete Scheibe ohne Schatten</b>. Am einfachsten geht das mit einem <b>LED-Ringlicht</b>, das um die Scheibe montiert wird (etwa 30 bis 120 €). Ein <b>Surround</b> (15 bis 30 €) schützt die Wand vor Fehlwürfen. Vor dem Kauf prüfen: passt das Licht zu deiner Scheibe, zum Surround und gegebenenfalls in deinen Dartschrank?'],
       ['Warum Schatten stören', 'Hängt die Lampe an der Decke hinter dir, wirft dein Arm beim Zielen einen Schatten, und jeder steckende Pfeil wirft einen Schatten auf die Felder daneben. Das Auge muss ständig nachjustieren. Licht von vorne und von mehreren Seiten zugleich löst das Problem.'],
       ['Die Bauarten', tbl(['Bauart', 'So funktioniert es', 'Vorteile', 'Nachteile'], [
-        ['LED-Ringlicht', 'Ring um die Scheibe, LEDs leuchten von allen Seiten nach innen (z. B. Winmau Plasma, Target Corona Vision)', 'nahezu schattenfrei, kompakt', 'muss zur Scheibe und zum Surround passen'],
-        ['Strahler mit Armen', 'Leuchte über oder vor der Scheibe, oft mit mehreren Armen (z. B. Winmau Polaris)', 'sehr hell, unabhängig von der Scheibe', 'braucht Platz, Arme können getroffen werden'],
+        ['LED-Ringlicht', 'Ring um die Scheibe, LEDs leuchten von allen Seiten nach innen (z. B. Winmau Plasma; Target Corona Vision gibt es als Ring mit Surround)', 'nahezu schattenfrei, kompakt', 'muss zur Scheibe und zum Surround passen'],
+        ['Strahler mit Armen', 'Leuchte über oder vor der Scheibe, oft mit mehreren Armen', 'sehr hell, unabhängig von der Scheibe', 'braucht Platz, Arme können getroffen werden'],
         ['Licht im Dartschrank', 'LED-Leiste oder Spots in der Schranktür', 'aufgeräumt, einfach', 'je nach Winkel Schatten'],
         ['Deckenstrahler', 'gerichteter Spot von schräg vorne', 'unsichtbar, kein Kabel an der Scheibe', 'Montage aufwendiger']])],
       ['Worauf achten', '<ul><li><b>Schattenfreiheit</b>: Licht von mehreren Seiten ist wichtiger als maximale Helligkeit.</li><li><b>Helligkeit</b>: Eine feste Norm für zuhause gibt es nicht. Die Scheibe sollte deutlich heller sein als der Raum, ohne dass Drähte glänzen.</li><li><b>Lichtfarbe</b>: neutralweiß (etwa 4.000 bis 5.000 Kelvin) zeigt die Farben der Felder am natürlichsten.</li><li><b>Blendung</b>: Die LEDs sollen auf die Scheibe zeigen, nicht in deine Augen.</li><li><b>Strom</b>: USB oder Netzteil, Kabel sauber aus dem Wurfbereich führen. Dimmbare Modelle sind praktisch.</li><li><b>Kompatibilität</b>: Ringlichter sind für Scheiben im Turniermaß (45 cm) gemacht. Einige werden auf einen Surround gesetzt, andere ersetzen ihn, manche passen nicht in jeden Dartschrank.</li></ul>'],
@@ -181,10 +180,10 @@ ${tbl(['Teil', 'Maß'], [
       ['Selbst bauen?', 'Mit einer LED-Leiste in einem Holz- oder Alurahmen um die Scheibe lässt sich ein Ringlicht nachbauen. Achte auf einen sicheren Netzanschluss und darauf, dass keine Kabel und Kanten im Trefferbereich liegen – ein Fehlwurf ins Kabel ist ärgerlich.']],
     prodH: 'Bauarten und Beispiele',
     prod: [
-      ['LED-Ringlicht (z. B. Winmau Plasma)', 'Ring um die Scheibe', 'die meisten Spieler', 'ca. 50–90 €', 'Winmau Plasma Dart Beleuchtung'],
-      ['LED-Ringlicht (z. B. Target Corona Vision)', 'Ring um die Scheibe', 'die meisten Spieler', 'ca. 60–100 €', 'Target Corona Vision'],
+      ['LED-Ringlicht (z. B. Winmau Plasma)', '360°-Ring um die Scheibe, Wandmontage', 'die meisten Spieler', 'ca. 65–120 €', 'Winmau Plasma Dart Beleuchtung'],
+      ['LED-Ring mit Surround (z. B. Target Corona Vision)', 'Licht und Fehlwurf-Schutz in einem', 'die meisten Spieler', 'je nach Version ca. 70–130 €', 'Target Corona Vision'],
       ['Einfaches LED-Ringlicht', 'Ring, oft USB', 'kleines Budget', 'ca. 25–45 €', 'Dartscheibe LED Ringlicht'],
-      ['Strahler mit Armen (z. B. Winmau Polaris)', 'Leuchte vor der Scheibe', 'Vereinsheim, Partykeller', 'ca. 60–120 €', 'Winmau Polaris'],
+      ['Strahler mit Armen', 'Leuchte vor der Scheibe', 'Vereinsheim, Partykeller', 'ca. 40–120 €', 'Dartscheibe Beleuchtung Strahler'],
       ['Surround für 45-cm-Scheiben', 'EVA-Schaum', 'alle Steeldart-Spieler', 'ca. 15–30 €', 'Dart Surround'],
       ['Dartschrank', 'Schrank mit Türen, teils mit Licht', 'Wohnzimmer, Mietwohnung', 'ca. 40–150 €', 'Dartschrank']],
     faq: [
@@ -259,7 +258,7 @@ export function ratgeberPages({ page, intro, crumbNav, crumbs, write, pages, esc
     const sec = ([h, t], i) => { t = t.trim(); const k = t.search(/<(table|ul|ol|p)\b/); const html = k === 0 ? t : k > 0 ? `<p>${t.slice(0, k).trim()}</p>${t.slice(k)}` : `<p>${t}</p>`; return `<h2 id="${ids[i]}">${esc(h)}</h2>${html}`; };
     const prod = c.prod ? `<h2 id="produkte">${esc(c.prodH)}</h2>${tbl(['Produkt / Bauart', 'Merkmale', 'Für wen', 'Preis (ca.)', ...(on ? ['Shop'] : [])], c.prod.map(([n, k, f, p, q]) => [`<b>${esc(n)}</b>`, esc(k), esc(f), esc(p), ...(on ? [`<a class="aff" href="${affLink(q)}" rel="sponsored nofollow noopener" target="_blank">Bei Amazon ansehen*</a>`] : [])]))}<p class="note">${HONEST}</p>` : '';
     const more = c.url === '/dart-ausruestung/' ? '' : `<p class="co-near rg-more"><a href="/dart-ausruestung/">Alle Ratgeber</a>${c.links.filter(([u]) => u !== '/dart-ausruestung/').map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join('')}</p>`;
-    const body = `<section class="band"><div class="wrap prose rg">${c.buy ? affNotice() : ''}<p class="note">Stand: ${STAND}</p>${toc}${c.s.map(sec).join('')}${prod}
+    const body = `<section class="band"><div class="wrap prose rg">${c.buy ? affNotice() : ''}<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a> · Stand: ${STAND} · Quellen: ${c.buy ? 'Herstellerangaben, WDF-Regeln, Händlerpreise' : 'WDF-Spielregeln, PDC, DEDSV (E-Dart)'}</p>${toc}${c.s.map(sec).join('')}${prod}
 <h2 id="faq">Häufige Fragen</h2><div class="faq">${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <h2>Mehr zum Weiterlesen</h2><ul>${c.links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>${more}</div></section>`;
     write(c.url.slice(1) + 'index.html', page({ title: c.title, desc: c.desc, url: c.url, type: 'article', ld: [crumbs(items), faq, art] },

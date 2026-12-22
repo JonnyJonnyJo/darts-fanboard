@@ -62,7 +62,7 @@ const L = {
     ['Spieler', '/spieler/', [['Alle Spieler A–Z', '/spieler/'], ['Weltrangliste', '/pdc-weltrangliste/'], ['Deutsche Spieler', '/spieler/#ger']]],
     ['News', '/news/', [['Aktuelle News', '/news/'], ['Ergebnisse gestern', '/darts-ergebnisse-gestern/'], ['Ergebnisse heute', '/darts-ergebnisse-heute/']]],
     ['Turniere', '/darts-turniere/', [['Turnierkalender', '/darts-turniere/'], ['Darts heute', '/darts-heute/'], ['Weltmeister', '/darts-weltmeister/']]],
-    ['Selbst spielen', '/darts-punkte-rechner/', [['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/'], ['Darts-Tipps: besser werden', '/darts-tipps/'], ['Dartscheibe aufhängen', '/dartscheibe-aufhaengen/'], ['Ausrüstung & Kaufberatung', '/dart-ausruestung/']]],
+    ['Selbst spielen', '/darts-punkte-rechner/', [['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/'], ['Darts-Tipps: besser werden', '/darts-tipps/'], ['Darts-Spiele', '/darts-spiele/'], ['Darts-Begriffe', '/darts-begriffe/'], ['Dartscheibe aufhängen', '/dartscheibe-aufhaengen/'], ['Ausrüstung & Kaufberatung', '/dart-ausruestung/']]],
     ['Über uns', '/ueber-uns/', [['Über uns', '/ueber-uns/'], ['Redaktion', '/redaktion/'], ['Verbesserungsvorschläge', '/forum/']]]
   ], open: 'Menü öffnen', close: 'Menü schließen', allPl: 'Alle Spieler', allPlH: 'Alle <span>Spieler</span>', allPlS: 'Profile mit Weltranglistenplatz, Preisgeld und WM-Weg – sortiert nach Ländern.',
     rank: 'Weltrangliste', prize: 'Preisgeld (2 Jahre)', wmS: 'WM 2027', inWm: 'dabei', notWm: 'nicht dabei', out: 'ausgeschieden', alive: 'noch im Rennen', noRank: 'ohne Platz',
@@ -227,8 +227,9 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     const T = L[C];
     const outP = u => path.join(OUT, u.replace(/^\//, ''), 'index.html');
     const mk = (u, html) => { fs.mkdirSync(path.dirname(outP(u)), { recursive: true }); fs.writeFileSync(outP(u), html); };
-    if (h2.includes('id="turniere"')) mk(T.tour[0], derive(h2, C, T.tour, ['turniere']));
-    if (h2.includes('id="wm"')) mk(T.champ[0], derive(h2, C, T.champ, ['wm']));
+    // DE: /darts-turniere/ und /darts-weltmeister/ sind eigene Seiten (scripts/evergreen.mjs, 22.12.2026)
+    if (h2.includes('id="turniere"') && C !== 'de') mk(T.tour[0], derive(h2, C, T.tour, ['turniere']));
+    if (h2.includes('id="wm"') && C !== 'de') mk(T.champ[0], derive(h2, C, T.champ, ['wm']));
     mk(T.plIdx[0], plIndex(h2, C));
     // WM-Übersicht (Ziel des Menüpunkts „WM 2027“)
     { const [lab, hubU, subs] = T.menu[0];
