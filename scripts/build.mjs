@@ -151,7 +151,8 @@ const SCRIPTS = {
   tipp: '<script src="/tippspiel.js"></script>',
   news: '<script src="/news.js"></script>',
   live: '<script src="/flags.js"></script>\n<script src="/live.js"></script>',
-  tabelle: '<script src="/tabelle.js"></script>'
+  tabelle: '<script src="/tabelle.js"></script>',
+  forum: '<script src="/forum.js"></script>'
 };
 const pageFn = (meta, body, scripts = []) => `${headFor(meta)}${nav.replace('<!--LANGSW-->', langSwitch(meta.url, 'de'))}\n${body}\n${footer}\n${scripts.map(s => SCRIPTS[s]).join('\n')}\n</body>\n</html>\n`;
 
@@ -176,7 +177,7 @@ const cardHtml = (n, h = 'h3') => `<article class="ncard">${meta(n)}<${h}><a hre
 /* ---------- Ausgabe ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['admin.html', 'impressum.html', 'datenschutz.html', 'teilnahmebedingungen.html', 'config.js', 'tippspiel.js', 'news.js', 'app.js', 'live.js', 'tabelle.js', 'nl.js', 'style.css', 'CNAME', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg'])
+for (const f of ['admin.html', 'impressum.html', 'datenschutz.html', 'teilnahmebedingungen.html', 'config.js', 'tippspiel.js', 'news.js', 'app.js', 'live.js', 'tabelle.js', 'forum.js', 'nl.js', 'style.css', 'CNAME', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg'])
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 fs.cpSync(path.join(ROOT, 'data'), path.join(OUT, 'data'), { recursive: true });
 if (fs.existsSync(path.join(ROOT, 'img'))) fs.cpSync(path.join(ROOT, 'img'), path.join(OUT, 'img'), { recursive: true });
@@ -217,7 +218,7 @@ try {
 // Cache-Busting: geänderte Dateien bekommen eine neue Versionsnummer, damit Browser sofort die neue Fassung laden
 const crypto = await import('node:crypto');
 const VER = {};
-for (const f of ['style.css', 'app.js', 'news.js', 'tippspiel.js', 'live.js', 'tabelle.js', 'nl.js', 'config.js']) {
+for (const f of ['style.css', 'app.js', 'news.js', 'tippspiel.js', 'live.js', 'tabelle.js', 'forum.js', 'nl.js', 'config.js']) {
   const p = path.join(ROOT, f);
   if (fs.existsSync(p)) VER[f] = crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0, 8);
 }
@@ -473,11 +474,24 @@ const tpLd = [crumbs([['Darts aktuell', '/'], ['Darts Tippspiel', '/darts-tippsp
 
 write('darts-tippspiel/index.html', page(
   { title: 'Darts Tippspiel WM 2027: kostenlos tippen mit Live-Tabelle | Darts aktuell', desc: `Kostenloses Darts Tippspiel zur WM 2026/27${TP_LIVE && TP_LIVE.players ? ` mit ${TP_LIVE.players} Mitspielern` : ''}: Ergebnisse tippen, Live-Tabelle verfolgen und eine eigene Tipprunde für Dartclub, Büro oder Freunde gründen. Ohne Einsatz.`, url: '/darts-tippspiel/', ld: tpLd },
-  intro('Darts Tippspiel zur WM 2027: die <span>Oche-Liga</span>', `${TPL_DE.introAdd ? esc(TPL_DE.introAdd) + ' ' : ''}Kostenloses Darts Tippspiel zur WM im Ally Pally: Ergebnis mit einem Fingertipp tippen, Punkte sammeln und in der eigenen Tipprunde gegen Freunde, Dartclub oder Kollegen antreten. Ohne Einsatz, ohne Passwort.`, crumbNav([['Startseite', '/'], ['Darts Tippspiel', '/darts-tippspiel/']]), ['/darts-tippspiel/', 'Tipp mit mir in der Oche-Liga – Darts-WM 2027 und mehr, kostenloses Tippspiel mit eigener Tipprunde 🎯']).replace('</p></div>', `</p><div class="cta-join">${waInvite('de')}</div>${TPL_DE.stats}</div>`)
+  intro('Darts Tippspiel zur WM 2027: die <span>Oche-Liga</span>', `${TPL_DE.introAdd ? esc(TPL_DE.introAdd) + ' ' : ''}Kostenloses Darts Tippspiel zur WM im Ally Pally: Ergebnis mit einem Fingertipp tippen, Punkte sammeln und in der eigenen Tipprunde gegen Freunde, Dartclub oder Kollegen antreten. Ohne Einsatz, ohne Passwort.`, crumbNav([['Startseite', '/'], ['Darts Tippspiel', '/darts-tippspiel/']]), ['/darts-tippspiel/', 'Tipp mit mir in der Oche-Liga – Darts-WM 2027 und mehr, kostenloses Tippspiel mit eigener Tipprunde 🎯']).replace('</p></div>', `</p><div class="cta-join">${waInvite('de')}<a class="btn-forum" href="/darts-tippspiel/forum/">💬 Tipprunden-Forum</a></div>${TPL_DE.stats}</div>`)
   + section('tippspiel') + TPL_DE.body + tpGuide,
   ['db', 'tipp']
 ));
 pages.push({ url: '/darts-tippspiel/', pri: '0.9', freq: 'daily' });
+// Foren (22.12.2026): Tipprunden-Forum (Button bei der Oche-Liga) und Verbesserungsvorschläge (Über uns)
+const forumPage = (url, title, desc, h1, text, crumbsL, board) => {
+  write(url.slice(1) + 'index.html', page({ title, desc, url },
+    intro(h1, text, crumbNav(crumbsL)) + `<section class="band"><div class="wrap"><div id="forum" class="forum" data-board="${board}"><noscript>Für das Forum wird JavaScript benötigt.</noscript></div></div></section>`,
+    ['db', 'forum']));
+  pages.push({ url, pri: '0.5', freq: 'daily' });
+};
+forumPage('/darts-tippspiel/forum/', 'Tipprunden-Forum: Darts-WM Tippspiel diskutieren | Darts aktuell', 'Das Forum zur Oche-Liga: über Tipps, Ergebnisse und die Tabelle diskutieren, Tipprunden-Mitglieder finden und Fragen zum Darts Tippspiel stellen.',
+  'Tipprunden-<span>Forum</span>', 'Diskutier mit den anderen Tippern über Spiele, Tipps und die Tabelle – oder stell eine Frage zum Tippspiel. Schreiben mit deinem Tippspiel-Konto.',
+  [['Startseite', '/'], ['Darts Tippspiel', '/darts-tippspiel/'], ['Forum', '/darts-tippspiel/forum/']], 'tippspiel');
+forumPage('/forum/', 'Verbesserungsvorschläge für Darts aktuell – Forum | Darts aktuell', 'Was fehlt, was nervt, was wünschst du dir? Schlag Verbesserungen für dartsaktuell.com vor und stimm für die Ideen der anderen ab.',
+  'Verbesserungs<span>vorschläge</span>', 'Was fehlt dir auf Darts aktuell, was können wir besser machen? Schreib deinen Vorschlag oder gib bestehenden Ideen einen Daumen hoch – wir lesen alles und markieren, was geplant und umgesetzt ist.',
+  [['Startseite', '/'], ['Über uns', '/ueber-uns/'], ['Verbesserungsvorschläge', '/forum/']], 'feedback');
 // Tippabgabe: nur Anmeldung + Tippen, ohne Erklärungen drumherum (20.12.2026, Wunsch Jonas)
 write('darts-tippspiel/tippabgabe/index.html', page(
   { title: 'Tippabgabe – Darts Tippspiel WM 2027 | Darts aktuell', desc: 'Schnell zur Tippabgabe: anmelden, Ergebnisse der Darts-WM tippen und mit einem Knopf speichern.', url: '/darts-tippspiel/tippabgabe/' },

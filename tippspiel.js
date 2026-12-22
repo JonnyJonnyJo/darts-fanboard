@@ -239,6 +239,7 @@
       sb.from('bonus_tips').select('*').eq('user_id', user.id)
     ]);
     profile = p.data || null;
+    try { const nx = localStorage.getItem('oche_next'); if (profile && nx && /^\/[a-z0-9\-\/]*(#t\d+)?$/i.test(nx)) { localStorage.removeItem('oche_next'); location.href = nx; } } catch (e) {} // zurück ins Forum (22.12.2026)
     try { const rp = await sb.from('reminder_prefs').select('enabled').eq('user_id', user.id).maybeSingle(); remind = rp.data ? rp.data.enabled : false; } catch (e) { remind = null; }
     (mt.data || []).forEach(t => myM[t.match_id] = { sets1: t.sets1, sets2: t.sets2 });
     try { const pp = JSON.parse(localStorage.getItem('oche_pend_' + user.id) || '{}'); pendT = {}; Object.entries(pp).forEach(([k, v]) => { const mm = myM[k]; if (!mm || mm.sets1 !== v.sets1 || mm.sets2 !== v.sets2) pendT[k] = v; }); } catch (e) { pendT = {}; }

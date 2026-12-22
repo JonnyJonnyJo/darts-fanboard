@@ -58,12 +58,12 @@ const L = {
   de: { home: '/', pl: '/spieler/', menu: [
     ['WM 2027', '/darts-wm/', [['Spielplan & Ergebnisse', '/darts-wm-spielplan/'], ['Turnierbaum', '/darts-wm-turnierbaum/'], ['Auslosung', '/darts-wm-auslosung/'], ['Deutsche bei der WM', '/darts-wm-deutsche-spieler/'], ['Preisgeld', '/darts-wm-preisgeld/'], ['Heute im TV', '/darts-heute-im-tv/'], ['Liveticker', '/liveticker/']]],
     ['Liveticker', '/liveticker/', []],
-    ['Tippspiel', '/darts-tippspiel/', [['Tippabgabe', '/darts-tippspiel/tippabgabe/'], ['Oche-Liga', '/darts-tippspiel/'], ['Tabelle', '/darts-tippspiel/tabelle/'], ['Tipprunde gründen', '/darts-tippspiel/#gruenden'], ['Teilnahmebedingungen', '/teilnahmebedingungen/']]],
+    ['Tippspiel', '/darts-tippspiel/', [['Tippabgabe', '/darts-tippspiel/tippabgabe/'], ['Oche-Liga', '/darts-tippspiel/'], ['Tipprunden-Forum', '/darts-tippspiel/forum/'], ['Tabelle', '/darts-tippspiel/tabelle/'], ['Tipprunde gründen', '/darts-tippspiel/#gruenden'], ['Teilnahmebedingungen', '/teilnahmebedingungen/']]],
     ['Spieler', '/spieler/', [['Alle Spieler A–Z', '/spieler/'], ['Weltrangliste', '/pdc-weltrangliste/'], ['Deutsche Spieler', '/spieler/#ger']]],
     ['News', '/news/', [['Aktuelle News', '/news/'], ['Ergebnisse gestern', '/darts-ergebnisse-gestern/'], ['Ergebnisse heute', '/darts-ergebnisse-heute/']]],
     ['Turniere', '/darts-turniere/', [['Turnierkalender', '/darts-turniere/'], ['Darts heute', '/darts-heute/'], ['Weltmeister', '/darts-weltmeister/']]],
     ['Selbst spielen', '/darts-punkte-rechner/', [['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/'], ['Darts-Tipps: besser werden', '/darts-tipps/']]],
-    ['Über uns', '/ueber-uns/', [['Über uns', '/ueber-uns/'], ['Redaktion', '/redaktion/']]]
+    ['Über uns', '/ueber-uns/', [['Über uns', '/ueber-uns/'], ['Redaktion', '/redaktion/'], ['Verbesserungsvorschläge', '/forum/']]]
   ], open: 'Menü öffnen', close: 'Menü schließen', allPl: 'Alle Spieler', allPlH: 'Alle <span>Spieler</span>', allPlS: 'Profile mit Weltranglistenplatz, Preisgeld und WM-Weg – sortiert nach Ländern.',
     rank: 'Weltrangliste', prize: 'Preisgeld (2 Jahre)', wmS: 'WM 2027', inWm: 'dabei', notWm: 'nicht dabei', out: 'ausgeschieden', alive: 'noch im Rennen', noRank: 'ohne Platz',
     tiles: 'Alles rund um <span>Darts</span>', tilesS: 'Wähle deinen Bereich.', allNews: 'Alle News',

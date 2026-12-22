@@ -1453,3 +1453,26 @@ nav .burger{flex:none}
 .wm-days .tt-grp{flex:none;white-space:nowrap;align-self:center;padding:0 4px 0 8px;font:400 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--green-ink);margin:6px 0 0}
 .prose h2.tt-grp-h{margin-top:1.6em;padding-top:.4em;border-top:3px solid var(--green-ink)}
 .prose h3{scroll-margin-top:80px}
+
+/* Forum (22.12.2026) */
+.btn-forum{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35);text-decoration:none}.btn-forum:hover{background:rgba(255,255,255,.18)}
+.cta-join{display:flex;flex-wrap:wrap;gap:10px}
+.forum{max-width:860px}
+.fo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.fo-sort{display:flex;gap:6px}.fo-sort button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer}.fo-sort button.on{border-color:var(--green-ink);color:var(--green-ink)}
+.fo-login{background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:16px;margin:0 0 16px}.fo-login p{margin:0 0 10px}
+.fo-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fo-t a{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);text-decoration:none}.fo-t a:hover{border-color:var(--green-ink)}
+.fo-t.pin a{border-color:var(--green-ink)}.fo-t.hid a,.fo-th.hid,.fo-posts li.hid{opacity:.55}
+.fo-tt{font-weight:700;font-size:17px;grid-column:1}.fo-tt em{font-style:normal;font-size:13px;color:var(--green-ink)}
+.fo-meta{font-size:13.5px;color:var(--soft);grid-column:1;margin:0}
+.fo-st{grid-column:2;grid-row:1/span 2;align-self:center;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:rgba(127,127,127,.14);white-space:nowrap}
+.fo-st.s-geplant{background:rgba(243,198,63,.2)}.fo-st.s-umgesetzt{background:rgba(30,138,76,.16);color:var(--green-ink)}.fo-st.s-abgelehnt{opacity:.7}
+.fo-th{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px}.fo-th h2{margin:0 0 6px}
+.fo-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;font-size:16px;line-height:1.55}
+.fo-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fo-acts select{padding:6px 8px;border-radius:8px}
+.fo-vote{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer}.fo-vote.on{border-color:var(--green-ink);background:rgba(30,138,76,.12);color:var(--green-ink)}.fo-vote:disabled{cursor:default;opacity:.7}
+.fo-x{background:none;border:none;color:var(--soft);font-size:13px;cursor:pointer;text-decoration:underline;padding:4px}
+.fo-posts{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}.fo-posts li{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-left:clamp(0px,4vw,28px)}
+.fo-form{display:grid;gap:10px;margin:14px 0}.fo-form input,.fo-form textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);box-sizing:border-box}.fo-form button{justify-self:start}
+.fo-msg{color:#c0262d}.fo-wait{color:var(--soft)}.fo-rules{font-size:13px;color:var(--soft);margin-top:18px}
