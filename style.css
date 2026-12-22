@@ -1476,3 +1476,5 @@ nav .burger{flex:none}
 .fo-posts{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}.fo-posts li{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-left:clamp(0px,4vw,28px)}
 .fo-form{display:grid;gap:10px;margin:14px 0}.fo-form input,.fo-form textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);box-sizing:border-box}.fo-form button{justify-self:start}
 .fo-msg{color:#c0262d}.fo-wait{color:var(--soft)}.fo-rules{font-size:13px;color:var(--soft);margin-top:18px}
+/* lange Wörter in Seitenüberschriften nie über den Rand (22.12.2026) */
+.newshead h1{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
