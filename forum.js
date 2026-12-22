@@ -32,7 +32,7 @@
   async function list() {
     root.innerHTML = `<p class="fo-wait">${T.load}</p>`;
     if (!sb) { root.innerHTML = `<p class="fo-wait">${T.err}keine Verbindung</p>`; return; }
-    let q = sb.from('forum_threads').select('id,title,body,created_at,last_at,replies,votes,status,pinned,hidden,user_id,profiles(display_name)').eq('board', BOARD).order('pinned', { ascending: false });
+    let q = sb.from('forum_threads').select('id,title,body,created_at,last_at,replies,votes,status,pinned,hidden,user_id,profiles!forum_threads_user_id_fkey(display_name)').eq('board', BOARD).order('pinned', { ascending: false });
     q = sort === 'top' ? q.order('votes', { ascending: false }).order('last_at', { ascending: false }) : q.order('last_at', { ascending: false });
     const { data, error } = await q.limit(200);
     if (error) { root.innerHTML = `<p class="fo-wait">${T.err}${esc(error.message)}</p>`; return; }
@@ -55,8 +55,8 @@
   async function thread(id) {
     root.innerHTML = `<p class="fo-wait">${T.load}</p>`;
     const [t, p] = await Promise.all([
-      sb.from('forum_threads').select('*,profiles(display_name)').eq('id', id).eq('board', BOARD).maybeSingle(),
-      sb.from('forum_posts').select('*,profiles(display_name)').eq('thread_id', id).order('created_at')]);
+      sb.from('forum_threads').select('*,profiles!forum_threads_user_id_fkey(display_name)').eq('id', id).eq('board', BOARD).maybeSingle(),
+      sb.from('forum_posts').select('*,profiles!forum_posts_user_id_fkey(display_name)').eq('thread_id', id).order('created_at')]);
     if (!t.data) { root.innerHTML = `<p><a href="#">${T.back}</a></p><p class="fo-wait">${T.err}Thema nicht gefunden.</p>`; return; }
     const th = t.data;
     let voted = false; if (FB && user) { const v = await sb.from('forum_votes').select('thread_id').eq('thread_id', id).eq('user_id', user.id).maybeSingle(); voted = !!v.data; }
