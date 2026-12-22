@@ -1478,3 +1478,15 @@ nav .burger{flex:none}
 .fo-msg{color:#c0262d}.fo-wait{color:var(--soft)}.fo-rules{font-size:13px;color:var(--soft);margin-top:18px}
 /* lange Wörter in Seitenüberschriften nie über den Rand (22.12.2026) */
 .newshead h1{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+
+/* Ratgeber & Kaufberatung (22.12.2026) */
+.rg .note,.dh .note{color:var(--soft)}
+.rg-t{margin:12px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rg-t th,.rg-t td{padding:9px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.rg-t thead th{border-top:0;background:var(--tint);font-weight:700}
+.rg h2{scroll-margin-top:80px}
+.aff-note{background:var(--hl);border:1px solid var(--hl-line);border-radius:10px;padding:10px 14px;font-size:14px}
+.rg .aff{font-weight:700;white-space:nowrap}
+.rg-more{margin-top:18px}
+.glossar dt{font-weight:700;margin-top:12px;scroll-margin-top:80px}.glossar dd{margin:2px 0 0}
+.rg-by{margin:0 0 10px}
