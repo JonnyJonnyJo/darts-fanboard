@@ -239,6 +239,9 @@ const localize = html => {
   if (FONT_INLINE && html.includes('<link rel="stylesheet" href="/fonts/fonts.css">')) html = html.replace('<link rel="stylesheet" href="/fonts/fonts.css">', FONT_INLINE);
   for (const [f, v] of Object.entries(VER)) html = html.split(`"/${f}"`).join(`"/${f}?v=${v}"`);
   for (const [f, v] of Object.entries(VER)) html = html.split(`'/${f}'`).join(`'/${f}?v=${v}'`);
+  // Eigene Skripte am Seitenende mit defer (22.12.2026, Lighthouse: blockierten das erste Rendern um bis zu 2 s). Reihenfolge bleibt erhalten,
+  // sie laufen vor DOMContentLoaded. Ausnahme admin.html: dort folgt ein Inline-Skript, das supabase-js sofort braucht.
+  if (!/<title>Admin/i.test(html) && !html.includes('id="admin')) html = html.replace(/<script src="((?:\/(?:[a-z]{2}\/)?(?:app|config|tippspiel|news|tabelle|forum|live|flags)\.js|\/vendor\/supabase\.js|https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/[^"]+)[^"]*)"><\/script>/g, '<script defer src="$1"></script>');
   return html;
 };
 if (fs.existsSync(path.join(OUT, 'admin.html'))) fs.writeFileSync(path.join(OUT, 'admin.html'), localize(fs.readFileSync(path.join(OUT, 'admin.html'), 'utf8')));
@@ -268,24 +271,110 @@ pages.push({ url: '/news/', pri: '0.9', freq: 'hourly' });
 // News-Artikel
 // Ältere Erklär-Artikel zu „Darts heute“ & Co. und der WM-Ergebnis-Sammelartikel konkurrieren bei Google mit den Seiten,
 // die der 30-Minuten-Build immer aktuell hält → canonical auf diese Seite, nicht in die Sitemap, Hinweis oben im Artikel (22.12.2026)
-const NEWS_CANON = { 'darts-ergebnisse-heute': ['/darts-ergebnisse-heute/', 'Darts Ergebnisse heute'], 'darts-ergebnisse-gestern': ['/darts-ergebnisse-gestern/', 'Darts Ergebnisse von gestern'], 'darts-spielplan-heute': ['/darts-spielplan-heute/', 'Darts Spielplan heute'], 'darts-heute-live-tv-uebertragung': ['/darts-heute-im-tv/', 'Darts heute im TV'], 'darts-live-ticker-heute': ['/liveticker/', 'Darts Live-Ticker'], 'darts-wm-2027-ergebnisse': ['/darts-wm-ergebnisse/', 'Darts-WM 2027: alle Ergebnisse'] };
+// Runde 3 (22.12.2026): dazu veraltete Vorab-Artikel, deren Thema eine eigene, laufend aktualisierte Seite hat (Auslosung, Deutsche bei der WM, Weltrangliste, Weltmeister-Liste)
+const NEWS_CANON = { 'darts-ergebnisse-heute': ['/darts-ergebnisse-heute/', 'Darts Ergebnisse heute'], 'darts-ergebnisse-gestern': ['/darts-ergebnisse-gestern/', 'Darts Ergebnisse von gestern'], 'darts-spielplan-heute': ['/darts-spielplan-heute/', 'Darts Spielplan heute'], 'darts-heute-live-tv-uebertragung': ['/darts-heute-im-tv/', 'Darts heute im TV'], 'darts-live-ticker-heute': ['/liveticker/', 'Darts Live-Ticker'], 'darts-wm-2027-ergebnisse': ['/darts-wm-ergebnisse/', 'Darts-WM 2027: alle Ergebnisse'],
+  'darts-wm-2027-auslosung': ['/darts-wm-auslosung/', 'Darts-WM 2027 Auslosung: alle Paarungen'], 'darts-wm-2027-teilnehmer-deutsche-spieler': ['/darts-wm-deutsche-spieler/', 'Die Deutschen bei der Darts-WM 2027'], 'pdc-weltrangliste-aktuell-erklaert': ['/pdc-weltrangliste/', 'PDC-Weltrangliste aktuell'], 'darts-weltmeister-liste-alle-sieger': ['/darts-weltmeister/', 'Darts-Weltmeister: alle Sieger seit 1994'] };
+/* News-Qualität (SEO Runde 3, 22.12.2026) – gemessen am 22.12.: 75 Meldungen, 40 davon nur Titel + Teaser (Ø 48 Wörter, Zusammenfassung
+   eines fremden Artikels), 12 fast gleich betitelte Tagesvorschauen „Darts-WM heute (…)“. Was keinen eigenen Mehrwert hat, bleibt für
+   Leser sichtbar, aber noindex,follow und raus aus der Sitemap (Google straft viele dünne, gleichförmige Seiten ab, siehe ahoiradar):
+   - Kurzmeldungen ohne Artikeltext (body < 150 Wörter)
+   - Tagesvorschauen „darts-wm-heute-TT-MM“ außer der neuesten (die alten sind abgelaufene Spielpläne und konkurrieren untereinander) */
+const NEWS_MIN_WORDS = 150;
+const DAILY_RE = /^darts-wm-heute-\d{1,2}-\d{1,2}$/;
+const todayBerlin = new Date().toLocaleDateString('sv-SE', { timeZone: TZ });
+const latestDaily = (data.news.find(n => DAILY_RE.test(n.slug) && String(n.date).slice(0, 10) <= todayBerlin) || {}).slug;
+const wordsOf = t => String(t || '').split(/\s+/).filter(Boolean).length;
+const NEWS_NOINDEX = new Set();
+for (const n of data.news) {
+  if (NEWS_CANON[n.slug]) continue;
+  if (wordsOf(n.body) < NEWS_MIN_WORDS) n.thin = 'kurz';
+  else if (DAILY_RE.test(n.slug) && n.slug !== latestDaily) n.thin = 'tag';
+  if (n.thin) NEWS_NOINDEX.add(n.path);
+}
+console.log(`News: ${data.news.length}, davon noindex ${NEWS_NOINDEX.size} (${data.news.filter(n => n.thin === 'kurz').length} Kurzmeldungen, ${data.news.filter(n => n.thin === 'tag').length} alte Tagesvorschauen), canonical ${data.news.filter(n => NEWS_CANON[n.slug]).length}`);
+// Interne Links im Artikeltext: relativ, im selben Tab, und direkt auf die kanonische Seite statt auf einen umgeleiteten Artikel
+const canonOfPath = u => { const m = u.match(/^\/news\/([^/]+)\/$/); return m && NEWS_CANON[m[1]] ? NEWS_CANON[m[1]][0] : u; };
+const inlineNews = t => esc(t).replace(/\[([^\]]+)\]\(((?:https?:\/\/(?:www\.)?dartsaktuell\.com)?\/[^\s)]*|https?:\/\/[^\s)]+)\)/g, (m, a, u) => {
+  const intern = u.startsWith('/') || /^https?:\/\/(?:www\.)?dartsaktuell\.com\//.test(u);
+  if (!intern) return `<a href="${u}" rel="noopener" target="_blank">${a}</a>`;
+  return `<a href="${canonOfPath(u.replace(/^https?:\/\/(?:www\.)?dartsaktuell\.com/, ''))}">${a}</a>`;
+}).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+const newsBodyHtml = s => String(s || '').trim().split(/\n\s*\n/).map(bl => {
+  bl = bl.trim();
+  if (bl.startsWith('## ')) return `<h2>${inlineNews(bl.slice(3))}</h2>`;
+  if (bl.startsWith('### ')) return `<h3>${inlineNews(bl.slice(4))}</h3>`;
+  const lines = bl.split('\n');
+  if (lines.every(l => /^\s*- /.test(l))) return `<ul>${lines.map(l => `<li>${inlineNews(l.replace(/^\s*- /, ''))}</li>`).join('')}</ul>`;
+  return `<p>${lines.map(inlineNews).join('<br>')}</p>`;
+}).join('\n');
+// Spieler & Spiele im Artikel: Links auf Spielerseiten (WM-Teilnehmer) und WM-Duellseiten, nur für Namen, die wirklich im Text stehen
+const NEWS_PL = [...new Set(data.matches.flatMap(m => [m.player1, m.player2]).filter(x => x && !/^(tbd|tba|offen)$/i.test(x)))].sort((a, b) => b.length - a.length);
+let NEWS_DRAW = []; try { NEWS_DRAW = JSON.parse(rd('data/draw.json')).ties || []; } catch (e) {}
+const linkPlayers = body => { // erste Nennung je Spieler im Fließtext verlinken (nicht in Überschriften, nicht in vorhandenen Links)
+  const done = new Set();
+  return String(body || '').split(/\n\s*\n/).map(bl => {
+    if (/^\s*#/.test(bl)) return bl;
+    return bl.split(/(\[[^\]]*\]\([^)]*\))/).map((seg, i) => {
+      if (i % 2) return seg;
+      for (const nm of NEWS_PL) {
+        if (done.has(nm)) continue;
+        const re = new RegExp(`(^|[^\\wÀ-ž\\[])(${nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![\\wÀ-ž])`);
+        if (re.test(seg)) { seg = seg.replace(re, (m, pre, n) => `${pre}[${n}](/spieler/${slugify(n)}/)`); done.add(nm); }
+      }
+      return seg;
+    }).join('');
+  }).join('\n\n');
+};
+const newsLinks = n => {
+  const txt = `${n.title} ${n.teaser} ${n.body || ''}`;
+  const pl = NEWS_PL.filter(nm => txt.includes(nm));
+  const ties = NEWS_DRAW.filter(t => pl.includes(t.p1) && pl.includes(t.p2)).slice(0, 6);
+  const wm = /WM|Weltmeisterschaft|Ally Pally/.test(`${n.tag} ${n.title}`);
+  const parts = [];
+  if (pl.length) parts.push(`<h2>Spieler in diesem Artikel</h2><p class="co-near">${pl.slice(0, 12).sort((a, b) => a.localeCompare(b, 'de')).map(nm => `<a href="/spieler/${slugify(nm)}/">${esc(nm)}</a>`).join('')}</p>`);
+  if (ties.length) parts.push(`<h2>Die Duelle im Detail</h2><p class="co-near">${ties.map(t => `<a href="/darts-wm/${slugify(t.p1)}-vs-${slugify(t.p2)}/">${esc(t.p1)} – ${esc(t.p2)}</a>`).join('')}</p>`);
+  if (wm) parts.push(`<h2>Darts-WM 2027</h2><p class="co-near"><a href="/darts-wm-ergebnisse/">Alle Ergebnisse</a><a href="/darts-wm-spielplan/">Spielplan</a><a href="/darts-wm-turnierbaum/">Turnierbaum</a><a href="/darts-wm-deutsche-spieler/">Die Deutschen</a><a href="/liveticker/">Live-Ticker</a></p>`);
+  return parts.length ? `<div class="news-rel">${parts.join('')}</div>` : '';
+};
+// Zuletzt geändert: „**Update 21.12.:**“ im Artikeltext ist die jüngste echte Änderung (eine Spalte dafür gibt es in Supabase nicht)
+const modOf = n => { let best = String(n.date).slice(0, 10); const y = +best.slice(0, 4);
+  for (const m of String(n.body || '').matchAll(/Update\s+(\d{1,2})\.(\d{1,2})\.(\d{4})?/g)) { const d = `${m[3] || y}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`; if (d > best && d <= todayBerlin) best = d; }
+  return best; };
+const NEWS_IMG = `${SITE}/img/og.png`;
 for (const [i, n] of data.news.entries()) {
   const cn = n.slug === 'darts-wm-2027-ergebnisse' && !(data.matches || []).some(m => m.sets1 != null && m.sets2 != null) ? null : NEWS_CANON[n.slug];
-  const u = safeUrl(n.url);
-  const more = data.news.filter(x => x !== n).slice(0, 3);
-  const ld = [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title, description: n.teaser, ...(n.body ? { wordCount: String(n.body).split(/\s+/).length } : {}), datePublished: n.date, dateModified: n.date, inLanguage: 'de-DE', mainEntityOfPage: SITE + n.path,
-    author: { '@type': 'Person', name: 'Jonas Rembrink', url: SITE + '/ueber-uns/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png', width: 512, height: 512 } }, image: [SITE + '/img/og.png'] },
+  const u = safeUrl(n.url), intern = /^https?:\/\/(?:www\.)?dartsaktuell\.com\//.test(u);
+  const more = data.news.filter(x => x !== n && !x.thin).slice(0, 3);
+  const mod = modOf(n);
+  const ld = [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title.slice(0, 110), description: n.teaser, ...(n.body ? { wordCount: wordsOf(n.body) } : {}), datePublished: n.date, dateModified: mod, inLanguage: 'de-DE', mainEntityOfPage: SITE + n.path,
+    articleSection: n.tag || 'Darts', author: { '@type': 'Person', name: 'Jonas Rembrink', url: SITE + '/ueber-uns/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png', width: 512, height: 512 } }, image: [NEWS_IMG],
+    ...(u && !intern ? { isBasedOn: u } : {}) },
     crumbs([['Darts aktuell', '/'], ['News', '/news/'], [n.title, n.path]])];
-  write(`news/${n.slug}/index.html`, page(
+  const old = n.thin === 'tag' ? `<p class="aff-note"><b>Tagesvorschau vom ${fmtDate(n.date)}.</b> Aktuell: <a href="/darts-heute/">Darts heute</a> und <a href="/darts-wm-ergebnisse/">alle WM-Ergebnisse</a></p>` : '';
+  let html = page(
     { title: `${n.title} | Darts aktuell`, desc: String(n.teaser || n.title).slice(0, 158), url: n.path, type: 'article', ld, canon: cn ? cn[0] : null },
     `<section class="hero band"><div class="wrap">${crumbNav([['Startseite', '/'], ['News', '/news/'], [n.title, n.path]])}
-<article class="lead article">${meta(n)}<h1>${esc(n.title)}</h1><p class="date">Veröffentlicht am <time datetime="${esc(n.date)}">${fmtDate(n.date)}</time></p>${cn ? `<p class="aff-note"><b>Immer aktuell:</b> <a href="${cn[0]}">${esc(cn[1])}</a> – die Seite wird alle 30 Minuten neu berechnet.</p>` : ''}<p>${esc(n.teaser)}</p>${n.body ? `<div class="body">${bodyHtml(n.body)}</div>` : ''}${u ? `<p>Mehr dazu bei der Quelle: <a href="${esc(u)}" rel="noopener" target="_blank">${esc(n.source || u)}</a></p>` : ''}
+<article class="lead article">${meta(n)}<h1>${esc(n.title)}</h1><p class="date">Veröffentlicht am <time datetime="${esc(n.date)}">${fmtDate(n.date)}</time>${mod !== String(n.date).slice(0, 10) ? ` (aktualisiert am <time datetime="${mod}">${fmtDate(mod)}</time>)` : ''}, <a href="/redaktion/">Redaktion Darts aktuell</a></p>${cn ? `<p class="aff-note"><b>Immer aktuell:</b> <a href="${cn[0]}">${esc(cn[1])}</a> – die Seite wird laufend aktualisiert.</p>` : old}<p>${esc(n.teaser)}</p>${n.body ? `<div class="body">${newsBodyHtml(linkPlayers(n.body))}</div>` : ''}${u ? (intern ? '' : `<p>Mehr dazu bei der Quelle: <a href="${esc(u)}" rel="noopener" target="_blank">${esc(n.source || u)}</a></p>`) : ''}
+${newsLinks(n)}
 ${shareBar(n.path, n.title + ' – Darts aktuell')}<div class="row"><a class="btn-y" href="/darts-wm-spielplan/">WM-Spielplan</a><a class="btn-y" href="/darts-tippspiel/">Zum Tippspiel</a></div></article>
 ${tippPromo}
 </div></section>
 <section class="band"><div class="wrap"><h2>Weitere Darts-News</h2><div class="newslist">${more.map(x => cardHtml(x)).join('')}</div><p style="margin:18px 0 0"><a class="btn-y" href="/news/">Alle News</a></p></div></section>`
-  ));
-  if (!cn) pages.push({ url: n.path, pri: '0.7', freq: 'weekly', mod: n.date });
+  );
+  if (n.thin) html = /<meta name="robots" content="[^"]*">/.test(html) ? html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,follow">') : html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">');
+  write(`news/${n.slug}/index.html`, html);
+  if (!cn && !n.thin) pages.push({ url: n.path, pri: '0.7', freq: 'weekly', mod });
+}
+// Google-News-Sitemap: indexierbare Artikel der letzten 48 Stunden (Google liest nur diese)
+{
+  const cutoff = new Date(Date.now() - 48 * 3600e3).toISOString().slice(0, 10);
+  const fresh = data.news.filter(n => !n.thin && !NEWS_CANON[n.slug] && String(n.date).slice(0, 10) >= cutoff);
+  write('news-sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+${fresh.map(n => `  <url><loc>${SITE}${n.path}</loc><news:news><news:publication><news:name>Darts aktuell</news:name><news:language>de</news:language></news:publication><news:publication_date>${String(n.date).slice(0, 10)}</news:publication_date><news:title>${esc(n.title)}</news:title></news:news></url>`).join('\n')}
+</urlset>
+`);
+  console.log(`News-Sitemap: ${fresh.length} Artikel der letzten 48 h`);
 }
 
 // WM-Spielplan (inkl. Turnierkalender) – Paarungen fest eingebaut, news.js aktualisiert live
@@ -921,6 +1010,7 @@ newsletterPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc });
 const WM_SLUGS = new Set([...data.matches.flatMap(m => [m.player1, m.player2]), ...(DRAW ? DRAW.ties.flatMap(t => [t.p1, t.p2]) : [])].filter(n => n && !/^(tbd|tba)$/i.test(n)).map(slugify));
 const STORY_SLUGS = new Set(data.news.map(n => n.slug0 || n.slug).filter(x => /-darts-wm-2027$/.test(x || '')).map(x => x.replace(/-darts-wm-2027$/, '')));
 const isThin = u => {
+  if (NEWS_NOINDEX.has(u)) return true;
   if (/^\/(?:checkout-rechner|en\/darts-checkout-chart|nl\/darts-uitgooi-tabel)\/\d+\/$/.test(u)) return true;
   const m = u.match(/^\/(?:spieler|en\/players|nl\/spelers)\/([^/]+)\/$/);
   return m ? !WM_SLUGS.has(m[1]) && !STORY_SLUGS.has(m[1]) : false;
@@ -929,7 +1019,7 @@ const isThin = u => {
 /* ---------- sitemap.xml & robots.txt ---------- */
 const now = new Date().toISOString().slice(0, 10);
 // sitemap.xml wird weiter unten geschrieben (nach den Tagesseiten, sonst fehlen /darts-heute/ & Co.)
-write('robots.txt', `User-agent: *\nDisallow: /admin.html\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nDisallow: /admin.html\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/news-sitemap.xml\n`);
 write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'Diese Seite gibt es nicht (mehr).', url: '/404.html' },
   intro('Daneben <span>geworfen</span>', 'Diese Seite gibt es nicht (mehr). <a href="/">Zur Startseite</a> · <a href="/news/">Alle News</a>')).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'));
 /* ---------- „Darts heute“: Seiten für die häufigsten Tages-Suchanfragen ---------- */
@@ -1108,7 +1198,7 @@ ${tippPromo}</div></section>`;
 /* ---------- sitemap.xml (erst hier, damit auch Tagesseiten, WM-Ergebnisse, Darts-Fragen und Ratgeber drinstehen) ---------- */
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(p => `  <url><loc>${SITE}${p.url}</loc><lastmod>${p.mod || now}</lastmod><changefreq>${p.freq}</changefreq><priority>${p.pri}</priority></url>`).join('\n')}
+${pages.filter((p, i, a) => a.findIndex(x => x.url === p.url) === i).map(p => `  <url><loc>${SITE}${p.url}</loc><lastmod>${p.mod || now}</lastmod><changefreq>${p.freq}</changefreq><priority>${p.pri}</priority></url>`).join('\n')}
 </urlset>
 `);
 
@@ -1203,6 +1293,21 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
     if (wmSec) h = h.replace(wmSec[0], tools + wmSec[0]);
     h = h.replace(/<html([^>]*)>/, (m, a) => a.includes('data-theme') ? m : `<html${a} data-theme="dark">`).replace('<body>', '<body class="home">');
     fs.writeFileSync(fp, h);
+  }
+}
+
+/* ---------- Liveticker-Stand schon im HTML (Startseite + /liveticker/, nur DE): kein Nachrutschen beim Laden (CLS), siehe scripts/live-snapshot.mjs ---------- */
+{
+  const { liveSnapshot } = await import('./live-snapshot.mjs');
+  const V2 = await import('./v2.mjs');
+  const snap = liveSnapshot({ matches: data.matches, FL: { P: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8')), F: V2.FLAGS, N: V2.CNAME }, top: TP_LIVE ? TP_LIVE.top : [] });
+  if (snap) {
+    for (const [f, from, to] of [['index.html', '<div id="live"></div>', `<div id="live">${snap.live}</div>`], ['index.html', '<aside id="liveRank" class="lrank"></aside>', `<aside id="liveRank" class="lrank">${snap.rank}</aside>`], ['liveticker/index.html', '<div id="live" class="live" aria-live="polite"></div>', `<div id="live" class="live" aria-live="polite">${snap.live}</div>`]]) {
+      const fp = path.join(OUT, f); if (!fs.existsSync(fp)) continue;
+      const h = fs.readFileSync(fp, 'utf8');
+      if (!h.includes(from)) { console.warn('Live-Schnappschuss: Platz nicht gefunden in', f); continue; }
+      fs.writeFileSync(fp, h.replace(from, to));
+    }
   }
 }
 

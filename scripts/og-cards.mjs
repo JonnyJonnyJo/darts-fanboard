@@ -55,7 +55,7 @@ for (const [dir, kicker] of AREAS) {
     const key = `${dir.replace(/\//g, '-')}-${name}`.slice(0, 120);
     fs.writeFileSync(path.join(OUT, 'og', `${key}.html`), card(kicker, title, sub));
     const img = `${SITE}/og/${key}.png`;
-    html = html.split(`content="${DEF}"`).join(`content="${img}"`).split(`"image":"${DEF}"`).join(`"image":"${img}"`);
+    html = html.split(`content="${DEF}"`).join(`content="${img}"`).split(`"image":"${DEF}"`).join(`"image":"${img}"`).split(`"image":["${DEF}"]`).join(`"image":["${img}"]`); // auch NewsArticle (Bild als Liste)
     fs.writeFileSync(f, html);
     list.push(key);
   }
