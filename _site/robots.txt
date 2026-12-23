@@ -1,5 +1,0 @@
-User-agent: *
-Disallow: /admin.html
-
-Sitemap: https://dartsaktuell.com/sitemap.xml
-Sitemap: https://dartsaktuell.com/news-sitemap.xml

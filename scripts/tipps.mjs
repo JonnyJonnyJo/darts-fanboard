@@ -1,3 +1,4 @@
+import { kursHint } from './kurs-shop.mjs';
 // Ratgeber-Seite „Darts-Tipps: besser werden“ (Einsteiger + Fortgeschrittene) in drei Sprachen
 // /darts-tipps/, /en/darts-tips/, /nl/darts-tips/  – angelegt 21.12.2026 (Wunsch Jonas: Atmung, Stand, Technik usw.)
 // Aufbau: s = Liste aus ['#', Gruppenname] (Zwischenüberschrift) oder [Überschrift, HTML-Text]
@@ -112,7 +113,7 @@ export function tippsPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS
 <h2>${c.more}</h2><ul>${c.links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div></section>`;
     if (lang === 'de') {
       write('darts-tipps/index.html', page({ title: c.title, desc: c.desc, url: c.url, ld: [crumbs(items), faq, art] },
-        intro(c.h1, c.intro, crumbNav([[c.home, '/'], [c.crumb, c.url]]), [c.url, 'Darts-Tipps: besser werden 🎯']) + body + `<section class="band"><div class="wrap">${tippPromo}</div></section>`, ['app']));
+        intro(c.h1, c.intro, crumbNav([[c.home, '/'], [c.crumb, c.url]]), [c.url, 'Darts-Tipps: besser werden 🎯']) + body + `<section class="band"><div class="wrap">${kursHint('tipps')}${tippPromo}</div></section>`, ['app']));
     } else {
       const PG = PAGERS[lang]; if (!PG) continue;
       write(c.url.slice(1) + 'index.html', PG.page({ title: c.title, desc: c.desc, url: c.url, de: '/darts-tipps/', ld: [crumbs(items), faq, art] },
