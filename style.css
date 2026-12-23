@@ -1514,3 +1514,8 @@ nav .themebtn::after{content:'';position:absolute;inset:-8px -2px}
 nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 /* 5) Tastatur-Fokus auch auf hellem Grund sichtbar: gelber Ring plus dunkle Innenkante */
 :focus-visible{outline:3px solid #ffcf3f;outline-offset:2px;box-shadow:0 0 0 2px #0d1512}
+/* 6) Kontraste: Tippspiel-Knopf im Dunkelmodus, WhatsApp-Knopf, Überzeile auf der hellen Startseite */
+.tipp-cta .btn-r{background:var(--cta);color:var(--cta-ink)}
+.btn-wa{color:#05210f!important}
+:root[data-theme=light] .home .band:not(.hero):not(.tphero) .eyebrow{color:#8a5f00}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .home .band:not(.hero):not(.tphero) .eyebrow{color:#8a5f00}}
