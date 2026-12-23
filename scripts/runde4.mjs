@@ -40,7 +40,8 @@ const SRC = {
   eo: ['https://www.pdc.tv/news/2026/october/14/160-player-field-confirmed-for-inaugural-european-open-at-salzburgarena/', 'PDC, 14.10.2026'],
   avg: ['https://en.wikipedia.org/wiki/High_dart_average', 'Wikipedia: High dart average'],
   wmWiki: ['https://en.wikipedia.org/wiki/PDC_World_Darts_Championship', 'Wikipedia: PDC World Darts Championship'],
-  gwr: ['https://www.guinnessworldrecords.com/world-records/443656-highest-match-average-in-a-premier-league-darts-match', 'Guinness World Records']
+  gwr: ['https://www.guinnessworldrecords.com/world-records/443656-highest-match-average-in-a-premier-league-darts-match', 'Guinness World Records'],
+  ndf: ['https://en.wikipedia.org/wiki/Nine-dart_finish', 'Wikipedia: Nine-dart finish']
 };
 const src = (...k) => k.map(x => a(SRC[x][0], SRC[x][1])).join(', ');
 
@@ -355,7 +356,7 @@ ${ger.length ? `<h3>Die besten Deutschen</h3>${tbl(['Platz', 'Spieler', 'Preisge
   ['Meiste 180er bei einer WM', '83', `${pl('Michael Smith')}, WM 2022`],
   ['Meiste 180er eines Spielers in einem WM-Spiel', '24', `${pl('Peter Wright')} (Halbfinale 2022) und Michael Smith (Finale 2022)`],
   ['Meiste 180er in einem WM-Spiel (beide)', '42', `Gary Anderson (22) und Michael van Gerwen (20), Finale 2017`],
-  ['Neun-Darter bei PDC-Weltmeisterschaften', '16', 'der erste von Raymond van Barneveld 2009 (Viertelfinale gegen Jelle Klaasen)'],
+  ['<a href="/neun-darter/">Neun-Darter</a> bei PDC-Weltmeisterschaften', '16', 'der erste von Raymond van Barneveld 2009 (Viertelfinale gegen Jelle Klaasen)'],
   ['Neun-Darter in einem WM-Finale', '2', 'Adrian Lewis (2011) und Michael Smith (2023)'],
   ['Jüngster Weltmeister', '17 Jahre, 347 Tage', `${pl('Luke Littler')}, 3. Januar 2025 (7:3 gegen Michael van Gerwen)`],
   ['Meiste WM-Titel (PDC)', '14', 'Phil Taylor; mit zwei BDO-Titeln insgesamt 16']])}
@@ -365,7 +366,7 @@ ${ger.length ? `<h3>Die besten Deutschen</h3>${tbl(['Platz', 'Spieler', 'Preisge
 <li><b>Premier League:</b> Michael van Gerwen, 7 Titel, vor Phil Taylor mit 6 – alle Sieger unter <a href="/premier-league-darts/#sieger">Premier League Darts</a>.</li>
 <li><b>Preisgeld:</b> Seit 2026 gibt es für den WM-Titel 1 Million Pfund – mehr unter <a href="/darts-preisgeld/">Darts-Preisgeld</a>.</li></ul>
 <h2 id="wm2027">Bestwerte der WM 2027</h2>${t.length ? `<p>Die höchsten Averages der laufenden WM (${out.statsN} von ${out.doneN} Spielen mit Statistik):</p>${tbl(['Spieler', 'Average', 'Gegner', 'Runde'], t.slice(0, 5).map(e => [pl(e[0]), `<b>${num(e[2].average)}</b>`, pl(e[1]), esc(e[3].round)]))}<p>Alle Bestwerte, auch 180er und Finishes: <a href="/darts-wm-2027/#rekorde">WM 2027: Bilanz</a>.</p>` : '<p>Die Bestwerte der WM 2027 erscheinen hier, sobald Spielstatistiken vorliegen.</p>'}
-<p class="co-near"><a href="/darts-weltmeister/">Alle Weltmeister</a><a href="/darts-wm-2027/">WM 2027</a><a href="/darts-preisgeld/">Preisgeld</a><a href="/darts-tipps/">Besser werden</a></p>`;
+<p class="co-near"><a href="/darts-weltmeister/">Alle Weltmeister</a><a href="/darts-wm-2027/">WM 2027</a><a href="/darts-preisgeld/">Preisgeld</a><a href="/neun-darter/">Neun-Darter</a><a href="/darts-tipps/">Besser werden</a></p>`;
     const faq = [['Was ist der höchste Average im Darts?', 'Im Fernsehen 123,40 von Michael van Gerwen (Premier League 2016 gegen Michael Smith). Auf der Pro Tour spielte Gary Anderson 2024 sogar 123,83.'],
       ['Was ist der höchste Average bei einer Darts-WM?', '114,05 von Michael van Gerwen im WM-Halbfinale 2017 gegen Raymond van Barneveld.'],
       ['Wer hat die meisten 180er bei einer WM geworfen?', 'Michael Smith mit 83 bei der WM 2022.'],
@@ -374,6 +375,57 @@ ${ger.length ? `<h3>Die besten Deutschen</h3>${tbl(['Platz', 'Spieler', 'Preisge
     mk({ url, crumb: 'Darts-Rekorde', parent: ['Darts-Turniere', '/darts-turniere/'], title: 'Darts-Rekorde: höchster Average, meiste 180er, Neun-Darter & Titel | Darts aktuell',
       desc: 'Die wichtigsten Darts-Rekorde: höchster TV-Average (123,40, van Gerwen), höchster WM-Average, meiste 180er bei einer WM, Neun-Darter, jüngster Weltmeister, Rekordsieger – plus die Bestwerte der WM 2027.',
       h1: 'Darts-<span>Rekorde</span>', lead: 'Höchster Average, meiste 180er, Neun-Darter und Rekordtitel – die Bestmarken des Profi-Darts, belegt und mit den Bestwerten der laufenden WM.', body, faq });
+  }
+
+  /* ---------- 6b) /neun-darter/ (23.12.2026, Suchbegriff „Neun-Darter“) ----------
+     Wege und Anzahl sind gerechnet (keine Fremddaten); WM-Fakten wie auf /darts-rekorde/ (Wikipedia, Stand nach der WM 2026). */
+  {
+    const url = '/neun-darter/';
+    const SEG = []; for (let n = 1; n <= 20; n++) SEG.push(['S' + n, n], ['D' + n, 2 * n], ['T' + n, 3 * n]); SEG.push(['25', 25], ['Bull', 50]);
+    const memo = new Map();
+    const ways = (rem, k) => { if (k === 0) return rem === 0 ? 1 : 0; const key = rem * 10 + k; if (memo.has(key)) return memo.get(key); let s = 0; for (const [, v] of SEG) if (v <= rem) s += ways(rem - v, k - 1); memo.set(key, s); return s; };
+    const DBL = SEG.filter(([n]) => n[0] === 'D' || n === 'Bull');
+    const byD = DBL.map(([n, v]) => [n, v, ways(501 - v, 8)]).filter(x => x[2]);
+    const total = byD.reduce((s, x) => s + x[2], 0);
+    const dName = n => n === 'Bull' ? 'Bull (50)' : `Doppel ${n.slice(1)}`;
+    // Alle Wege für die letzten drei Pfeile nach zwei 180ern (Rest 141): zwei beliebige Pfeile + Doppel, Reihenfolge der ersten beiden egal
+    const r141 = []; const seen = new Set();
+    for (const [d, dv] of DBL) for (const [a1, v1] of SEG) for (const [a2, v2] of SEG) {
+      if (v1 + v2 + dv !== 141 || v1 < v2 || (v1 === v2 && a1 > a2)) continue;
+      const k = [a1, a2, d].join(' '); if (!seen.has(k)) { seen.add(k); r141.push([a1, a2, d]); }
+    }
+    r141.sort((x, y) => (SEG.find(s => s[0] === y[0])[1] - SEG.find(s => s[0] === x[0])[1]) || x[2].localeCompare(y[2]));
+    const lbl = n => n === '25' ? 'Single-Bull (25)' : n === 'Bull' ? 'Bull' : ({ S: 'Single ', D: 'Doppel ', T: 'Triple ' })[n[0]] + n.slice(1);
+    const pct = x => (x / total * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' %';
+    const body = `${byline(src('ndf', 'wmWiki') + ', Wege und Anzahl: eigene Berechnung', '23. Dezember 2026')}<div class="wm-days" role="navigation" aria-label="Inhalt"><a href="#was">Was ist das?</a><a href="#wege">Die Wege</a><a href="#anzahl">Wie viele?</a><a href="#wm">Bei der WM</a><a href="#faq">FAQ</a></div>
+<h2 id="was">Was ist ein Neun-Darter?</h2>
+<p>Ein Leg im Standardspiel 501 beginnt bei 501 Punkten und muss mit einem Doppel beendet werden (Double Out). Ein einzelner Pfeil bringt höchstens 60 Punkte (Triple 20). Nach acht Pfeilen sind also maximal 480 Punkte weg – der neunte Pfeil muss ein Doppel sein, das den Rest genau trifft. Weniger als neun Pfeile gehen nicht. Ein Leg mit genau neun Pfeilen heißt <b>Neun-Darter</b> (englisch „nine-darter“ oder „nine-dart finish“): das perfekte Leg.</p>
+<p>Wer einen Neun-Darter wirft, spielt in diesem Leg einen Drei-Dart-Average von <b>167</b> (501 Punkte geteilt durch drei Aufnahmen) – mehr geht in einem Leg nicht. Was der Average genau misst, steht unter <a href="/darts-begriffe/">Darts-Begriffe</a>.</p>
+<h2 id="wege">So wirft man einen Neun-Darter</h2>
+<p>Der klassische Weg sind zwei Aufnahmen mit 180 Punkten (sechsmal Triple 20) und danach ein Finish über <b>141</b> mit den letzten drei Pfeilen, meist Triple 20, Triple 19, Doppel 12. Es geht aber auch anders, zum Beispiel 180, 171 (dreimal Triple 19) und 150 (Triple 20, Triple 20, Doppel 15).</p>
+<h3>Alle Wege für die 141 nach zwei 180ern</h3>
+${tbl(['Pfeil 7', 'Pfeil 8', 'Pfeil 9 (Doppel)'], r141.map(([a1, a2, d]) => [lbl(a1), lbl(a2), `<b>${lbl(d)}</b>`]))}
+<p>Die beiden Pfeile vor dem Doppel lassen sich natürlich auch in umgekehrter Reihenfolge werfen. Welcher Weg für jede Restzahl am sichersten ist, zeigt die <a href="/checkout-rechner/">Checkout-Tabelle</a> – für die 141 direkt unter <a href="/checkout-rechner/141/">Checkout 141</a>.</p>
+<h2 id="anzahl">Wie viele Neun-Darter gibt es?</h2>
+<p>Wir haben alle Möglichkeiten durchgerechnet: Zählt man jede Reihenfolge der neun Pfeile einzeln (Triple 20 – Triple 19 ist etwas anderes als Triple 19 – Triple 20), gibt es genau <b>${total.toLocaleString('de-DE')}</b> verschiedene Neun-Darter. Beendet werden kann er nur auf ${byD.length} Feldern:</p>
+${tbl(['Letzter Pfeil', 'Rest vor Pfeil 9', 'Wurffolgen', 'Anteil'], byD.map(([n, v, w]) => [dName(n), String(v), w.toLocaleString('de-DE'), pct(w)]), '', false)}
+<p>Dass so viele Wege auf Bull enden, hat einen einfachen Grund: Dann müssen die acht Pfeile davor nur 451 Punkte bringen, was viel Spielraum lässt. Bei Doppel 12 dagegen müssen sieben der acht Pfeile Triple 20 sein und einer Triple 19 – das ergibt nur acht Reihenfolgen.</p>
+<h2 id="wm">Neun-Darter bei der Darts-WM</h2><ul>
+<li><b>16 Neun-Darter</b> gab es bei PDC-Weltmeisterschaften bis einschließlich 2026.</li>
+<li>Den <b>ersten</b> warf ${pl('Raymond van Barneveld')} 2009 im Viertelfinale gegen Jelle Klaasen.</li>
+<li><b>In einem WM-Finale</b> gelang er bisher zweimal: ${pl('Adrian Lewis')} 2011 und ${pl('Michael Smith')} 2023.</li>
+<li>Den ersten Neun-Darter, der live im Fernsehen lief, warf John Lowe 1984 beim World Matchplay – die Prämie lag bei 102.000 Pfund.</li></ul>
+<p>Ob bei der laufenden WM 2027 einer dazukommt, steht in den <a href="/news/">Darts-News</a> und bei den <a href="/darts-wm-ergebnisse/">WM-Ergebnissen</a>. Weitere Bestmarken wie der höchste Average und die meisten 180er stehen unter <a href="/darts-rekorde/">Darts-Rekorde</a>.</p>
+<p class="co-near"><a href="/darts-rekorde/">Darts-Rekorde</a><a href="/checkout-rechner/">Checkout-Tabelle</a><a href="/darts-begriffe/">Darts-Begriffe</a><a href="/darts-weltmeister/">Alle Weltmeister</a></p>`;
+    const faq = [['Was ist ein Neun-Darter?', 'Ein Leg über 501 Punkte mit der Mindestzahl von neun Pfeilen, beendet auf einem Doppel. Schneller kann man ein Leg nicht gewinnen, deshalb gilt der Neun-Darter als perfektes Leg.'],
+      ['Wie wirft man einen Neun-Darter?', 'Klassisch mit zweimal 180 (sechsmal Triple 20) und dann 141, zum Beispiel Triple 20, Triple 19, Doppel 12. Andere Wege sind etwa 180, 171 und 150.'],
+      ['Wie viele Möglichkeiten gibt es für einen Neun-Darter?', `${total.toLocaleString('de-DE')}, wenn jede Reihenfolge der Pfeile einzeln zählt. Der letzte Pfeil ist immer Doppel 12, 15, 17, 18, 20 oder Bull.`],
+      ['Wie viele Neun-Darter gab es bei der Darts-WM?', 'Bei PDC-Weltmeisterschaften bis einschließlich 2026 insgesamt 16. Der erste gelang Raymond van Barneveld 2009, im Finale trafen Adrian Lewis (2011) und Michael Smith (2023).'],
+      ['Welcher Average ergibt sich bei einem Neun-Darter?', '167 Punkte pro Aufnahme: 501 Punkte geteilt durch drei Aufnahmen mit je drei Pfeilen.']];
+    if (byD.map(x => x[0]).join() !== 'D12,D15,D17,D18,D20,Bull') console.warn('Neun-Darter: unerwartete Doppel', byD.map(x => x[0]).join());
+    mk({ url, crumb: 'Neun-Darter', parent: ['Darts-Rekorde', '/darts-rekorde/'], title: 'Neun-Darter: das perfekte Leg – alle Wege & WM-Neun-Darter | Darts aktuell',
+      desc: `Was ist ein Neun-Darter? Das perfekte Leg über 501 mit neun Pfeilen: der klassische Weg 180, 180, 141, alle ${total.toLocaleString('de-DE')} Wurffolgen und die Neun-Darter bei der WM.`,
+      h1: 'Der <span>Neun-Darter</span>', lead: 'Neun Pfeile, 501 Punkte, kein Wurf daneben: wie das perfekte Leg funktioniert, welche Wege es gibt und wie oft es bei der WM gelang.', body, faq, mod: '2026-12-23', pri: '0.7' });
   }
 
   /* ---------- 7) Weiterleitungen für gelöschte News ---------- */

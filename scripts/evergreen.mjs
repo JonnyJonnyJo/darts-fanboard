@@ -244,7 +244,7 @@ ${ws.length ? `<h2 id="sieger">Die Sieger ${seasons[0]}</h2>${tbl(['Turnier', 'S
     const body = `${byline('')}<p>Von Average bis Whitewash: die wichtigsten Begriffe aus dem Darts-Fernsehen und vom eigenen Board, kurz erklärt. Die Regeln selbst stehen unter <a href="/darts-regeln/">Darts-Regeln</a>.</p>
 <div class="wm-days" role="navigation" aria-label="Buchstaben">${letters.map(l => `<a href="#b-${l === '#' ? '0' : l}">${l}</a>`).join('')}</div>
 <dl class="glossar">${BEGRIFFE.map(([b, t], i) => { const l = b[0].toUpperCase().replace(/\d/, '#'); const first = i === 0 || BEGRIFFE[i - 1][0][0].toUpperCase().replace(/\d/, '#') !== l; return `<dt${first ? ` id="b-${l === '#' ? '0' : l}"` : ''}>${esc(b)}</dt><dd>${esc(t)}</dd>`; }).join('')}</dl>
-<p class="co-near"><a href="/darts-regeln/">Darts-Regeln</a><a href="/darts-spiele/">Darts-Spiele</a><a href="/checkout-rechner/">Checkout-Tabelle</a><a href="/darts-tipps/">Darts-Tipps</a></p>`;
+<p class="co-near"><a href="/darts-regeln/">Darts-Regeln</a><a href="/darts-spiele/">Darts-Spiele</a><a href="/checkout-rechner/">Checkout-Tabelle</a><a href="/neun-darter/">Neun-Darter</a><a href="/darts-tipps/">Darts-Tipps</a></p>`;
     const dtLd = { '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: 'Darts-Begriffe', inLanguage: 'de', hasDefinedTerm: BEGRIFFE.map(([b, t]) => ({ '@type': 'DefinedTerm', name: b, description: t })) };
     mk('/darts-begriffe/', 'Darts-Begriffe', 'Darts-Begriffe erklärt: Average, Checkout, Leg, Bust & mehr (Glossar) | Darts aktuell',
       'Darts-Glossar: Was bedeuten Average, Checkout, Leg, Satz, Bust, Madhouse, Big Fish, Bogey Numbers, Neun-Darter und Oche? Die wichtigsten Darts-Begriffe kurz erklärt.',
