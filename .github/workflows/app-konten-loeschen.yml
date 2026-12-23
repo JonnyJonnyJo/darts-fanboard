@@ -1,0 +1,39 @@
+# Konten löschen, die Nutzer in der dartsaktuell-App gelöscht haben (App: Profil → Konto löschen).
+# Die App meldet den Wunsch mit dem Login des Nutzers an den kleinen App-Server (Cloudflare Worker).
+# Dieser Lauf holt die offenen Wünsche (nur Nutzer-IDs) und löscht die Konten in Supabase:
+# auth.users → profiles → Tipps (on delete cascade). Der Worker prüft per GitHub-OIDC, dass die
+# Anfrage wirklich aus diesem Repository kommt; den Supabase-Schlüssel sieht er nie.
+# Braucht das Secret SUPABASE_SERVICE_ROLE_KEY (Supabase → Project Settings → API → service_role).
+name: App-Konten löschen
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  loeschen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Offene Löschwünsche abarbeiten
+        env:
+          KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SB: https://puxtqvnafzrbmynaefza.supabase.co
+          APP: https://dartsaktuell-app.einstellungstest-app.workers.dev
+        run: |
+          if [ -z "$KEY" ]; then echo "::warning::Secret SUPABASE_SERVICE_ROLE_KEY fehlt – nichts gelöscht."; exit 0; fi
+          TOKEN=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=dartsaktuell-app" | jq -r .value)
+          IDS=$(curl -sf -H "Authorization: Bearer $TOKEN" "$APP/account/deletions" | jq -r '.ids[]')
+          DONE=()
+          for ID in $IDS; do
+            CODE=$(curl -s -o /tmp/r.txt -w '%{http_code}' -X DELETE "$SB/auth/v1/admin/users/$ID" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+            if [ "$CODE" = "200" ] || [ "$CODE" = "404" ]; then DONE+=("\"$ID\""); echo "gelöscht: $ID"; else echo "::warning::$ID nicht gelöscht (HTTP $CODE): $(cat /tmp/r.txt)"; fi
+          done
+          if [ ${#DONE[@]} -gt 0 ]; then
+            curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' -d "{\"ids\":[$(IFS=,; echo "${DONE[*]}")]}" "$APP/account/deletions/done"
+          fi
+          echo "${#DONE[@]} Konten gelöscht."
