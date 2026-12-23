@@ -14,7 +14,7 @@ export const stufen = [
     name: 'Konstanz',
     ziel: 'Du wirfst mit fester Pre-Shot-Routine, gruppierst deine Darts eng, scorest konstant 40–60 pro Aufnahme und checkst einfache Restpunkte bis 40.',
     fuer: 'Für Spieler mit sauberer Grundtechnik (Average etwa 35–50), die jetzt Beständigkeit und erste Doppel-Sicherheit aufbauen wollen.',
-    meilenstein: '10 Aufnahmen auf die 20 mit mindestens 420 Punkten, Bob\'s 27 bis mindestens zum Doppel 10 überstehen und 301 Double Out in max. 36 Darts.'
+    meilenstein: '10 Aufnahmen auf die 20 mit mindestens 420 Punkten, in Bob\'s 27 mindestens Runde 10 (D10) erreichen und 301 Double Out in max. 36 Darts.'
   }
 ];
 
@@ -106,13 +106,13 @@ export const tage = [
     tag: 3, stufe: 1, titel: 'Zielen und Augendominanz', fokus: 'zielen', minuten: 30,
     lektion: {
       html: `<p>Viele Anfänger schauen „irgendwie“ aufs Board. Profis zielen auf einen <b>Punkt</b>, nicht auf eine Fläche. Heute lernst du, womit und worauf du zielst.</p>
-<p><b>Das dominante Auge:</b> Fast jeder Mensch hat ein Führungsauge. So findest du es heraus: Strecke beide Arme aus, forme mit den Händen ein kleines Dreieck und schau mit beiden Augen offen hindurch auf das Bull. Schließe nun abwechselnd ein Auge. Das Auge, bei dem das Bull im Dreieck bleibt, ist dein dominantes.</p>
+<p><b>Das dominante Auge:</b> Fast jeder Mensch hat ein Führungsauge. So findest du es heraus: Strecke beide Arme aus, forme mit den Händen ein kleines Dreieck und schau mit beiden Augen offen hindurch auf das Bull. Schließe nun abwechselnd ein Auge. Bleibt das Bull im Dreieck, während nur ein bestimmtes Auge offen ist, ist dieses Auge dein dominantes.</p>
 <ul>
 <li><b>Rechtshänder mit rechtem Führungsauge</b> (häufigster Fall): Der Dart wird vor dem rechten Auge geführt.</li>
 <li><b>Überkreuz-Dominanz</b> (z. B. Rechtshänder, linkes Führungsauge): Du kannst den Dart etwas mehr zur Gesichtsmitte führen oder den Kopf leicht drehen, sodass das linke Auge über den Dart schaut. Probier beides aus.</li>
 </ul>
 <p><b>Die Ziellinie:</b> Auge, Dart und Ziel bilden eine Linie. Beim Ausholen bleibt der Dart in dieser Linie, er bewegt sich nur zurück und wieder nach vorn – nicht seitlich.</p>
-<p><b>Klein zielen, klein streuen:</b> Wer „auf die 20“ zielt, streut über das ganze Segment und darüber hinaus. Wer auf <b>die Triple 20</b> zielt, verfehlt öfter das Triple, landet aber häufiger in der Single 20. Deshalb zielen wir ab heute immer auf das kleinste sinnvolle Ziel: einen Punkt in der Mitte des Triple-Feldes. Noch genauer: Such dir einen bestimmten Draht oder eine Stelle, an der du hängenbleibst.</p>
+<p><b>Klein zielen, klein streuen:</b> Wer „auf die 20“ zielt, streut über das ganze Segment und darüber hinaus. Wer auf <b>die Triple 20</b> zielt, verfehlt das Triple zwar oft, landet dann aber meist trotzdem in der Single 20. Deshalb zielen wir ab heute immer auf das kleinste sinnvolle Ziel: einen Punkt in der Mitte des Triple-Feldes. Noch genauer: Such dir einen bestimmten Draht oder eine Stelle, an der du hängenbleibst.</p>
 <p>Halte den Blick auf deinem Punkt, bis der Dart im Board steckt. Wer dem Dart hinterherschaut, verliert die Linie schon vor dem Release.</p>`,
       merke: ['Führungsauge kennen: Der Dart läuft davor.', 'Auf einen Punkt zielen, nicht auf ein Segment.', 'Blick bleibt am Ziel, bis der Dart steckt.']
     },
@@ -359,7 +359,7 @@ export const tage = [
 <li>Du bekommst eine klare Zahl, die du über Wochen vergleichen kannst.</li>
 </ul>
 <p><b>Die Tücken:</b> Die Zahlen auf der linken Seite (z. B. 16, 8, 11) und rechts (6, 10) fühlen sich für viele Rechtshänder ungewohnt an. Bei den unteren Zahlen (3, 17, 19) ist der Unterarm-Winkel anders: Du setzt den Dart etwas tiefer an, behältst aber dieselbe Bewegung. Linkshänder empfinden oft die rechte Boardseite als schwieriger.</p>
-<p><b>Zielpunkt-Tipp:</b> Ziele bei Around the Clock auf das <b>dicke Single-Feld</b> zwischen Triple- und Bull-Ring. Es ist die größte Fläche jedes Segments.</p>
+<p><b>Zielpunkt-Tipp:</b> Ziele bei Around the Clock auf die Mitte eines <b>großen Single-Feldes</b> statt aufs Triple. Am breitesten ist das Segment im äußeren Single-Feld zwischen Triple- und Doppelring.</p>
 <p><b>Mentaler Aspekt:</b> Bleibst du an einer Zahl hängen, wird es zäh. Das ist Absicht: Genau hier trainierst du Geduld. Bleib in deiner Routine, atme durch, und behandle jeden Dart wie den ersten. Wer nach fünf Fehlwürfen hektisch wird, braucht meist noch fünf weitere.</p>
 <p>Richtwert: Freizeitspieler brauchen oft 70 bis 100 Darts. Unter 60 Darts bist du für Stufe 1 richtig gut unterwegs.</p>`,
       merke: ['1 bis 20 der Reihe nach, Darts zählen.', 'Füße bleiben – nur der Oberkörper richtet sich neu aus.', 'Hängen bleiben ist Geduldstraining.']
@@ -375,7 +375,7 @@ export const tage = [
       },
       {
         id: 't9-d2', titel: 'Schwache Zahlen finden',
-        wie: `<p>Notiere während der Challenge, an welchen Zahlen du mehr als 4 Darts gebraucht hast. Wirf danach auf deine zwei schwächsten Zahlen je <b>9 Darts</b>. Abhaken, wenn du deine Problemzahlen kennst und geübt hast.</p>`,
+        wie: `<p>Spiel zusätzlich zur Halben Uhr einmal locker die Zahlen <b>11 bis 20</b> durch und notiere bei beiden Durchgängen, an welchen Zahlen du mehr als 4 Darts gebraucht hast. Wirf danach auf deine zwei schwächsten Zahlen je <b>9 Darts</b>. Abhaken, wenn du deine Problemzahlen kennst und geübt hast.</p>`,
         eingabe: { typ: 'erledigt', label: 'Zwei schwächste Zahlen ermittelt und je 9 Darts geübt' },
         tipp: 'Bei Zahlen links oben (14, 9, 12) zieht der Ellenbogen oft nach außen – Oberarm ruhig halten.'
       }
@@ -419,7 +419,7 @@ export const tage = [
         wie: `<p><b>10 Aufnahmen</b> auf die T19. Punkte zählen und mit dem 20er-Wert vergleichen. Wo ist dein Trefferbild enger?</p>`,
         eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 10 Aufnahmen auf die 19', max: 1710 },
         ziel: { leicht: 170, normal: 230, schwer: 290 },
-        tipp: 'Fallen die Darts unter die 19 in die Bull-Richtung, setzt du den Dart zu hoch an – Ansatzpunkt etwas absenken, Bewegung gleich lassen.'
+        tipp: 'Landen die Darts oberhalb der T19 Richtung Bull, setzt du den Dart zu hoch an – Ansatzpunkt etwas absenken, Bewegung gleich lassen.'
       }
     ],
     challenge: {
@@ -621,7 +621,7 @@ export const tage = [
 <li><b>Der „Frustdart“:</b> Nach zwei schwachen Darts wird der dritte hastig geworfen. Genau hier hilft deine Routine.</li>
 </ul>
 <p><b>So denkst du beim Scoring:</b> Jede Aufnahme bekommt die gleiche Aufmerksamkeit, egal wie die letzte war. Eine 26 (die berühmte Kombination 20, 5, 1) ist ärgerlich, aber sie ist Vergangenheit. Der nächste Dart weiß nichts davon.</p>
-<p><b>Realistischer Maßstab für Stufe 2:</b> Etwa jede vierte bis dritte Aufnahme mit 60 oder mehr ist ein gutes Ziel. Noch wichtiger ist die Zahl der Aufnahmen <b>unter 40</b> – diese wollen wir Woche für Woche reduzieren. Heute misst du beides.</p>`,
+<p><b>Realistischer Maßstab für Stufe 2:</b> Etwa jede dritte bis vierte Aufnahme mit 60 oder mehr ist ein gutes Ziel. Noch wichtiger ist die Zahl der Aufnahmen <b>unter 40</b> – diese wollen wir Woche für Woche reduzieren. Heute misst du beides.</p>`,
       merke: ['Verlässlichkeit schlägt Glanzlichter.', 'Wenige Ausreißer nach unten = hoher Average.', 'Der nächste Dart weiß nichts vom letzten.']
     },
     aufwaermen: '3 Minuten auf die T20 mit vollständiger Pre-Shot-Routine vor jeder Aufnahme.',
@@ -662,7 +662,7 @@ export const tage = [
 <li>Du entdeckst Lieblingsdoppel und Problemdoppel – wertvolles Wissen für spätere Checkout-Entscheidungen.</li>
 </ul>
 <p><b>Zielpunkt:</b> Visiere die Mitte des Doppelfeldes an. Bei Fehlwürfen gilt wie immer: Ein Dart, der außen vorbeigeht, kostet im Spiel keinen Restpunkt. Wer sich aber dauerhaft zu weit nach außen orientiert, trifft das Board nicht mehr – such die Balance.</p>
-<p><b>Mentale Seite:</b> Doppeltraining ist zäh. Eine Quote von 10 bis 15 Prozent ist in Stufe 2 völlig normal. Das bedeutet: Auf einen Treffer kommen sechs bis zehn Fehlwürfe. Wer das weiß, bleibt gelassen. Feiere jeden Treffer kurz innerlich – und behandle jeden Fehlwurf als neutrale Information.</p>`,
+<p><b>Mentale Seite:</b> Doppeltraining ist zäh. Eine Quote von 10 bis 15 Prozent ist in Stufe 2 völlig normal. Das bedeutet: Auf einen Treffer kommen sechs bis neun Fehlwürfe. Wer das weiß, bleibt gelassen. Feiere jeden Treffer kurz innerlich – und behandle jeden Fehlwurf als neutrale Information.</p>`,
       merke: ['Jedes Doppel hat seinen eigenen Winkel.', 'Seitlich zählt die Breite, oben und unten die Höhe.', '10–15 % Doppelquote ist in Stufe 2 normal.']
     },
     aufwaermen: 'Je 3 Darts auf D20, D6, D3 und D11 – einmal um das Board, um die vier Richtungen zu spüren.',
@@ -703,7 +703,7 @@ export const tage = [
 <li><b>Trotzdem draufhalten:</b> Manchmal rutscht ein Dart durch oder lenkt sogar ins Triple ab. Als Strategie ist das aber ein Glücksspiel.</li>
 </ol>
 <p><b>Unsere Regel für Stufe 2:</b> Wenn dir die T20 verdeckt erscheint, wechselst du für den Rest der Aufnahme auf die T19. Wichtig: Die Entscheidung fällt <b>vor</b> der Routine, nicht während des Ausholens. Wer beim Ausholen noch überlegt, wirft unsicher.</p>
-<p><b>Warum das Umschalten trainiert werden muss:</b> Der Wechsel des Zielfeldes bedeutet einen anderen Winkel. Ungeübt kostet er Punkte. Geübt bringt er dir Aufnahmen wie 60+57 = 117 statt 60+20+1. Außerdem lernst du, Entscheidungen schnell und sauber zu treffen – eine Fähigkeit, die du später für Checkouts brauchst.</p>
+<p><b>Warum das Umschalten trainiert werden muss:</b> Der Wechsel des Zielfeldes bedeutet einen anderen Winkel. Ungeübt kostet er Punkte. Geübt bringt er dir Aufnahmen wie 60 + 20 + 57 = 137 statt 60 + 20 + 1 = 81. Außerdem lernst du, Entscheidungen schnell und sauber zu treffen – eine Fähigkeit, die du später für Checkouts brauchst.</p>
 <p>Für Linkshänder gilt dasselbe Prinzip; manche bevorzugen hier als Ausweichfeld auch die T18 rechts oben. Probier aus, was dir liegt.</p>`,
       merke: ['T20 verdeckt? Rest der Aufnahme auf die T19.', 'Entscheidung vor der Routine, nie beim Ausholen.', 'Umschalten ist eine trainierbare Fertigkeit.']
     },
@@ -751,7 +751,7 @@ export const tage = [
 <p><b>Taktik:</b> Bei frühen Runden kostet ein Fehlversuch wenig. Nutze sie, um dein Doppel-Gefühl zu finden. Und vergiss nie: Jede Runde ist neu. Ein verpasstes Doppel ist kein Grund, das nächste hektisch zu werfen.</p>`,
       merke: ['Start 27, D1 bis D20 plus Bull, je 3 Darts.', 'Treffer: plus Doppelwert. Kein Treffer: minus Doppelwert.', 'Bei 0 oder weniger ist Schluss.']
     },
-    aufwaermen: 'Je 3 Darts auf D1, D2, D3 und D16 – das Gefühl für die rechte Boardseite und dein Lieblingsdoppel finden.',
+    aufwaermen: 'Je 3 Darts auf D1, D2, D3 und D16 – das Gefühl für die ersten Runden und dein Lieblingsdoppel finden.',
     drills: [
       {
         id: 't18-d1', titel: 'Lieblingsdoppel sichern',
@@ -941,7 +941,7 @@ export const tage = [
     tag: 23, stufe: 2, titel: 'Matchsimulation: 301 Double Out', fokus: 'match', minuten: 45,
     lektion: {
       html: `<p>Heute bringst du alles zusammen: Scoring, Umschalten, Setup-Darts und die Doppel-Kette. Du spielst <b>301 Double Out</b> gegen dich selbst – das perfekte Format, um Spielsituationen zu üben, ohne gleich ein ganzes 501-Leg zu spielen.</p>
-<p><b>Die Regeln:</b> Du startest bei 301 und ziehst die Punkte jeder Aufnahme ab. Beenden musst du exakt auf null, und zwar mit einem Doppel (oder dem Bull, das als Doppel 25 zählt). Wirfst du mehr, als du Rest hast, oder bleibt 1 Punkt übrig, ist es ein <b>Bust</b>: Die ganze Aufnahme zählt nicht, du stehst wieder auf dem Rest vor dieser Aufnahme. Die geworfenen Darts zählen trotzdem.</p>
+<p><b>Die Regeln:</b> Du startest bei 301 und ziehst die Punkte jeder Aufnahme ab. Beenden musst du exakt auf null, und zwar mit einem Doppel (oder dem Bull, das als Doppel 25 zählt). Wirfst du mehr, als du Rest hast, bleibt 1 Punkt übrig oder erreichst du die Null ohne Doppel, ist es ein <b>Bust</b>: Die ganze Aufnahme zählt nicht, du stehst wieder auf dem Rest vor dieser Aufnahme. Die geworfenen Darts zählen trotzdem.</p>
 <p><b>Die zwei Phasen:</b></p>
 <ol>
 <li><b>Scoring-Phase:</b> Von 301 runter, so schnell wie möglich. T20 als Hauptziel, T19 bei Blockade.</li>
@@ -997,7 +997,7 @@ export const tage = [
 <li>dein Tempo zu steuern, Pausen zu nutzen und dein <b>Trefferbild selbst zu lesen</b>.</li>
 </ul>
 <p><b>So läuft der Test:</b> Zuerst der Einstufungstest – 5 Darts auf dein Doppel, 5 Darts auf die T20, jeder Dart wird auf der Scheibe eingetragen. Danach folgen die Meilenstein-Drills und ein komplettes 301-Leg als Abschluss.</p>
-<p><b>Meilenstein der Stufe:</b> 10 Aufnahmen mit mindestens 420 Punkten, Bob's 27 bis mindestens zum Doppel 10 überstehen und 301 Double Out in maximal 36 Darts.</p>
+<p><b>Meilenstein der Stufe:</b> 10 Aufnahmen mit mindestens 420 Punkten, in Bob's 27 mindestens Runde 10 (D10) erreichen und 301 Double Out in maximal 36 Darts.</p>
 <p><b>Worauf es heute ankommt:</b></p>
 <ol>
 <li><b>Routine, Routine, Routine.</b> Heute ist kein Tag für Experimente. Du ziehst das durch, was du trainiert hast.</li>
@@ -1018,7 +1018,7 @@ export const tage = [
       },
       {
         id: 't24-d2', titel: 'Meilenstein: Bob\'s 27',
-        wie: `<p>Eine Partie <b>Bob's 27</b>. Trage die Runde ein, in der das Spiel endete (D1 = 1 … Bull = 21, alles überstanden = 22). Meilenstein: mindestens <b>Runde 10</b>.</p>`,
+        wie: `<p>Eine Partie <b>Bob's 27</b>. Trage die Runde ein, in der das Spiel endete (D1 = 1 … Bull = 21, alles überstanden = 22). Meilenstein: mindestens <b>Runde 10</b> – das Spiel endet also frühestens an der D10.</p>`,
         eingabe: { typ: 'punkte', label: 'Runde, in der das Spiel endete (1–21, alles überstanden = 22)', max: 22 },
         ziel: { leicht: 8, normal: 10, schwer: 14 },
         tipp: 'Wird es bei niedrigem Punktestand eng, verlängere nicht die Zielzeit, sondern zieh deine normale Routine durch.'

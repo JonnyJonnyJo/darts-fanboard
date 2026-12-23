@@ -6,7 +6,7 @@ export const stufen = [
     n: 3,
     name: 'Scoring & Finish',
     ziel: 'Du punktest konstant über 50 pro Aufnahme, weichst bei Blockaden sicher auf T19/T18 aus, kennst die Bogey-Zahlen und checkst Zwei-Dart-Finishes von 41 bis 100 mit festen Standardwegen.',
-    fuer: 'Für Spieler, die Stand, Griff und Wurf im Griff haben, ihre Pfeile gruppieren und Doppel bis 40 auschecken können (3-Dart-Average etwa 40–50).',
+    fuer: 'Für Spieler, die Stand, Griff und Wurf im Griff haben, ihre Pfeile gruppieren und Doppel bis 40 auschecken können (3-Dart-Average etwa 45–55).',
     meilenstein: '10 Aufnahmen auf die T20 mit mindestens 480 Punkten und mindestens 4 von 10 Finishes zwischen 41 und 80 mit je einer Aufnahme (3 Darts) gecheckt.'
   },
   {
@@ -14,7 +14,7 @@ export const stufen = [
     name: 'Matchpraxis',
     ziel: 'Du spielst 501 mit Plan: Du kennst Checkout-Wege bis 170 inklusive Plan B nach einem Fehlwurf, bleibst unter Druck bei deiner Routine und triffst deine Doppel auch dann, wenn es zählt.',
     fuer: 'Für Spieler mit sicherem Scoring um 50–55 Punkte pro Aufnahme, die jetzt Legs und Matches gewinnen wollen.',
-    meilenstein: 'Drei Legs 501 (Double-Out) im Schnitt in höchstens 30 Darts und eine Doppelquote von mindestens 25 % in der Matchsimulation.'
+    meilenstein: 'Drei Legs 501 (Double-Out) im Schnitt in höchstens 27 Darts (entspricht einem 3-Dart-Average von gut 55) und eine Doppelquote von mindestens 25 % in der Matchsimulation.'
   },
   {
     n: 5,
@@ -51,7 +51,7 @@ const s3 = [
     drills: [
       {
         id: 't25-d1', titel: '20 Aufnahmen auf die T20 – 100er zählen',
-        wie: `<p>Wirf 20 Aufnahmen (60 Darts) auf die T20. Notiere nach jeder Aufnahme die Punkte. Zähle am Ende, wie viele Aufnahmen 100 oder mehr ergeben haben.</p><p>Wichtig: Bleib bei der T20, auch wenn ein Pfeil das Triple blockiert – das Ausweichen lernst du übermorgen.</p>`,
+        wie: `<p>Wirf 20 Aufnahmen (60 Darts) auf die T20. Notiere nach jeder Aufnahme die Punkte. Zähle am Ende, wie viele Aufnahmen 100 oder mehr ergeben haben.</p><p>Wichtig: Bleib heute bei der T20, auch wenn ein Pfeil das Triple blockiert – das Ausweichen aus Tag 17 vertiefst du übermorgen.</p>`,
         eingabe: { typ: 'treffer', von: 20, label: 'Aufnahmen mit 100+ (von 20 Aufnahmen)' },
         ziel: { leicht: 2, normal: 4, schwer: 6 },
         tipp: `Wenn nach einer guten Aufnahme sofort eine schwache folgt, wirfst du wahrscheinlich zu schnell weiter – atme vor jeder Aufnahme einmal bewusst durch.`
@@ -111,7 +111,7 @@ const s3 = [
       id: 't26-c', titel: 'Die 60er-Serie',
       wie: `<p>Wirf 10 Aufnahmen auf die T20. Jede Aufnahme mit 60 oder mehr Punkten zählt als Erfolg. 60 klingt wenig – über zehn Aufnahmen konstant zu bleiben ist aber genau das, was einen Scorer ausmacht.</p>`,
       eingabe: { typ: 'treffer', von: 10, label: 'Aufnahmen mit 60+ (von 10)' },
-      medaillen: { bronze: 5, silber: 7, gold: 9 }
+      medaillen: { bronze: 4, silber: 6, gold: 8 }
     },
     reflexion: 'War dein größeres Problem heute die Streuung (Pfeile weit auseinander) oder die Lage (Gruppe eng, aber neben dem Triple)?',
     test: false
@@ -119,15 +119,15 @@ const s3 = [
   {
     tag: 27, stufe: 3, titel: 'Umschalten: T19 und T18 bei Blockaden', fokus: 'zielen', minuten: 40,
     lektion: {
-      html: `<p>Je enger du gruppierst, desto häufiger passiert etwas, das zuerst wie ein Problem aussieht: Ein Pfeil steckt genau im oder direkt vor dem Triple der 20 und <b>verdeckt</b> es für die nächsten Darts. Wer stur weiter auf die T20 wirft, prallt ab, lenkt die Pfeile in die 5 oder 1 ab oder verliert das Selbstvertrauen. Gute Spieler <b>schalten um</b>.</p>
+      html: `<p>Je enger du gruppierst, desto häufiger passiert etwas, das zuerst wie ein Problem aussieht: Ein Pfeil steckt genau im oder direkt vor dem Triple der 20 und <b>verdeckt</b> es für die nächsten Darts. Wer stur weiter auf die T20 wirft, prallt ab, lenkt die Pfeile in die 5 oder 1 ab oder verliert das Selbstvertrauen. Gute Spieler <b>schalten um</b>. Die T19 als Ausweichziel kennst du schon aus Tag 17 – heute kommt die T18 als zweite Option dazu.</p>
 <p>Die beiden Standard-Alternativen sind:</p>
 <ul>
-<li><b>T19</b> (unten links): Die Nachbarn sind 7 und 3. Ein Triple bringt 57 Punkte. Achtung: Die 3 ist teuer – ein Fehlwurf dorthin kostet dich viel.</li>
-<li><b>T18</b> (oben rechts): Die Nachbarn sind 1 und 4. Ein Triple bringt 54 Punkte. Die Fehlwürfe sind ebenfalls niedrig, und ein Pfeil, der die T20 blockiert, verdeckt die T18 meist nicht.</li>
+<li><b>T19</b> (unten links): Die Nachbarn sind 7 und 3. Ein Triple bringt 57 Punkte. Ein Fehlwurf in die 7 kostet gegenüber der Single 19 nur 12 Punkte, einer in die 3 immerhin 16.</li>
+<li><b>T18</b> (oben rechts): Die Nachbarn sind 1 und 4. Ein Triple bringt 54 Punkte. Fehlwürfe kosten hier 14 bis 17 Punkte, also ähnlich viel wie bei der 20 – dafür verdeckt ein Pfeil, der die T20 blockiert, die T18 meist nicht.</li>
 </ul>
 <p>Wann schaltest du um? Eine einfache Faustregel: <b>Wenn du das Triple-Feld nicht mehr klar sehen kannst</b>, also mehr als etwa die Hälfte verdeckt ist, wechselst du für den Rest dieser Aufnahme. Ist nur die Single 20 blockiert, kannst du die T20 oft noch anvisieren.</p>
 <p>Wichtig ist, dass du den Wechsel <b>trainiert</b> hast. Ein spontaner Wurf auf ein ungewohntes Ziel ist unter Druck unsicher. Deshalb übst du heute gezielt den Ablauf: Kurz neu ausrichten, Blick auf das neue Ziel, dann ganz normal deine Routine. Manche Spieler verschieben dabei ihren Stand an der Abwurflinie um ein paar Zentimeter – für die 19 etwas nach links, für die 18 etwas nach rechts –, um gerader vor dem neuen Ziel zu stehen. Probier aus, ob dir das hilft; Pflicht ist es nicht.</p>
-<p>Hinweis für Linkshänder: Die Lage der Segmente ist für dich dieselbe, aber die Winkel fühlen sich gespiegelt an. Viele Linkshänder empfinden die T19 als bequemer und die T18 als schwieriger – teste beide und entscheide dich für eine Haupt-Alternative.</p>`,
+<p>Hinweis für Linkshänder: Die Lage der Segmente ist für dich dieselbe, aber die Winkel fühlen sich gespiegelt an. Manche Linkshänder kommen mit der T18 besser zurecht, andere mit der T19 – teste beide und entscheide dich für eine Haupt-Alternative.</p>`,
       merke: [
         'Mehr als die Hälfte des Triples verdeckt? Umschalten.',
         'T19 = 57 (Nachbarn 7 und 3), T18 = 54 (Nachbarn 1 und 4).',
@@ -141,7 +141,7 @@ const s3 = [
         wie: `<p>Wirf 10 Runden. In jeder Runde gehört der erste Dart der T20, der zweite der T19, der dritte der T18. Zähle alle Pfeile, die im richtigen Segment landen (Single, Double oder Triple der jeweiligen Zahl).</p>`,
         eingabe: { typ: 'treffer', von: 30, label: 'Pfeile im richtigen Segment (von 30 Darts)' },
         ziel: { leicht: 15, normal: 19, schwer: 23 },
-        tipp: `Wenn die 19 öfter in die 3 rutscht, wirfst du sie vermutlich zu flach – gib dem Pfeil etwas mehr Bogen, statt härter zu werfen.`
+        tipp: `Wenn die 19 öfter in die 3 oder 7 rutscht, richtest du dich nicht vollständig neu aus – Schulter und Blick bewusst zur 19 drehen, statt nur den Arm zu verschieben.`
       },
       {
         id: 't27-d2', titel: 'Deine Alternative im Vergleich',
@@ -287,7 +287,7 @@ const s3 = [
     ],
     challenge: {
       id: 't30-c', titel: 'Bogey-frei aus 301',
-      wie: `<p>Spiele 3 Legs 301 (Double-Out). Erfolg ist ein Leg, in dem du nach keiner deiner Aufnahmen auf einer Bogey-Zahl stehst und du am Ende auscheckst. Zähle zusätzlich die benötigten Darts – eingetragen wird die Anzahl der Darts im besten bogeyfreien Leg.</p>`,
+      wie: `<p>Spiele 3 Legs 301 (Double-Out). Erfolg ist ein Leg, in dem du nach keiner deiner Aufnahmen auf einer Bogey-Zahl stehst und du am Ende auscheckst. Zähle zusätzlich die benötigten Darts – eingetragen wird die Anzahl der Darts im besten bogeyfreien Leg. Gelingt kein bogeyfreies Leg, trägst du die Darts deines besten Legs ein.</p>`,
       eingabe: { typ: 'darts', label: 'Darts im besten bogeyfreien Leg 301' },
       medaillen: { bronze: 30, silber: 24, gold: 19 }
     },
@@ -508,7 +508,7 @@ const s3 = [
     drills: [
       {
         id: 't35-d1', titel: 'Stellen aus dem Dreistelligen',
-        wie: `<p>Wähle 10 Reste zwischen 101 und 130. Für jeden Rest hast du eine Aufnahme, um dich auf einen Rest von <b>40, 32 oder einen Standardweg bis 80</b> zu stellen, oder direkt zu checken. Erfolg = gecheckt oder danach ein gerader Rest zwischen 2 und 80.</p>`,
+        wie: `<p>Wähle 10 Reste zwischen 101 und 130. Für jeden Rest hast du eine Aufnahme, um dich auf <b>40, 32 oder einen anderen geraden Rest bis 80</b> zu stellen, oder direkt zu checken. Erfolg = gecheckt oder danach ein gerader Rest zwischen 2 und 80.</p>`,
         eingabe: { typ: 'treffer', von: 10, label: 'Gelungene Stell-Aufnahmen (von 10)' },
         ziel: { leicht: 5, normal: 7, schwer: 9 },
         tipp: `Wenn du nach dem ersten Triple „zu viel“ hast und plötzlich auf einem kleinen ungeraden Rest stehst, rechnest du zu spät – sag dir nach jedem Dart laut den neuen Rest.`
@@ -517,7 +517,7 @@ const s3 = [
     challenge: {
       id: 't35-c', titel: '121-Leiter',
       wie: `<p>Spiele 10 Durchgänge 121 nach den Regeln aus der Lektion (je 9 Darts, Check ⇒ nächste Zahl, kein Check ⇒ gleiche Zahl). Trage die Anzahl der Checks ein.</p>`,
-      eingabe: { typ: 'treffer', von: 10, label: 'Checks in 10 Durchgängen' },
+      eingabe: { typ: 'treffer', von: 10, label: 'Checks in 10 Durchgängen (von 10)' },
       medaillen: { bronze: 2, silber: 3, gold: 5 }
     },
     reflexion: 'Hast du heute öfter durch das Scoring oder durch das Doppel einen Check verpasst?',
@@ -714,7 +714,7 @@ const s4 = [
     ],
     challenge: {
       id: 't39-c', titel: 'Big-Fish-Versuche',
-      wie: `<p>Wirf 10 Versuche auf die 170 (T20, T20, Bull). Punkte: erstes T20 = 1 Punkt, zweites T20 = 1 Punkt, Single-Bull = 1 Punkt, Bullseye = 2 Punkte, kompletter 170er-Check = 5 Bonuspunkte. Spiele immer alle drei Darts, auch wenn der erste verfehlt.</p>`,
+      wie: `<p>Wirf 10 Versuche auf die 170 (T20, T20, Bull) – im Darts-Jargon der „Big Fish“. Punkte: erstes T20 = 1 Punkt, zweites T20 = 1 Punkt, Single-Bull = 1 Punkt, Bullseye = 2 Punkte, kompletter 170er-Check = 5 Bonuspunkte. Spiele immer alle drei Darts, auch wenn der erste verfehlt.</p>`,
       eingabe: { typ: 'punkte', max: 90, label: 'Big-Fish-Punkte in 10 Versuchen' },
       medaillen: { bronze: 4, silber: 6, gold: 9 }
     },
@@ -724,7 +724,7 @@ const s4 = [
   {
     tag: 40, stufe: 4, titel: 'Deine Wurfroutine', fokus: 'mental', minuten: 35,
     lektion: {
-      html: `<p>Bis hierhin hast du an Technik und Wissen gearbeitet. Ab jetzt kommt ein Faktor dazu, der im Match oft größer ist als beide: dein Kopf. Das stärkste Werkzeug dagegen ist eine <b>feste Routine</b> – eine immer gleiche Abfolge von Handgriffen und Gedanken vor jedem Wurf.</p>
+      html: `<p>Bis hierhin hast du an Technik und Wissen gearbeitet. Ab jetzt kommt ein Faktor dazu, der im Match oft größer ist als beide: dein Kopf. Das stärkste Werkzeug dagegen kennst du schon: deine <b>feste Routine</b> aus Tag 14 – eine immer gleiche Abfolge von Handgriffen und Gedanken vor jedem Wurf. Heute machst du sie matchfest.</p>
 <p>Warum hilft eine Routine? Unter Druck neigt der Kopf dazu, sich in Gedanken zu verlieren: „Wenn ich jetzt verfehle …“, „Der Gegner checkt bestimmt …“. Eine Routine lenkt die Aufmerksamkeit auf etwas, das du <b>kontrollieren</b> kannst. Gleichzeitig signalisiert sie deinem Körper: Dieser Wurf ist wie tausend Würfe im Training. Was du in der Routine tust, ist weniger wichtig als dass du es <b>immer gleich</b> tust.</p>
 <p>Ein bewährtes Grundgerüst, das du an dich anpassen kannst:</p>
 <ol>
@@ -736,7 +736,7 @@ const s4 = [
 </ol>
 <p>Die ganze Routine dauert nur wenige Sekunden. Entscheidend ist, dass sie auch beim dritten Dart und beim Matchdart genauso abläuft. Viele Spieler werden unter Druck schneller („bloß schnell hinter mich bringen“) oder langsamer („diesmal muss es sitzen“). Beides zerstört den Rhythmus, den du in Stufe 1 und 2 aufgebaut hast.</p>
 <p>Ein zweiter Baustein ist der <b>Fokus nach außen</b>: Konzentriere dich auf das Ziel, nicht auf deine Armbewegung. Technikgedanken gehören ins Training, nicht in den Wurf. Im Moment des Abwurfs zählt nur der Punkt auf dem Board.</p>
-<p>Heute legst du deine persönliche Routine fest und machst sie zur Gewohnheit. Das fühlt sich anfangs mechanisch an – nach einigen Wochen läuft sie von selbst.</p>`,
+<p>Heute gleichst du deine Routine aus Tag 14 mit diesem Grundgerüst ab, schärfst sie nach und machst sie zur festen Gewohnheit. Wie gehabt gilt: Vor dem ersten Dart läuft die komplette Routine, vor Dart zwei und drei die Kurzform aus Griff, Punkt und Wurf.</p>`,
       merke: [
         'Immer gleich ist wichtiger als perfekt.',
         'Ziel ist ein Punkt, nicht ein Feld.',
@@ -746,9 +746,9 @@ const s4 = [
     aufwaermen: `5 Minuten lockere Würfe auf die 20, dabei die einzelnen Schritte deiner bisherigen (unbewussten) Routine beobachten.`,
     drills: [
       {
-        id: 't40-d1', titel: 'Routine schreiben und einschleifen',
-        wie: `<p>Schreib deine Routine in 3–5 Schritten auf einen Zettel und leg ihn neben das Board. Wirf dann 20 Aufnahmen auf die T20 und spiele vor <b>jedem einzelnen Dart</b> die komplette Routine durch. Lies die Schritte anfangs halblaut mit.</p>`,
-        eingabe: { typ: 'erledigt', label: 'Routine festgelegt und 60 Darts lang angewendet' },
+        id: 't40-d1', titel: 'Routine überarbeiten und einschleifen',
+        wie: `<p>Schreib deine überarbeitete Routine in 3–5 Schritten auf einen Zettel und leg ihn neben das Board. Wirf dann 20 Aufnahmen auf die T20: vor <b>jeder Aufnahme</b> die komplette Routine, vor dem zweiten und dritten Dart die Kurzform. Lies die Schritte anfangs halblaut mit.</p>`,
+        eingabe: { typ: 'erledigt', label: 'Routine überarbeitet und 20 Aufnahmen lang angewendet' },
         tipp: `Wenn du die Routine nach ein paar Aufnahmen „vergisst“, ist sie zu lang – streiche einen Schritt, bis sie dir natürlich vorkommt.`
       },
       {
@@ -763,7 +763,7 @@ const s4 = [
       id: 't40-c', titel: 'Gleich bleiben über 15 Aufnahmen',
       wie: `<p>Wirf 15 Aufnahmen auf die T20 mit voller Routine. Zähle die Aufnahmen mit 60 oder mehr Punkten. Gelingt es dir, auch in Aufnahme 13, 14 und 15 noch genauso sauber zu werfen wie am Anfang?</p>`,
       eingabe: { typ: 'treffer', von: 15, label: 'Aufnahmen mit 60+ (von 15)' },
-      medaillen: { bronze: 8, silber: 10, gold: 12 }
+      medaillen: { bronze: 6, silber: 8, gold: 10 }
     },
     reflexion: 'Welcher Schritt deiner Routine gibt dir am meisten Ruhe – und welcher fühlt sich noch fremd an?',
     test: false
@@ -800,7 +800,7 @@ const s4 = [
       {
         id: 't41-d2', titel: 'Doppel-Konto',
         wie: `<p>Du startest mit 50 Punkten. Wirf 20 Aufnahmen auf wechselnde Doppel (D20, D16, D10, D8 im Kreis). Triffst du das Doppel in einer Aufnahme, bekommst du seinen Wert gutgeschrieben (z. B. D16 = +32) und die Aufnahme ist beendet. Verfehlst du alle drei Darts, wird der Wert abgezogen. Fällt das Konto auf 0 oder darunter, ist die Übung vorbei – trag dann 0 ein.</p>`,
-        eingabe: { typ: 'punkte', label: 'Kontostand nach 20 Aufnahmen' },
+        eingabe: { typ: 'punkte', label: 'Kontostand nach 20 Aufnahmen (0, wenn das Konto leer war)' },
         ziel: { leicht: 60, normal: 110, schwer: 180 },
         tipp: `Wenn das Konto nach zwei Fehlaufnahmen bedrohlich schrumpft und du schneller wirst, mach eine bewusste Pause von zehn Sekunden vor der nächsten Aufnahme.`
       }
@@ -874,7 +874,7 @@ const s4 = [
 <p>Heute trainierst du zusätzlich mit <b>erhöhtem Puls</b>. Das ist ein Trick, um die körperliche Seite von Matchdruck zu simulieren: Mit ein paar Kniebeugen oder Hampelmännern bringst du deinen Puls nach oben und wirfst dann sofort auf Doppel. Du wirst merken, wie viel schwerer es ist – und wie sehr dir eine bewusste Ausatmung hilft, wieder ruhig zu werden. Mach die Übungen nur in einem Umfang, der für dich körperlich unbedenklich ist.</p>
 <p>Atmung ist kein Zaubertrick, der jeden Wurf rettet. Aber sie ist ein verlässlicher Anker, den du überallhin mitnimmst: in die Liga, ins Turnier, in den entscheidenden Matchdart. Bau sie als festen Schritt in deine Routine von Tag 40 ein.</p>`,
       merke: [
-        'Nicht die Luft anhalten – beim Ausatmen werfen.',
+        'Nicht die Luft anhalten – nach dem Ausatmen werfen.',
         'Lange Ausatmung beruhigt.',
         'Atmung ist ein fester Schritt der Routine.'
       ]
@@ -1072,7 +1072,7 @@ const s4 = [
       }
     ],
     challenge: {
-      id: 't47-c', titel: 'Doppel-Gauntlet',
+      id: 't47-c', titel: 'Doppel-Parcours',
       wie: `<p>Triff diese fünf Doppel in genau dieser Reihenfolge: D20, D16, D10, D8, D12. Du darfst zum nächsten erst, wenn du das aktuelle getroffen hast. Nach jedem Fehlwurf, der nicht einmal im richtigen Segment landet, machst du 5 Kniebeugen. Zähle die Darts, die du für alle fünf Doppel brauchst.</p>`,
       eingabe: { typ: 'darts', label: 'Darts für alle fünf Doppel' },
       medaillen: { bronze: 30, silber: 22, gold: 16 }
@@ -1093,7 +1093,7 @@ const s4 = [
 </ul>
 <p>Heute zeigst du, was davon im Ernstfall hält. Nach dem bekannten Einstufungstest (fünf Darts auf dein Doppel, fünf auf die T20) spielst du drei Legs 501 mit Double-Out. Dabei misst du zwei Dinge, die zusammen den Meilenstein dieser Stufe bilden: die <b>Darts pro Leg</b> und deine <b>Doppelquote</b>.</p>
 <p>So berechnest du die Doppelquote: Zähle jeden Dart, den du auf ein Doppel wirfst, mit dem du das Leg hättest gewinnen können (bei 40 Rest also jeder Dart auf die D20, bei Rest 20 jeder auf die D10 usw.). Die Quote ist die Zahl der gecheckten Legs geteilt durch die Zahl dieser Darts, mal 100. Drei Checks bei zwölf Darts auf ein Doppel ergeben 25 %.</p>
-<p>Der Meilenstein: drei Legs im Schnitt in höchstens 30 Darts und eine Doppelquote von mindestens 25 %. Das entspricht dem Niveau eines soliden Vereinsspielers. Behandle den Test wie ein echtes Match: Aufwärmen, Routine, Fokus auf den Prozess.</p>
+<p>Der Meilenstein: drei Legs im Schnitt in höchstens 27 Darts – so schnell wie der Geist aus Tag 46 – und eine Doppelquote von mindestens 25 %. Das entspricht dem Niveau eines soliden Vereinsspielers. Behandle den Test wie ein echtes Match: Aufwärmen, Routine, Fokus auf den Prozess.</p>
 <p>Zum Abschluss spielst du Catch 40 ein drittes Mal. Vergleiche mit Tag 34 und Tag 37 – an keiner Zahl siehst du deinen Fortschritt im Finish so deutlich.</p>
 <p>Erreichst du den Meilenstein noch nicht, ist das kein Grund zur Sorge. Die Akademie passt deinen Plan an und schiebt gezielte Wiederholungen ein. Erreichst du ihn, wartet ab morgen Stufe 5: Training wie die Profis.</p>`,
       merke: [
@@ -1106,9 +1106,9 @@ const s4 = [
     drills: [
       {
         id: 't48-d1', titel: 'Meilenstein: Darts pro Leg',
-        wie: `<p>Spiele drei Legs 501 mit Double-Out. Notiere für jedes Leg die geworfenen Darts und bilde den Durchschnitt (aufgerundet). Meilenstein der Stufe: höchstens 30 Darts im Schnitt.</p>`,
+        wie: `<p>Spiele drei Legs 501 mit Double-Out. Notiere für jedes Leg die geworfenen Darts und bilde den Durchschnitt (aufgerundet). Meilenstein der Stufe: höchstens 27 Darts im Schnitt.</p>`,
         eingabe: { typ: 'darts', label: 'Darts pro Leg im Schnitt (3 Legs 501)' },
-        ziel: { leicht: 33, normal: 30, schwer: 27 },
+        ziel: { leicht: 30, normal: 27, schwer: 24 },
         tipp: `Wenn ein Leg früh schiefgeht, nicht das nächste „aufholen“ wollen – jedes Leg ist ein neues Leg mit voller Routine.`
       },
       {
@@ -1276,7 +1276,7 @@ const s5 = [
     ],
     challenge: {
       id: 't51-c', titel: 'Doppel-Rundgang mit einem Dart',
-      wie: `<p>Wirf je einen Dart auf D1 bis D20 und das Bull (21 Darts), dann ein zweites Mal (insgesamt 42 Darts). Kein Nachwerfen – jedes Ziel bekommt genau einen Dart pro Durchgang. Zähle die Treffer.</p>`,
+      wie: `<p>Wirf je einen Dart auf D1 bis D20 und das Bull (21 Darts), dann ein zweites Mal (insgesamt 42 Darts). Kein Nachwerfen – jedes Ziel bekommt genau einen Dart pro Durchgang. Zähle die Treffer (beim Bull zählt wie im Spiel nur das Bullseye).</p>`,
       eingabe: { typ: 'treffer', von: 42, label: 'Treffer (von 42 Darts)' },
       medaillen: { bronze: 7, silber: 10, gold: 14 }
     },

@@ -53,7 +53,7 @@ export const schwaechen = {
   },
   links: {
     titel: 'Pfeile landen links vom Ziel',
-    warum: `<p>Deine Darts landen links vom Ziel – bei der T20 also in der 5 oder 12. (Linkshänder: Bei euch stecken hinter Darts links vom Ziel meist die gespiegelten Ursachen aus dem Modul „rechts“ – Ellenbogen wandert nach außen, Schulter nicht in der Linie, Körper dreht mit. Die Korrekturen unten gelten sinngemäß.)</p>
+    warum: `<p>Deine Darts landen links vom Ziel – bei der T20 also in der 5 oder 12. (Bist du Linkshänder, stecken hinter Darts links vom Ziel meist die gespiegelten Ursachen aus dem Modul „rechts“ – Ellenbogen wandert nach außen, Schulter nicht in der Linie, Körper dreht mit. Die Korrekturen unten gelten sinngemäß.)</p>
 <p><b>Typische Ursachen beim Rechtshänder:</b></p>
 <ul>
 <li><b>Ellenbogen klappt nach innen:</b> Der Ellenbogen wandert beim Wurf Richtung Körpermitte, der Unterarm wirft „um die Ecke“.</li>
@@ -77,7 +77,7 @@ export const schwaechen = {
   },
   rechts: {
     titel: 'Pfeile landen rechts vom Ziel',
-    warum: `<p>Deine Darts landen rechts vom Ziel – bei der T20 also in der 1 oder 18. (Linkshänder: Bei euch stecken hinter Darts rechts vom Ziel meist die gespiegelten Ursachen aus dem Modul „links“ – Ellenbogen klappt nach innen, Handgelenk dreht ein, Stand zu frontal. Die Korrekturen unten gelten sinngemäß.)</p>
+    warum: `<p>Deine Darts landen rechts vom Ziel – bei der T20 also in der 1 oder 18. (Bist du Linkshänder, stecken hinter Darts rechts vom Ziel meist die gespiegelten Ursachen aus dem Modul „links“ – Ellenbogen klappt nach innen, Handgelenk dreht ein, Stand zu frontal. Die Korrekturen unten gelten sinngemäß.)</p>
 <p><b>Typische Ursachen beim Rechtshänder:</b></p>
 <ul>
 <li><b>Ellenbogen wandert nach außen:</b> Der Ellenbogen weicht beim Ausholen oder Wurf zur Seite aus („Hühnerflügel“).</li>
