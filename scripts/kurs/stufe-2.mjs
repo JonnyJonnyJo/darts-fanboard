@@ -712,5 +712,237 @@ export const tage = [
       medaillen: { bronze: 6, silber: 8, gold: 11 } },
     reflexion: 'In welcher Runde warst du am nervösesten? Hast du deine Routine bei niedrigem Punktestand durchgezogen oder verkürzt?',
     hausaufgabe: 'Rechne einmal auf Papier: Welche Treffer hättest du in deinem heutigen Spiel zusätzlich gebraucht, um die D10 zu erreichen? Diese kleine Rechnung zeigt dir, wie viel ein einzelner früher Treffer wert ist.'
+  },
+  {
+    tag: 19, stufe: 2, titel: 'Die Doppel-Kette: D16, D8, D4', fokus: 'checkout', minuten: 45, test: false,
+    lektion: {
+      html: `<p>Bisher hast du Doppel als einzelne Ziele trainiert. Heute lernst du, wie sie im Spiel zusammenhängen. Denn ein Fehlwurf auf das Doppel ist nicht das Ende einer Aufnahme. Oft bleibt ein neues Doppel übrig, wenn du weißt, wohin du schauen musst.</p>
+<p><b>Die wichtigste Regel für Reste bis 40:</b> Ist dein Rest gerade, ist das Doppel genau die Hälfte. 40 Rest heißt D20, 32 heißt D16, 24 heißt D12, 16 heißt D8. Ist dein Rest ungerade, brauchst du zuerst eine Single. Das ist das Thema eines späteren Tages.</p>
+<p><b>Die 32er-Kette:</b> Du stehst auf 32 und wirfst auf die D16. Der Dart fällt nach innen in die Single 16. Jetzt bleiben 16 Rest, also D8. Fällt der nächste Dart in die Single 8, bleiben 8 Rest, also D4. Dann D2, dann D1. Die 32 lässt sich so oft halbieren, dass nach jedem Fehlwurf nach innen wieder ein Doppel übrig bleibt. Deshalb gilt die 32 bei vielen Spielern als idealer Rest.</p>
+<p><b>Die 40er-Kette ist kürzer:</b> 40 (D20) wird nach einer Single 20 zu 20 (D10), nach einer Single 10 zu 10 (D5). Fällt dann die Single 5, bleibt 5 Rest, und der ist ungerade.</p>
+<p><b>Bust, also überworfen:</b> Kommst du unter null, bleibt genau 1 Punkt übrig oder erreichst du die Null ohne Doppel, zählt die ganze Aufnahme nicht. Du stehst wieder auf dem Rest vor dieser Aufnahme. Bei 32 Rest ist zum Beispiel ein Dart in die T16 (48 Punkte) ein Bust.</p>
+<p><b>Der Ablauf am Board:</b> Nach jedem Dart neu rechnen, Ziel ansagen, dann Routine. Nie mit der alten Rechnung weiterwerfen. Wer nach einer Single 16 aus Gewohnheit noch einmal auf die D16 wirft, hat 32 Punkte auf 16 Rest geworfen und sich überworfen.</p>
+<p>Heute spielst du Durchgänge mit echten Regeln: drei Darts, Double Out, Bust beendet den Durchgang. So entsteht zum ersten Mal das Gefühl eines echten Checkouts.</p>`,
+      vertiefung: [
+        { titel: 'Warum Halbieren so wertvoll ist', html: `<p>Die Idee, Reste zu bevorzugen, die sich oft halbieren lassen, ist alt. Schon in einer Arbeit aus dem Jahr 1982 wird darauf hingewiesen, dass Reste wie 2, 4, 8, 16 und 32 besonders günstig sind. Der Grund ist einfach und rein mathematisch.</p>
+<p>Ein Dart, der auf ein Doppel geworfen wird, landet meist an einer von drei Stellen: im Doppel, außen daneben oder innen in der Single. Außen daneben ändert nichts am Rest. Innen in der Single halbiert den Rest. Ist der halbierte Rest wieder gerade, hast du sofort ein neues Doppel und brauchst keinen Stellungswurf.</p>
+<p><b>Ein Vergleich:</b></p>
+<ul>
+<li>Von <b>32</b> aus kannst du viermal nach innen fallen und hast trotzdem immer ein Doppel: 16, 8, 4, 2.</li>
+<li>Von <b>40</b> aus geht das nur zweimal: 20, 10, dann bleibt die ungerade 5.</li>
+<li>Von <b>36</b> (D18) aus nur einmal: 18, dann die ungerade 9.</li>
+<li>Von <b>24</b> (D12) aus zweimal: 12, 6, dann die ungerade 3.</li>
+</ul>
+<p>Das heißt nicht, dass die D16 automatisch dein bestes Doppel ist. Es heißt nur: Wenn du zwischen zwei gleich guten Wegen wählen kannst, ist der mit der längeren Kette der sicherere. Mit drei Darts in der Hand kann diese Sicherheit den Unterschied zwischen Checkout und Aufnahme ohne Ergebnis ausmachen.</p>` },
+        { titel: 'Die Schulen: D20 oder D16?', html: `<p>Unter Dartspielern gibt es zwei verbreitete Lager: Die einen lieben die 40, die anderen die 32. Beide haben gute Argumente.</p>
+<p><b>Für die D20 spricht:</b> Sie liegt oben, genau dort, wo du beim Scoring ohnehin hinwirfst. Du kennst den Winkel und das Gefühl. Ein Fehlwurf nach außen geht ins Aus und kostet nichts, ein Fehlwurf nach innen lässt dir 20 Rest, also D10.</p>
+<p><b>Gegen die D20 spricht:</b> Ihre Nachbarn. Ein Dart in die Single 1 lässt 39 Rest, ein Dart in die Single 5 lässt 35 Rest. Beides ist ungerade, und du brauchst einen Stellungswurf.</p>
+<p><b>Für die D16 spricht:</b> die längste Halbierungskette. Und ihre Nachbarn sind freundlicher: Eine Single 8 lässt 24 Rest, also D12. Nur die Single 7 lässt mit 25 einen ungeraden Rest.</p>
+<p><b>Gegen die D16 spricht:</b> Sie liegt unten links, für viele Rechtshänder ein ungewohnter Winkel.</p>
+<p>Die Profi-Statistik zeigt, dass es kein objektiv richtiges Lieblingsdoppel gibt. Die Quoten unterscheiden sich von Spieler zu Spieler stark. Der Kurs empfiehlt deshalb: <b>D20 und D16 als Hauptdoppel</b> trainieren, D8, D10 und D4 als Ausweichdoppel. Dein persönliches Stärke-Doppel findest du über die Doppel-Rundgänge heraus.</p>` },
+        { titel: 'Bust-Regeln genau erklärt', html: `<p>Kaum etwas führt bei Einsteigern zu so viel Verwirrung wie der Bust. Dabei sind die Regeln eindeutig. Eine Aufnahme ist überworfen, wenn eines davon passiert:</p>
+<ul>
+<li>Dein Rest wird <b>kleiner als null</b>, etwa bei 16 Rest ein Dart in die Single 20.</li>
+<li>Dein Rest wird <b>genau 1</b>. Mit 1 Punkt kannst du nie mehr auf einem Doppel enden, denn das kleinste Doppel ist D1 mit 2 Punkten.</li>
+<li>Dein Rest wird <b>null, aber nicht mit einem Doppel</b>, etwa bei 20 Rest eine Single 20 oder bei 60 Rest eine T20.</li>
+</ul>
+<p>In allen drei Fällen zählt die <b>gesamte Aufnahme nicht</b>. Du stehst wieder auf dem Rest von vor der Aufnahme, auch wenn der erste Dart vorher eine gute Single war. Die geworfenen Darts werden in Statistiken trotzdem gezählt, meist als volle drei Darts.</p>
+<p>Wichtig für Checkouts: Das <b>Bullseye</b> (50) zählt als Doppel, nämlich als D25. Mit 50 Rest kannst du also auf das Bullseye checken. Das Single-Bull (25) zählt dagegen nicht als Doppel.</p>
+<p><b>Ein typischer Fall am Board:</b> 2 Rest, also D1. Fällt dein Dart in die Single 1, bleibt genau 1 Punkt. Das ist ein Bust, und du stehst wieder auf 2. Deshalb ist die D1 so gefürchtet: Ein Fehlwurf nach innen hilft dir dort nicht mehr.</p>` },
+        { titel: 'Nach jedem Dart neu rechnen', html: `<p>Der häufigste Fehler beim Checken ist kein Wurffehler, sondern ein Denkfehler. Der Spieler steht auf 32, trifft die Single 16 und wirft mit dem nächsten Dart wieder auf die D16, weil der Kopf noch beim alten Rest ist. Ergebnis: Bust.</p>
+<p><b>Ein fester Ablauf hilft:</b></p>
+<ol>
+<li>Dart steckt. Kurz hinschauen, wo genau.</li>
+<li>Neuen Rest ausrechnen und innerlich sagen: „16 Rest“.</li>
+<li>Ziel ansagen: „D8“.</li>
+<li>Erst dann die Kurzroutine: Punkt, Wurf, halten.</li>
+</ol>
+<p>Das klingt umständlich, dauert aber nur zwei Sekunden. Nach einigen Wochen läuft es automatisch. Bei Resten bis 40 musst du dafür nur eine einzige Rechnung können: die Hälfte einer geraden Zahl.</p>
+<p>Profis haben solche Wege für fast alle Reste im Kopf gespeichert und müssen am Board nicht mehr überlegen. Trainer empfehlen, Checkout-Wege vorher festzulegen, weil Entscheidungen am Board unter Druck zusätzlich belasten. Dein erster Schritt dorthin ist heute die Halbierungskette. Später kommen die ungeraden Reste und die Reste bis 60 dazu.</p>
+<p>Übrigens: Lass dich beim Rechnen nicht hetzen, auch nicht von dir selbst. Lieber zwei Sekunden länger rechnen als eine sichere Chance verschenken.</p>` },
+        { titel: 'Doppelquote: die Kennzahl, die du ab heute führst', html: `<p>Damit du deinen Fortschritt am Doppel messen kannst, brauchst du eine klare Kennzahl. Im Kurs heißt sie <b>Doppelquote</b>: Treffer geteilt durch die Darts, die du auf ein Doppel geworfen hast.</p>
+<p>Wirfst du in einem Drill 45 Darts auf Doppel und triffst 4, ist deine Doppelquote 4 ÷ 45, also knapp 9 Prozent. Das ist eindeutig, am Board leicht zu zählen und mit Profi-Werten vergleichbar.</p>
+<p>Vorsicht bei Apps und Statistiken: Manche zählen „Checkout-Prozent“ pro Gelegenheit oder pro Aufnahme statt pro Dart. Dann sind die Zahlen nicht vergleichbar. Wenn du eine App nutzt, schau einmal nach, wie sie zählt.</p>
+<p><b>Was die Zahl bedeutet:</b> Mit 40 Prozent, dem Wert der Weltspitze, brauchst du im Mittel 2,5 Darts pro Checkout. Mit 10 Prozent brauchst du im Mittel 10 Darts, also mehr als drei Aufnahmen. Genau hier verlieren Spieler auf deinem Niveau ihre Legs.</p>
+<p>Das ist auch die gute Nachricht: Jeder Prozentpunkt am Doppel spart dir spürbar Darts. Wer seine Doppelquote von 8 auf 12 Prozent steigert, braucht im Schnitt gut vier Darts weniger pro Checkout. Das ist mehr, als die meisten Spieler durch besseres Scoring in einem Leg herausholen.</p>` }
+      ],
+      fehler: [
+        { bild: 'Nach einer Single 16 wirfst du wieder auf die D16 und überwirfst dich', ursache: 'Du rechnest nach dem Dart nicht neu.', korrektur: 'Nach jedem Dart: neuen Rest laut sagen, Ziel ansagen, dann erst Routine.' },
+        { bild: 'Bei D8 und D4 fehlt dir das Gefühl für den Winkel', ursache: 'Diese Doppel werden selten geübt.', korrektur: 'Ausweichdoppel regelmäßig in jede Einheit einbauen, auch nur 10 Darts.' },
+        { bild: 'Bei 2 Rest landet der Dart in der Single 1 und du stehst wieder auf 2', ursache: 'Bust durch Rest 1; bei der D1 hilft ein Fehlwurf nach innen nicht.', korrektur: 'Bei D1 bewusst die Mitte oder äußere Hälfte des Doppels anvisieren.' },
+        { bild: 'Viele Fehlwürfe bei D16 landen in der 7', ursache: 'Der Arm zieht nach links, der Oberkörper ist nicht ausgerichtet (Rechtshänder).', korrektur: 'Schulter auf die 16 ausrichten. Linkshänder achten eher auf Fehlwürfe in die 8.' },
+        { bild: 'Unter Druck zielst du auf die innere Kante des Doppels', ursache: 'Angst vor dem Fehlwurf ins Aus.', korrektur: 'Außen vorbei kostet nichts. Mitte des Doppelfeldes anvisieren.' }
+      ],
+      merke: ['Gerader Rest bis 40: die Hälfte ist das Doppel.', '32, 16, 8, 4, 2: nach jeder Single bleibt ein Doppel.', 'Bust: unter null, genau 1 oder null ohne Doppel.', 'Nach jedem Dart neu rechnen, dann Routine.']
+    },
+    aufwaermen: { text: 'Arm lockern, dann je 3 Darts auf D16, D8 und D4, danach je 3 Darts auf D20 und D10. So kennst du heute schon alle Glieder beider Ketten.', minuten: 5 },
+    drills: [
+      { id: 't19-d1', titel: 'Die 32er-Kette', minuten: 12, prio: 1,
+        wie: `<p><b>15 Durchgänge</b> à 3 Darts. Jeder Durchgang startet bei <b>32 Rest</b>. Echte Regeln: Double Out, ein Bust beendet den Durchgang sofort. Fällt ein Dart in die Single 16, geht es auf der D8 weiter, und so fort.</p>
+<p>Zähle die Durchgänge, in denen du auscheckst.</p>`,
+        eingabe: { typ: 'punkte', label: 'Gecheckte Durchgänge von 32 (von 15)', max: 15 },
+        ziel: { leicht: 2, normal: 3, schwer: 5 },
+        tipp: 'Wirfst du nach einer Single 16 noch einmal auf die D16, rechnest du nicht neu. Neuen Rest laut sagen, bevor du ansetzt.',
+        varianten: { leichter: 'Jeder Durchgang hat 6 Darts statt 3.', schwerer: 'Ein Checkout zählt nur mit dem ersten oder zweiten Dart.' } },
+      { id: 't19-d2', titel: 'Die 40er-Kette', minuten: 12, prio: 2,
+        wie: `<p><b>15 Durchgänge</b> à 3 Darts, Start jeweils bei <b>40 Rest</b>. Echte Regeln. Nach einer Single 20 geht es auf die D10, nach einer Single 10 auf die D5. Bleibt ein ungerader Rest, stellst du dir mit einer Single einen geraden.</p>
+<p>Zähle die Checkouts und vergleiche mit der 32er-Kette.</p>`,
+        eingabe: { typ: 'punkte', label: 'Gecheckte Durchgänge von 40 (von 15)', max: 15 },
+        ziel: { leicht: 2, normal: 3, schwer: 5 },
+        tipp: 'Gehen viele Darts in die 1 und lassen 39 Rest, ziehst du den Arm nach rechts (Rechtshänder). Ellenbogen auf der Linie halten.',
+        varianten: { leichter: '6 Darts pro Durchgang.', schwerer: 'Start bei 40, aber der erste Dart muss als Single 20 kommen, dann geht es auf die D10.' } },
+      { id: 't19-d3', titel: 'Gerade Reste bis 40', minuten: 12, prio: 2,
+        wie: `<p>Je ein Durchgang mit 3 Darts auf diese Reste: <b>40, 36, 32, 24, 20, 16, 12, 8, 4, 2</b>. Danach die ganze Liste ein zweites Mal, also 20 Durchgänge. Echte Regeln: Fällt eine Single, spielst du mit dem neuen Rest weiter.</p>
+<p>Zähle die gecheckten Durchgänge.</p>`,
+        eingabe: { typ: 'punkte', label: 'Gecheckte Reste (von 20)', max: 20 },
+        ziel: { leicht: 2, normal: 4, schwer: 6 },
+        tipp: 'Bei 36 bleibt nach einer Single 18 die ungerade 9 übrig. Dann mit einer Single 1 auf 8 stellen und auf D4 gehen.',
+        varianten: { leichter: 'Nur einmal durch die Liste, 10 Durchgänge.', schwerer: 'Reihenfolge zufällig, mit Zetteln aus einer Schüssel.' } },
+      { id: 't19-d4', titel: 'Doubles Down', minuten: 12, prio: 2,
+        wie: `<p>Je <b>3 Darts</b> auf die geraden Doppel von oben nach unten: D20, D18, D16 bis D2. Fällt ein Dart in die Single der Zielzahl, wechselst du für die restlichen Darts dieser Aufnahme auf die Hälfte (zum Beispiel von D20 auf D10). Danach geht es mit dem nächsten Doppel der Liste weiter. Spiele die Liste <b>zweimal</b> durch, also 20 Aufnahmen.</p>
+<p>Zähle alle Doppeltreffer (höchstens einer pro Aufnahme).</p>`,
+        eingabe: { typ: 'punkte', label: 'Doppeltreffer in 20 Aufnahmen', max: 20 },
+        ziel: { leicht: 2, normal: 4, schwer: 6 },
+        tipp: 'Vergisst du nach einer Single den Wechsel, rechnest du nicht mit. Nach jedem Dart kurz den neuen Rest sagen.',
+        varianten: { leichter: 'Nur D20, D16, D12 und D8, je drei Aufnahmen.', schwerer: 'Ein Treffer zählt nur mit dem ersten oder zweiten Dart der Aufnahme.' } },
+      { id: 't19-d5', titel: 'Wechsel-Doppel 16, 8, 4', minuten: 10, prio: 3,
+        wie: `<p><b>15 Aufnahmen</b>: Dart 1 auf die D16, Dart 2 auf die D8, Dart 3 auf die D4. Das ist genau die Kette, die du im Spiel nach Fehlwürfen nach innen brauchst. Zähle alle Doppeltreffer.</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Doppeltreffer auf D16, D8 und D4 (von 45)' },
+        ziel: { leicht: 2, normal: 3, schwer: 5 },
+        tipp: 'Leidet die D4 (oben rechts) am meisten, ist der Wechsel von unten links nach oben rechts zu hastig. Ziel ansagen, Oberkörper neu ausrichten.',
+        varianten: { leichter: 'Jede Aufnahme nur auf ein Doppel, im Wechsel 16, 8, 4.', schwerer: 'Dazu die Kette 20, 10, 5 als zweite Runde mit 15 Aufnahmen.' } },
+      { id: 't19-d6', titel: 'D8: das erste Ausweichdoppel', minuten: 10, prio: 3,
+        wie: `<p><b>10 Aufnahmen (30 Darts)</b> auf die D8. Zähle alle Treffer. Die D8 ist das Doppel, auf dem du nach einer Single 16 landest. Je vertrauter sie dir ist, desto weniger schreckt dich ein Fehlwurf auf der D16.</p>`,
+        eingabe: { typ: 'treffer', von: 30, label: 'Treffer auf D8 (von 30)' },
+        ziel: { leicht: 1, normal: 2, schwer: 4 },
+        tipp: 'Fallen die Darts oft in die 11 oder 16, richtest du dich zu ungenau aus. Den Blick auf die Mitte des Doppelfeldes einrasten.',
+        varianten: { leichter: 'Zähle auch Darts, die außen knapp vorbeigehen.', schwerer: 'Jede Aufnahme beginnt mit einem Dart auf die D16, die beiden anderen gehen auf die D8.' } },
+      { id: 't19-d7', titel: 'Die Notausgänge D4 und D2', minuten: 10, prio: 3,
+        wie: `<p><b>30 Darts</b>: 15 auf die D4, dann 15 auf die D2. Zähle alle Treffer. Mit diesen kleinen Doppeln endet die 32er-Kette, und genau dort stehen viele Spieler am Ende eines zähen Legs.</p>`,
+        eingabe: { typ: 'treffer', von: 30, label: 'Treffer auf D4 und D2 (von 30)' },
+        ziel: { leicht: 1, normal: 2, schwer: 3 },
+        tipp: 'Gehen bei der D2 (unten rechts) viele Darts zu tief, bremst du den Wurf ab. Auch kleine Doppel mit vollem Follow-through.',
+        varianten: { leichter: 'Zähle auch Darts im Single-Feld direkt innen am Doppel.', schwerer: 'Dazu 15 Darts auf die D1.' } }
+    ],
+    challenge: { id: 't19-c', titel: 'Kettenreaktion', minuten: 10,
+      wie: `<p><b>12 Durchgänge</b> à 3 Darts, abwechselnd mit Start bei <b>40</b> und bei <b>32</b>. Echte Regeln: Double Out, Bust beendet den Durchgang. Zähle die Checkouts.</p>`,
+      eingabe: { typ: 'punkte', label: 'Checkouts aus 12 Durchgängen', max: 12 },
+      medaillen: { bronze: 1, silber: 2, gold: 4 } },
+    reflexion: 'Hast du heute nach jedem Dart neu gerechnet? Wie viele Durchgänge hast du durch Rechenfehler verloren? Liegt dir die 40er- oder die 32er-Kette mehr?',
+    hausaufgabe: 'Schreib dir die beiden Ketten auf einen Zettel: 40, 20, 10, 5 und 32, 16, 8, 4, 2. Lass dir von jemandem gerade Zahlen bis 40 nennen und sag sofort das passende Doppel. Zehn Zahlen ohne Zögern sind das Ziel.'
+  },
+  {
+    tag: 20, stufe: 2, titel: 'Tempo und Pausen', fokus: 'rhythmus', minuten: 45, test: false,
+    lektion: {
+      html: `<p>Wie schnell solltest du werfen? Darauf gibt es keine allgemeine Antwort. Manche Spieler werfen ihre drei Darts in wenigen Sekunden, andere nehmen sich deutlich mehr Zeit. Beides kann funktionieren. Entscheidend ist, dass du <b>dein</b> Tempo findest und es konstant hältst.</p>
+<p><b>Zu schnell erkennst du daran:</b> Die Gruppierung wird schlechter, je länger die Aufnahme dauert. Du merkst Fehler erst, wenn der Dart schon steckt. Nach schwachen Aufnahmen wirst du noch schneller.</p>
+<p><b>Zu langsam erkennst du daran:</b> Du zielst und zielst, der Arm wird schwer, Zweifel kommen auf. Du setzt häufig ab. Dein Wurf wirkt verkrampft, besonders auf Doppel.</p>
+<p><b>Warum Tempo so wichtig ist:</b> Ein gleichmäßiges Tempo ist die Voraussetzung für eine gleichmäßige Flugbahn. Wirfst du einen Dart weicher als den anderen, fliegt er in einem höheren Bogen und landet tiefer. Viele Höhenfehler sind in Wahrheit Tempofehler.</p>
+<p><b>Dein bestes Tempo</b> liegt meist dort, wo du nicht mehr bewusst über den Wurf nachdenkst, aber dein Ziel noch klar siehst. Viele Spieler werfen im Training schneller und im Spiel langsamer. Ideal ist, wenn beides gleich ist.</p>
+<p><b>Pausen sind ein Werkzeug.</b> Unterscheide zwei Arten:</p>
+<ul>
+<li><b>Mikropause</b> (zwei bis drei Sekunden): ein Atemzug nach einem Fehlwurf, bevor du den nächsten Dart ansetzt. Sie stoppt die Kettenreaktion aus Frust und Hast.</li>
+<li><b>Reset-Pause</b> (zehn bis zwanzig Sekunden): Du trittst von der Linie zurück, atmest durch, schüttelst den Arm aus und startest deine komplette Routine neu. Sinnvoll nach mehreren schwachen Aufnahmen oder wenn die Gedanken abschweifen.</li>
+</ul>
+<p><b>Konzentration hat Grenzen.</b> Niemand bleibt eine Stunde lang voll fokussiert. Plane im Training alle 15 bis 25 Minuten eine kurze Pause ein: trinken, Arm lockern, Kopf frei machen. Qualität schlägt Menge. Lieber 30 Minuten konzentriert als 90 Minuten Darts abarbeiten. Das gilt besonders, wenn du heute ein großes Tagesziel gewählt hast.</p>
+<p>Heute testest du drei Tempi gegeneinander, wirfst mit Metronom und spielst einen langen Konzentrationsblock. Am Ende weißt du, welches Tempo zu dir passt und wie lange du es halten kannst.</p>`,
+      vertiefung: [
+        { titel: 'Was die Forschung über Wurftempo weiß', html: `<p>Zum Tempo beim Dartwurf gibt es einige kleine, aber interessante Studien. Sie arbeiten meist mit 8 bis 12 Teilnehmern, darum sind ihre Ergebnisse Hinweise, keine Gesetze.</p>
+<p><b>Erstens: Vorsicht macht nicht automatisch genauer.</b> In einer Studie mit Sportstudierenden wurden die Darts langsamer, je mehr Genauigkeit gefordert war. Verbessert hat sich dabei vor allem die Konstanz, weniger der mittlere Abstand zum Ziel. Ein bewusst zögerliches „Schieben“ ist also kein Rezept für mehr Treffer.</p>
+<p><b>Zweitens: Timing ist nicht der Engpass.</b> Eine viel zitierte Arbeit aus den Niederlanden trägt genau diesen Satz im Titel. Die Werfer gestalteten ihre Bewegung offenbar so, dass sich Fehler in der Geschwindigkeit weniger auswirken. Gleichmäßiges Tempo ist also wichtiger als der perfekte Moment des Loslassens.</p>
+<p><b>Drittens: Es gibt mehrere Lösungswege.</b> In einer japanischen Studie mit erfahrenen Spielern nutzten manche eine Bewegung, bei der der genaue Zeitpunkt des Loslassens weniger kritisch war, andere setzten auf sehr präzises Timing. Ein größeres Zeitfenster hing mit einem aktiveren Handgelenk und höherer Abwurfgeschwindigkeit zusammen.</p>
+<p><b>Für dich heißt das:</b> Ein flüssiger, nicht zu langsamer Wurf mit gleichmäßigem Tempo ist eine gute Basis. Welches Tempo genau, findest du nur selbst heraus. Genau dafür ist der heutige Tempo-Vergleich da.</p>` },
+        { titel: 'Rhythmus zwischen den Darts', html: `<p>Rhythmus bedeutet nicht nur Wurftempo, sondern den gesamten Ablauf von Dart eins bis Dart drei und von Aufnahme zu Aufnahme. Ein guter Rhythmus fühlt sich an wie ein Takt, in dem du nicht mehr nachdenkst.</p>
+<p><b>Ein paar bewährte Gewohnheiten aus der Trainerpraxis:</b></p>
+<ul>
+<li>Nimm die Darts immer in derselben Reihenfolge aus der freien Hand.</li>
+<li>Halte die freie Hand immer in derselben Position.</li>
+<li>Gönn jedem Dart dieselbe kurze Zielphase, auch dem dritten.</li>
+</ul>
+<p>Eine Darts-Studie fand, dass Werfer mit Aufmerksamkeit auf dem Ziel statt auf dem eigenen Körper weniger Vorbereitungszeit brauchten und genauer warfen. Spätere Übersichtsarbeiten zweifeln allerdings daran, wie groß dieser Effekt allgemein ist. Als Praxisregel bleibt: Technik übst du in eigenen Blöcken bewusst, beim gezählten Wurf ist dein Kopf beim Ziel.</p>
+<p>Ein hilfreiches Werkzeug ist Musik. Ein Darts-Coaching-Ratgeber empfiehlt, mit Musik zu trainieren, deren Tempo zum eigenen Wurftempo passt: Langsame Werfer nehmen ruhige Titel. Im Spiel kann man den Takt dann im Kopf abspielen, um Rhythmus und Ruhe zu halten. Probier heute aus, ob dir das hilft. Manche Spieler lieben es, andere werden davon abgelenkt.</p>` },
+        { titel: 'Wie lange du dich wirklich konzentrieren kannst', html: `<p>Konzentration ist eine begrenzte Ressource. Ein Fachartikel über gezieltes Üben nennt für Einsteiger eine Spanne von etwa 15 bis 20 Minuten voller Konzentration am Stück. Danach lässt die Qualität nach, auch wenn man sich noch frisch fühlt.</p>
+<p>Ein Trainer der Trainingsplattform GoDartsPro empfiehlt in einem Ratgeber Einheiten von etwa 45 bis 55 Minuten mit kurzer Pause oder zwei Blöcke à 20 bis 25 Minuten, dazwischen drei bis fünf Minuten Pause. Seine Begründungen stammen überwiegend aus anderen Bereichen, etwa der Pomodoro-Technik. Es sind also Erfahrungswerte.</p>
+<p>Gut belegt ist dagegen ein allgemeiner Befund der Lernforschung: <b>Verteiltes Üben schlägt geballtes.</b> Kurze, regelmäßige Einheiten mit Pausen bringen mehr als lange Sitzungen am Stück. Genau darum ist dieser Kurs in tägliche Einheiten aufgeteilt.</p>
+<p><b>Praktische Regeln für deine Einheiten:</b></p>
+<ul>
+<li>Wählst du mehr als 30 Minuten, plane nach etwa 20 bis 25 Minuten eine Pause von zwei bis drei Minuten ein.</li>
+<li>Setz dich in der Pause hin, trink etwas und schau nicht aufs Board.</li>
+<li>Startest du danach wieder, beginnt die erste Aufnahme mit der vollen Routine.</li>
+</ul>
+<p>Wer ein Tagesziel von 60 oder 90 Minuten wählt, sollte die Pausen besonders ernst nehmen. Die Drills sind so gebaut, dass zwischen ihnen ein natürlicher Einschnitt liegt. Nutze ihn.</p>` },
+        { titel: 'Ermüdung: wann weiterwerfen schadet', html: `<p>Darts wirkt nicht anstrengend, aber die feinen Muskeln in Hand und Unterarm ermüden. Eine kleine Pilotstudie mit Profispielern maß die Muskelaktivität beim Werfen. Ausgerechnet der kurze Daumenbeuger, der beim Loslassen mitarbeitet, zeigte Ermüdungszeichen, und sein Aktivitätsrückgang hing mit dem Ergebnis zusammen. Die Stichprobe war klein, der Hinweis aber plausibel.</p>
+<p><b>Was folgt daraus?</b> Ein lockerer Griff spart genau die Muskeln, die beim Release arbeiten. Wer den Dart „würgt“, ermüdet schneller.</p>
+<p>Trainer sind sich außerdem einig: <b>Müde Wiederholungen trainieren den Fehler mit.</b> Wenn deine Gruppe gegen Ende einer Einheit deutlich breiter wird, ist eine Pause klüger als weiterzuwerfen.</p>
+<p><b>Ein einfacher Ermüdungs-Check:</b> Wirf zu Beginn und am Ende deiner Einheit je fünf Aufnahmen auf die T20 und vergleiche die Punkte. Liegt der Wert am Ende klar darunter, plane die nächste Einheit kürzer oder mit mehr Pausen.</p>
+<p>Und eine wichtige Regel des Kurses: <b>Schmerz ist ein Stoppsignal.</b> Keine Challenge rechtfertigt Training mit Schmerzen im Ellenbogen, in der Schulter oder im Handgelenk. Bei anhaltenden Beschwerden gehört die Frage zu einem Arzt, nicht ans Board.</p>` },
+        { titel: 'Atmung als Taktgeber', html: `<p>Die Atmung ist der natürlichste Taktgeber, den du hast. Viele Spieler werfen in einer kurzen, ruhigen Pause nach dem Ausatmen. Aus dem Präzisionsschießen ist bekannt, dass Schützen häufig in dieser natürlichen Atempause abdrücken. Für Darts ist das nicht eigens untersucht, aber die Idee lässt sich gut übertragen.</p>
+<p><b>Wichtig ist, was du nicht tust:</b> Luft lange anhalten. Das erhöht die Anspannung im Oberkörper und macht den Wurf steif. Trainer raten deshalb: ruhig ausatmen, nicht erzwingen.</p>
+<p><b>Ein Atem-Anker für die Reset-Pause:</b> etwa vier Sekunden ein, sechs Sekunden langsam aus. Die längere Ausatmung beruhigt. Diese Zeiten sind ein Kurs-Vorschlag, kein Studienwert. Finde einen Rhythmus, der sich für dich ruhig anfühlt.</p>
+<p>Aus dem Golf gibt es einen passenden Befund: Bessere Leistungen beim Putten gingen in einer Studie mit einer stärkeren Verlangsamung des Herzschlags kurz vor der Bewegung einher. Ruhe vor der Ausführung scheint also zu helfen, auch wenn das für Darts nicht direkt gemessen wurde. Versprechen lässt sich daraus nichts, aber ausprobieren kostet nichts.</p>
+<p>Heute verbindest du Atmung und Tempo: In der Mikropause atmest du einmal aus, in der Reset-Pause machst du den längeren Atem-Anker. So bekommt dein Rhythmus einen festen Rahmen.</p>` }
+      ],
+      fehler: [
+        { bild: 'Die Aufnahmen werden immer schneller, je schlechter es läuft', ursache: 'Frust beschleunigt den Takt, die Routine schrumpft.', korrektur: 'Nach jedem Fehlwurf eine Mikropause mit einem bewussten Ausatmen.' },
+        { bild: 'Du zielst lange, setzt ab und der Arm wird schwer', ursache: 'Zu langes Verharren, oft aus Angst vor dem Fehlwurf.', korrektur: 'Feste Zielzeit von zwei bis drei Sekunden. Passt es nicht, absetzen und die Routine neu starten.' },
+        { bild: 'Gegen Ende der Einheit wird die Gruppe deutlich breiter', ursache: 'Ermüdung in Hand und Unterarm oder nachlassende Konzentration.', korrektur: 'Pause einlegen oder die Einheit beenden. Griffdruck locker halten.' },
+        { bild: 'Mit Musik wirst du schneller als sonst', ursache: 'Du passt dich dem Takt des Liedes an statt dem eigenen.', korrektur: 'Ruhigere Musik wählen oder ein Metronom auf dein eigenes Tempo stellen.' },
+        { bild: 'Du hältst vor dem Wurf die Luft an', ursache: 'Anspannung, oft bei Doppeln.', korrektur: 'Einmal ruhig ausatmen und in der natürlichen Pause werfen, ohne die Luft festzuhalten.' }
+      ],
+      merke: ['Nicht schnell oder langsam, sondern gleich.', 'Mikropause nach dem Fehlwurf, Reset-Pause nach der Serie.', 'Müde Wiederholungen trainieren den Fehler mit.', 'Schmerz ist ein Stoppsignal.']
+    },
+    aufwaermen: { text: 'Schultern kreisen, Unterarme sanft dehnen (je 15 Sekunden), dann 5 Aufnahmen auf die T20. Wirf zu Beginn zusätzlich 5 Aufnahmen auf die T20 mit Punktzählung für den Ermüdungs-Check.', minuten: 6 },
+    drills: [
+      { id: 't20-d1', titel: 'Tempo-Leiter', minuten: 12, prio: 1,
+        wie: `<p>Drei Blöcke à <b>5 Aufnahmen</b> auf die T20: Block 1 bewusst langsam, Block 2 bewusst zügig, Block 3 in deinem natürlichen Tempo. Zähle in jedem Block die Darts im 20er-Segment und notiere sie getrennt.</p>
+<p>Eingetragen wird die Summe aller 45 Darts. Die Blockwerte zeigen dir, welches Tempo dir liegt.</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Darts im 20er-Segment, alle drei Blöcke (von 45)' },
+        ziel: { leicht: 17, normal: 20, schwer: 24 },
+        tipp: 'Ist der langsame Block der schlechteste, verkrampfst du beim Zielen. Dein Tempo liegt dann eher im zügigen Bereich.',
+        varianten: { leichter: 'Nur zwei Blöcke: langsam und natürlich.', schwerer: 'Vier Blöcke, zusätzlich „sehr zügig“, und jeden Block mit Video prüfen.' } },
+      { id: 't20-d2', titel: 'Metronom-Session', minuten: 10, prio: 2,
+        wie: `<p>Stell ein Metronom (App) auf einen ruhigen Takt, etwa einen Schlag alle vier bis fünf Sekunden. Wirf <b>15 Aufnahmen</b> auf die T20, jeden Dart auf einen Schlag. Zähle die Darts im 20er-Segment.</p>
+<p>Der Takt ist ein Kurs-Vorschlag. Passe ihn an, bis er sich natürlich anfühlt.</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Darts im 20er-Segment im Takt (von 45)' },
+        ziel: { leicht: 17, normal: 20, schwer: 24 },
+        tipp: 'Fühlst du dich vom Takt gehetzt, ist er zu schnell eingestellt. Lieber einen Schlag langsamer und dafür jeden Dart sauber.',
+        varianten: { leichter: 'Nur der erste Dart jeder Aufnahme im Takt, die anderen frei.', schwerer: 'Takt um eine Sekunde verkürzen, ohne dass die Gruppe breiter wird.' } },
+      { id: 't20-d3', titel: 'Mikropause', minuten: 12, prio: 2,
+        wie: `<p><b>20 Aufnahmen (60 Darts)</b> auf die T20. Nach jedem Dart, der nicht im 20er-Segment steckt: ein bewusstes Ausatmen, bevor du den nächsten Dart ansetzt. Zähle die Darts im Segment.</p>`,
+        eingabe: { typ: 'treffer', von: 60, label: 'Darts im 20er-Segment (von 60)' },
+        ziel: { leicht: 24, normal: 28, schwer: 33 },
+        tipp: 'Vergisst du die Mikropause gerade nach zwei Fehlwürfen hintereinander, ist der Frust schneller als die Gewohnheit. Das Ausatmen hörbar machen.',
+        varianten: { leichter: 'Mikropause nur nach Darts in der 1 oder 5.', schwerer: 'Nach jeder Aufnahme unter 40 zusätzlich eine Reset-Pause mit Atem-Anker.' } },
+      { id: 't20-d4', titel: 'Doppel im Takt', minuten: 10, prio: 2,
+        wie: `<p><b>15 Aufnahmen (45 Darts)</b> auf die D20. Halte bewusst dasselbe Tempo wie bei der T20: Zielzeit zwei bis drei Sekunden, nicht länger. Zähle die Doppeltreffer.</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Treffer auf D20 (von 45)' },
+        ziel: { leicht: 2, normal: 3, schwer: 5 },
+        tipp: 'Zögerst du auf dem Doppel länger als auf der Triple, baut sich Spannung auf. Gleicher Takt, gleiche Kurzroutine.',
+        varianten: { leichter: 'Zähle auch Darts im äußeren Single-Feld der 20 direkt unter dem Doppel.', schwerer: 'D16 statt D20, gleicher Takt.' } },
+      { id: 't20-d5', titel: 'Die freie Hand', minuten: 10, prio: 3,
+        wie: `<p><b>15 Aufnahmen</b> auf die T20. Leg vorher fest, wo deine freie Hand ist, etwa locker vor dem Bauch. Vor dem dritten Dart prüfst du bewusst, ob sie noch dort ist. Gezählt werden nur die <b>dritten Darts</b> im 20er-Segment.</p>`,
+        eingabe: { typ: 'treffer', von: 15, label: 'Dritte Darts im 20er-Segment (von 15)' },
+        ziel: { leicht: 6, normal: 7, schwer: 9 },
+        tipp: 'Wird der dritte Dart trotz ruhiger Hand schlechter, liegt es eher am Tempo. Vor Dart drei genauso lange zielen wie vor Dart eins.',
+        varianten: { leichter: 'Einen vierten Dart als Gewicht in der freien Hand behalten.', schwerer: 'Der dritte Dart zählt nur in der Triple oder im Single-Feld oberhalb der Triple.' } },
+      { id: 't20-d6', titel: 'Musik-Drill', minuten: 12, prio: 3,
+        wie: `<p>Such dir Musik, deren Tempo zu deinem Wurftempo passt. Wirf <b>20 Aufnahmen</b> auf die T20 und zähle die Gesamtpunkte. Vergleiche danach mit einem ähnlichen Block ohne Musik aus den letzten Tagen.</p>`,
+        eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 20 Aufnahmen mit Musik', max: 3600 },
+        ziel: { leicht: 700, normal: 800, schwer: 920 },
+        tipp: 'Wirst du mit Musik hektisch, ist das Lied zu schnell. Ruhiger wählen oder den Takt nur im Kopf abspielen.',
+        varianten: { leichter: '15 Aufnahmen, Ziele um ein Viertel senken.', schwerer: 'Musik mit wechselndem Tempo, du bleibst trotzdem in deinem Takt.' } },
+      { id: 't20-d7', titel: 'Ermüdungs-Check', minuten: 8, prio: 3,
+        wie: `<p>Am Ende deiner heutigen Einheit wirfst du noch einmal <b>5 Aufnahmen</b> auf die T20 und zählst die Punkte. Vergleiche sie mit den 5 Aufnahmen vom Aufwärmen. Wirf danach noch <b>10 lockere Aufnahmen</b> auf dein Lieblingsdoppel zum Ausklang.</p>
+<p>Abhaken, wenn beide Werte notiert und verglichen sind.</p>`,
+        eingabe: { typ: 'erledigt', label: 'Anfang und Ende verglichen und notiert' },
+        tipp: 'Liegt der Endwert deutlich unter dem Anfang, plane die nächste Einheit kürzer oder mit einer zusätzlichen Pause.',
+        varianten: { leichter: 'Nur 3 Aufnahmen am Anfang und am Ende.', schwerer: 'Zusätzlich einen Block in der Mitte, um den Verlauf zu sehen.' } }
+    ],
+    challenge: { id: 't20-c', titel: 'Konzentrations-Block', minuten: 12,
+      wie: `<p><b>20 Aufnahmen</b> auf die T20 am Stück, Gesamtpunkte zählen. Erlaubt ist genau <b>eine Reset-Pause</b> nach freier Wahl. Setze sie bewusst ein, etwa nach einer Serie schwacher Aufnahmen.</p>`,
+      eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 20 Aufnahmen', max: 3600 },
+      medaillen: { bronze: 750, silber: 850, gold: 960 } },
+    reflexion: 'Welches Tempo hat dir heute die engste Gruppe gebracht? Wann hast du deine Reset-Pause eingesetzt, und hat sie geholfen?',
+    hausaufgabe: 'Übe den Atem-Anker dreimal am Tag für eine Minute, etwa vor dem Essen: vier Sekunden ein, sechs Sekunden aus. Je vertrauter er dir ist, desto schneller wirkt er am Board.'
   }
 ];
