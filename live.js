@@ -135,3 +135,23 @@
   load();
   setInterval(() => { if (!document.hidden) load(); }, 30000);
 })();
+
+/* ---------- Ally-Pally-Musik im Liveticker (23.12.2026) ----------
+   Spotify-Playlist mit den Walk-on-Songs („Darts Walk On Music #LoveTheDarts“).
+   Datenschutz: Der Spotify-Player wird erst nach Tippen geladen (vorher keine Verbindung zu Spotify).
+   Browser erlauben keinen Ton ohne Tippen – deshalb startet man die Musik im Player selbst.
+   Wer einmal zugestimmt hat, bekommt den Player beim nächsten Öffnen direkt (nur noch Play drücken). */
+(function () {
+  const box = document.getElementById('ltMusic'); if (!box) return;
+  const L = box.dataset.lang || 'de';
+  const TX = { de: { t: '🎵 Ally-Pally-Stimmung', s: 'Die Walk-on-Songs der Darts-Profis als Playlist – Ally-Pally-Gefühl für zu Hause.', b: 'Musik laden', n: 'Lädt den Spotify-Player (Verbindung zu Spotify, siehe Datenschutz). Danach im Player auf Play tippen.', x: 'Ausblenden' },
+    en: { t: '🎵 Ally Pally atmosphere', s: 'The players’ walk-on songs as a playlist – Ally Pally at home.', b: 'Load music', n: 'Loads the Spotify player (connects to Spotify). Then tap play in the player.', x: 'Hide' },
+    nl: { t: '🎵 Ally Pally-sfeer', s: 'De opkomstnummers van de spelers als playlist – Ally Pally-gevoel thuis.', b: 'Muziek laden', n: 'Laadt de Spotify-speler (verbinding met Spotify). Tik daarna op play in de speler.', x: 'Verbergen' } }[L] || {};
+  const K = 'da_music', get = () => { try { return localStorage.getItem(K); } catch (e) { return null; } }, set = v => { try { localStorage.setItem(K, v); } catch (e) {} };
+  const PL = '4ULwgxfE7yvHbuHogbbFQR';
+  const player = () => { box.innerHTML = `<div class="ltm-head"><b>${TX.t}</b><button type="button" class="ltm-x">${TX.x}</button></div><iframe title="${TX.t}" src="https://open.spotify.com/embed/playlist/${PL}?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    box.querySelector('.ltm-x').onclick = () => { set('off'); teaser(); }; };
+  const teaser = () => { box.innerHTML = `<div class="ltm-t"><div><b>${TX.t}</b><span>${TX.s}</span></div><button type="button" class="btn-y ltm-go">${TX.b}</button></div><p class="ltm-n">${TX.n}</p>`;
+    box.querySelector('.ltm-go').onclick = () => { set('on'); player(); }; };
+  get() === 'on' ? player() : teaser();
+})();
