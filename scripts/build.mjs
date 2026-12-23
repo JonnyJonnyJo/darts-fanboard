@@ -1037,7 +1037,8 @@ const now = new Date().toISOString().slice(0, 10);
 // sitemap.xml wird weiter unten geschrieben (nach den Tagesseiten, sonst fehlen /darts-heute/ & Co.)
 write('robots.txt', `User-agent: *\nDisallow: /admin.html\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/news-sitemap.xml\n`);
 write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'Diese Seite gibt es nicht (mehr).', url: '/404.html' },
-  intro('Daneben <span>geworfen</span>', 'Diese Seite gibt es nicht (mehr). <a href="/">Zur Startseite</a> · <a href="/news/">Alle News</a>')).replace(/<meta name="robots" content="[^"]*">\n?/, '').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')); // nur ein robots-Tag (vorher zusätzlich max-image-preview)
+  intro('Daneben <span>geworfen</span>', 'Diese Seite gibt es nicht (mehr). Vielleicht suchst du eines davon:') + `<section class="band"><div class="wrap"><p class="nf-links" id="nfLinks" style="display:flex;flex-wrap:wrap;gap:10px">${[['/', 'Startseite'], ['/liveticker/', 'Liveticker'], ['/darts-wm-spielplan/', 'WM-Spielplan'], ['/darts-wm-ergebnisse/', 'WM-Ergebnisse'], ['/darts-tippspiel/', 'Tippspiel'], ['/pdc-weltrangliste/', 'Weltrangliste'], ['/darts-kurs/', 'Darts-Kurs'], ['/news/', 'News']].map(([u, t]) => `<a class="btn-y" href="${u}">${t}</a>`).join('')}</p></div></section>
+<script>(function(){var l=location.pathname.slice(0,4);var L={'/en/':{h:'Missed <span>the board</span>',p:'This page does not exist (any more). Maybe you are looking for one of these:',a:[['/en/','Home'],['/en/live-scores/','Live scores'],['/en/darts-world-championship-schedule/','World Championship schedule'],['/en/darts-predictor/','Predictor'],['/en/pdc-order-of-merit/','Order of Merit'],['/en/news/','News']]},'/nl/':{h:'Mis <span>gegooid</span>',p:'Deze pagina bestaat niet (meer). Misschien zoek je een van deze:',a:[['/nl/','Home'],['/nl/live-uitslagen/','Live-uitslagen'],['/nl/wk-darts-speelschema/','WK-speelschema'],['/nl/wk-darts-poule/','Poule'],['/nl/pdc-wereldranglijst/','Wereldranglijst'],['/nl/nieuws/','Nieuws']]}}[l];if(!L)return;document.documentElement.lang=l.slice(1,3);var h=document.querySelector('h1');if(h)h.innerHTML=L.h;var p=h&&h.parentNode.querySelector('p');if(p)p.textContent=L.p;document.title=(l==='/en/'?'Page not found':'Pagina niet gevonden')+' | Darts aktuell';document.getElementById('nfLinks').innerHTML=L.a.map(function(x){return '<a class="btn-y" href="'+x[0]+'">'+x[1]+'</a>'}).join('')})()</script>`).replace(/<meta name="robots" content="[^"]*">\n?/, '').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')); // nur ein robots-Tag (vorher zusätzlich max-image-preview)
 /* ---------- „Darts heute“: Seiten für die häufigsten Tages-Suchanfragen ---------- */
 {
   const dayStr = off => new Date(Date.now() + off * 864e5).toLocaleDateString('sv-SE', { timeZone: TZ });
@@ -1394,6 +1395,21 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
     h = /<meta name="robots" content="[^"]*">/.test(h) ? h.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,follow">') : h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">');
     fs.writeFileSync(p, h); n++; } };
   walkN(OUT); console.log('noindex,follow:', n, 'dünne Seiten');
+}
+
+/* ---------- Web-App (PWA): Service Worker + „App aufs Handy“-Knopf in allen Seiten (pwa.js, sw.js) – am 28.11. versehentlich verloren, 23.12. zurück ---------- */
+{
+  const KEY_ = (cfg.match(/supabaseAnonKey:\s*'([^']+)'/) || [])[1] || '';
+  const pj = fs.readFileSync(path.join(ROOT, 'pwa.js'), 'utf8').split('__SB_URL__').join(URL_ || '').split('__SB_KEY__').join(KEY_);
+  fs.writeFileSync(path.join(OUT, 'pwa.js'), pj);
+  fs.copyFileSync(path.join(ROOT, 'sw.js'), path.join(OUT, 'sw.js'));
+  const pv = crypto.createHash('sha1').update(pj).digest('hex').slice(0, 8);
+  let n = 0;
+  const walkP = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name);
+    if (f.isDirectory()) { walkP(p); continue; } if (!f.name.endsWith('.html')) continue;
+    let h = fs.readFileSync(p, 'utf8'); if (h.includes('/pwa.js') || !h.includes('</body>') || /<meta name="robots" content="noindex"/.test(h) && !h.includes('<footer')) continue;
+    h = h.replace('</body>', `<script src="/pwa.js?v=${pv}" defer></script>\n</body>`); fs.writeFileSync(p, h); n++; } };
+  walkP(OUT); console.log('Web-App-Knopf:', n, 'Seiten');
 }
 
 /* ---------- App „dartsaktuell: Live & Tippspiel“: Banner (Android-Handys), Boxen, Fußlink – schaltet sich ein, sobald die Play-Seite online ist (scripts/app-banner.mjs) ---------- */

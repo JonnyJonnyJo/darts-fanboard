@@ -96,16 +96,16 @@ ${tbl(['Teil', 'Maß'], [
   {
     url: '/dartpfeile-fuer-anfaenger/', crumb: 'Dartpfeile für Anfänger', buy: true,
     title: 'Dartpfeile für Anfänger: Gewicht, Wolfram & Griff – Steeldarts richtig kaufen | Darts aktuell',
-    desc: 'Welche Dartpfeile für Anfänger? Gewicht (20–24 g), Wolfram-Anteil, Barrel-Form, Grip, Schäfte und Flights einfach erklärt – mit Preisrahmen und den häufigsten Fehlkäufen.',
+    desc: 'Welche Dartpfeile für Anfänger? Gewicht (21–25 g), Wolfram-Anteil, Barrel-Form, Grip, Schäfte und Flights einfach erklärt – mit Preisrahmen und den häufigsten Fehlkäufen.',
     h1: 'Dartpfeile für <span>Anfänger</span>', intro: 'Gewicht, Material, Form und Zubehör: Was bei den ersten eigenen Steeldarts wirklich zählt – und wofür du kein Geld ausgeben musst.',
     s: [
-      ['Kurz gesagt', 'Für den Anfang sind <b>Steeldarts mit 21 bis 24 Gramm</b>, einem <b>Wolframanteil von 80 bis 90 %</b> und einem geraden Barrel mit leichtem Grip eine gute Wahl. Dazu mittellange Schäfte und Standard-Flights. Solche Sets kosten etwa <b>30 bis 60 €</b>. Am besten wirfst du vorher ein paar Pfeile zur Probe – im Verein, bei Freunden oder im Fachgeschäft.'],
+      ['Kurz gesagt', 'Für den Anfang sind <b>Steeldarts mit 21 bis 25 Gramm</b>, einem <b>Wolframanteil von 80 bis 90 %</b> und einem geraden Barrel mit leichtem Grip eine gute Wahl. Dazu mittellange Schäfte und Standard-Flights. Solche Sets kosten etwa <b>30 bis 60 €</b>. Am besten wirfst du vorher ein paar Pfeile zur Probe – im Verein, bei Freunden oder im Fachgeschäft.'],
       ['So ist ein Dartpfeil aufgebaut', tbl(['Teil', 'Wofür', 'Darauf achten'], [
         ['Spitze', 'steckt in der Scheibe', 'Steeldarts: Metallspitze; bei Grat nachschleifen'],
         ['Barrel', 'Griffstück, bestimmt Gewicht und Gefühl', 'Gewicht, Material, Form, Grip'],
         ['Schaft', 'verbindet Barrel und Flight', 'Länge und Material (Kunststoff, Alu, Carbon)'],
         ['Flight', 'stabilisiert den Flug', 'Form und Größe']])],
-      ['Das richtige Gewicht', 'Steeldarts wiegen meist zwischen 18 und 30 Gramm, erlaubt sind nach den Regeln bis 50 Gramm und 30,5 cm Länge. Schwerere Pfeile fliegen gerader und stabiler, leichtere brauchen mehr Bogen. Für Einsteiger hat sich der Bereich <b>21 bis 24 Gramm</b> bewährt. Viele Profis werfen Pfeile zwischen gut 20 und 26 Gramm – es gibt kein „richtiges“ Gewicht, nur eines, mit dem du gleichmäßig wirfst.'],
+      ['Das richtige Gewicht', 'Steeldarts wiegen meist zwischen 18 und 30 Gramm, erlaubt sind nach den Regeln bis 50 Gramm und 30,5 cm Länge. Schwerere Pfeile fliegen gerader und stabiler, leichtere brauchen mehr Bogen. Für Einsteiger hat sich der Bereich <b>21 bis 25 Gramm</b> bewährt. Viele Profis werfen Pfeile zwischen gut 20 und 26 Gramm – es gibt kein „richtiges“ Gewicht, nur eines, mit dem du gleichmäßig wirfst.'],
       ['Material: Messing, Nickel-Silber, Wolfram', tbl(['Material', 'Eigenschaften', 'Preis (Set)'], [
         ['Messing', 'günstig, aber dick bei gleichem Gewicht – die Pfeile blockieren sich in der Triple 20', 'ca. 10–20 €'],
         ['Nickel-Silber', 'etwas schlanker als Messing, robust', 'ca. 15–30 €'],
@@ -125,7 +125,7 @@ ${tbl(['Teil', 'Maß'], [
       ['Schäfte und Flights (Sortiment)', 'mehrere Längen und Formen', 'zum Ausprobieren und als Ersatz', 'ca. 8–20 €', 'Dart Flights Schäfte Set'],
       ['Spitzenschärfer und O-Ringe', 'Zubehör', 'alle', 'ca. 5–10 €', 'Dart Spitzenschärfer']],
     faq: [
-      ['Welches Gewicht sollten Dartpfeile für Anfänger haben?', 'Ein guter Startbereich sind Steeldarts mit 21 bis 24 Gramm. Entscheidend ist, dass du mit dem Pfeil gleichmäßig werfen kannst.'],
+      ['Welches Gewicht sollten Dartpfeile für Anfänger haben?', 'Ein guter Startbereich sind Steeldarts mit 21 bis 25 Gramm. Entscheidend ist, dass du mit dem Pfeil gleichmäßig werfen kannst.'],
       ['Wie viel Prozent Wolfram brauchen Dartpfeile?', 'Für Einsteiger reichen 80 bis 90 Prozent. Mehr Wolfram macht den Pfeil bei gleichem Gewicht schlanker, aber auch teurer.'],
       ['Was kosten gute Dartpfeile?', 'Gute Einsteiger-Steeldarts aus Wolfram kosten etwa 30 bis 60 Euro. Profi-Modelle mit 95 bis 97 Prozent Wolfram gibt es ab etwa 70 Euro.'],
       ['Wie schwer dürfen Dartpfeile maximal sein?', 'Nach den Regeln bis 50 Gramm bei höchstens 30,5 Zentimeter Länge. Üblich sind 18 bis 30 Gramm.'],
@@ -230,7 +230,7 @@ ${tbl(['Teil', 'Maß'], [
     desc: 'Darts zuhause spielen: Diese Ausrüstung brauchst du wirklich – Dartscheibe, Pfeile, Surround, Licht und Matte – mit drei Budgets von rund 100 bis 350 € und allen Ratgebern.',
     h1: 'Dart-Ausrüstung <span>für zuhause</span>', intro: 'Was du für die eigene Dartecke wirklich brauchst, was es ungefähr kostet und in welcher Reihenfolge sich Anschaffungen lohnen.',
     s: [
-      ['Die Grundausstattung', '<ol class="steps3"><li><b>Steeldartscheibe aus Sisal</b> Im Turniermaß – <a href="/dartscheibe-kaufen/">Kaufberatung</a>.</li><li><b>Eigene Steeldarts</b> 21 bis 24 Gramm – <a href="/dartpfeile-fuer-anfaenger/">Dartpfeile für Anfänger</a>.</li><li><b>Richtig aufhängen</b> 1,73 m Höhe, 2,37 m Abstand – <a href="/dartscheibe-aufhaengen/">Anleitung mit allen Maßen</a>.</li><li><b>Surround oder Dartschrank</b> Schützt die Wand – <a href="/dart-beleuchtung/#surround">Surround</a>.</li><li><b>Licht ohne Schatten</b> Ratgeber: <a href="/dart-beleuchtung/">Dart-Beleuchtung</a>.</li><li><b>Dartmatte</b> Für Boden und Abwurflinie – <a href="/dartmatte/">Dartmatte</a>.</li></ol><p>Zum Zählen brauchst du nichts zu kaufen: Unser <a href="/darts-punkte-rechner/">Punkte-Rechner</a> läuft kostenlos im Browser, der <a href="/checkout-rechner/">Checkout-Rechner</a> zeigt jeden Finish-Weg.</p>'],
+      ['Die Grundausstattung', '<ol class="steps3"><li><b>Steeldartscheibe aus Sisal</b> Im Turniermaß – <a href="/dartscheibe-kaufen/">Kaufberatung</a>.</li><li><b>Eigene Steeldarts</b> 21 bis 25 Gramm – <a href="/dartpfeile-fuer-anfaenger/">Dartpfeile für Anfänger</a>.</li><li><b>Richtig aufhängen</b> 1,73 m Höhe, 2,37 m Abstand – <a href="/dartscheibe-aufhaengen/">Anleitung mit allen Maßen</a>.</li><li><b>Surround oder Dartschrank</b> Schützt die Wand – <a href="/dart-beleuchtung/#surround">Surround</a>.</li><li><b>Licht ohne Schatten</b> Ratgeber: <a href="/dart-beleuchtung/">Dart-Beleuchtung</a>.</li><li><b>Dartmatte</b> Für Boden und Abwurflinie – <a href="/dartmatte/">Dartmatte</a>.</li></ol><p>Zum Zählen brauchst du nichts zu kaufen: Unser <a href="/darts-punkte-rechner/">Punkte-Rechner</a> läuft kostenlos im Browser, der <a href="/checkout-rechner/">Checkout-Rechner</a> zeigt jeden Finish-Weg.</p>'],
       ['Drei Budgets', tbl(['Posten', 'Einstieg', 'Ambitioniert', 'Vereinsniveau'], [
         ['Dartscheibe', 'ca. 35–45 €', 'ca. 50–75 €', 'ca. 75–100 €'],
         ['Steeldarts', 'ca. 25–40 €', 'ca. 40–70 €', 'ca. 70–120 €'],

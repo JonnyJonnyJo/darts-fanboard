@@ -91,6 +91,8 @@
   function hideBar() { if (bar) { bar.remove(); bar = null; } }
   function showBar() {
     if (bar || get('da-installed')) return;
+    // nicht über Bedien-Leisten am unteren Rand (Tippspiel-Reiter, Kurs-App)
+    if (d.querySelector('.kt-tabs,#kurs-app,.savebar:not([hidden])')) return;
     var until = +get('da-hide') || 0; if (Date.now() < until) return;
     bar = el('div', 'pwa-bar');
     bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', T.title);
