@@ -21,15 +21,19 @@ window.DARTS_CONFIG = {
     history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
     var show = function () {
       var d = document.createElement('div');
-      d.setAttribute('role', 'dialog');
+      d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Anmeldung für die App');
       d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(7,9,8,.92);display:flex;align-items:center;justify-content:center;padding:24px;font-family:Barlow,system-ui,sans-serif';
       d.innerHTML = '<div style="max-width:380px;background:#131816;border:1px solid #252c28;border-radius:16px;padding:24px;color:#eef2ef;text-align:center">'
         + '<p style="font:700 24px/1.15 Oswald,Impact,sans-serif;margin:0 0 10px">Anmeldung für die App</p>'
         + '<p style="margin:0 0 18px;color:#a3ada7">Tippe auf den Knopf, dann geht es in der dartsaktuell-App weiter. Öffne diese Seite auf dem Handy, auf dem die App installiert ist.</p>'
         + '<a href="' + link + '" style="display:block;background:#2bd67b;color:#04140b;font-weight:700;border-radius:12px;padding:14px;text-decoration:none">In der App öffnen</a>'
         + '<button type="button" style="margin-top:12px;background:none;border:0;color:#a3ada7;font:inherit;cursor:pointer">Schließen</button></div>';
-      d.querySelector('button').onclick = function () { d.remove(); };
+      var close = function () { d.remove(); document.removeEventListener('keydown', esc); };
+      var esc = function (e) { if (e.key === 'Escape') close(); };
+      d.querySelector('button').onclick = close;
+      document.addEventListener('keydown', esc);
       document.body.appendChild(d);
+      d.querySelector('a').focus();
       setTimeout(function () { location.href = link; }, 300);
     };
     if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
