@@ -225,7 +225,7 @@
      Stufe (seit 23.12. nach Treffern, nicht nach Abstand – der Abstand stufte zu gut ein, weil ein Pfeil in der S20 nur ~20 mm neben der T20 liegt):
        Punkte P = 3 × Volltreffer + 1 × „nah dran“ (gleiche Zahl bzw. beim Bull die 25, oder ≤ 15 mm vom Ziel, ohne Volltreffer) – max. 30
        P ≤ 6 → 1 · ≤ 12 → 2 · ≤ 17 → 3 · ≤ 22 → 4 · sonst 5
-       Deckel nach Volltreffern (von 10): 0–1 → höchstens 2 · 2 → höchstens 3 · 3–4 → höchstens 4 · ab 5 → 5
+       Deckel nach Volltreffern (von 10): 0–1 → höchstens 2 · 2–3 → höchstens 3 · 4–5 → höchstens 4 · ab 6 → 5 (Binomial-Analyse docs/kurs-research/03, Abschnitt 2.5)
        (Richtwert: Average 60 trifft T20 und Doppel je ~20–25 % ⇒ 2–3 Treffer von 10 ⇒ Stufe 3–4.)
        ≥ 2 Fehlwürfe neben das Board → höchstens Stufe 2
      Tags:  Richtung (tief/hoch/links/rechts), wenn der gemeinsame Richtungsfehler einer Achse ≥ 10 mm ist UND größer als sein
@@ -254,7 +254,7 @@
     const near = d.near + tt.near, P = 3 * hits + near;
     let lvl = 1; for (const L of LEVELS) if (P >= L.min) { lvl = L.n; break; }
     const levelD = lvl; const why = [];
-    const cap = hits <= 1 ? 2 : hits === 2 ? 3 : hits <= 4 ? 4 : 5;
+    const cap = hits <= 1 ? 2 : hits <= 3 ? 3 : hits <= 5 ? 4 : 5;
     if (lvl > cap) { lvl = cap; why.push(`Mit ${hits} Volltreffer${hits === 1 ? '' : 'n'} von 10 starten wir höchstens in Stufe ${cap} – nah dran zählt, aber Treffer entscheiden.`); }
     if (misses >= 2 && lvl > 2) { lvl = 2; why.push(`${misses} Pfeile neben dem Board – erst die Konstanz, dann das Tempo.`); }
     // gemeinsamer Richtungsfehler und Streuung
