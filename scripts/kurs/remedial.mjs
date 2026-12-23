@@ -1,222 +1,246 @@
-// Darts-Akademie – Inhalt A: Schwächen-Module (werden adaptiv in den Plan eingestreut)
+// Darts-Akademie – Schwächen-Module (v2, siehe docs/KURS-SPEC.md „Version 2“)
+// Werden adaptiv in den Plan eingestreut (Tags aus Einstufungs-/Stufentests und verfehlten Zielen).
 // Formuliert für Rechtshänder; für Linkshänder sind links und rechts jeweils vertauscht (Hinweis im Text).
+// Ursachen-Zuordnungen nach der Fehlerbild-Tabelle in docs/kurs-research/02-technik-mental.md (Teil D, Trainerwissen).
+// Zielwerte sind Kurs-Richtwerte für Stufe 1–3 (docs/kurs-research/03-plaene-benchmarks.md), keine Messwerte.
 
 export const schwaechen = {
   tief: {
     titel: 'Pfeile landen zu tief',
-    warum: `<p>Deine Darts landen regelmäßig unter dem Ziel – bei der T20 also in der Single 20 Richtung Bull oder sogar darunter. Das ist das häufigste Fehlerbild überhaupt und fast immer gut korrigierbar.</p>
-<p><b>Typische Ursachen:</b></p>
-<ul>
-<li><b>Release zu spät:</b> Du hältst den Dart zu lange fest, die Hand zieht ihn nach unten.</li>
-<li><b>Ellenbogen sackt ab:</b> Der Ellenbogen sinkt beim Ausholen oder vor dem Release – der Unterarm wirft dann von unten nach vorn.</li>
-<li><b>Kein Follow-through:</b> Du bremst den Arm direkt nach dem Wurf ab, der Dart verliert Tempo und fällt.</li>
-<li><b>Zu fester Griff</b> oder zu wenig Tempo aus Vorsicht.</li>
-</ul>
-<p>Wichtig: Korrigiere nicht, indem du einfach höher zielst. Damit kaschierst du den Fehler nur – unter Druck kommt er zurück.</p>`,
+    warum: `<p>Deine Darts landen regelmäßig unter dem Ziel – bei der Triple 20 also im großen Single-Feld Richtung Bull oder sogar darunter. Das ist eines der häufigsten Fehlerbilder überhaupt, und es ist fast immer gut korrigierbar. Wichtig vorweg: Die folgenden Ursachen stammen aus der Trainerpraxis. Sie sind die <i>häufigsten</i> Gründe, nicht die einzig möglichen.</p>
+<p><b>Ellenbogen sackt ab.</b> Beim Ausholen sinkt der Ellenbogen nach unten, und der Unterarm wirft den Dart von unten nach vorn. Das passiert oft, wenn die Einheit lang wird und die Schulter ermüdet, oder wenn du vorsichtig wirfst.</p>
+<p><b>Zu wenig Tempo.</b> Wer den Dart „hinlegt“, statt ihn zu werfen, gibt ihm einen hohen Bogen und zu wenig Geschwindigkeit. Studien zu Tempo und Genauigkeit zeigen, dass bewusstes Langsamwerden vor allem die Konstanz verändert, kaum aber den mittleren Abstand zum Ziel. Ein zögerlicher Wurf ist also selten die Lösung.</p>
+<p><b>Release zu spät.</b> Du hältst den Dart einen Hauch zu lange fest, die Hand ist schon auf dem Weg nach unten, wenn er losgeht. Häufig hängt das mit einem zu festen Griff zusammen.</p>
+<p><b>Kein Durchschwingen.</b> Wird der Arm direkt nach dem Loslassen abgebremst, verändert sich die Geschwindigkeit genau im entscheidenden Moment. Die Forschung deutet darauf hin, dass gerade Geschwindigkeitsfehler beim Darts besonders schaden.</p>
+<p><b>Was du nicht tun solltest:</b> einfach höher zielen. Damit überdeckst du den Fehler nur. Sobald Druck oder Müdigkeit dazukommen, wird er wieder sichtbar – und dann stimmt dein Zielpunkt nicht mehr. Korrigiere die Bewegung, nicht den Zielpunkt.</p>
+<p>Prüfe außerdem dein Material: Darts, die stark nach oben gekippt im Board stecken (Flight hoch), deuten auf wenig Tempo und einen hohen Bogen hin. Ein beschädigter Flight kann ebenfalls einzelne Darts nach unten ziehen.</p>`,
     fixes: [
-      'Follow-through übertreiben: Arm voll ausstrecken und einfrieren, bis der Dart steckt – die Finger zeigen am Ende auf das Ziel.',
-      'Ellenbogen-Höhe kontrollieren: Vor dem Spiegel prüfen, dass der Oberarm beim Ausholen nicht absinkt; der Ellenbogen darf sich am Ende heben, nie vorher senken.',
-      'Griff lockern („rohes Ei“), damit der Dart die Finger früher und sauberer verlässt.',
-      'Gleichmäßig bis durch den Release beschleunigen statt den Dart „hinzulegen“.'
+      'Durchschwingen übertreiben: Arm Richtung Ziel ausstrecken und einfrieren, bis der Dart steckt – die Finger zeigen am Ende auf das Ziel, nicht auf den Boden.',
+      'Ellenbogen-Stütze: Die freie Hand locker unter den Wurfellenbogen legen und spüren, ob er beim Ausholen absackt.',
+      'Tempo-Leiter: je 9 Darts langsam, normal und zügig werfen und das Tempo mit der engsten Gruppe beibehalten.',
+      'Griff lockern (Druck 3–4 von 10), damit der Dart früher und sauberer aus der Hand gleitet.',
+      'Kürzere Blöcke mit Pausen: Wenn die Darts gegen Ende einer Einheit tiefer werden, ist oft Ermüdung im Spiel.'
     ],
     drill: {
-      id: 'r-tief', titel: 'Hoch-Linie',
-      wie: `<p><b>30 Darts</b> auf die T20 mit bewusst übertriebenem Follow-through: Arm ausstrecken, eine Sekunde einfrieren. Gezählt wird jeder Dart, der auf Höhe der Triple <b>oder höher</b> landet und dabei im 20er-Segment steckt (T20, äußere Single 20, D20).</p>`,
-      eingabe: { typ: 'treffer', von: 30, label: 'Darts auf Triple-Höhe oder höher im 20er-Segment (von 30)' },
-      ziel: { leicht: 8, normal: 12, schwer: 16 },
-      tipp: 'Fliegen die Darts plötzlich über das Board, ist der Release jetzt zu früh – halbiere die Übertreibung.'
+      id: 'r-tief', titel: 'Hoch-Linie', minuten: 10,
+      wie: `<p><b>15 Aufnahmen (45 Darts)</b> auf die Triple 20 mit bewusst betontem Durchschwingen: Arm ausstrecken, eine Sekunde einfrieren. Gezählt wird jeder Dart, der im 20er-Segment <b>auf Höhe der Triple oder darüber</b> steckt (Triple 20, kleines Single-Feld der 20, Doppel 20).</p>`,
+      eingabe: { typ: 'treffer', von: 45, label: 'Darts auf Triple-Höhe oder höher im 20er-Segment (von 45)' },
+      ziel: { leicht: 6, normal: 10, schwer: 15 },
+      tipp: 'Fliegen die Darts plötzlich über das Board, ist der Release jetzt zu früh – halbiere die Übertreibung.',
+      varianten: { leichter: 'Gezählt wird jeder Dart im 20er-Segment oberhalb des Bulls.', schwerer: 'Nur Triple 20 und Doppel 20 zählen.' }
     }
   },
+
   hoch: {
     titel: 'Pfeile landen zu hoch',
-    warum: `<p>Deine Darts landen über dem Ziel – bei der T20 in der äußeren Single 20, in der D20 oder sogar außerhalb des Boards. Das kostet besonders viel, weil Darts über der Double 20 null Punkte bringen.</p>
-<p><b>Typische Ursachen:</b></p>
-<ul>
-<li><b>Release zu früh:</b> Die Finger öffnen sich, bevor der Unterarm seine Bewegung nach vorn vollendet hat.</li>
-<li><b>Ellenbogen geht zu früh hoch:</b> Der Arm „schiebt“ den Dart nach oben, statt ihn aus dem Unterarm pendeln zu lassen.</li>
-<li><b>Zu viel Kraft:</b> Ein harter Wurf hat eine flachere Flugbahn und landet höher.</li>
-<li><b>Ansetzen zu hoch</b> oder der Kopf geht beim Wurf nach hinten.</li>
-</ul>`,
+    warum: `<p>Deine Darts landen über dem Ziel – bei der Triple 20 im kleinen Single-Feld, in der Doppel 20 oder sogar über dem Board. Das ist besonders teuer, weil Darts außerhalb des Doppelrings null Punkte bringen. Die folgenden Ursachen sind die häufigsten aus der Trainerpraxis, keine sicheren Diagnosen.</p>
+<p><b>Handgelenks-Schnipper nicht in Wurfrichtung.</b> Wenn das Handgelenk am Ende der Bewegung nach oben schnappt statt in Richtung Ziel zu laufen, bekommt der Dart einen Impuls nach oben. Trainer nennen das als eine der häufigsten Ursachen für hohe Darts.</p>
+<p><b>Release zu früh.</b> Die Finger öffnen sich, bevor der Unterarm seine Bewegung nach vorn richtig vollendet hat. Der Dart verlässt die Hand noch im Aufwärtsteil des Bogens.</p>
+<p><b>Zu viel Tempo.</b> Ein sehr kräftiger Wurf fliegt flacher und landet höher. Das passiert oft unter Aufregung: Der Puls steigt, der Arm wird schneller, ohne dass du es merkst.</p>
+<p><b>Ellenbogen geht zu früh hoch.</b> Ein leichtes Anheben des Ellenbogens am Ende der Bewegung ist bei vielen guten Werfern normal. Kommt es aber zu früh, schiebt der Arm den Dart nach oben, statt ihn aus dem Unterarm pendeln zu lassen.</p>
+<p><b>Ansatzpunkt und Kopf.</b> Wird der Dart höher angesetzt als sonst oder geht der Kopf beim Wurf nach hinten, verschiebt sich die ganze Ziellinie nach oben.</p>
+<p>Auch hier gilt: Nicht einfach tiefer zielen. Wer den Zielpunkt verschiebt, statt die Bewegung zu korrigieren, verliert die Referenz. Arbeite an einem gleichmäßigen Tempo und einem Durchschwingen, das auf das Ziel zeigt. Und prüfe, ob das Problem vor allem bei erhöhtem Puls auftritt – dann ist der Atem-Anker vor jeder Aufnahme dein wichtigstes Werkzeug.</p>`,
     fixes: [
-      'Tempo herausnehmen: bewusst „weicher“ werfen und den Dart in einem leichten Bogen fliegen lassen.',
-      'Ellenbogen ruhig halten, bis der Dart die Hand verlassen hat – erst danach darf er sich anheben.',
-      'Ansatzpunkt prüfen: Der Dart startet immer auf derselben Höhe vor dem Führungsauge, nicht darüber.',
-      'Kopf still halten: Der Blick bleibt auf dem Zielpunkt, der Kopf geht nicht zurück.'
+      'Durchschwingen auf das Ziel ausrichten: Endposition einfrieren und prüfen, ob die Finger auf das Ziel zeigen statt nach oben.',
+      'Nahdistanz-Release aus 1,2–1,5 m: 30 Darts nur auf einen geraden Flug achten, Handgelenk locker mitlaufen lassen statt schnippen.',
+      'Tempo etwas herausnehmen und den Dart in einem leichten Bogen fliegen lassen – Tempo-Leiter nutzen, um dein bestes Tempo zu finden.',
+      'Ellenbogen ruhig halten, bis der Dart die Hand verlassen hat; erst danach darf er sich leicht heben.',
+      'Ansatzpunkt prüfen: Der Dart startet immer auf derselben Höhe vor dem Führungsauge, der Kopf bleibt still.',
+      'Bei Aufregung: zwei Atem-Anker vor der Aufnahme – hoher Puls macht den Arm unbemerkt schneller.'
     ],
     drill: {
-      id: 'r-hoch', titel: 'Kein Dart drüber',
-      wie: `<p><b>30 Darts</b> auf die T20 mit bewusst ruhigem, weichem Tempo. Gezählt wird jeder Dart, der im 20er-Segment <b>unterhalb des Double-Rings</b> landet (T20 oder Single 20). D20 und Darts über dem Board zählen nicht.</p>`,
-      eingabe: { typ: 'treffer', von: 30, label: 'Darts in T20 oder Single 20 (von 30)' },
-      ziel: { leicht: 10, normal: 14, schwer: 18 },
-      tipp: 'Fallen die Darts nun deutlich zu tief, hast du das Tempo zu stark reduziert – such die Mitte, nicht das andere Extrem.'
+      id: 'r-hoch', titel: 'Kein Dart drüber', minuten: 10,
+      wie: `<p><b>15 Aufnahmen (45 Darts)</b> auf die Triple 20 mit ruhigem, eher weichem Tempo und Einfrieren nach jedem Dart. Gezählt wird jeder Dart in der <b>Triple 20 oder im großen Single-Feld der 20</b> – also alles im Segment, was nicht über die Triple hinausgeht.</p>`,
+      eingabe: { typ: 'treffer', von: 45, label: 'Darts in T20 oder großem Single 20 (von 45)' },
+      ziel: { leicht: 10, normal: 15, schwer: 20 },
+      tipp: 'Landen jetzt viele Darts tief, hast du zu viel Tempo herausgenommen – such die Mitte.',
+      varianten: { leichter: 'Gezählt wird jeder Dart im 20er-Segment außer der Doppel 20.', schwerer: 'Nur Darts in der Triple 20 und der oberen Hälfte des großen Single-Felds zählen.' }
     }
   },
+
   links: {
     titel: 'Pfeile landen links vom Ziel',
-    warum: `<p>Deine Darts landen links vom Ziel – bei der T20 also in der 5 oder 12. (Bist du Linkshänder, stecken hinter Darts links vom Ziel meist die gespiegelten Ursachen aus dem Modul „rechts“ – Ellenbogen wandert nach außen, Schulter nicht in der Linie, Körper dreht mit. Die Korrekturen unten gelten sinngemäß.)</p>
-<p><b>Typische Ursachen beim Rechtshänder:</b></p>
-<ul>
-<li><b>Ellenbogen klappt nach innen:</b> Der Ellenbogen wandert beim Wurf Richtung Körpermitte, der Unterarm wirft „um die Ecke“.</li>
-<li><b>Handgelenk dreht ein:</b> Beim Release rotiert die Hand nach links, der Dart wird seitlich abgelenkt.</li>
-<li><b>Stand zu frontal:</b> Schulter und Ziel liegen nicht auf einer Linie, der Arm muss quer über den Körper werfen.</li>
-<li><b>Führungsauge:</b> Bei Überkreuz-Dominanz (linkes Auge) wird der Dart oft unbewusst links vom Ziel ausgerichtet.</li>
-</ul>`,
+    warum: `<p>Deine Darts landen bei der 20 auffällig oft in der 5 oder sogar der 12 – also links vom Ziel. <b>Linkshänder:</b> Bei euch zeigt sich dasselbe Muster gespiegelt auf der rechten Seite (in der 1 und 18); lies „links“ und „rechts“ in diesem Modul vertauscht.</p>
+<p>Ein seitlicher Fehler hat eine gute Seite: Er ist oft <b>systematisch</b>. Wenn deine Gruppe eng ist, aber konstant links liegt, ist deine Bewegung wiederholbar – nur die Richtung stimmt nicht. Das lässt sich meist schneller korrigieren als eine breite Streuung. Die folgenden Ursachen sind die häufigsten aus der Trainerpraxis.</p>
+<p><b>Der Rumpf dreht mit.</b> Ein bekannter Fehlerkatalog nennt die Mitbewegung des Oberkörpers als typische Ursache für Darts, die bei Rechtshändern konstant links landen. Der Oberkörper öffnet sich beim Wurf leicht, und die Hand wird mitgenommen.</p>
+<p><b>Gewicht nicht stabil vorn.</b> Wenn das Gewicht während des Wurfs vom vorderen Fuß nach hinten oder zur Seite wandert, verschiebt sich der Abwurfpunkt.</p>
+<p><b>Stand und Ausrichtung.</b> Steht dein Körper so, dass der Arm nicht natürlich auf die 20 schwingt, korrigierst du unbewusst – und landest daneben. Auch ein Wurf „quer über den Körper“ ist ein bekanntes Muster.</p>
+<p><b>Führungsauge.</b> Bei Kreuzdominanz (Rechtshänder mit linkem Führungsauge) kann die Ziellinie seitlich verschoben sein. Ob das bei dir eine Rolle spielt, ist nicht sicher – der Dreieck-Test und ein Vergleich zweier Ansatzpunkte geben Hinweise.</p>
+<p>Gehe in dieser Reihenfolge vor: zuerst Stand und Fußmarke, dann Rumpfstabilität, dann Augendominanz. Teste jede Änderung mit mindestens 10 Aufnahmen. Einzelne Darts sagen nichts, erst das Muster zählt. Und rechne mit einer kurzen Umbau-Delle: Ein verschobener Stand fühlt sich anfangs fremd an.</p>`,
     fixes: [
-      'Ellenbogen in der Ziellinie halten: Stell dir vor, dein Ellenbogen läuft auf einer Schiene direkt Richtung Board.',
-      'Handgelenk gerade durchziehen: Nach dem Release zeigen die Finger auf das Ziel, die Hand dreht nicht nach links.',
-      'Vorderen Fuß etwas weiter seitlich drehen, sodass die Wurfschulter in der Linie Auge–Dart–Ziel liegt.',
-      'Bei linkem Führungsauge den Dart näher zur Gesichtsmitte führen oder den Kopf leicht drehen.'
+      'Faden-Methode: Mittelachse der 20 sichtbar machen, Darts als 5 / 20-links / 20-rechts / 1 notieren und den Stand bei klarer Links-Tendenz 2–3 cm nach rechts verschieben.',
+      'Körpermitte leicht anspannen und den Wackeltest machen: Nur der Arm bewegt sich, Hüfte und Schultern bleiben ruhig.',
+      'Mehr Gewicht stabil auf den vorderen Fuß, der hintere Fuß hält nur das Gleichgewicht.',
+      'Fußmarke mit Klebeband: Jede Aufnahme beginnt mit „Fuß in die Marke“.',
+      'Dreieck-Test für das Führungsauge und je 5 Aufnahmen mit Ansatz vor dem Führungsauge und zur Gesichtsmitte vergleichen.'
     ],
     drill: {
-      id: 'r-links', titel: 'Senkrechte Linie',
-      wie: `<p><b>30 Darts</b> auf die T20. Gezählt wird jeder Dart im 20er-Segment – egal auf welcher Höhe. Höhenfehler sind heute egal, es zählt nur die Richtung. Achte bei jedem Wurf darauf, dass der Ellenbogen auf der „Schiene“ bleibt.</p>`,
-      eingabe: { typ: 'treffer', von: 30, label: 'Darts im 20er-Segment (von 30)' },
-      ziel: { leicht: 10, normal: 14, schwer: 18 },
-      tipp: 'Landen die Darts jetzt in der 1, hast du überkorrigiert – die Schiene führt gerade nach vorn, nicht nach außen.'
+      id: 'r-links', titel: 'Senkrechte Linie', minuten: 10,
+      wie: `<p>Stell dir eine senkrechte Linie durch die Mitte der 20 vor (oder spanne einen Faden). Wirf <b>15 Aufnahmen (45 Darts)</b> auf die 20, die Körpermitte leicht angespannt, nach jedem Dart einfrieren. Gezählt wird jeder Dart im <b>20er-Segment</b>. Notiere zusätzlich, wie viele Darts in der 5 landen.</p>`,
+      eingabe: { typ: 'treffer', von: 45, label: 'Darts im 20er-Segment (von 45)' },
+      ziel: { leicht: 13, normal: 18, schwer: 24 },
+      tipp: 'Landen jetzt plötzlich viele Darts in der 1, hast du überkorrigiert – den Stand nur um die Hälfte zurücknehmen.',
+      varianten: { leichter: 'Gezählt werden Darts in 20 und 1 (also alles, was nicht links danebengeht).', schwerer: 'Abwechselnd eine Aufnahme auf die 20 und eine auf die 3 – die senkrechte Achse komplett.' }
     }
   },
+
   rechts: {
     titel: 'Pfeile landen rechts vom Ziel',
-    warum: `<p>Deine Darts landen rechts vom Ziel – bei der T20 also in der 1 oder 18. (Bist du Linkshänder, stecken hinter Darts rechts vom Ziel meist die gespiegelten Ursachen aus dem Modul „links“ – Ellenbogen klappt nach innen, Handgelenk dreht ein, Stand zu frontal. Die Korrekturen unten gelten sinngemäß.)</p>
-<p><b>Typische Ursachen beim Rechtshänder:</b></p>
-<ul>
-<li><b>Ellenbogen wandert nach außen:</b> Der Ellenbogen weicht beim Ausholen oder Wurf zur Seite aus („Hühnerflügel“).</li>
-<li><b>Schulter nicht in der Linie:</b> Die Wurfschulter liegt zu weit rechts von der Linie zum Ziel, oft durch einen zu seitlichen Stand.</li>
-<li><b>Körper dreht mit:</b> Oberkörper oder Hüfte drehen sich beim Wurf, der Arm folgt der Drehung.</li>
-<li><b>Handgelenk dreht aus:</b> Die Hand öffnet sich beim Release nach rechts.</li>
-</ul>`,
+    warum: `<p>Deine Darts landen bei der 20 auffällig oft in der 1 oder der 18 – also rechts vom Ziel, häufig mit einer Tendenz nach unten rechts. <b>Linkshänder:</b> Bei euch ist es dasselbe Muster gespiegelt auf der linken Seite (in der 5 und 12); lies „links“ und „rechts“ in diesem Modul vertauscht.</p>
+<p>Die häufigste Ursache aus der Trainerpraxis hat einen eigenen Namen: <b>„Chicken Wing“</b>. Der Wurfellenbogen bricht während des Wurfs nach außen aus, also bei Rechtshändern nach rechts. Der Unterarm läuft dann nicht mehr auf der Linie zum Ziel, sondern schräg, und der Dart folgt dieser Schräge.</p>
+<p>Warum passiert das? Oft steht der Körper so, dass der Arm gar nicht natürlich geradeaus schwingen kann. Er muss sich seinen Weg suchen und weicht zur Seite aus. Manchmal ist auch die Schulter zu weit vorn oder der Oberarm nicht ruhig.</p>
+<p>Ein diagonales Muster – tief rechts – deutet nach derselben Fehlerliste ebenfalls auf einen bewegten Ellenbogen hin, der gleichzeitig nach außen und unten wandert.</p>
+<p>Weitere mögliche Ursachen: Der Release erfolgt mit einem seitlichen Impuls, weil ein Finger zu lange am Dart bleibt. Oder die Ziellinie stimmt nicht, weil der Dart nicht vor dem Führungsauge angesetzt wird.</p>
+<p>Der Weg zur Korrektur führt fast immer über die Ausrichtung: Dreh Füße und Hüfte so, dass dein Arm ohne Zwang geradeaus auf die 20 schwingt. Übe die Bewegung erst langsam vor dem Spiegel, frontal betrachtet: Bleibt der Ellenbogen auf einer Linie unter der Hand? Erst wenn das ohne Dart klappt, gehst du ans Board. Und wie immer: eine Änderung, dann 50 bis 100 Darts beobachten.</p>`,
     fixes: [
-      'Ellenbogen nach vorn und unter den Dart bringen: Er zeigt Richtung Board, nicht zur Seite.',
-      'Stand prüfen: Wenn du sehr seitlich stehst, dreh den vorderen Fuß etwas mehr zum Board, bis Schulter und Ziel in einer Linie liegen.',
-      'Körper beim Wurf einfrieren: Nur der Unterarm bewegt sich – teste es, indem du die freie Hand auf die Hüfte legst und spürst, ob sie sich dreht.',
-      'Beim Follow-through zeigen die Finger auf das Ziel, die Hand dreht nicht nach außen ab.'
+      'Körperausrichtung prüfen: Füße und Hüfte etwas drehen, bis der Arm ohne Zwang geradeaus auf die 20 schwingt.',
+      'Spiegel frontal: 20 langsame Leerwürfe, der Ellenbogen bleibt auf einer Linie unter der Hand und wandert nicht nach außen.',
+      'Ellenbogen-Stütze mit der freien Hand: macht seitliches Ausbrechen spürbar.',
+      'Durchschwingen kontrollieren: Zeigen die Finger am Ende nach rechts, ist der Arm ausgebrochen.',
+      'Release-Check aus 1,2 m: Dreht oder eiert der Dart, hängt ein Finger zu lange am Barrel.'
     ],
     drill: {
-      id: 'r-rechts', titel: 'Ellenbogen-Schiene',
-      wie: `<p><b>30 Darts</b> auf die T20. Gezählt wird jeder Dart im 20er-Segment, Höhe egal. Vor jeder Aufnahme ein Schattenwurf ohne Dart, bei dem du bewusst spürst, dass der Ellenbogen gerade nach vorn läuft.</p>`,
-      eingabe: { typ: 'treffer', von: 30, label: 'Darts im 20er-Segment (von 30)' },
-      ziel: { leicht: 10, normal: 14, schwer: 18 },
-      tipp: 'Wenn du den Ellenbogen festhalten willst und dabei verkrampfst, lass ihn locker – er soll ruhig sein, nicht steif.'
+      id: 'r-rechts', titel: 'Ellenbogen-Schiene', minuten: 10,
+      wie: `<p>Vor jeder Aufnahme ein langsamer Leerwurf mit Blick auf den Ellenbogen. Dann <b>15 Aufnahmen (45 Darts)</b> auf die 20, nach jedem Dart einfrieren und prüfen, ob die Finger aufs Ziel zeigen. Gezählt wird jeder Dart im <b>20er-Segment</b>. Notiere zusätzlich die Darts in der 1.</p>`,
+      eingabe: { typ: 'treffer', von: 45, label: 'Darts im 20er-Segment (von 45)' },
+      ziel: { leicht: 13, normal: 18, schwer: 24 },
+      tipp: 'Wenn du den Stand gedreht hast und es sich fremd anfühlt: Das ist die Umbau-Delle. Mindestens 50 Darts dabeibleiben.',
+      varianten: { leichter: 'Gezählt werden Darts in 20 und 5 (also alles, was nicht rechts danebengeht).', schwerer: 'Abwechselnd eine Aufnahme auf die 20 und eine auf die 3 – bei tiefen Zielen bricht der Ellenbogen besonders leicht aus.' }
     }
   },
+
   streuung: {
     titel: 'Große Streuung, keine Gruppierung',
-    warum: `<p>Deine Darts landen mal links, mal rechts, mal oben, mal unten – es gibt kein klares Muster. Das ist kein Richtungsfehler, sondern ein <b>Konstanzproblem</b>: Dein Wurf ist noch nicht wiederholbar. Die gute Nachricht: Hier bringen Grundlagen den schnellsten Fortschritt.</p>
-<p><b>Typische Ursachen:</b></p>
-<ul>
-<li><b>Kein fester Stand:</b> Die Fußposition ändert sich von Aufnahme zu Aufnahme oder der Körper wackelt beim Wurf.</li>
-<li><b>Wechselnder Griff:</b> Der Dart liegt jedes Mal etwas anders in der Hand.</li>
-<li><b>Wechselndes Tempo:</b> Mal hektisch, mal zögerlich – jeder Dart hat eine andere Flugbahn.</li>
-<li><b>Wechselnder Ansatzpunkt</b> oder Blick, der zwischen Zielpunkt und vorherigen Darts springt.</li>
-</ul>`,
+    warum: `<p>Deine Darts landen verteilt: mal oben, mal links, mal unten, ohne erkennbares Muster. Das ist das typische Bild am Anfang – und gleichzeitig die wichtigste Baustelle, denn eine wiederholbare Bewegung ist die Grundlage für alles andere.</p>
+<p>Es hilft, zwei Arten von Fehlern zu unterscheiden. Bei einem <b>systematischen</b> Fehler liegt die Gruppe eng, aber neben dem Ziel. Bei <b>Streuung</b> stimmt die Richtung im Mittel, aber die Gruppe ist breit. Diese Unterscheidung zwischen Gruppenmittelpunkt und Gruppenbreite ist auch in der Forschung das übliche Messkonzept. Für dich bedeutet sie: Streuung lässt sich nicht durch einen anderen Zielpunkt beheben, sondern nur durch eine gleichmäßigere Bewegung.</p>
+<p>Die häufigsten Ursachen aus der Trainerpraxis:</p>
+<p><b>Ungleichmäßiger Release.</b> Die Finger öffnen sich jedes Mal ein bisschen anders. Zufällige Streuung ohne Richtung gilt als klassisches Release-Zeichen.</p>
+<p><b>Wechselnder Griff.</b> Der Daumen sitzt mal vorn, mal hinten, der Druck schwankt. Jeder Dart startet dann aus einer anderen Ausgangslage.</p>
+<p><b>Wechselndes Tempo.</b> Ein Dart wird geschoben, der nächste geworfen. Gerade Geschwindigkeitsschwankungen schaden laut Forschung besonders.</p>
+<p><b>Fehlende Routine.</b> Ohne festen Ablauf ist jeder Wurf anders vorbereitet.</p>
+<p><b>Ermüdung.</b> Eine kleine Pilotstudie mit Profis fand Ermüdung genau in einem Daumenmuskel, der am Loslassen beteiligt ist. Wenn deine Gruppen gegen Ende der Einheit breiter werden, ist das ein Hinweis.</p>
+<p>Streuung verringert sich nicht über Nacht. Sie braucht Wiederholung unter gleichen Bedingungen: gleicher Stand, gleicher Griff, gleiche Routine, gleiches Tempo. Eine gute Nachricht dazu: Modellrechnungen zeigen, dass schon eine moderat engere Streuung deinen Average spürbar hebt, auch wenn du die Triple noch selten triffst. Ändere dabei immer nur eine Sache und gib ihr 50 bis 100 Darts Zeit.</p>`,
     fixes: [
-      'Fußposition mit Klebeband markieren und bei jedem Dart exakt dort stehen.',
-      'Griff vor jedem Dart kurz kontrollieren: Schwerpunkt fühlen, Daumen immer an derselben Stelle.',
-      'Festen Takt nutzen („eins – zwei – drei“), damit jeder Dart im gleichen Tempo fliegt.',
-      'Einen festen Zielpunkt wählen und ihn nicht wechseln, auch wenn schon Darts im Board stecken.'
+      'Nahdistanz-Release aus 1,2–1,5 m: 30 Darts nur auf einen sauberen, geraden Flug achten.',
+      'Griff fixieren: Schwerpunkt markieren, Griff-Foto anlegen und vor jeder Einheit vergleichen; Druck 3–4 von 10.',
+      'Feste Routine bei jedem Dart: Fuß – atmen – Punkt – einrasten – werfen.',
+      'Gleichmäßiges Tempo finden (Tempo-Leiter) und dann bewusst beibehalten.',
+      'Kürzere Blöcke mit kurzen Pausen alle 10–15 Minuten – müde Wiederholungen trainieren die Streuung mit.',
+      'Gruppen-Tagebuch: nach jeder Aufnahme die Form notieren (eng, senkrecht, waagerecht, verteilt), um Muster zu erkennen.'
     ],
     drill: {
-      id: 'r-streuung', titel: 'Kleine Kreise',
-      wie: `<p><b>15 Aufnahmen</b> auf die T20 mit markiertem Stand, Griff-Kontrolle und festem Takt. Gezählt wird jede Aufnahme, in der <b>alle 3 Darts</b> im Bereich 5–20–1 stecken. Punkte sind heute egal – nur die Gruppe zählt.</p>`,
-      eingabe: { typ: 'punkte', label: 'Aufnahmen mit allen 3 Darts in 5, 20 oder 1 (von 15)', max: 15 },
-      ziel: { leicht: 4, normal: 6, schwer: 9 },
-      tipp: 'Fällt ein Dart pro Aufnahme fast immer heraus, ist es meist der dritte – dann ist dein Tempo am Ende zu hoch.'
+      id: 'r-streuung', titel: 'Kleine Kreise', minuten: 12,
+      wie: `<p><b>18 Aufnahmen</b> auf die 20, Zielpunkt Triple-Mitte, jeder Dart mit voller Routine und Einfrieren. Gezählt wird jede Aufnahme, in der <b>alle 3 Darts</b> im Fächer 5–20–1 stecken. Nach jeder Aufnahme kurz die Form der Gruppe notieren.</p>`,
+      eingabe: { typ: 'punkte', max: 18, label: 'Aufnahmen mit allen 3 Darts in 5, 20 oder 1 (von 18)' },
+      ziel: { leicht: 4, normal: 7, schwer: 10 },
+      tipp: 'Nach zwei breiten Gruppen in Folge: Griff kurz lockern, ausatmen und eine Aufnahme aus 1,5 m dazwischenschieben (zählt nicht).',
+      varianten: { leichter: 'Fächer erweitert auf 12–5–20–1–18.', schwerer: 'Alle 3 Darts müssen im 20er-Segment stecken.' }
     }
   },
+
   doppel: {
     titel: 'Schwach auf den Doppeln',
-    warum: `<p>Dein Scoring ist in Ordnung, aber auf den Doppeln fehlt die Trefferquote. Das ist sehr verbreitet, denn Doppel werden im Training oft vernachlässigt – und im Spiel kommen sie unter Druck.</p>
-<p><b>Typische Ursachen:</b></p>
-<ul>
-<li><b>Zu wenig Doppel-Training:</b> Wer 90 % der Zeit auf die T20 wirft, hat für die anderen Bereiche des Boards kein Gefühl.</li>
-<li><b>Wurf verändert sich:</b> Auf das Doppel wird vorsichtiger, langsamer oder „gezielter“ geworfen – der Wurf verliert seinen Rhythmus.</li>
-<li><b>Falscher Zielpunkt:</b> Aus Angst, außen vorbeizuwerfen, wird zu weit innen gezielt.</li>
-<li><b>Kopf:</b> „Jetzt muss es sitzen“ – Anspannung macht den Arm fest.</li>
-</ul>`,
+    warum: `<p>Deine Darts finden die Doppel selten – und das kostet im echten Spiel mehr als jeder andere Fehler. Modellrechnungen für dieses Kursprojekt zeigen, dass Einsteiger einen großen Teil ihrer Darts pro Leg am Doppel verbringen. Jede Verbesserung dort spart besonders viele Darts. Ein bekannter Profi bringt es auf den Punkt: Ohne Doppel ist das beste Scoring wertlos.</p>
+<p>Zuerst die ehrliche Einordnung: Selbst die besten Profis treffen ihre Doppel nur bei rund 40 Prozent der Darts. Für Einsteiger sind 2 bis 6 Prozent normal, für Anfänger 6 bis 12, für Kneipenspieler 12 bis 17. Wenn du also bei 30 Doppeldarts nur einen oder zwei Treffer hast, ist das kein Versagen, sondern ein Ausgangspunkt.</p>
+<p>Typische Ursachen für schwache Doppel:</p>
+<p><b>Falsche Höhe.</b> Die Bewegung ist auf die Triple eingeschliffen, und die Darts landen auf Doppel-Zielen zu tief.</p>
+<p><b>Angst vor dem Aus.</b> Wer Fehlwürfe nach außen vermeiden will, zielt zu weit innen und trifft ständig das Single. Dabei kostet ein Dart außen am Board vorbei nichts, ein Dart nach innen verändert dagegen den Rest.</p>
+<p><b>Zu wenig Training.</b> Doppel werden oft nur im Spiel geworfen, also selten und unter Druck. Ein früherer Weltklassespieler soll einen Großteil seiner Trainingszeit auf Doppel verwendet haben – ein Hinweis darauf, wie viel Übung sie brauchen.</p>
+<p><b>Routine bricht weg.</b> Am Doppel wird gezögert, länger gezielt und fester gegriffen. Genau dort, wo die Routine am wichtigsten wäre, fällt sie aus.</p>
+<p>Der Weg zu besseren Doppeln: regelmäßig und in kleinen Portionen üben, mit voller Routine, und zuerst die Höhe sichern. Wer zunächst Darts in der „Doppel-Zone“ zählt – Doppel plus kleines Single-Feld darüber –, bekommt mehr Rückmeldung und sieht Fortschritt, bevor die Trefferquote messbar steigt.</p>`,
     fixes: [
-      'Gleiche Routine wie beim Scoring: Tempo und Ablauf dürfen sich auf dem Doppel nicht ändern.',
-      'Die Mitte des Doppelfeldes anvisieren – ein Dart außen vorbei verändert deinen Rest nicht.',
-      'Ein bis zwei Lieblingsdoppel festlegen (z. B. D16 und D20) und diese besonders oft trainieren.',
-      'Doppel-Training fest einplanen: mindestens ein Drittel jeder Trainingseinheit auf Doppel werfen.'
+      'Startroutine 15/15/15 zu Beginn jeder Einheit: 15 Darts auf D16, 15 auf D20, 15 auf das Bull, Treffer notieren.',
+      'Zielpunkt auf die Mitte des Doppelfelds setzen und Fehlwürfe nach außen akzeptieren – sie kosten nichts.',
+      'Doppel-Zone zählen (Doppel plus kleines Single-Feld darüber), bis die Höhe stimmt.',
+      'Volle Routine und 3-R-Reset bei jedem Doppeldart, auch im lockeren Spiel.',
+      'Ein Hauptdoppel (D16 oder D20) und ein Ausweichdoppel (D8 oder D10) festlegen und gezielt trainieren.'
     ],
     drill: {
-      id: 'r-doppel', titel: 'Doppel-Trio',
-      wie: `<p><b>45 Darts</b>: je 15 auf D20, D16 und D8, jeweils in Aufnahmen à 3 Darts mit voller Routine. Zähle alle Doppel-Treffer.</p>`,
-      eingabe: { typ: 'treffer', von: 45, label: 'Doppel-Treffer (von 45 Darts)' },
-      ziel: { leicht: 3, normal: 5, schwer: 8 },
-      tipp: 'Landen fast alle Fehlwürfe innen in der Single, zielst du zu ängstlich – schieb den Zielpunkt bewusst in die Mitte des Doppels.'
+      id: 'r-doppel', titel: 'Doppel-Trio', minuten: 12,
+      wie: `<p><b>15 Aufnahmen (45 Darts)</b> im Wechsel: Aufnahme 1 auf D20, Aufnahme 2 auf D16, Aufnahme 3 auf D8, dann wieder von vorn. Volle Routine bei jedem Dart, nach jeder Aufnahme ohne Treffer ein 3-R-Reset. Zähle alle Doppeltreffer.</p>`,
+      eingabe: { typ: 'treffer', von: 45, label: 'Doppeltreffer (von 45 Darts)' },
+      ziel: { leicht: 2, normal: 4, schwer: 7 },
+      tipp: 'Liegen die Fehlwürfe überwiegend innen im Single-Feld, zielst du zu vorsichtig – Zielpunkt auf die Mitte des Doppels.',
+      varianten: { leichter: 'Gezählt werden Darts im Doppel oder im kleinen Single-Feld direkt darunter.', schwerer: 'Statt D8 die D7 und statt D20 die D19 – ungerade Doppel, die man ungern trainiert.' }
     }
   },
+
   t20: {
-    titel: 'Schwach auf der Triple 20 / im Scoring',
-    warum: `<p>Deine Treffer auf die T20 sind selten und dein Scoring schwankt stark. Wichtig zu wissen: Ein guter Average entsteht nicht durch viele Triples, sondern durch eine <b>enge Gruppe auf der 20</b> mit wenigen Ausreißern in die 1 und 5. Die Triple-Treffer kommen dann von allein.</p>
-<p><b>Typische Ursachen:</b></p>
-<ul>
-<li><b>Zu großes Ziel:</b> Du zielst „auf die 20“ statt auf einen Punkt in der Triple.</li>
-<li><b>Richtungsfehler:</b> Darts wandern in die 1 oder 5 (siehe Module „links“ und „rechts“).</li>
-<li><b>Höhenfehler:</b> Die Gruppe liegt konstant über oder unter der Triple (siehe Module „hoch“ und „tief“).</li>
-<li><b>Zielpunkt wandert:</b> Du zielst auf die bereits steckenden Darts statt auf deinen Punkt.</li>
-</ul>`,
+    titel: 'Schwach auf der Triple 20 und im Scoring',
+    warum: `<p>Dein Scoring bleibt hinter deinen anderen Werten zurück: Die Aufnahmen auf die 20 bringen zu wenig Punkte, oft wegen vieler Darts in der 5 und der 1 oder ganz außerhalb des Segments. Das bremst jedes Leg, weil du länger brauchst, um überhaupt in Finish-Reichweite zu kommen.</p>
+<p>Zur Einordnung: Auch Weltklasse-Spieler treffen die Triple 20 nur bei rund 41 Prozent ihrer Darts – das zeigt eine wissenschaftliche Auswertung von über 100.000 Profi-Würfen. Ihr Average entsteht daraus, dass fast alle Fehlwürfe in der Single 20 landen. Für dich heißt das: Scoring ist zuerst eine Frage der <b>Segment-Treue</b>, erst danach eine Frage der Triple-Treffer.</p>
+<p>Typische Ursachen:</p>
+<p><b>Seitliche Streuung.</b> Die 20 liegt zwischen 5 und 1 – den niedrigsten Nachbarn auf dem ganzen Board. Jeder seitliche Fehlwurf ist teuer. Seitliche Streuung hat oft mit Stand, Rumpf oder Ellenbogen zu tun.</p>
+<p><b>Triple-Jagd.</b> Wer nach einem guten Dart unbedingt die nächste Triple will, wird schneller, greift fester und verliert die Gruppe.</p>
+<p><b>Ziel unklar.</b> „Auf die 20“ ist eine große Fläche. Ein konkreter Punkt – die Mitte der Triple 20 – macht die Streuung kleiner.</p>
+<p><b>Falsches Ziel für den Tag.</b> Statistiker haben berechnet, dass bei großer Streuung ein Zielpunkt in der Gegend der Triple 19 rechnerisch etwas mehr bringt, weil die Nachbarn 7 und 3 Fehlwürfe weniger bestrafen. Der Gewinn ist klein, aber an Tagen, an denen die 20 gar nicht will, ist die 19 eine vollwertige Alternative.</p>
+<p>Eine hilfreiche Faustformel aus der Modellrechnung: Jeder Prozentpunkt mehr Triple-Treffer bringt grob 1,75 Punkte Scoring-Average. Noch mehr bringt in deinem Stadium aber jeder Dart, der statt in der 5 oder 1 in der Single 20 landet.</p>`,
     fixes: [
-      'Auf einen kleinen Punkt in der Mitte der T20 zielen, nicht auf das ganze Segment.',
-      'Erst die Gruppe enger machen, dann die Lage verschieben: Gruppierung kommt vor Treffsicherheit.',
-      'Zielpunkt beibehalten, egal wo die ersten Darts stecken – nicht auf den eigenen Dart zielen.',
-      'Den eigenen Richtungs- oder Höhenfehler über ein 30-Dart-Protokoll bestimmen und das passende Modul trainieren.'
+      'Zielpunkt immer die Mitte der Triple 20 – „auf einen Punkt zielen, nicht auf ein Feld“.',
+      'Segment-Treue vor Triple-Jagd: Aufnahmen mit allen drei Darts im 20er-Segment zählen statt Triples.',
+      'Stand per Faden-Methode prüfen, wenn viele Darts in 5 oder 1 landen.',
+      'Gleiche Routine nach jedem Dart, auch nach einer Triple – keine Beschleunigung.',
+      'Die 19 als Ausweichziel üben und an schwachen Tagen bewusst wählen.'
     ],
     drill: {
-      id: 'r-t20', titel: 'Scoring-Fokus',
-      wie: `<p><b>10 Aufnahmen</b> auf die T20, Zielpunkt immer die Triple-Mitte. Gezählt wird jede Aufnahme mit <b>mindestens 45 Punkten</b> (z. B. drei Darts in der 20 oder eine Triple mit etwas Rest).</p>`,
-      eingabe: { typ: 'punkte', label: 'Aufnahmen mit 45+ Punkten (von 10)', max: 10 },
-      ziel: { leicht: 2, normal: 4, schwer: 6 },
-      tipp: 'Gehen die meisten Aufnahmen durch einen einzigen Ausreißer in die 1 oder 5 kaputt, ist die Richtung dein Thema – nicht die Höhe.'
+      id: 'r-t20', titel: 'Scoring-Fokus', minuten: 12,
+      wie: `<p><b>20 Aufnahmen</b> auf die Triple 20, jeder Dart mit Routine. Gezählt wird jede Aufnahme mit <b>mindestens 40 Punkten</b>. Die Punkte jeder Aufnahme notieren, aber erst am Ende auswerten.</p>`,
+      eingabe: { typ: 'punkte', max: 20, label: 'Aufnahmen mit mind. 40 Punkten (von 20)' },
+      ziel: { leicht: 5, normal: 8, schwer: 12 },
+      tipp: 'Drei Single 20 sind schon 60 Punkte. Bleib im Segment, die Triples kommen mit der Zeit dazu.',
+      varianten: { leichter: 'Schwelle 30 Punkte.', schwerer: 'Schwelle 60 Punkte.' }
     }
   },
+
   druck: {
     titel: 'Nachlassen unter Druck',
-    warum: `<p>Im lockeren Training läuft es, doch sobald etwas auf dem Spiel steht – eine Challenge, ein Matchdart, ein Gegner – werden deine Werte deutlich schlechter. Das ist völlig menschlich: Unter Druck schüttet der Körper Stresshormone aus, der Puls steigt, die Muskeln spannen sich an und die Gedanken springen zum Ergebnis.</p>
-<p><b>Typische Anzeichen:</b></p>
-<ul>
-<li>Der Griff wird fester, der Wurf kürzer und verkrampfter – die Darts landen oft tief.</li>
-<li>Das Tempo ändert sich: Du wirst hektisch oder zielst viel zu lange.</li>
-<li>Die Routine fällt weg, weil du „nur noch treffen willst“.</li>
-<li>Gedanken an das Ergebnis („Wenn ich den nicht treffe …“) statt an den nächsten Wurf.</li>
-</ul>`,
+    warum: `<p>Im lockeren Training läuft es, aber sobald es zählt – in der Challenge, im Test, gegen einen Freund oder am Doppel zum Leg – werden deine Würfe schlechter. Das kennt fast jeder Spieler, und es ist trainierbar.</p>
+<p>Zuerst eine ermutigende Nachricht aus der Wissenschaft: Eine große Auswertung von über 32.000 Checkout-Würfen von 122 Profis (Ötting und Kollegen, 2020) fand im Schnitt <b>keinen</b> Leistungsabfall unter Druck. Einzelne Spieler reagierten unterschiedlich, aber insgesamt hatten die Profis gelernt, mit Druck zu leben. Druckfestigkeit ist also keine angeborene Eigenschaft.</p>
+<p>Wie man sie trainiert, zeigt eine Studie mit Darts-Anfängern (Oudejans und Pijpers, 2010): Eine Gruppe trainierte mit leichter Nervosität, nämlich auf niedriger Höhe an einer Kletterwand. Diese Gruppe hielt später ihre Leistung auch bei hoher Nervosität. Die Gruppe, die ganz entspannt trainiert hatte, fiel ab. Die Botschaft: <b>Ein bisschen Druck gehört ins Training.</b></p>
+<p>Was unter Druck typischerweise passiert: Der Griff wird fester, das Tempo schneller, die Routine kürzer, der Atem flacher. Gleichzeitig wandert die Aufmerksamkeit vom Ziel zum Ergebnis („nicht schon wieder daneben“). Die Trainerpraxis geht davon aus, dass Verbotsformulierungen die Aufmerksamkeit eher auf das lenken, was man vermeiden will.</p>
+<p>Das stärkste Gegenmittel ist eine feste <b>Pre-Shot-Routine</b>. Eine Meta-Analyse über 15 Sportarten zeigte, dass Routinen die Leistung verbessern – auch und gerade unter Druck. Dazu kommen der Atem-Anker vor der Aufnahme, ein kurzes instruktives Schlüsselwort (etwa „Punkt“ oder „durch“) und der 3-R-Reset nach Fehlwürfen. Selbstgespräche mit kurzen, technischen Hinweisen wirken laut einer Meta-Analyse besonders bei feinmotorischen Aufgaben wie Darts.</p>
+<p>Dieses Modul bringt dir deshalb eine Übung mit echter Konsequenz: Jeder Fehlversuch kostet etwas.</p>`,
     fixes: [
-      'Pre-Shot-Routine gerade in wichtigen Momenten vollständig durchziehen – sie ist dein Anker.',
-      'Vor dem entscheidenden Dart einen ruhigen Atemzug nehmen und bewusst den Griff lockern.',
-      'Auf den Prozess statt auf das Ergebnis konzentrieren: „Punkt fixieren, durchziehen“ statt „muss rein“.',
-      'Druck im Training simulieren: Konsequenzen festlegen (z. B. bei Fehlwurf von vorn beginnen) oder gegen einen Partner spielen.'
+      'Routine bei jedem Dart, im Training genauso wie im Spiel – unter Druck greifst du auf Gewohnheiten zurück, nicht auf Gedanken.',
+      'Atem-Anker vor jeder wichtigen Aufnahme: etwa 4 Sekunden ein, 6 Sekunden aus.',
+      'Positives, instruktives Schlüsselwort statt Verbot: „Mitte T20“ statt „nicht wieder daneben“.',
+      'Regelmäßig Übungen mit Konsequenz einbauen: Strafpunkte, Leben, Neustart bei Fehlwurf.',
+      '3-R-Reset nach jedem Fehlwurf: Registrieren, Rausatmen, Routine.'
     ],
     drill: {
-      id: 'r-druck', titel: 'Alles-oder-nichts-Doppel',
-      wie: `<p>Wähle dein Lieblingsdoppel. Du hast <b>10 Versuche à 3 Darts</b>. Regel: Jeder Versuch beginnt mit deiner kompletten Pre-Shot-Routine, und ein Versuch zählt nur, wenn du das Doppel <b>mit dem ersten Dart</b> triffst – als wäre es ein Matchdart. Die anderen zwei Darts wirfst du trotzdem, mit derselben Routine. Zähle die Versuche mit Treffer im ersten Dart.</p>`,
-      eingabe: { typ: 'punkte', label: 'Versuche mit Treffer im ersten Dart (von 10)', max: 10 },
-      ziel: { leicht: 1, normal: 2, schwer: 3 },
-      tipp: 'Wenn du vor dem ersten Dart länger zielst als sonst, ist das der Druck – halte dein normales Tempo bewusst ein.'
+      id: 'r-druck', titel: 'Drei Leben am Doppel', minuten: 10,
+      wie: `<p>Du hast <b>3 Leben</b>. Wirf Aufnahmen auf dein Lieblingsdoppel. Jede Aufnahme mit mindestens einem Treffer bringt einen Punkt. Jede Aufnahme ohne Treffer kostet ein Leben. Vor jeder Aufnahme: Atem-Anker und volle Routine. Bei 0 Leben ist Schluss, höchstens 15 Aufnahmen.</p><p>Eintragen: deine Punkte (Aufnahmen mit Treffer), bevor die Leben aufgebraucht waren.</p>`,
+      eingabe: { typ: 'punkte', max: 15, label: 'Aufnahmen mit Doppeltreffer vor dem Verlust aller Leben' },
+      ziel: { leicht: 1, normal: 2, schwer: 4 },
+      tipp: 'Beim letzten Leben wird der Griff fast immer fester. Bewusst lockern und zwei Atem-Anker nehmen.',
+      varianten: { leichter: '5 Leben und es zählt auch das kleine Single-Feld direkt unter dem Doppel.', schwerer: 'Nur der erste Dart jeder Aufnahme darf aufs Doppel, die anderen beiden gehen auf die Triple 20.' }
     }
   },
+
   kopf: {
     titel: 'Konzentration und Rhythmus verloren',
-    warum: `<p>Deine Werte brechen im Laufe einer Einheit ein, du wirst gedanklich abgelenkt oder verlierst nach einer schwachen Aufnahme komplett den Faden. Konzentration ist eine begrenzte Ressource – und Rhythmus ist das, was sie schont.</p>
-<p><b>Typische Ursachen:</b></p>
-<ul>
-<li><b>Zu lange Einheiten</b> ohne Pausen: Nach 20 bis 30 Minuten lässt die Konzentration bei vielen deutlich nach.</li>
-<li><b>Frust-Kettenreaktion:</b> Ein schlechter Dart führt zu Hast, Hast zum nächsten schlechten Dart.</li>
-<li><b>Gedanken schweifen ab:</b> an den Spielstand, an den Alltag, an das Handy.</li>
-<li><b>Kein fester Rhythmus:</b> Jeder Dart wird anders vorbereitet, der Kopf muss ständig neu entscheiden.</li>
-</ul>`,
+    warum: `<p>Du startest gut in die Einheit, aber nach einer Weile wird es zäh: Die Gedanken schweifen ab, die Routine wird kürzer, die Darts kommen mal hektisch, mal zögerlich. Oder einzelne Ausreißer reißen dich aus dem Takt, und es dauert lange, bis du wieder drin bist.</p>
+<p>Das ist kein Charakterfehler, sondern ein bekanntes Muster. Eine Quelle zum gezielten Üben im Sport beschreibt, dass Einsteiger volle Konzentration erfahrungsgemäß nur etwa 15 bis 20 Minuten am Stück halten. Danach sinkt die Qualität – und müde Wiederholungen prägen eher Fehler ein als gute Bewegungen.</p>
+<p>Typische Auslöser:</p>
+<p><b>Zu lange Blöcke ohne Pause.</b> Ratgeber aus der Trainingspraxis empfehlen kurze Pausen alle 20 bis 25 Minuten, bei längeren Einheiten auch öfter.</p>
+<p><b>Kein fester Rhythmus.</b> Zögern vor manchen Darts, Hetzen bei anderen. Zu langes Zielen wird in der Trainerpraxis häufig mit Überdenken und Anspannung in Verbindung gebracht.</p>
+<p><b>Monotonie.</b> 100 Darts auf die 20 ohne Ziel und ohne Zählen sind eine Einladung zum Abschalten. Gezieltes Üben mit klarer Aufgabe und Rückmeldung hängt laut einer Untersuchung mit Profi- und Amateurspielern deutlich stärker mit dem Leistungsniveau zusammen als bloßes Werfen.</p>
+<p><b>Fehler, die nachhallen.</b> Ein schlechter Dart wird im Kopf weiter analysiert, während der nächste schon geworfen wird.</p>
+<p>Die Gegenmittel sind einfach: ein fester Takt (innerlich „eins – zwei – drei“ oder ein ruhiger Song im Kopf), eine Routine, die jeden Dart gleich vorbereitet, ein bewusstes „Abschalten“ zwischen den Aufnahmen (Blick weg vom Board, Schultern lockern) und ein „Einschalten“ an der Oche. Dazu kurze Blöcke mit klarer Aufgabe und Zählen. Und wenn gar nichts mehr geht: Pause. Zehn Minuten Abstand bringen mehr als zehn Minuten Weiterwerfen ohne Kopf.</p>`,
     fixes: [
-      'Mikropause nach jedem Fehlwurf: ein Atemzug, bevor du den nächsten Dart ansetzt.',
-      'Reset-Pause nach zwei schwachen Aufnahmen in Folge: einen Schritt zurück, Arm ausschütteln, Routine neu starten.',
-      'Training in Blöcke von 15 bis 20 Minuten mit kurzen Pausen aufteilen, Handy außer Reichweite.',
-      'Mit festem Takt werfen („eins – zwei – drei“), damit der Kopf eine einfache Aufgabe hat.'
+      'Blöcke von 10–15 Minuten mit kurzer Pause dazwischen, statt einer langen Einheit am Stück.',
+      'Fester Takt innerhalb der Aufnahme: innerlich „eins – zwei – drei“ oder eine Metronom-App mit ruhigem Takt.',
+      'Abschalten zwischen den Aufnahmen (Blick weg, Schultern lockern), Einschalten an der Oche mit „Fuß in die Marke“.',
+      'Jede Übung mit klarer Aufgabe und Zählen – kein Werfen ohne Ziel.',
+      'Nach einem Ausreißer 3-R-Reset statt Grübeln: ein Wort, ein Atemzug, Routine.'
     ],
     drill: {
-      id: 'r-kopf', titel: 'Serien-Fokus',
-      wie: `<p><b>20 Aufnahmen</b> auf die T20 am Stück. Gezählt wird jede Aufnahme mit <b>mindestens 2 Darts im 20er-Segment</b>. Nach jeder Aufnahme, die das verfehlt, nimmst du eine bewusste Reset-Pause. Ziel ist, auch in der zweiten Hälfte so stark zu bleiben wie in der ersten.</p>`,
-      eingabe: { typ: 'punkte', label: 'Aufnahmen mit mind. 2 Darts in der 20 (von 20)', max: 20 },
-      ziel: { leicht: 6, normal: 9, schwer: 12 },
-      tipp: 'Sind die letzten fünf Aufnahmen klar schwächer als die ersten fünf, ist es die Ausdauer im Kopf – plane eine Pause nach Aufnahme 10 ein.'
+      id: 'r-kopf', titel: 'Serien-Fokus', minuten: 12,
+      wie: `<p><b>20 Aufnahmen</b> auf die 20 im festen Takt („eins – zwei – drei“), jede Aufnahme mit Abholroutine: ruhig hin, Darts ziehen, ruhig zurück, Fuß in die Marke, ausatmen. Gezählt wird jede Aufnahme mit <b>mindestens 2 Darts</b> im 20er-Segment.</p>`,
+      eingabe: { typ: 'punkte', max: 20, label: 'Aufnahmen mit mind. 2 Darts in der 20 (von 20)' },
+      ziel: { leicht: 4, normal: 7, schwer: 11 },
+      tipp: 'Wenn du merkst, dass du eine Aufnahme ohne Takt geworfen hast: nicht ärgern, eine Strichmarke machen und die nächste bewusst ruhig beginnen.',
+      varianten: { leichter: '12 Aufnahmen mit einer kurzen Pause nach der sechsten.', schwerer: 'Musik oder Fernseher an – trotzdem Takt und Routine durchziehen.' }
     }
   }
 };
