@@ -1495,6 +1495,18 @@ nav .burger{flex:none}
 /* Handy-Bedienbarkeit & Barrierefreiheit (23.12.2026) */
 /* 1) Liveticker-Leerzustand (Startseite + Liveticker): "Jetzt mittippen" war ein unformatierter Link statt Knopf */
 .lt-empty+p .btn-r,.lt-empty+p .btn-y{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin:6px 8px 0 0;text-decoration:none;font-weight:700}
+/* 2) WM-Spielplan/Auslosung: Flagge bleibt beim Namen, "Vorschau" mit größerer Tippfläche */
+.draw-list .pl-link{white-space:nowrap}
+.draw-list .dv{display:inline-block;padding:10px 6px;margin:-10px -6px -10px 0}
+/* 3) Checkout-Tabelle am Handy kompakt als Tabelle statt 170 Einzelkarten; Weltrangliste scrollt statt abzuschneiden */
+@media(max-width:600px){
+  .stack.cotable{font-size:15px}.stack.cotable thead{display:table-header-group}
+  .stack.cotable tr{display:table-row}
+  .stack.cotable td,.stack.cotable th{display:table-cell;padding:6px 8px;border-top:1px solid var(--line);text-align:start;vertical-align:middle}
+  .stack.cotable td::before{content:none}
+  .stack.cotable td:first-child a{display:inline-block;min-width:40px;padding:6px 0}
+  .oom-wrap{overflow-x:auto}
+}
 /* 4) Kopfzeile am Handy: kleine Symbole behalten, aber unsichtbar größere Tippflächen (min. 44 px hoch) */
 nav .langsw a,nav .themebtn,nav .navacc{position:relative}
 nav .langsw a::after{content:'';position:absolute;inset:-12px -2px}
