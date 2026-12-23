@@ -77,8 +77,8 @@ try {
 const money = k => '£' + Math.round(Number(k) * 1000).toLocaleString('de-DE');
 const { flagSvg: OSVG } = await import('./v2.mjs');
 const OOM_CTRY = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8'));
-const oomRow = (r, i) => { const mv = r.prev_rank ? r.prev_rank - r.rank : 0, cc = OOM_CTRY[r.player] || (r.country === 'de' ? 'ger' : null);
-  return `<tr${r.country === 'de' || cc === 'ger' ? ' class="de"' : ''}><td class="oom-rk"><b${r.rank <= 3 ? ` class="rk${r.rank}"` : ''}>${r.rank}</b></td><td class="mv">${mv > 0 ? `<span class="up">▲${mv}</span>` : mv < 0 ? `<span class="down">▼${-mv}</span>` : ''}</td><td class="oom-pl"><span class="oom-pn">${cc ? OSVG(cc, 'de', 'lt-f oom-f') : '<span class="lt-f lt-f0 oom-f" aria-hidden="true"></span>'}<a class="pl-link" href="/spieler/${slugify(r.player)}/">${esc(r.player)}</a></span></td><td class="r oom-pz">${money(r.prize_k)}</td></tr>`; };
+const oomRow = (r, i, _a, lang = 'de') => { const mv = r.prev_rank ? r.prev_rank - r.rank : 0, cc = OOM_CTRY[r.player] || (r.country === 'de' ? 'ger' : null);
+  return `<tr${r.country === 'de' || cc === 'ger' ? ' class="de"' : ''}><td class="oom-rk"><b${r.rank <= 3 ? ` class="rk${r.rank}"` : ''}>${r.rank}</b></td><td class="mv">${mv > 0 ? `<span class="up">▲${mv}</span>` : mv < 0 ? `<span class="down">▼${-mv}</span>` : ''}</td><td class="oom-pl"><span class="oom-pn">${cc ? OSVG(cc, lang, 'lt-f oom-f') : '<span class="lt-f lt-f0 oom-f" aria-hidden="true"></span>'}<a class="pl-link" href="/spieler/${slugify(r.player)}/">${esc(r.player)}</a></span></td><td class="r oom-pz">${money(r.prize_k)}</td></tr>`; };
 const oomStand = oomMeta ? `Stand: ${fmtDateLong(oomMeta.as_of)}${oomMeta.note ? ' (' + esc(oomMeta.note) + ')' : ''}` : '';
 function fmtDateLong(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' }); }
 
@@ -701,7 +701,7 @@ for (const L of Object.values(LANGS)) {
   const tSrc = n => { const u = safeUrl(n.url); return u ? `<span class="src">${T.source} <a href="${esc(u)}" rel="noopener" target="_blank">${esc(n.source || 'Link')}</a></span>` : ''; };
   const tLead = n => `${tMeta(n)}<h2><a href="${n.path}">${esc(n.title)}</a></h2><p>${esc(n.teaser)}</p>${tSrc(n)}`;
   const tCard = (n, h = 'h3') => `<article class="ncard">${tMeta(n)}<${h}><a href="${n.path}">${esc(n.title)}</a></${h}><p>${esc(n.teaser)}</p>${tSrc(n)}</article>`;
-  const tOomRow = r => oomRow(r).replace('title="Deutschland">DE<', `title="${T.germany}">${C === 'en' ? 'GER' : 'DU'}<`).replace('href="/spieler/', `href="${PL_BASE[C]}`);
+  const tOomRow = r => oomRow(r, 0, null, C).replace('title="Deutschland">DE<', `title="${T.germany}">${C === 'en' ? 'GER' : 'DU'}<`).replace('href="/spieler/', `href="${PL_BASE[C]}`);
   PAGERS[C] = { page: tPage, intro: tIntro, crumbs: tCrumbNav, promo: tPromo, home, T, L, news, dLong };
   const tMoney = k => '£' + Math.round(Number(k) * 1000).toLocaleString(L.locale);
   const tStand = oomMeta ? `${T.asOf}: ${dLong(oomMeta.as_of)}` : '';
