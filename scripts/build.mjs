@@ -154,7 +154,8 @@ const SCRIPTS = {
   news: '<script src="/news.js"></script>',
   live: '<script src="/flags.js"></script>\n<script src="/live.js"></script>',
   tabelle: '<script src="/tabelle.js"></script>',
-  forum: '<script src="/forum.js"></script>'
+  forum: '<script src="/forum.js"></script>',
+  kurs: '<script>window.KURS_URL="/kurs-data.json"</script>\n<script src="/kurs.js"></script>'
 };
 const pageFn = (meta, body, scripts = []) => `${headFor(meta)}${nav.replace('<!--LANGSW-->', langSwitch(meta.url, 'de'))}\n${body}\n${footer}\n${scripts.map(s => SCRIPTS[s]).join('\n')}\n</body>\n</html>\n`;
 
@@ -179,7 +180,7 @@ const cardHtml = (n, h = 'h3') => `<article class="ncard">${meta(n)}<${h}><a hre
 /* ---------- Ausgabe ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['admin.html', 'impressum.html', 'datenschutz.html', 'teilnahmebedingungen.html', 'config.js', 'tippspiel.js', 'news.js', 'app.js', 'live.js', 'tabelle.js', 'forum.js', 'nl.js', 'style.css', 'CNAME', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg'])
+for (const f of ['admin.html', 'impressum.html', 'datenschutz.html', 'teilnahmebedingungen.html', 'config.js', 'tippspiel.js', 'news.js', 'app.js', 'live.js', 'tabelle.js', 'forum.js', 'kurs.js', 'nl.js', 'style.css', 'CNAME', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg'])
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 fs.cpSync(path.join(ROOT, 'data'), path.join(OUT, 'data'), { recursive: true });
 if (fs.existsSync(path.join(ROOT, 'img'))) fs.cpSync(path.join(ROOT, 'img'), path.join(OUT, 'img'), { recursive: true });
@@ -221,7 +222,7 @@ try {
 // Cache-Busting: geänderte Dateien bekommen eine neue Versionsnummer, damit Browser sofort die neue Fassung laden
 const crypto = await import('node:crypto');
 const VER = {};
-for (const f of ['style.css', 'app.js', 'news.js', 'tippspiel.js', 'live.js', 'tabelle.js', 'forum.js', 'nl.js', 'config.js']) {
+for (const f of ['style.css', 'app.js', 'news.js', 'tippspiel.js', 'live.js', 'tabelle.js', 'forum.js', 'kurs.js', 'nl.js', 'config.js']) {
   const p = path.join(ROOT, f);
   if (fs.existsSync(p)) VER[f] = crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0, 8);
 }
@@ -995,6 +996,15 @@ const { rulesPages } = await import('./rules.mjs');
 rulesPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc, SITE, tippPromo });
 const { tippsPages } = await import('./tipps.mjs');
 tippsPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc, SITE, tippPromo });
+// Darts-Akademie (Kurs, nur Deutsch): Lehrplan in scripts/kurs/, App in kurs.js – Bauplan docs/KURS-SPEC.md
+{
+  const { KURS } = await import('./kurs/index.mjs');
+  const kj = JSON.stringify(KURS);
+  fs.writeFileSync(path.join(OUT, 'kurs-data.json'), kj);
+  const kv = crypto.createHash('sha1').update(kj).digest('hex').slice(0, 8);
+  const { kursPages } = await import('./kurs-page.mjs');
+  kursPages({ page: (m, b, sc) => page(m, b, sc).replace('"/kurs-data.json"', `"/kurs-data.json?v=${kv}"`), intro, crumbNav, crumbs, write, pages, esc, SITE, tippPromo, KURS });
+}
 // Ratgeber & Kaufberatung (nur Deutsch): Aufhängen/Maße, Dartscheibe, Pfeile, E-Dart, Licht, Matte – Affiliate-Schalter in scripts/affiliate.mjs (aus)
 const { ratgeberPages } = await import('./ratgeber.mjs');
 ratgeberPages({ page, intro, crumbNav, crumbs, write, pages, esc, SITE, tippPromo });
