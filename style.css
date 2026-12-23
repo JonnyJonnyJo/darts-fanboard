@@ -1491,3 +1491,14 @@ nav .burger{flex:none}
 .glossar dt{font-weight:700;margin-top:12px;scroll-margin-top:80px}.glossar dd{margin:2px 0 0}
 .rg-by{margin:0 0 10px}
 .news-rel{margin:26px 0 8px}.news-rel h2{font-size:20px;margin:20px 0 10px}
+
+/* Handy-Bedienbarkeit & Barrierefreiheit (23.12.2026) */
+/* 1) Liveticker-Leerzustand (Startseite + Liveticker): "Jetzt mittippen" war ein unformatierter Link statt Knopf */
+.lt-empty+p .btn-r,.lt-empty+p .btn-y{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin:6px 8px 0 0;text-decoration:none;font-weight:700}
+/* 4) Kopfzeile am Handy: kleine Symbole behalten, aber unsichtbar größere Tippflächen (min. 44 px hoch) */
+nav .langsw a,nav .themebtn,nav .navacc{position:relative}
+nav .langsw a::after{content:'';position:absolute;inset:-12px -2px}
+nav .themebtn::after{content:'';position:absolute;inset:-8px -2px}
+nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
+/* 5) Tastatur-Fokus auch auf hellem Grund sichtbar: gelber Ring plus dunkle Innenkante */
+:focus-visible{outline:3px solid #ffcf3f;outline-offset:2px;box-shadow:0 0 0 2px #0d1512}
