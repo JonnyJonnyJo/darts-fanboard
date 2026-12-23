@@ -577,7 +577,7 @@ write('darts-tippspiel/index.html', page(
 pages.push({ url: '/darts-tippspiel/', pri: '0.9', freq: 'daily' });
 // Foren (22.12.2026): Tipprunden-Forum (Button bei der Oche-Liga) und Verbesserungsvorschläge (Über uns)
 const forumPage = (url, title, desc, h1, text, crumbsL, board) => {
-  write(url.slice(1) + 'index.html', page({ title, desc, url },
+  write(url.slice(1) + 'index.html', page({ title, desc, url, ld: [crumbs(crumbsL.map(([n, u], i) => [i ? n : 'Darts aktuell', u]))] }, // Brotkrumen auch als Markup (23.12.2026)
     intro(h1, text, crumbNav(crumbsL)) + `<section class="band"><div class="wrap"><div id="forum" class="forum" data-board="${board}"><noscript>Für das Forum wird JavaScript benötigt.</noscript></div></div></section>`,
     ['db', 'forum']));
   pages.push({ url, pri: '0.5', freq: 'daily' });
@@ -1024,7 +1024,7 @@ const now = new Date().toISOString().slice(0, 10);
 // sitemap.xml wird weiter unten geschrieben (nach den Tagesseiten, sonst fehlen /darts-heute/ & Co.)
 write('robots.txt', `User-agent: *\nDisallow: /admin.html\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/news-sitemap.xml\n`);
 write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'Diese Seite gibt es nicht (mehr).', url: '/404.html' },
-  intro('Daneben <span>geworfen</span>', 'Diese Seite gibt es nicht (mehr). <a href="/">Zur Startseite</a> · <a href="/news/">Alle News</a>')).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'));
+  intro('Daneben <span>geworfen</span>', 'Diese Seite gibt es nicht (mehr). <a href="/">Zur Startseite</a> · <a href="/news/">Alle News</a>')).replace(/<meta name="robots" content="[^"]*">\n?/, '').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')); // nur ein robots-Tag (vorher zusätzlich max-image-preview)
 /* ---------- „Darts heute“: Seiten für die häufigsten Tages-Suchanfragen ---------- */
 {
   const dayStr = off => new Date(Date.now() + off * 864e5).toLocaleDateString('sv-SE', { timeZone: TZ });
