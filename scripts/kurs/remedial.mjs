@@ -1,13 +1,13 @@
 // Darts-Akademie – Schwächen-Module (v2, siehe docs/KURS-SPEC.md „Version 2“)
 // Werden adaptiv in den Plan eingestreut (Tags aus Einstufungs-/Stufentests und verfehlten Zielen).
-// Formuliert für Rechtshänder; für Linkshänder sind links und rechts jeweils vertauscht (Hinweis im Text).
+// Formuliert für Rechtshänder. Die Tags links/rechts beschreiben die Lage auf dem Board; für Linkshänder sind nur die Körperursachen gespiegelt (Hinweis im Text).
 // Ursachen-Zuordnungen nach der Fehlerbild-Tabelle in docs/kurs-research/02-technik-mental.md (Teil D, Trainerwissen).
 // Zielwerte sind Kurs-Richtwerte für Stufe 1–3 (docs/kurs-research/03-plaene-benchmarks.md), keine Messwerte.
 
 export const schwaechen = {
   tief: {
     titel: 'Pfeile landen zu tief',
-    warum: `<p>Deine Darts landen regelmäßig unter dem Ziel – bei der Triple 20 also im großen Single-Feld Richtung Bull oder sogar darunter. Das ist eines der häufigsten Fehlerbilder überhaupt, und es ist fast immer gut korrigierbar. Wichtig vorweg: Die folgenden Ursachen stammen aus der Trainerpraxis. Sie sind die <i>häufigsten</i> Gründe, nicht die einzig möglichen.</p>
+    warum: `<p>Deine Darts landen regelmäßig unter dem Ziel – bei der Triple 20 also im inneren Single-Feld Richtung Bull oder sogar darunter. Das ist eines der häufigsten Fehlerbilder überhaupt, und es ist fast immer gut korrigierbar. Wichtig vorweg: Die folgenden Ursachen stammen aus der Trainerpraxis. Sie sind die <i>häufigsten</i> Gründe, nicht die einzig möglichen.</p>
 <p><b>Ellenbogen sackt ab.</b> Beim Ausholen sinkt der Ellenbogen nach unten, und der Unterarm wirft den Dart von unten nach vorn. Das passiert oft, wenn die Einheit lang wird und die Schulter ermüdet, oder wenn du vorsichtig wirfst.</p>
 <p><b>Zu wenig Tempo.</b> Wer den Dart „hinlegt“, statt ihn zu werfen, gibt ihm einen hohen Bogen und zu wenig Geschwindigkeit. Studien zu Tempo und Genauigkeit zeigen, dass bewusstes Langsamwerden vor allem die Konstanz verändert, kaum aber den mittleren Abstand zum Ziel. Ein zögerlicher Wurf ist also selten die Lösung.</p>
 <p><b>Release zu spät.</b> Du hältst den Dart einen Hauch zu lange fest, die Hand ist schon auf dem Weg nach unten, wenn er losgeht. Häufig hängt das mit einem zu festen Griff zusammen.</p>
@@ -23,7 +23,7 @@ export const schwaechen = {
     ],
     drill: {
       id: 'r-tief', titel: 'Hoch-Linie', minuten: 10,
-      wie: `<p><b>15 Aufnahmen (45 Darts)</b> auf die Triple 20 mit bewusst betontem Durchschwingen: Arm ausstrecken, eine Sekunde einfrieren. Gezählt wird jeder Dart, der im 20er-Segment <b>auf Höhe der Triple oder darüber</b> steckt (Triple 20, kleines Single-Feld der 20, Doppel 20).</p>`,
+      wie: `<p><b>15 Aufnahmen (45 Darts)</b> auf die Triple 20 mit bewusst betontem Durchschwingen: Arm ausstrecken, eine Sekunde einfrieren. Gezählt wird jeder Dart, der im 20er-Segment <b>auf Höhe der Triple oder darüber</b> steckt (Triple 20, äußeres Single-Feld der 20, Doppel 20).</p>`,
       eingabe: { typ: 'treffer', von: 45, label: 'Darts auf Triple-Höhe oder höher im 20er-Segment (von 45)' },
       ziel: { leicht: 6, normal: 10, schwer: 15 },
       tipp: 'Fliegen die Darts plötzlich über das Board, ist der Release jetzt zu früh – halbiere die Übertreibung.',
@@ -33,7 +33,7 @@ export const schwaechen = {
 
   hoch: {
     titel: 'Pfeile landen zu hoch',
-    warum: `<p>Deine Darts landen über dem Ziel – bei der Triple 20 im kleinen Single-Feld, in der Doppel 20 oder sogar über dem Board. Das ist besonders teuer, weil Darts außerhalb des Doppelrings null Punkte bringen. Die folgenden Ursachen sind die häufigsten aus der Trainerpraxis, keine sicheren Diagnosen.</p>
+    warum: `<p>Deine Darts landen über dem Ziel – bei der Triple 20 im äußeren Single-Feld, in der Doppel 20 oder sogar über dem Board. Das ist besonders teuer, weil Darts außerhalb des Doppelrings null Punkte bringen. Die folgenden Ursachen sind die häufigsten aus der Trainerpraxis, keine sicheren Diagnosen.</p>
 <p><b>Handgelenks-Schnipper nicht in Wurfrichtung.</b> Wenn das Handgelenk am Ende der Bewegung nach oben schnappt statt in Richtung Ziel zu laufen, bekommt der Dart einen Impuls nach oben. Trainer nennen das als eine der häufigsten Ursachen für hohe Darts.</p>
 <p><b>Release zu früh.</b> Die Finger öffnen sich, bevor der Unterarm seine Bewegung nach vorn richtig vollendet hat. Der Dart verlässt die Hand noch im Aufwärtsteil des Bogens.</p>
 <p><b>Zu viel Tempo.</b> Ein sehr kräftiger Wurf fliegt flacher und landet höher. Das passiert oft unter Aufregung: Der Puls steigt, der Arm wird schneller, ohne dass du es merkst.</p>
@@ -50,17 +50,17 @@ export const schwaechen = {
     ],
     drill: {
       id: 'r-hoch', titel: 'Kein Dart drüber', minuten: 10,
-      wie: `<p><b>15 Aufnahmen (45 Darts)</b> auf die Triple 20 mit ruhigem, eher weichem Tempo und Einfrieren nach jedem Dart. Gezählt wird jeder Dart in der <b>Triple 20 oder im großen Single-Feld der 20</b> – also alles im Segment, was nicht über die Triple hinausgeht.</p>`,
-      eingabe: { typ: 'treffer', von: 45, label: 'Darts in T20 oder großem Single 20 (von 45)' },
+      wie: `<p><b>15 Aufnahmen (45 Darts)</b> auf die Triple 20 mit ruhigem, eher weichem Tempo und Einfrieren nach jedem Dart. Gezählt wird jeder Dart in der <b>Triple 20 oder im inneren Single-Feld der 20</b> – also alles im Segment, was nicht über die Triple hinausgeht.</p>`,
+      eingabe: { typ: 'treffer', von: 45, label: 'Darts in T20 oder innerem Single 20 (von 45)' },
       ziel: { leicht: 10, normal: 15, schwer: 20 },
       tipp: 'Landen jetzt viele Darts tief, hast du zu viel Tempo herausgenommen – such die Mitte.',
-      varianten: { leichter: 'Gezählt wird jeder Dart im 20er-Segment außer der Doppel 20.', schwerer: 'Nur Darts in der Triple 20 und der oberen Hälfte des großen Single-Felds zählen.' }
+      varianten: { leichter: 'Gezählt wird jeder Dart im 20er-Segment außer der Doppel 20.', schwerer: 'Nur Darts in der Triple 20 und der oberen Hälfte des inneren Single-Felds zählen.' }
     }
   },
 
   links: {
     titel: 'Pfeile landen links vom Ziel',
-    warum: `<p>Deine Darts landen bei der 20 auffällig oft in der 5 oder sogar der 12 – also links vom Ziel. <b>Linkshänder:</b> Bei euch zeigt sich dasselbe Muster gespiegelt auf der rechten Seite (in der 1 und 18); lies „links“ und „rechts“ in diesem Modul vertauscht.</p>
+    warum: `<p>Deine Darts landen bei der 20 auffällig oft in der 5 oder sogar der 12 – also links vom Ziel. <b>Linkshänder:</b> Die Lage auf dem Board bleibt, wie sie ist, nur die Körperursachen sind gespiegelt. Bei dir passt eher die typische Rechts-Ursache von Rechtshändern: Der Ellenbogen bricht nach außen aus, bei dir also nach links. Die Standkorrektur gilt unverändert: Liegen die Darts links, verschiebst du den Stand ein Stück nach rechts.</p>
 <p>Ein seitlicher Fehler hat eine gute Seite: Er ist oft <b>systematisch</b>. Wenn deine Gruppe eng ist, aber konstant links liegt, ist deine Bewegung wiederholbar – nur die Richtung stimmt nicht. Das lässt sich meist schneller korrigieren als eine breite Streuung. Die folgenden Ursachen sind die häufigsten aus der Trainerpraxis.</p>
 <p><b>Der Rumpf dreht mit.</b> Ein bekannter Fehlerkatalog nennt die Mitbewegung des Oberkörpers als typische Ursache für Darts, die bei Rechtshändern konstant links landen. Der Oberkörper öffnet sich beim Wurf leicht, und die Hand wird mitgenommen.</p>
 <p><b>Gewicht nicht stabil vorn.</b> Wenn das Gewicht während des Wurfs vom vorderen Fuß nach hinten oder zur Seite wandert, verschiebt sich der Abwurfpunkt.</p>
@@ -86,7 +86,7 @@ export const schwaechen = {
 
   rechts: {
     titel: 'Pfeile landen rechts vom Ziel',
-    warum: `<p>Deine Darts landen bei der 20 auffällig oft in der 1 oder der 18 – also rechts vom Ziel, häufig mit einer Tendenz nach unten rechts. <b>Linkshänder:</b> Bei euch ist es dasselbe Muster gespiegelt auf der linken Seite (in der 5 und 12); lies „links“ und „rechts“ in diesem Modul vertauscht.</p>
+    warum: `<p>Deine Darts landen bei der 20 auffällig oft in der 1 oder der 18 – also rechts vom Ziel, häufig mit einer Tendenz nach unten rechts. <b>Linkshänder:</b> Die Lage auf dem Board bleibt, wie sie ist, nur die Körperursachen sind gespiegelt. Bei dir passt eher die typische Links-Ursache von Rechtshändern: Der Rumpf dreht beim Wurf mit, oder das Gewicht liegt nicht stabil vorn. Die Standkorrektur gilt unverändert: Liegen die Darts rechts, verschiebst du den Stand ein Stück nach links.</p>
 <p>Die häufigste Ursache aus der Trainerpraxis hat einen eigenen Namen: <b>„Chicken Wing“</b>. Der Wurfellenbogen bricht während des Wurfs nach außen aus, also bei Rechtshändern nach rechts. Der Unterarm läuft dann nicht mehr auf der Linie zum Ziel, sondern schräg, und der Dart folgt dieser Schräge.</p>
 <p>Warum passiert das? Oft steht der Körper so, dass der Arm gar nicht natürlich geradeaus schwingen kann. Er muss sich seinen Weg suchen und weicht zur Seite aus. Manchmal ist auch die Schulter zu weit vorn oder der Oberarm nicht ruhig.</p>
 <p>Ein diagonales Muster – tief rechts – deutet nach derselben Fehlerliste ebenfalls auf einen bewegten Ellenbogen hin, der gleichzeitig nach außen und unten wandert.</p>
@@ -147,11 +147,11 @@ export const schwaechen = {
 <p><b>Angst vor dem Aus.</b> Wer Fehlwürfe nach außen vermeiden will, zielt zu weit innen und trifft ständig das Single. Dabei kostet ein Dart außen am Board vorbei nichts, ein Dart nach innen verändert dagegen den Rest.</p>
 <p><b>Zu wenig Training.</b> Doppel werden oft nur im Spiel geworfen, also selten und unter Druck. Ein früherer Weltklassespieler soll einen Großteil seiner Trainingszeit auf Doppel verwendet haben – ein Hinweis darauf, wie viel Übung sie brauchen.</p>
 <p><b>Routine bricht weg.</b> Am Doppel wird gezögert, länger gezielt und fester gegriffen. Genau dort, wo die Routine am wichtigsten wäre, fällt sie aus.</p>
-<p>Der Weg zu besseren Doppeln: regelmäßig und in kleinen Portionen üben, mit voller Routine, und zuerst die Höhe sichern. Wer zunächst Darts in der „Doppel-Zone“ zählt – Doppel plus kleines Single-Feld darüber –, bekommt mehr Rückmeldung und sieht Fortschritt, bevor die Trefferquote messbar steigt.</p>`,
+<p>Der Weg zu besseren Doppeln: regelmäßig und in kleinen Portionen üben, mit voller Routine, und zuerst die Höhe sichern. Wer zunächst Darts in der „Doppel-Zone“ zählt – Doppel plus das äußere Single-Feld direkt innen davor –, bekommt mehr Rückmeldung und sieht Fortschritt, bevor die Trefferquote messbar steigt.</p>`,
     fixes: [
       'Startroutine 15/15/15 zu Beginn jeder Einheit: 15 Darts auf D16, 15 auf D20, 15 auf das Bull, Treffer notieren.',
       'Zielpunkt auf die Mitte des Doppelfelds setzen und Fehlwürfe nach außen akzeptieren – sie kosten nichts.',
-      'Doppel-Zone zählen (Doppel plus kleines Single-Feld darüber), bis die Höhe stimmt.',
+      'Doppel-Zone zählen (Doppel plus äußeres Single-Feld direkt innen davor), bis die Höhe stimmt.',
       'Volle Routine und 3-R-Reset bei jedem Doppeldart, auch im lockeren Spiel.',
       'Ein Hauptdoppel (D16 oder D20) und ein Ausweichdoppel (D8 oder D10) festlegen und gezielt trainieren.'
     ],
@@ -161,7 +161,7 @@ export const schwaechen = {
       eingabe: { typ: 'treffer', von: 45, label: 'Doppeltreffer (von 45 Darts)' },
       ziel: { leicht: 2, normal: 4, schwer: 7 },
       tipp: 'Liegen die Fehlwürfe überwiegend innen im Single-Feld, zielst du zu vorsichtig – Zielpunkt auf die Mitte des Doppels.',
-      varianten: { leichter: 'Gezählt werden Darts im Doppel oder im kleinen Single-Feld direkt darunter.', schwerer: 'Statt D8 die D7 und statt D20 die D19 – ungerade Doppel, die man ungern trainiert.' }
+      varianten: { leichter: 'Gezählt werden Darts im Doppel oder im äußeren Single-Feld direkt innen davor.', schwerer: 'Statt D8 die D7 und statt D20 die D19 – ungerade Doppel, die man ungern trainiert.' }
     }
   },
 
@@ -213,7 +213,7 @@ export const schwaechen = {
       eingabe: { typ: 'punkte', max: 15, label: 'Aufnahmen mit Doppeltreffer vor dem Verlust aller Leben' },
       ziel: { leicht: 1, normal: 2, schwer: 4 },
       tipp: 'Beim letzten Leben wird der Griff fast immer fester. Bewusst lockern und zwei Atem-Anker nehmen.',
-      varianten: { leichter: '5 Leben und es zählt auch das kleine Single-Feld direkt unter dem Doppel.', schwerer: 'Nur der erste Dart jeder Aufnahme darf aufs Doppel, die anderen beiden gehen auf die Triple 20.' }
+      varianten: { leichter: '5 Leben und es zählt auch das äußere Single-Feld direkt innen am Doppel.', schwerer: 'Nur der erste Dart jeder Aufnahme darf aufs Doppel, die anderen beiden gehen auf die Triple 20.' }
     }
   },
 

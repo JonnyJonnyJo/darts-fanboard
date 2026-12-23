@@ -3,8 +3,8 @@ export const stufen = [
   {
     n: 2,
     name: 'Konstanz',
-    ziel: 'Du wirfst mit fester Pre-Shot-Routine, gruppierst deine Darts eng im Segment, scorest verlässlich 40 bis 60 pro Aufnahme und checkst Reste bis 60 mit klarem Plan.',
-    fuer: 'Für Spieler mit sauberer Grundtechnik (3-Dart-Average etwa 35–50), die jetzt Beständigkeit, eine eigene Routine und erste Doppel-Sicherheit aufbauen wollen.',
+    ziel: 'Du wirfst mit fester Pre-Shot-Routine, gruppierst deine Darts eng im Segment, scorest im Schnitt über 40 Punkte pro Aufnahme und checkst Reste bis 60 mit klarem Plan.',
+    fuer: 'Für Spieler mit sauberer Grundtechnik (3-Dart-Average etwa 25–40), die jetzt Beständigkeit, eine eigene Routine und erste Doppel-Sicherheit aufbauen wollen.',
     meilenstein: 'Mindestens 420 Punkte in 10 Aufnahmen auf die 20, Bob\'s 27 frühestens in Runde 8 (D8) beenden und 301 Double Out in max. 36 Darts.'
   }
 ];
@@ -23,7 +23,7 @@ export const tage = [
 </ul>
 <p><b>Noch nicht korrigieren.</b> Landet der erste Dart in der Single 20 unter der Triple, ist die Versuchung groß, den zweiten höher anzusetzen. Lass das in dieser Phase. Wer nach jedem Dart nachjustiert, wirft nie zweimal dieselbe Bewegung und lernt deshalb nichts über sie. Erst wenn Dart zwei und drei dort landen, wo Dart eins gelandet ist, lohnt sich gezieltes Verschieben.</p>
 <p><b>Warum dieser Fokus?</b> Eine Gruppe, die verlässlich im 20er-Segment steckt, bringt dir mindestens 60 Punkte pro Aufnahme. Das ist mehr, als die meisten Freizeitspieler im Schnitt werfen. Und eine Gruppe, die eng genug ist, schneidet irgendwann die Triple. Viele 100er-Aufnahmen sind nichts anderes als eine enge Gruppe an der richtigen Stelle.</p>
-<p><b>Realistische Erwartung:</b> Auf deinem Niveau landen typischerweise 40 bis 55 Prozent der Darts im Segment. Heute misst du deinen Ausgangswert. In zwölf Tagen vergleichst du ihn.</p>
+<p><b>Realistische Erwartung:</b> Auf deinem Niveau landen typischerweise 30 bis 45 Prozent der Darts im Segment. Heute misst du deinen Ausgangswert. In zwölf Tagen vergleichst du ihn.</p>
 <p>Neu ist heute die „volle Aufnahme“: eine Aufnahme, in der alle drei Darts im Segment stecken. Sie ist das ehrlichste Maß für Konstanz, das es am Board gibt.</p>`,
       vertiefung: [
         { titel: 'Systematischer Fehler oder Streuung? Zwei verschiedene Probleme', html: `<p>Schau dir nach zehn Aufnahmen das Board an. Du siehst zwei Dinge gleichzeitig: <b>wo</b> deine Gruppe liegt und <b>wie breit</b> sie ist. Das sind zwei völlig verschiedene Baustellen.</p>
@@ -73,7 +73,7 @@ export const tage = [
         wie: `<p><b>20 Aufnahmen (60 Darts)</b> auf die T20. Zähle jeden Dart, der irgendwo im 20er-Segment steckt (Single, Double oder Triple).</p>
 <p>Der Zielpunkt bleibt die ganze Zeit die Mitte der Triple, egal wo die vorherigen Darts stecken. Nach jeder fünften Aufnahme einmal tief ausatmen.</p>`,
         eingabe: { typ: 'treffer', von: 60, label: 'Darts im 20er-Segment (von 60)' },
-        ziel: { leicht: 24, normal: 28, schwer: 33 },
+        ziel: { leicht: 21, normal: 25, schwer: 30 },
         tipp: 'Stecken Dart 2 und 3 oft direkt am ersten Dart, zielst du auf ihn statt auf deinen Punkt. Blick bewusst zurück zur Triple-Mitte.',
         varianten: { leichter: 'Zähle auch Darts, die die Drähte zur 1 oder 5 berühren und knapp daneben stecken.', schwerer: 'Nur Darts zwischen Triple- und Doppelring oder in der Triple zählen.' } },
       { id: 't13-d2', titel: 'Volle Aufnahmen', minuten: 12, prio: 2,
@@ -87,16 +87,16 @@ export const tage = [
         wie: `<p><b>15 Aufnahmen (45 Darts)</b> auf das große Single-Feld der 19 (zwischen Triple- und Doppelring). Zähle alle Darts im 19er-Segment.</p>
 <p>Ein neues Ziel zeigt dir, ob deine Gruppe wirklich aus der Bewegung kommt oder nur aus Gewohnheit an der 20 klebt.</p>`,
         eingabe: { typ: 'treffer', von: 45, label: 'Darts im 19er-Segment (von 45)' },
-        ziel: { leicht: 18, normal: 21, schwer: 25 },
+        ziel: { leicht: 15, normal: 19, schwer: 23 },
         tipp: 'Fallen die Darts oft in die 7 oder 3, richtest du nur den Arm statt die Schulter aus. Oberkörper minimal mitdrehen, Füße bleiben stehen.',
         varianten: { leichter: '10 Aufnahmen statt 15, dafür zählt das ganze Segment inklusive Triple und Double.', schwerer: 'Auf die T19 zielen und nur Darts im Segment oberhalb der Triple-Unterkante zählen.' } },
       { id: 't13-d4', titel: '60 Darts mit Gewichtung', minuten: 12, prio: 2,
         wie: `<p><b>60 Darts (20 Aufnahmen)</b> auf die T20. Wertung: Single 20 = 1 Punkt, Double 20 = 2 Punkte, Triple 20 = 3 Punkte, alles andere = 0.</p>
 <p>Dieses Format belohnt Konstanz im Segment stärker als Glückstreffer. Es ist eine verkürzte Form des bekannten Drills „100 Darts auf eine Zahl“.</p>`,
         eingabe: { typ: 'punkte', label: 'Gewichtete Punkte nach 60 Darts', max: 180 },
-        ziel: { leicht: 28, normal: 34, schwer: 41 },
+        ziel: { leicht: 22, normal: 27, schwer: 33 },
         tipp: 'Viele Darts über der Double 20? Dann lässt du zu früh los oder wirfst zu hart. Tempo gleich lassen, Release minimal später.',
-        varianten: { leichter: '45 Darts, Ziele um ein Viertel senken.', schwerer: 'Volle 100 Darts; Richtwert für Stufe 2: etwa 60 bis 70 Punkte.' } },
+        varianten: { leichter: '45 Darts, Ziele um ein Viertel senken.', schwerer: 'Volle 100 Darts; Richtwert für Stufe 2: etwa 50 bis 60 Punkte.' } },
       { id: 't13-d5', titel: 'Bull-Gruppierung', minuten: 10, prio: 3,
         wie: `<p><b>15 Aufnahmen (45 Darts)</b> auf das Bull. Gezählt wird jeder Dart im Single-Bull (25) oder Bullseye (50).</p>
 <p>Das Bull liegt in der Mitte, Fehler in jede Richtung sind gleich gut zu sehen. Darum zeigt es deine Gesamtstreuung besonders ehrlich.</p>`,
@@ -108,14 +108,14 @@ export const tage = [
         wie: `<p><b>20 Aufnahmen</b> im Wechsel: Aufnahme 1 auf die T20, Aufnahme 2 auf die T19, und so weiter. Zähle alle Darts im jeweils richtigen Segment.</p>
 <p>Vor jedem Zielwechsel die komplette Ausrichtung neu einnehmen: Schulter, Blick, Ansatzpunkt.</p>`,
         eingabe: { typ: 'treffer', von: 60, label: 'Darts im richtigen Segment (von 60)' },
-        ziel: { leicht: 23, normal: 27, schwer: 32 },
+        ziel: { leicht: 20, normal: 24, schwer: 29 },
         tipp: 'Leidet die 19 mehr als die 20, nimmst du dir nach dem Wechsel zu wenig Zeit. Ein Atemzug mehr vor dem ersten Dart auf die 19.',
         varianten: { leichter: 'Wechsel erst nach jeweils 2 Aufnahmen.', schwerer: 'Wechsel innerhalb der Aufnahme: Dart 1 auf die 20, Dart 2 auf die 19, Dart 3 auf die 20.' } },
       { id: 't13-d7', titel: 'Ansatzpunkt-Check mit Video', minuten: 10, prio: 3,
         wie: `<p>Stell dein Handy seitlich auf (etwa auf Schulterhöhe) und filme <b>5 Aufnahmen</b> auf die T20. Schau dir das Video an: Startet die Hand bei allen 15 Darts am selben Punkt?</p>
 <p>Wirf danach <b>10 Aufnahmen</b> mit bewusst festem Ansatzpunkt und zähle die Darts im 20er-Segment dieser 10 Aufnahmen.</p>`,
         eingabe: { typ: 'treffer', von: 30, label: 'Darts im 20er-Segment nach dem Video-Check (von 30)' },
-        ziel: { leicht: 12, normal: 14, schwer: 17 },
+        ziel: { leicht: 10, normal: 13, schwer: 16 },
         tipp: 'Siehst du im Video, dass die Hand mal am Auge, mal an der Wange startet, wähle einen Punkt und lege ihn mit einem Wort fest, etwa „Auge“.',
         varianten: { leichter: 'Ohne Video: Partner schaut von der Seite und gibt nach jeder Aufnahme ein kurzes Zeichen.', schwerer: 'Video auch für die 10 Messaufnahmen und danach vergleichen.' } }
     ],
@@ -123,7 +123,7 @@ export const tage = [
       wie: `<p><b>10 Aufnahmen</b> auf die T20, Punkte zählen. Für jede volle Aufnahme (alle 3 Darts im 20er-Segment) gibt es <b>20 Bonuspunkte</b>.</p>
 <p>So zählt nicht nur die Höhe, sondern auch die Verlässlichkeit deiner Gruppe.</p>`,
       eingabe: { typ: 'punkte', label: 'Punkte inkl. Bonus nach 10 Aufnahmen', max: 2000 },
-      medaillen: { bronze: 370, silber: 430, gold: 500 } },
+      medaillen: { bronze: 270, silber: 330, gold: 400 } },
     reflexion: 'War deine Gruppe heute eher breit oder eher verschoben? Und wann hast du gemerkt, dass du den Zielpunkt unbewusst verschoben hast?',
     hausaufgabe: 'Ohne Board: Stell dich vor einen Spiegel und führe 20 langsame Leerwürfe aus. Achte nur darauf, dass die Hand jedes Mal am selben Punkt vor dem Gesicht startet. Formuliere deinen Ansatzpunkt in drei Wörtern.'
   },
@@ -197,14 +197,14 @@ export const tage = [
         wie: `<p>Schreib deine Routine in höchstens sechs Stichworten auf einen Zettel und leg ihn neben das Board. Wirf dann <b>15 Aufnahmen (45 Darts)</b> auf die T20, jede mit der vollständigen Routine.</p>
 <p>Zähle alle Darts im 20er-Segment. Das Ergebnis ist zweitrangig, der saubere Ablauf zählt.</p>`,
         eingabe: { typ: 'treffer', von: 45, label: 'Darts im 20er-Segment mit Routine (von 45)' },
-        ziel: { leicht: 18, normal: 21, schwer: 25 },
+        ziel: { leicht: 15, normal: 19, schwer: 23 },
         tipp: 'Vergisst du Schritte, ist die Routine zu lang. Streiche den unwichtigsten Schritt, bis sie in fünf bis acht Sekunden passt.',
         varianten: { leichter: '10 Aufnahmen, Zettel bleibt sichtbar.', schwerer: 'Nach Aufnahme 10 den Zettel umdrehen und auswendig weiterwerfen.' } },
       { id: 't14-d2', titel: 'Laut gesprochen', minuten: 10, prio: 2,
         wie: `<p><b>15 Aufnahmen</b> auf die T20. Sprich jeden Schritt deiner Routine halblaut aus, etwa „Fuß, aus, T20, Punkt, wirf“. Gezählt wird jede Aufnahme mit <b>mindestens 40 Punkten</b>.</p>
 <p>Lautes Sprechen macht sichtbar, ob die Reihenfolge wirklich jedes Mal gleich ist.</p>`,
         eingabe: { typ: 'punkte', label: 'Aufnahmen mit 40+ Punkten (von 15)', max: 15 },
-        ziel: { leicht: 6, normal: 8, schwer: 10 },
+        ziel: { leicht: 4, normal: 6, schwer: 8 },
         tipp: 'Stolperst du immer an derselben Stelle, ist der Schritt überflüssig oder an der falschen Position.',
         varianten: { leichter: 'Nur das Schlüsselwort laut sprechen.', schwerer: 'Gezählt wird nur, wenn die Aufnahme 40+ hat und du jeden Schritt korrekt gesprochen hast.' } },
       { id: 't14-d3', titel: 'Routine auf dem Doppel', minuten: 12, prio: 2,
@@ -225,19 +225,19 @@ export const tage = [
         wie: `<p>Schalte Musik oder den Fernseher ein, ruhig etwas lauter. Wirf <b>20 Aufnahmen</b> auf die T20, jede mit vollständiger Routine. Zähle die Gesamtpunkte.</p>
 <p>Ziel ist nicht, die Störung auszublenden, sondern trotz ihr bei deinem Ablauf zu bleiben.</p>`,
         eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 20 Aufnahmen', max: 3600 },
-        ziel: { leicht: 700, normal: 800, schwer: 920 },
+        ziel: { leicht: 560, normal: 650, schwer: 760 },
         tipp: 'Wirst du mit Musik schneller, passt du dich dem Takt an. Bleib bei deinem eigenen Tempo, nicht beim Takt des Liedes.',
         varianten: { leichter: 'Leise Hintergrundmusik statt Fernseher.', schwerer: 'Jemand redet dich während der Aufnahmen an, ohne dich zu berühren.' } },
       { id: 't14-d6', titel: 'Reset-Drill', minuten: 12, prio: 3,
         wie: `<p><b>20 Aufnahmen</b> auf die T20. Nach jeder Aufnahme unter 40 Punkten führst du bewusst den 3-R-Reset aus: Lage benennen, lang ausatmen, Routine von vorn. Zähle alle Aufnahmen mit <b>40 oder mehr</b>.</p>`,
         eingabe: { typ: 'punkte', label: 'Aufnahmen mit 40+ Punkten (von 20)', max: 20 },
-        ziel: { leicht: 8, normal: 10, schwer: 13 },
+        ziel: { leicht: 6, normal: 8, schwer: 11 },
         tipp: 'Folgen schwache Aufnahmen meist direkt aufeinander, ist der Reset zu kurz. Tritt dabei einen halben Schritt von der Linie zurück.',
         varianten: { leichter: 'Reset nach jeder Aufnahme unter 26.', schwerer: 'Reset nach jeder Aufnahme unter 60, Zählung ab 60 Punkten.' } },
       { id: 't14-d7', titel: 'Kurzroutine beim Zielwechsel', minuten: 12, prio: 3,
         wie: `<p><b>20 Aufnahmen</b>: Dart 1 auf die große 20, Dart 2 auf die große 19, Dart 3 auf die große 18. Vor jedem Dart die Kurzroutine „Ziel ansagen, Punkt, Wurf, halten“. Zähle alle Darts im richtigen Segment.</p>`,
         eingabe: { typ: 'treffer', von: 60, label: 'Darts im jeweils richtigen Segment (von 60)' },
-        ziel: { leicht: 23, normal: 28, schwer: 33 },
+        ziel: { leicht: 20, normal: 25, schwer: 30 },
         tipp: 'Leidet vor allem die 18, drehst du nach der 19 nicht vollständig zurück. Ziel ansagen, Blick ganz neu setzen.',
         varianten: { leichter: 'Zwei Darts auf dieselbe Zahl, erst der dritte wechselt.', schwerer: 'Triples statt große Singles, gezählt wird weiterhin das Segment.' } }
     ],
@@ -245,7 +245,7 @@ export const tage = [
       wie: `<p><b>12 Aufnahmen</b> auf die T20, jede mit vollständiger Routine. Gesamtpunkte zählen.</p>
 <p>Strenge Regel: Hast du die Routine vor einer Aufnahme ausgelassen oder abgekürzt, zählt diese Aufnahme <b>0 Punkte</b>. Sei ehrlich zu dir.</p>`,
       eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 12 Aufnahmen', max: 2160 },
-      medaillen: { bronze: 430, silber: 500, gold: 570 } },
+      medaillen: { bronze: 330, silber: 390, gold: 460 } },
     reflexion: 'Welcher Schritt deiner Routine beruhigt dich am meisten, und welcher fühlt sich noch fremd an? Welches Schlüsselwort hast du gewählt?',
     hausaufgabe: 'Schreib deine Routine sauber auf eine Karteikarte und kleb sie neben das Board. Spiel sie heute Abend dreimal im Kopf durch, mit geschlossenen Augen, vom Fuß an der Marke bis zum Dart im Board.'
   },
@@ -310,18 +310,18 @@ export const tage = [
       { id: 't15-d2', titel: 'Keine Ausreißer', minuten: 10, prio: 2,
         wie: `<p><b>15 Aufnahmen</b> auf die T20. Gezählt wird jede Aufnahme mit <b>mindestens 40 Punkten</b>. Nach jeder Aufnahme darunter: 3-R-Reset.</p>`,
         eingabe: { typ: 'punkte', label: 'Aufnahmen mit 40+ Punkten (von 15)', max: 15 },
-        ziel: { leicht: 6, normal: 8, schwer: 10 },
+        ziel: { leicht: 5, normal: 7, schwer: 9 },
         tipp: 'Kommt die schwache Aufnahme fast immer direkt nach einer schwachen, ist dein Reset zu kurz. Einen halben Schritt zurücktreten und neu ansetzen.',
         varianten: { leichter: 'Schwelle 30 statt 40.', schwerer: 'Schwelle 45; eine Aufnahme unter 26 löscht eine bereits gezählte.' } },
       { id: 't15-d3', titel: 'Virtueller Gegner 41+', minuten: 12, prio: 2,
         wie: `<p>Du spielst gegen einen unsichtbaren Gegner bis 10 Punkte. Wirf Aufnahmen auf die T20: Jede Aufnahme mit <b>41 oder mehr</b> bringt dir einen Punkt, jede darunter bringt ihm einen Punkt. Das Spiel endet, sobald einer 10 Punkte hat (höchstens 19 Aufnahmen).</p>
 <p>Trage deine Punkte am Ende ein. 10 bedeutet: gewonnen.</p>`,
         eingabe: { typ: 'punkte', label: 'Deine Punkte bei Spielende (10 = gewonnen)', max: 10 },
-        ziel: { leicht: 6, normal: 8, schwer: 10 },
+        ziel: { leicht: 5, normal: 7, schwer: 10 },
         tipp: 'Verlierst du mehrere Punkte am Stück, wirfst du nach Fehlern hastiger. Nach jedem Gegnerpunkt einmal bewusst ausatmen.',
         varianten: { leichter: 'Schwelle 30 statt 41.', schwerer: 'Schwelle 60. Gewinnst du zweimal hintereinander, erhöhe die Schwelle beim nächsten Mal um 10.' } },
       { id: 't15-d4', titel: 'Die 26er-Grenze', minuten: 12, prio: 2,
-        wie: `<p><b>20 Aufnahmen</b> auf die T20. Gezählt wird jede Aufnahme mit <b>mehr als 25 Punkten</b>, also alles, was besser ist als die berüchtigte 26 aus 20, 5 und 1 oder schlechter.</p>
+        wie: `<p><b>20 Aufnahmen</b> auf die T20. Gezählt wird jede Aufnahme mit <b>mindestens 26 Punkten</b>, also mindestens so viel wie die berüchtigte 26 aus 20, 5 und 1.</p>
 <p>Klingt leicht? Genau diese Aufnahmen kosten in echten Legs die meisten Darts.</p>`,
         eingabe: { typ: 'punkte', label: 'Aufnahmen mit 26+ Punkten (von 20)', max: 20 },
         ziel: { leicht: 13, normal: 15, schwer: 17 },
@@ -331,28 +331,28 @@ export const tage = [
         wie: `<p><b>20 Aufnahmen</b> auf die T20. Notiere nach jeder Aufnahme, ob sie <b>40 oder mehr</b> hatte. Am Ende zählst du deine <b>längste Serie</b> von Aufnahmen hintereinander mit 40+.</p>
 <p>Serien sind härter als Summen, weil jeder Ausrutscher die Zählung auf null setzt.</p>`,
         eingabe: { typ: 'punkte', label: 'Längste Serie mit 40+ hintereinander', max: 20 },
-        ziel: { leicht: 3, normal: 4, schwer: 6 },
+        ziel: { leicht: 2, normal: 3, schwer: 5 },
         tipp: 'Reißt die Serie immer nach drei oder vier Aufnahmen, denkst du an die Serie statt an den nächsten Dart. Nur die aktuelle Aufnahme zählt.',
         varianten: { leichter: 'Serie mit 30+ zählen.', schwerer: 'Serie mit 50+ zählen.' } },
       { id: 't15-d6', titel: 'Nur der dritte Dart', minuten: 12, prio: 3,
         wie: `<p><b>20 Aufnahmen</b> auf die T20. Gezählt wird ausschließlich der <b>dritte Dart</b> jeder Aufnahme: Steckt er im 20er-Segment, gibt es einen Treffer.</p>
 <p>Vor dem dritten Dart bewusst die freie Hand in die gleiche Position bringen wie vor dem ersten.</p>`,
         eingabe: { typ: 'treffer', von: 20, label: 'Dritte Darts im 20er-Segment (von 20)' },
-        ziel: { leicht: 8, normal: 10, schwer: 12 },
+        ziel: { leicht: 7, normal: 9, schwer: 11 },
         tipp: 'Fällt der dritte Dart oft tief, ist der Arm vom Halten schwer oder du wirfst hastig. Gleicher Takt wie bei Dart eins.',
         varianten: { leichter: 'Ein vierter Dart in der freien Hand als Gewicht.', schwerer: 'Der dritte Dart zählt nur, wenn auch die ersten beiden im Segment stecken.' } },
       { id: 't15-d7', titel: '100 Darts auf die 20', minuten: 20, prio: 3,
         wie: `<p>Der Klassiker unter den Scoring-Drills: <b>100 Darts</b> (33 Aufnahmen plus ein einzelner Dart) auf die T20. Wertung: Single 20 = 1, Double 20 = 2, Triple 20 = 3 Punkte, alles andere 0.</p>
-<p>Ratgeber nennen 70 bis 80 Punkte als realistisches Startziel für Einsteiger. Nach 50 Darts eine kurze Pause von einer Minute.</p>`,
+<p>Ratgeber nennen 70 bis 80 Punkte als Startziel für „Anfänger“, meinen damit aber Spieler mit etwas Spielpraxis. Für dich sind in Stufe 2 rund 50 bis 65 Punkte ein guter Wert. Nach 50 Darts eine kurze Pause von einer Minute.</p>`,
         eingabe: { typ: 'punkte', label: 'Gewichtete Punkte nach 100 Darts', max: 300 },
-        ziel: { leicht: 55, normal: 65, schwer: 75 },
+        ziel: { leicht: 48, normal: 58, schwer: 68 },
         tipp: 'Sinkt die Trefferzahl in der zweiten Hälfte deutlich, ermüdet dein Griff. Griffdruck lockern und die Pause wirklich nehmen.',
         varianten: { leichter: '60 Darts, Ziele um 40 Prozent senken.', schwerer: 'Auf die 19 statt die 20; danach beide Werte vergleichen.' } }
     ],
     challenge: { id: 't15-c', titel: '15er-Scoring', minuten: 10,
       wie: `<p><b>15 Aufnahmen</b> auf die T20, Gesamtpunkte zählen. Kein Wechsel auf die 19 erlaubt. Vor jeder Aufnahme die volle Routine.</p>`,
       eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 15 Aufnahmen', max: 2700 },
-      medaillen: { bronze: 560, silber: 650, gold: 740 } },
+      medaillen: { bronze: 450, silber: 530, gold: 620 } },
     reflexion: 'Wie viele Aufnahmen unter 40 hattest du heute, und gab es ein Muster, wann sie aufgetreten sind? War der dritte Dart dein schwächster?',
     hausaufgabe: 'Rechne für deine 15 Aufnahmen aus der Challenge den Average aus (Punkte geteilt durch 15). Rechne dann, wie hoch er gewesen wäre, wenn deine drei schwächsten Aufnahmen je 45 Punkte gehabt hätten. Der Unterschied zeigt dir, was Ausreißer kosten.'
   },
@@ -368,13 +368,13 @@ export const tage = [
 <li>Du entdeckst Lieblings- und Problemdoppel. Das ist wertvolles Wissen für spätere Checkout-Entscheidungen.</li>
 </ul>
 <p><b>Zielpunkt:</b> Visiere die Mitte des Doppelfeldes an. Ein Dart, der außen vorbeigeht, kostet dich im Spiel keinen Restpunkt. Ein Dart, der nach innen in die Single fällt, verändert dagegen deinen Rest.</p>
-<p><b>Ehrliche Erwartung:</b> Eine Doppelquote von 6 bis 12 Prozent pro Dart ist in Stufe 2 völlig normal. Auf einen Treffer kommen also etwa sieben bis fünfzehn Fehlwürfe. Wer das weiß, bleibt gelassen. Zum Vergleich: Selbst Weltklasseprofis treffen ihre Doppel laut einer Auswertung von PDC-Daten nur mit rund 40 Prozent. Auch sie verfehlen also mehr als jeden zweiten Dart.</p>
+<p><b>Ehrliche Erwartung:</b> Eine Doppelquote von 5 bis 10 Prozent pro Dart ist in Stufe 2 völlig normal. Auf einen Treffer kommen also etwa neun bis neunzehn Fehlwürfe. Wer das weiß, bleibt gelassen. Zum Vergleich: Selbst Weltklasseprofis treffen ihre Doppel laut einer Auswertung von PDC-Daten nur mit rund 40 Prozent. Auch sie verfehlen also mehr als jeden zweiten Dart.</p>
 <p>Feiere jeden Treffer kurz innerlich, und behandle jeden Fehlwurf als neutrale Information. Am Ende des Tages kennst du deine drei besten und drei schwächsten Doppel. Dieses Wissen nimmst du mit in die nächsten Tage, wenn es um Bob's 27 und die ersten echten Checkouts geht.</p>`,
       vertiefung: [
         { titel: 'Die Geometrie der Doppel: breit oder hoch?', html: `<p>Der Doppelring ist an jeder Stelle des Boards nur 8 Millimeter tief. Seine Länge entlang des Rings beträgt pro Segment dagegen gut 5 Zentimeter. Das Doppelfeld ist also ein langes, sehr schmales Band.</p>
 <p>Daraus folgt etwas Wichtiges: <b>Ganz oben und ganz unten</b> (D20, D3) liegt dieses Band waagerecht. Seitlich hast du dort viel Platz, aber in der Höhe nur 8 Millimeter. Jeder Höhenfehler wirft dich sofort aus dem Feld, ein Seitenfehler von zwei Zentimetern ist dagegen oft noch ein Treffer.</p>
 <p><b>Ganz links und ganz rechts</b> (D11, D6) steht das Band senkrecht. Jetzt ist es genau andersherum: In der Höhe hast du reichlich Spielraum, zur Seite nur 8 Millimeter.</p>
-<p>Dazwischen, etwa bei D16, D8, D18 oder D13, liegt das Band schräg. Dort zählen Höhen- und Seitenfehler gemischt.</p>
+<p>Dazwischen, etwa bei D16, D18, D2 oder D12, liegt das Band schräg. Dort zählen Höhen- und Seitenfehler gemischt.</p>
 <p><b>Warum das für dich wichtig ist:</b> Viele Spieler streuen in der Höhe stärker als zur Seite, weil Tempo und Release-Zeitpunkt nie ganz gleich sind. In einer statistischen Arbeit zu Darts war das bei einem der Autoren deutlich messbar. Wer so wirft, trifft seitliche Doppel womöglich leichter als D20. Ob das bei dir so ist, zeigt dir heute der Vergleich von D20 und D3 mit D6 und D11. Notiere das Ergebnis, es hilft dir später bei der Wahl deines Lieblingsdoppels.</p>` },
         { titel: 'Außen vorbei ist besser als innen vorbei', html: `<p>Im Spiel 501 oder 301 musst du mit einem Doppel genau auf null kommen. Was passiert, wenn du es verfehlst? Das hängt davon ab, wo der Dart landet.</p>
 <p><b>Außen vorbei</b> heißt: Der Dart steckt außerhalb des Doppelrings im Nummernring oder trifft das Board gar nicht. Er zählt null Punkte. Dein Rest bleibt unverändert, und du hast mit dem nächsten Dart dieselbe Chance noch einmal.</p>
@@ -412,7 +412,7 @@ export const tage = [
         { bild: 'Nach dem ersten Fehlwurf auf ein neues Doppel folgen hektische Würfe', ursache: 'Ungeduld, weil es beim Doppel scheinbar nicht vorangeht.', korrektur: 'Festes Budget akzeptieren und vor jedem Dart dieselbe Kurzroutine.' },
         { bild: 'Seitliche Doppel gelingen besser als D20, obwohl die 20 dein Hauptziel ist', ursache: 'Deine Streuung in der Höhe ist größer als zur Seite.', korrektur: 'Kein Fehler, sondern eine Information: Tempo und Release-Zeitpunkt gleichmäßiger machen und das Ergebnis bei der Wahl des Lieblingsdoppels nutzen.' }
       ],
-      merke: ['Jedes Doppel hat seinen eigenen Winkel.', 'Oben und unten zählt die Höhe, seitlich die Breite.', 'Außen vorbei kostet nichts, innen vorbei verändert den Rest.', '6 bis 12 Prozent Doppelquote sind in Stufe 2 normal.']
+      merke: ['Jedes Doppel hat seinen eigenen Winkel.', 'Oben und unten zählt die Höhe, seitlich die Breite.', 'Außen vorbei kostet nichts, innen vorbei verändert den Rest.', '5 bis 10 Prozent Doppelquote sind in Stufe 2 normal.']
     },
     aufwaermen: { text: 'Schultern lockern, dann je 3 Darts auf D20, D6, D3 und D11, also einmal in alle vier Richtungen. Danach 2 lockere Aufnahmen auf die T20.', minuten: 5 },
     drills: [
@@ -546,7 +546,7 @@ export const tage = [
         wie: `<p><b>15 Aufnahmen</b> nur auf die T19, Gesamtpunkte zählen. Ziel ist, dass sich die 19 genauso vertraut anfühlt wie die 20.</p>
 <p>Vergleiche das Ergebnis mit deinem 15er-Scoring auf die 20.</p>`,
         eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 15 Aufnahmen auf die 19', max: 2565 },
-        ziel: { leicht: 560, normal: 650, schwer: 740 },
+        ziel: { leicht: 470, normal: 550, schwer: 640 },
         tipp: 'Landen die Darts oberhalb der T19 Richtung Bull, setzt du zu hoch an. Ansatzpunkt etwas absenken, Bewegung gleich lassen.',
         varianten: { leichter: '10 Aufnahmen, Ziele um ein Drittel senken.', schwerer: '20 Aufnahmen; Ziel: Average auf der 19 höchstens 3 Punkte unter dem auf der 20.' } },
       { id: 't17-d3', titel: 'Dreiecks-Wechsel 20, 19, 18', minuten: 10, prio: 2,
@@ -559,7 +559,7 @@ export const tage = [
         wie: `<p><b>15 Aufnahmen</b>. Vor jeder Aufnahme entscheidet eine Münze (oder eine Zufalls-App): Kopf = T20, Zahl = T19. Die ganze Aufnahme geht auf dieses Ziel. Gesamtpunkte zählen.</p>
 <p>So übst du, das Ziel ohne Vorbereitung anzunehmen und die Routine trotzdem sauber auszuführen.</p>`,
         eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 15 Aufnahmen', max: 2700 },
-        ziel: { leicht: 550, normal: 640, schwer: 730 },
+        ziel: { leicht: 470, normal: 550, schwer: 640 },
         tipp: 'Wirst du nach einem Wechsel schlechter, startest du die Routine zu früh. Erst Ziel ansagen, dann Fuß, Atem, Punkt.',
         varianten: { leichter: 'Die Münze entscheidet nur alle zwei Aufnahmen.', schwerer: 'Die Münze entscheidet vor jedem einzelnen Dart.' } },
       { id: 't17-d5', titel: 'Blockade-Entscheidung', minuten: 12, prio: 3,
@@ -585,7 +585,7 @@ export const tage = [
     challenge: { id: 't17-c', titel: 'Freie Entscheidung', minuten: 10,
       wie: `<p><b>12 Aufnahmen</b> Scoring. Jede Aufnahme beginnt auf der T20. Gewechselt wird auf die T19 nur bei echter Blockade, also wenn dein Zielpunkt nicht mehr frei sichtbar ist. Gesamtpunkte zählen.</p>`,
       eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 12 Aufnahmen', max: 2160 },
-      medaillen: { bronze: 440, silber: 510, gold: 580 } },
+      medaillen: { bronze: 400, silber: 460, gold: 530 } },
     reflexion: 'Wie oft hast du heute gewechselt? Hat sich der Wechsel nach einigen Aufnahmen natürlicher angefühlt? Liegt dir die 19 vielleicht sogar besser als die 20?',
     hausaufgabe: 'Notiere dir die drei Nachbarpaare: 20 zwischen 5 und 1, 19 zwischen 7 und 3, 18 zwischen 1 und 4. Überlege für jedes Paar, welcher Fehlwurf dich am meisten kostet. Das ist die Seite, auf die du bei diesem Ziel besonders achten musst.'
   },
@@ -614,7 +614,7 @@ export const tage = [
         { titel: 'Bob\'s 27 light: warum es zwei Versionen gibt', html: `<p>Das Problem der Originalversion für Einsteiger ist offensichtlich: Wer nach fünf oder sechs Runden ausscheidet, wirft nie auf die D12, D17 oder das Bull. Genau diese Doppel bleiben dann ungeübt.</p>
 <p>Deshalb nutzt der Kurs in Stufe 1 und 2 zusätzlich <b>Bob's 27 light</b>. Die Regeln sind dieselben, mit einem Unterschied: <b>Das Spiel endet nie.</b> Fällst du unter null, spielst du einfach weiter, bis das Bull geworfen ist. Gezählt wird die Zahl der Runden, in denen du mindestens einen Treffer hattest, von 0 bis 21. Den Endstand kannst du zusätzlich notieren, auch wenn er negativ ist.</p>
 <p>Die Recherche für diesen Kurs empfiehlt genau so eine entschärfte Version für Einsteiger. Andere Varianten, die du vielleicht kennst, lassen ebenfalls Minuspunkte zu oder spielen nur einige ausgewählte Doppel mehrmals.</p>
-<p><b>Wichtig ist die klare Trennung:</b> „Bob's 27“ heißt im Kurs immer die Originalversion mit Ende bei 0 oder darunter. Die Light-Version ist immer als solche benannt. Ab Stufe 3 spielst du nur noch das Original.</p>
+<p><b>Wichtig ist die klare Trennung:</b> „Bob's 27“ heißt im Kurs immer die Originalversion mit Ende bei 0 oder darunter. Die Light-Version ist immer als solche benannt. Ab Stufe 3 ist das Original der Maßstab, die Light-Version gibt es dann nur noch als leichtere Variante.</p>
 <p>Light ist übrigens kein Spiel ohne Druck. Jede Runde ohne Treffer fühlt sich schlecht an, und du willst die Zahl der getroffenen Runden steigern. Es ist nur ein Spiel, das dich nicht nach fünf Minuten nach Hause schickt.</p>` },
         { titel: 'Die kleinen Doppel: wo dein Spiel entschieden wird', html: `<p>In Stufe 2 entscheidet sich Bob's 27 in den ersten fünf bis acht Runden. Die kleinen Doppel D1 bis D8 sind deshalb heute besonders wichtig, und sie liegen über das ganze Board verteilt.</p>
 <ul>
@@ -928,7 +928,7 @@ export const tage = [
       { id: 't20-d6', titel: 'Musik-Drill', minuten: 12, prio: 3,
         wie: `<p>Such dir Musik, deren Tempo zu deinem Wurftempo passt. Wirf <b>20 Aufnahmen</b> auf die T20 und zähle die Gesamtpunkte. Vergleiche danach mit einem ähnlichen Block ohne Musik aus den letzten Tagen.</p>`,
         eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 20 Aufnahmen mit Musik', max: 3600 },
-        ziel: { leicht: 700, normal: 800, schwer: 920 },
+        ziel: { leicht: 640, normal: 740, schwer: 850 },
         tipp: 'Wirst du mit Musik hektisch, ist das Lied zu schnell. Ruhiger wählen oder den Takt nur im Kopf abspielen.',
         varianten: { leichter: '15 Aufnahmen, Ziele um ein Viertel senken.', schwerer: 'Musik mit wechselndem Tempo, du bleibst trotzdem in deinem Takt.' } },
       { id: 't20-d7', titel: 'Ermüdungs-Check', minuten: 8, prio: 3,
@@ -941,7 +941,7 @@ export const tage = [
     challenge: { id: 't20-c', titel: 'Konzentrations-Block', minuten: 12,
       wie: `<p><b>20 Aufnahmen</b> auf die T20 am Stück, Gesamtpunkte zählen. Erlaubt ist genau <b>eine Reset-Pause</b> nach freier Wahl. Setze sie bewusst ein, etwa nach einer Serie schwacher Aufnahmen.</p>`,
       eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 20 Aufnahmen', max: 3600 },
-      medaillen: { bronze: 750, silber: 850, gold: 960 } },
+      medaillen: { bronze: 680, silber: 780, gold: 880 } },
     reflexion: 'Welches Tempo hat dir heute die engste Gruppe gebracht? Wann hast du deine Reset-Pause eingesetzt, und hat sie geholfen?',
     hausaufgabe: 'Übe den Atem-Anker dreimal am Tag für eine Minute, etwa vor dem Essen: vier Sekunden ein, sechs Sekunden aus. Je vertrauter er dir ist, desto schneller wirkt er am Board.'
   },
@@ -1001,7 +1001,7 @@ export const tage = [
 <p>Heute bekommst du dafür einen eigenen Präzisions-Drill auf die typischen Setup-Zahlen.</p>` },
         { titel: 'Around the Clock als Setup-Training', html: `<p>Für den Setup-Dart brauchst du Zahlen, die du sonst kaum wirfst: 1, 3, 5, 7, 9, 11, 13, 15. Ein einfacher Weg, sie alle zu trainieren, ist das gute alte <b>Around the Clock</b>: 1 bis 20 der Reihe nach, jedes Feld der Zahl zählt, erst nach einem Treffer geht es weiter.</p>
 <p>In Stufe 1 hast du dieses Spiel als Rundum-Test kennengelernt. Jetzt bekommt es einen neuen Sinn: Jede Zahl ist ein möglicher Setup-Dart. Wer Around the Clock in wenigen Darts schafft, hat für jede ungerade Restzahl ein gutes Gefühl.</p>
-<p><b>Eine Einordnung aus Modellrechnungen:</b> Unter 25 Darts für 1 bis 20 plus Bull gilt als stark, 25 bis 35 als solide, 35 bis 50 als Einsteigerniveau. Ohne Bull liegen die Werte etwas darunter. Das sind Modellwerte, keine gemessenen Normen. Viel wichtiger ist dein eigener Vergleich mit Stufe 1.</p>
+<p><b>Eine Einordnung aus Modellrechnungen:</b> Für 1 bis 20 plus Bull entsprechen etwa 26 Darts Liga-Niveau, 30 bis 35 Kneipenniveau, 40 bis 45 Anfängern und 50 bis 55 Einsteigern. Ohne Bull liegen die Werte etwas darunter. Das sind Modellwerte, keine gemessenen Normen. Viel wichtiger ist dein eigener Vergleich mit Stufe 1.</p>
 <p><b>Ein Tipp für das Protokoll:</b> Notiere bei jeder Zahl, wie viele Darts du gebraucht hast. Die drei oder vier teuersten Zahlen sind deine Problemzahlen. Liegen ungerade Setup-Zahlen darunter, wirfst du in den nächsten Tagen am Ende jeder Einheit ein paar Darts auf genau diese Felder.</p>
 <p>So wird ein Einsteiger-Spiel zu einem gezielten Checkout-Training.</p>` }
       ],
@@ -1058,7 +1058,7 @@ export const tage = [
       { id: 't21-d7', titel: 'Around the Clock 1 bis 20', minuten: 10, prio: 3,
         wie: `<p>Around the Clock von <b>1 bis 20</b>: Jedes Feld der Zahl zählt, erst nach einem Treffer geht es weiter. Zähle alle Darts bis zum Treffer auf die 20 und notiere für jede Zahl, wie viele Darts du gebraucht hast.</p>`,
         eingabe: { typ: 'darts', label: 'Benötigte Darts für 1 bis 20' },
-        ziel: { leicht: 48, normal: 40, schwer: 33 },
+        ziel: { leicht: 60, normal: 50, schwer: 42 },
         tipp: 'Hängst du an den unteren Zahlen 3, 17, 19 fest, ist der Winkel ungewohnt. Ansatzpunkt tiefer, Bewegung gleich.',
         varianten: { leichter: 'Nur 1 bis 10.', schwerer: 'Nur das große Single-Feld zählt, Triple und Double nicht.' } }
     ],
@@ -1191,7 +1191,7 @@ export const tage = [
     challenge: { id: 't22-c', titel: 'Analyse-Bucket', minuten: 10,
       wie: `<p><b>12 Aufnahmen</b> auf die T20 mit deiner Korrektur des Tages und deiner Routine. Gesamtpunkte zählen. Vergleiche mit deinem Routine-Dutzend vom Anfang der Stufe.</p>`,
       eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 12 Aufnahmen', max: 2160 },
-      medaillen: { bronze: 440, silber: 510, gold: 580 } },
+      medaillen: { bronze: 430, silber: 490, gold: 560 } },
     reflexion: 'Was ist dein häufigstes Fehlerbild, und welche Korrektur hast du getestet? Hat sie geholfen, oder brauchst du mehr Darts für ein Urteil?',
     hausaufgabe: 'Leg ein einfaches Trainingstagebuch an, auf Papier oder im Handy. Spalten: Datum, ein Messwert, häufigstes Fehlerbild, getestete Korrektur. Trag die heutigen Werte als erste Zeile ein.'
   },
@@ -1219,7 +1219,7 @@ export const tage = [
 <li><b>60 bis 53:</b> Single 20 bis 13, dann D20. Also 60 = 20, D20 · 57 = 17, D20 · 53 = 13, D20.</li>
 <li><b>52</b> = 20, D16 (12, D20) · <b>51</b> = 19, D16 (11, D20) · <b>50</b> = 18, D16 (10, D20 oder Bullseye)</li>
 <li><b>49</b> = 17, D16 (9, D20) · <b>48</b> = 16, D16 (8, D20) · <b>47</b> = 15, D16 (7, D20)</li>
-<li><b>46</b> = 6, D20 (14, D16) · <b>45</b> = 13, D16 (5, D20) · <b>44</b> = 12, D16 (4, D20)</li>
+<li><b>46</b> = 14, D16 (6, D20) · <b>45</b> = 13, D16 (5, D20) · <b>44</b> = 12, D16 (4, D20)</li>
 <li><b>43</b> = 11, D16 (3, D20) · <b>42</b> = 10, D16 (2, D20) · <b>41</b> = 9, D16 (1, D20)</li>
 </ul>
 <p><b>Das Muster:</b> Von 53 bis 60 stellst du mit der Single direkt auf 40. Darunter stellst du meist auf 32. Wer die 40er-Schule bevorzugt, nimmt die Wege in Klammern und landet fast immer auf der D20.</p>
@@ -1387,7 +1387,7 @@ export const tage = [
 <p><b>Was dich erwartet:</b></p>
 <ul>
 <li><b>Checkouts von 61 bis 100</b> mit Triples und dem Bull, also die ersten Zwei-Dart-Finishes.</li>
-<li><b>Bob's 27</b> nur noch in der Originalversion, mit dem Ziel, irgendwann alle Runden zu überstehen.</li>
+<li><b>Bob's 27</b> mit dem Original als Maßstab und dem Ziel, irgendwann alle Runden zu überstehen.</li>
 <li>Mehr <b>Zielwechsel</b> und Zufallsaufgaben, weil deine Grundbewegung jetzt stabil genug dafür ist.</li>
 <li>Bekannte Trainingsspiele wie die JDC Challenge und 121, mit festen Wertungsstufen.</li>
 </ul>
@@ -1421,7 +1421,7 @@ export const tage = [
       { id: 't24-d3', titel: 'Around the Clock 1 bis 20', minuten: 10, prio: 2,
         wie: `<p>Around the Clock von <b>1 bis 20</b>, jedes Feld der Zahl zählt. Zähle alle Darts bis zum Treffer auf die 20. Vergleiche mit deinem Wert aus Stufe 1.</p>`,
         eingabe: { typ: 'darts', label: 'Benötigte Darts für 1 bis 20' },
-        ziel: { leicht: 48, normal: 40, schwer: 33 },
+        ziel: { leicht: 56, normal: 47, schwer: 40 },
         tipp: 'Hängst du an einer Zahl fest und wirst schneller, setz ab, atme aus und starte die Routine neu.',
         varianten: { leichter: 'Nur 1 bis 10, Ziele halbieren.', schwerer: 'Mit Bull am Ende, das Bull zählt als Single-Bull oder Bullseye.' } },
       { id: 't24-d4', titel: 'Segment-Serie zum Vergleich', minuten: 12, prio: 2,

@@ -223,10 +223,10 @@ export const tage = [
 <p>Im Darts ist die Lage gemischter. In einer Studie verglich man 13 geübte mit 16 weniger geübten Spielern (Rienhoff und Kollegen, 2012): Die Geübten waren genauer und hatten tendenziell einen längeren ruhigen Blick, aber der Unterschied war statistisch nicht eindeutig. In einer Anfängerstudie (Querfurth und Kollegen, 2016) hing ein längerer ruhiger Blick nicht mit besseren Treffern zusammen. Und in einer Trainingsstudie mit 36 Anfängern (Neugebauer und Kollegen, 2020) verlängerte gezieltes Blicktraining den ruhigen Blick deutlich – die Genauigkeit verbesserte sich aber nicht stärker als in den Vergleichsgruppen.</p>
 <p><b>Was heißt das für dich?</b> Einen festen Punkt fixieren und den Blick ruhig halten gehört zu einer guten Routine und schadet sicher nicht. Aber wir versprechen dir keine Wunder-Trefferquote durch eine Blicktechnik. Der Wert liegt darin, dass ein fester Blickpunkt jeden Wurf gleicher macht – und Gleichheit ist das, was wir in dieser Stufe aufbauen.</p>
 <p>Diese ehrliche Einordnung wirst du im ganzen Kurs finden: Was belegt ist, sagen wir. Was Erfahrung ist, nennen wir Erfahrung.</p>` },
-      { titel: 'Vom großen Feld zum kleinen Punkt: Ziele schrittweise verkleinern', html: `<p>Für echte Einsteiger kann selbst das 20er-Segment am Anfang zu klein sein, um sinnvolles Feedback zu bekommen. Ein bewährter Tipp aus dem Training erfahrener Profis lautet deshalb: Ziel schrittweise verkleinern. Erst auf die obere Hälfte der Scheibe zielen, dann auf ein Viertel, dann auf ein Segment und schließlich auf einen Punkt im Segment.</p>
+      { titel: 'Vom großen Feld zum kleinen Punkt: Ziele schrittweise verkleinern', html: `<p>Für echte Einsteiger kann selbst das 20er-Segment am Anfang zu klein sein, um sinnvolles Feedback zu bekommen. Ein bewährter Tipp eines früheren PDC-Profis lautet deshalb: Ziel schrittweise verkleinern. Erst auf die obere Hälfte der Scheibe zielen, dann auf ein Viertel, dann auf ein Segment und schließlich auf einen Punkt im Segment.</p>
 <p>Der Gedanke dahinter: Du sollst Erfolgserlebnisse haben, die etwas bedeuten. Wenn du drei Darts in die obere Hälfte bringst, hast du die Höhe kontrolliert. Wenn du drei Darts in den Fächer um die 20 bringst, hast du die Richtung kontrolliert. Erst dann lohnt es sich, das Segment ernsthaft zu jagen.</p>
 <p>Diese Stufen findest du im heutigen Drill „Ziel verkleinern“. Wer schon weiter ist, rast durch die ersten Stufen in wenigen Aufnahmen und verbringt die meiste Zeit auf der letzten. Wer noch ganz am Anfang steht, sammelt auf den ersten Stufen Sicherheit.</p>
-<p><b>Der kleinste Punkt:</b> Ab heute zielst du bei jedem Wurf auf die 20 auf die Mitte der Triple 20, auch wenn du sie noch selten triffst. Sie liegt im oberen Teil des 20er-Segments: Ein Dart, der etwas zu tief kommt, landet im großen Single-Feld; einer, der zu hoch kommt, im kleinen Single-Feld oder der Doppel-20. Du verschenkst mit diesem Zielpunkt also wenig – und gewöhnst dich an das Ziel, das später dein Hauptziel beim Scoring wird.</p>` },
+<p><b>Der kleinste Punkt:</b> Ab heute zielst du bei jedem Wurf auf die 20 auf die Mitte der Triple 20, auch wenn du sie noch selten triffst. Sie liegt im oberen Teil des 20er-Segments: Ein Dart, der etwas zu tief kommt, landet im inneren Single-Feld (zwischen Bull und Triple); einer, der zu hoch kommt, im großen äußeren Single-Feld (zwischen Triple und Doppel) oder in der Doppel-20. Du verschenkst mit diesem Zielpunkt also wenig – und gewöhnst dich an das Ziel, das später dein Hauptziel beim Scoring wird.</p>` },
       { titel: 'Sehen, Licht und Brille: die Basis für sauberes Zielen', html: `<p>Was du nicht scharf siehst, kannst du nicht präzise anvisieren. Klingt banal, wird aber oft übersehen. In der oben genannten Studie mit geübten und weniger geübten Spielern verloren vor allem die weniger Geübten an Konstanz, wenn ihnen der zentrale Teil des Sichtfelds fehlte. Gute Sicht auf das Ziel ist also Grundhygiene.</p>
 <p><b>Prüf deine Sicht:</b> Stell dich an die Oche und lies die Drähte rund um die Triple 20. Siehst du klar, wo das Triple-Feld beginnt und endet? Siehst du die Zahlen am Rand scharf? Wenn die Segmente verschwimmen, lohnt sich ein Sehtest beim Optiker – das ist keine Darts-Frage, sondern eine Gesundheitsfrage, und dieser Kurs ersetzt keine ärztliche Beratung.</p>
 <p><b>Brillenträger</b> sollten darauf achten, durch die Mitte des Glases zu schauen, nicht über den Rand. Ein Ansatz des Darts weiter oben im Gesicht kann dabei helfen.</p>
@@ -273,8 +273,8 @@ export const tage = [
       tipp: 'Die 19 liegt unten links (für Rechtshänder oft etwas angenehmer), die 18 oben rechts. Wenn eine Zahl deutlich schwächer ist, notiere sie für später.',
       varianten: { leichter: 'Nur 20 und 19, je 7 Aufnahmen.', schwerer: 'Innerhalb jeder Aufnahme wechseln: Dart 1 auf 20, Dart 2 auf 19, Dart 3 auf 18.' } },
     { id: 't3-d5', titel: 'Aufkleber-Ziel', minuten: 12, prio: 3,
-      wie: `<p>Klebe einen kleinen Punkt (Aufkleber oder Klebeband-Stück, etwa 5 mm) in die Mitte des großen Single-Felds der 20 – zwischen Bull und Triple-Ring. Wirf <b>15 Aufnahmen</b> genau auf diesen Punkt.</p><p>Eintragen: Darts, die im großen Single-Feld der 20 stecken (zwischen Single-Bull und Triple-Ring).</p>`,
-      eingabe: { typ: 'treffer', von: 45, label: 'Darts im großen Single-Feld der 20 (von 45)' },
+      wie: `<p>Klebe einen kleinen Punkt (Aufkleber oder Klebeband-Stück, etwa 5 mm) in die Mitte des inneren Single-Felds der 20 – zwischen Bull und Triple-Ring. Wirf <b>15 Aufnahmen</b> genau auf diesen Punkt.</p><p>Eintragen: Darts, die im inneren Single-Feld der 20 stecken (zwischen Single-Bull und Triple-Ring).</p>`,
+      eingabe: { typ: 'treffer', von: 45, label: 'Darts im inneren Single-Feld der 20 (von 45)' },
       ziel: { leicht: 8, normal: 13, schwer: 18 },
       tipp: 'Je kleiner der Punkt, desto ruhiger wird oft der Blick. Wenn der Aufkleber abfällt, nimm einen neuen – nicht weiterwerfen ohne klaren Punkt.',
       varianten: { leichter: 'Gezählt wird das ganze 20er-Segment.', schwerer: 'Nur Darts zählen, die höchstens eine Fingerbreite vom Aufkleber entfernt stecken.' } },
@@ -283,7 +283,7 @@ export const tage = [
       eingabe: { typ: 'treffer', von: 48, label: 'Darts im jeweiligen Zielsegment (von 48)' },
       ziel: { leicht: 12, normal: 17, schwer: 22 },
       tipp: 'Viele Spieler treffen eine Seite deutlich schlechter. Das ist wertvolle Information über Stand und Ziellinie – notiere die schwächste Richtung.',
-      varianten: { leichter: 'Nur drei Runden.', schwerer: 'Zusätzlich die Diagonalen 5, 13, 17 und 8 in jeder Runde.' } },
+      varianten: { leichter: 'Nur drei Runden.', schwerer: 'Zusätzlich die schrägen Richtungen 18, 15, 7 und 12 in jeder Runde.' } },
     { id: 't3-d7', titel: 'Ziellinie ohne Korrektur', minuten: 10, prio: 3,
       wie: `<p><b>15 Aufnahmen</b> auf die 19 (Zielpunkt Triple-Mitte). Ablauf bei jedem Dart: Punkt wählen, Dart in die Linie bringen, einrasten – und dann ohne jedes Nachjustieren werfen. Fühlt sich die Linie falsch an, setzt du ab und beginnst neu.</p><p>Eintragen: Darts im 19er-Segment.</p>`,
       eingabe: { typ: 'treffer', von: 45, label: 'Darts im 19er-Segment (von 45)' },
@@ -305,7 +305,7 @@ export const tage = [
 <p><b>Das Grundmodell.</b> Unter Trainern gibt es einen breiten Konsens: Oberarm und Schulter bleiben weitgehend ruhig. Der <b>Ellenbogen ist der Drehpunkt</b>, und der Unterarm schwingt wie ein Pendel – zurück Richtung Gesicht (Ausholen) und dann nach vorn zum Ziel. Der Rest des Körpers bleibt still, die Füße bleiben am Boden.</p>
 <p><b>Wer macht was?</b> Eine hilfreiche Faustregel aus der Trainerpraxis: Der Ellenbogen bestimmt die waagerechte Linie (links/rechts), Hand und Finger bestimmen die senkrechte Linie (hoch/tief). Bricht dein Ellenbogen zur Seite aus, landet der Dart seitlich. Sackt er ab, landet der Dart tief.</p>
 <p><b>Der Ellenbogen darf sich am Ende heben.</b> Viele gute Werfer fixieren den Ellenbogen nicht starr, sondern lassen ihn gegen Ende der Bewegung leicht nach oben gehen. Wichtig ist die Reihenfolge: erst das Pendel des Unterarms, dann – im Vorschwung – darf der Ellenbogen nachziehen. Was nie passieren sollte: Der Ellenbogen sackt beim Ausholen nach unten.</p>
-<p><b>Gleichmäßig beschleunigen.</b> Wirf nicht hart, aber auch nicht zögerlich. Studien zeigen, dass ein bewusst vorsichtiges „Schieben“ die Genauigkeit nicht verbessert. Ein flüssiges, gleichmäßiges Tempo, das du jedes Mal ähnlich hinbekommst, ist der Schlüssel.</p>
+<p><b>Gleichmäßig beschleunigen.</b> Wirf nicht hart, aber auch nicht zögerlich. Eine kleine Studie fand, dass bewusst vorsichtigeres Werfen den mittleren Abstand zum Ziel kaum verringert. Ein flüssiges, gleichmäßiges Tempo, das du jedes Mal ähnlich hinbekommst, ist der Schlüssel.</p>
 <p><b>Warum das so wichtig ist:</b> Je weniger Gelenke sich bewegen, desto weniger kann schiefgehen. Wer aus Schulter, Rumpf und Handgelenk gleichzeitig wirft, muss drei Bewegungen perfekt timen. Wer aus dem Ellenbogen pendelt, hat im Wesentlichen eine Bewegung zu wiederholen.</p>
 <p>Heute übst du die Bewegung zuerst aus kurzer Distanz, wo du dich ganz auf den Ablauf konzentrieren kannst, und überträgst sie dann an die Oche. Kraft spielt dabei keine Rolle: Wenn der Dart aus 1,5 Metern ankommt, kommt er mit fast derselben Bewegung auch aus 2,37 Metern an.</p>`,
     vertiefung: [
@@ -317,7 +317,7 @@ export const tage = [
 <p>Eine Hochgeschwindigkeitsstudie mit acht erfahrenen Spielern (Tran, Yano und Kondo, 2019) fand zwei erfolgreiche Strategien: entweder eine Bewegung mit großem „Zeitfenster“, in dem der Loslass-Zeitpunkt weniger kritisch ist, oder sehr präzises Timing. Das große Zeitfenster hing mit einer zügigen Handgelenksbewegung und höherer Abwurfgeschwindigkeit zusammen – am Ellenbogen fand man solche Zusammenhänge nicht.</p>
 <p>Und eine Studie zu Tempo und Genauigkeit (van den Tillaar und Aune, 2019) zeigte: Wenn Werfer bewusst auf Genauigkeit achteten, wurden sie langsamer – verbessert hat sich dabei vor allem die Konstanz, weniger der mittlere Abstand zum Ziel.</p>
 <p><b>Praktische Deutung</b> (eine Interpretation, nicht direkt getestet): Ein flüssiger, nicht zu langsamer Wurf mit gleichmäßiger Handbahn ist tolerant gegenüber kleinen Timingfehlern. Du musst nicht den einen magischen Moment erwischen. Du brauchst eine Bewegung mit gleichem Tempo und gleicher Bahn. Genau deshalb trainieren wir heute zuerst den Ablauf und nicht die Treffer.</p>` },
-      { titel: 'Die zwei typischen Ellenbogenfehler', html: `<p><b>Fehler 1: Der Ellenbogen sackt ab.</b> Beim Ausholen sinkt der Ellenbogen nach unten, der Unterarm wirft den Dart dann von unten nach vorn. Ergebnis: Die Darts landen zu tief, bei der T20 also im großen Single-Feld oder sogar unter dem Bull. Häufig kommt das bei Müdigkeit oder wenn man „vorsichtig“ wirft. Gegenmittel: Ellenbogen vor dem Wurf bewusst auf Höhe bringen und im Spiegel kontrollieren, dass er beim Ausholen nicht nachgibt. Die Ellenbogen-Stütze im heutigen Drill macht das Absacken spürbar.</p>
+      { titel: 'Die zwei typischen Ellenbogenfehler', html: `<p><b>Fehler 1: Der Ellenbogen sackt ab.</b> Beim Ausholen sinkt der Ellenbogen nach unten, der Unterarm wirft den Dart dann von unten nach vorn. Ergebnis: Die Darts landen zu tief, bei der T20 also im inneren Single-Feld oder sogar unter dem Bull. Häufig kommt das bei Müdigkeit oder wenn man „vorsichtig“ wirft. Gegenmittel: Ellenbogen vor dem Wurf bewusst auf Höhe bringen und im Spiegel kontrollieren, dass er beim Ausholen nicht nachgibt. Die Ellenbogen-Stütze im heutigen Drill macht das Absacken spürbar.</p>
 <p><b>Fehler 2: Der Ellenbogen bricht seitlich aus.</b> Bei Rechtshändern wandert er nach außen (rechts), oft „Chicken Wing“ genannt. Die Darts landen dann rechts, häufig mit Tendenz tief rechts. Linkshänder: alles gespiegelt. Ursache ist oft eine Körperausrichtung, bei der der Arm nicht natürlich auf der Linie zum Ziel laufen kann. Gegenmittel: Füße und Hüfte etwas drehen, bis der Arm ohne Zwang geradeaus schwingt, und die Bewegung erst langsam vor dem Spiegel üben.</p>
 <p>Ein diagonales Muster (tief rechts oder hoch links bei Rechtshändern) deutet ebenfalls auf einen bewegten Ellenbogen hin. Wichtig: Diese Zuordnungen sind Trainerwissen, keine Laborwahrheit. Es sind die <i>häufigsten</i> Ursachen, nicht die einzigen. Teste eine Korrektur immer mit 50 bis 100 Darts, bevor du sie bewertest.</p>` },
       { titel: 'Selbstanalyse: Spiegel und Handy-Video', html: `<p>Du kannst deine eigene Wurfbewegung nicht sehen, während du wirfst – aber du kannst sie dir ansehen. Zwei einfache Werkzeuge reichen.</p>
@@ -330,7 +330,7 @@ export const tage = [
 <p>In den Drills gehst du deshalb nicht nur von kurz nach lang, sondern auch einmal zurück. Wenn es an der Oche plötzlich hakt, ist ein kurzer Abstecher auf 1,5 Meter oft der schnellste Weg, das Bewegungsgefühl zurückzuholen.</p>` }
     ],
     fehler: [
-      { bild: 'Die Darts landen regelmäßig zu tief, oft im großen Single-Feld oder unter dem Bull.', ursache: 'Der Ellenbogen sackt beim Ausholen ab oder du wirfst zu vorsichtig mit zu wenig Tempo.', korrektur: 'Ellenbogen-Stütze und Spiegel-Drill; den Arm gleichmäßig bis durch den Wurf beschleunigen.' },
+      { bild: 'Die Darts landen regelmäßig zu tief, oft im inneren Single-Feld oder unter dem Bull.', ursache: 'Der Ellenbogen sackt beim Ausholen ab oder du wirfst zu vorsichtig mit zu wenig Tempo.', korrektur: 'Ellenbogen-Stütze und Spiegel-Drill; den Arm gleichmäßig bis durch den Wurf beschleunigen.' },
       { bild: 'Die Darts landen rechts, oft tief rechts (Linkshänder: links bzw. tief links).', ursache: 'Der Ellenbogen bricht beim Wurf nach außen aus.', korrektur: 'Körperausrichtung prüfen: Füße und Hüfte so drehen, dass der Arm ohne Zwang geradeaus auf die 20 schwingt. Erst langsam vor dem Spiegel, dann am Board.' },
       { bild: 'Die Schulter geht beim Wurf mit nach vorn, der Körper „schiebt“.', ursache: 'Du wirfst aus dem ganzen Arm statt aus dem Unterarm, meist weil du zu viel Kraft einsetzt.', korrektur: 'Aus 1,5 m werfen, bis die Bewegung nur noch aus dem Unterarm kommt. Dann mit genau diesem Tempo zurück an die Oche.' },
       { bild: 'Die Ausholbewegung ist mal kurz, mal lang.', ursache: 'Kein fester Umkehrpunkt – die Hand kommt jedes Mal unterschiedlich weit zum Gesicht.', korrektur: 'Einen festen Umkehrpunkt wählen (zum Beispiel Hand auf Höhe des Kinns) und mit Schattenwürfen einschleifen.' },
@@ -345,7 +345,7 @@ export const tage = [
       eingabe: { typ: 'treffer', von: 45, label: 'Darts im 20er-Segment aus 1,5 m (von 45)' },
       ziel: { leicht: 18, normal: 24, schwer: 30 },
       tipp: 'Spürst du, wie die Schulter mitgeht? Dann wirfst du noch zu kräftig. Aus 1,5 m reicht ein ganz lockerer Schwung.',
-      varianten: { leichter: 'Aus 1,2 m werfen.', schwerer: 'Aus 1,5 m, aber nur Darts im Triple-Ring oder im großen Single-Feld oberhalb der Mitte zählen.' } },
+      varianten: { leichter: 'Aus 1,2 m werfen.', schwerer: 'Aus 1,5 m, aber nur Darts im Triple-Ring oder in der oberen Hälfte des inneren Single-Felds zählen.' } },
     { id: 't4-d2', titel: 'Zurück an die Linie', minuten: 12, prio: 2,
       wie: `<p>Zurück an die Oche (2,37 m). Wirf <b>15 Aufnahmen</b> auf die 20 mit exakt derselben Bewegung wie aus kurzer Distanz. Nicht kräftiger werfen. Vor jeder Aufnahme ein Schattenwurf als Erinnerung an das Pendel.</p><p>Eintragen: Darts im 20er-Segment.</p>`,
       eingabe: { typ: 'treffer', von: 45, label: 'Darts im 20er-Segment von der Oche (von 45)' },
@@ -402,7 +402,7 @@ export const tage = [
 <p>Heute übst du das Einfrieren nach jedem Dart. Es fühlt sich anfangs übertrieben an. Genau so soll es sein: Was du heute übertreibst, wird in ein paar Wochen zu einer natürlichen, ruhigen Bewegung.</p>`,
     vertiefung: [
       { titel: 'Was im Loslass-Moment wirklich passiert', html: `<p>Der eigentliche Release dauert nur Bruchteile einer Sekunde. In dieser Zeit lösen sich Daumen und Finger vom Barrel, und der Dart übernimmt die Geschwindigkeit und Richtung, die deine Hand gerade hat. Was danach passiert, kannst du nicht mehr beeinflussen.</p>
-<p>Erfahrene Spieler haben sehr konstante Loslass-Zeitpunkte. In der Hochgeschwindigkeitsstudie mit acht erfahrenen Werfern (Tran und Kollegen, 2019) hing die verbleibende Schwankung aber nicht stark mit den Treffern zusammen. Wichtiger war, wie „gutmütig“ die Bewegung insgesamt war: Wer mit zügiger, gleichmäßiger Handbewegung warf, hatte ein größeres Zeitfenster, in dem ein Loslassen noch zum Ziel führte.</p>
+<p>Erfahrene Spieler haben sehr konstante Loslass-Zeitpunkte. In der Hochgeschwindigkeitsstudie mit acht erfahrenen Werfern (Tran und Kollegen, 2019) hing die verbleibende Schwankung aber nicht stark mit dem Timingfehler zusammen. Wichtiger war, wie „gutmütig“ die Bewegung insgesamt war: Wer mit zügiger, gleichmäßiger Handbewegung warf, hatte ein größeres Zeitfenster, in dem ein Loslassen noch zum Ziel führte.</p>
 <p>Daraus folgt eine beruhigende Botschaft für dich: Du musst nicht versuchen, den Release bewusst auf die Millisekunde zu steuern. Das funktioniert ohnehin nicht. Was du steuern kannst, ist eine gleichmäßige Bewegung mit konstanter Muskelspannung und ruhigem Ellenbogen. Trainer beschreiben den guten Release deshalb oft als Folge, nicht als Aktion: Er passiert, wenn der Rest stimmt.</p>
 <p>Ein praktisches Bild: Der Dart „fällt“ nach vorn aus deiner Hand, weil deine Hand ihn nach vorn trägt. Wenn du das Gefühl hast, ihn aktiv wegdrücken oder wegschnippen zu müssen, ist meist der Griff zu fest oder das Tempo zu niedrig.</p>` },
       { titel: 'Durchschwingen: das Ende der Bewegung als Kontrollinstrument', html: `<p>Das Durchschwingen ist nicht nur gut für den Release, es ist auch dein bestes Diagnose-Werkzeug. Am Ende jeder Bewegung bleibt dein Arm in einer Position stehen, die viel verrät.</p>
@@ -456,8 +456,8 @@ export const tage = [
       tipp: 'Sei streng: Wenn du zögerst, ob ein Dart sauber war, war er es wahrscheinlich nicht.',
       varianten: { leichter: '10 Aufnahmen aus 1,5 m.', schwerer: 'Zusätzlich notieren, ob der „hängende“ Dart hoch, tief oder seitlich lag.' } },
     { id: 't5-d4', titel: 'Höhenband der 20', minuten: 10, prio: 3,
-      wie: `<p><b>15 Aufnahmen</b> auf die Triple 20. Gezählt wird jeder Dart im oberen Teil des 20er-Segments: Triple 20, kleines Single-Feld der 20 oder Doppel 20. Dieses Band zeigt dir, ob du die Höhe triffst. Landen viele Darts darunter, ist der Release eher spät; landen sie über dem Board, eher früh.</p>`,
-      eingabe: { typ: 'treffer', von: 45, label: 'Darts in T20, kleinem Single 20 oder D20 (von 45)' },
+      wie: `<p><b>15 Aufnahmen</b> auf die Triple 20. Gezählt wird jeder Dart im oberen Teil des 20er-Segments: Triple 20, äußeres Single-Feld der 20 oder Doppel 20. Dieses Band zeigt dir, ob du die Höhe triffst. Landen viele Darts darunter, ist der Release eher spät; landen sie über dem Board, eher früh.</p>`,
+      eingabe: { typ: 'treffer', von: 45, label: 'Darts in T20, äußerem Single 20 oder D20 (von 45)' },
       ziel: { leicht: 5, normal: 8, schwer: 12 },
       tipp: 'Nicht einfach höher zielen. Halte den Zielpunkt und korrigiere über das Durchschwingen Richtung Ziel.',
       varianten: { leichter: 'Gezählt wird das ganze 20er-Segment oberhalb des Bulls.', schwerer: 'Nur Triple 20 und Doppel 20 zählen.' } },
@@ -658,8 +658,8 @@ export const tage = [
       tipp: 'Das Wort beim Registrieren beschreibt nur, wo der Dart liegt – nicht, was du falsch gemacht hast.',
       varianten: { leichter: '10 Aufnahmen.', schwerer: 'Gezählt wird nur das 20er-Segment.' } },
     { id: 't7-d5', titel: 'Ruhig auf den Doppelring', minuten: 12, prio: 3,
-      wie: `<p>Ein Vorgeschmack auf die Doppel: <b>10 Aufnahmen (30 Darts)</b> auf die Doppel 20 – mit Atem-Anker vor jeder Aufnahme und kurzem Ausatmen vor jedem Dart. Gezählt wird jeder Dart in der Doppel 20 <b>oder</b> im kleinen Single-Feld der 20 (zwischen Triple- und Doppel-Ring). So trainierst du die richtige Höhe.</p>`,
-      eingabe: { typ: 'treffer', von: 30, label: 'Darts in D20 oder kleinem Single 20 (von 30)' },
+      wie: `<p>Ein Vorgeschmack auf die Doppel: <b>10 Aufnahmen (30 Darts)</b> auf die Doppel 20 – mit Atem-Anker vor jeder Aufnahme und kurzem Ausatmen vor jedem Dart. Gezählt wird jeder Dart in der Doppel 20 <b>oder</b> im äußeren Single-Feld der 20 (zwischen Triple- und Doppel-Ring). So trainierst du die richtige Höhe.</p>`,
+      eingabe: { typ: 'treffer', von: 30, label: 'Darts in D20 oder äußerem Single 20 (von 30)' },
       ziel: { leicht: 6, normal: 10, schwer: 14 },
       tipp: 'Ein Dart über dem Board kostet beim Doppel nichts außer dem Versuch. Lieber etwas zu hoch als in die Triple.',
       varianten: { leichter: 'Gezählt wird jeder Dart im 20er-Segment oberhalb der Triple.', schwerer: 'Nur Treffer in der Doppel 20 zählen.' } },
@@ -704,7 +704,7 @@ export const tage = [
 <p>Ein Spieler mit großer Streuung, wie sie für Einsteiger typisch ist, landet laut Modell nur mit etwa 40 Prozent seiner Darts im 20er-Segment und mit etwa 4 Prozent in der Triple 20. Ein Kneipenspieler kommt auf rund 60 Prozent im Segment und etwa 11 Prozent Triple. Ein Profi landet mit über 95 Prozent im Segment und trifft das Triple bei etwa 4 von 10 Darts.</p>
 <p>Daraus folgen zwei Dinge. Erstens: Selbst Weltklasse-Spieler verfehlen die Triple 20 meistens – reale Auswertungen kommen auf rund 41 Prozent bei den besten 16 der Welt. Zweitens: Für dich ist der Anteil im Segment das aussagekräftigere Signal. Ein einzelner Triple-Treffer kann Glück sein, aber 20 von 45 Darts im Segment sind kein Zufall.</p>
 <p>Deshalb zählen fast alle Drills dieser Stufe Segment-Treffer statt Triples. Wenn deine Segmentquote steigt, steigt dein Scoring automatisch mit – auch wenn du die Triple noch selten triffst.</p>` },
-      { titel: 'Formen lesen: senkrecht, waagerecht, diagonal, rund', html: `<p><b>Senkrechte Gruppe:</b> Die Darts liegen übereinander, etwa einer in der Doppel 20, einer in der Triple, einer im großen Single-Feld. Häufige Ursachen sind wechselndes Wurftempo oder ein Release-Punkt, der mal früher, mal später kommt. Hilfreich: Tempo-Leiter, Einfrieren, Release-Protokoll.</p>
+      { titel: 'Formen lesen: senkrecht, waagerecht, diagonal, rund', html: `<p><b>Senkrechte Gruppe:</b> Die Darts liegen übereinander, etwa einer in der Doppel 20, einer in der Triple, einer im inneren Single-Feld. Häufige Ursachen sind wechselndes Wurftempo oder ein Release-Punkt, der mal früher, mal später kommt. Hilfreich: Tempo-Leiter, Einfrieren, Release-Protokoll.</p>
 <p><b>Waagerechte Gruppe:</b> Die Darts liegen nebeneinander, in 5, 20 und 1. Häufige Ursachen sind ein Rumpf, der sich mitdreht, ein instabiler Stand oder ein Ellenbogen, der zur Seite ausbricht. Hilfreich: Fußmarke, Wackeltest, Spiegel-Drill.</p>
 <p><b>Diagonale Gruppe:</b> Bei Rechtshändern etwa von oben links nach unten rechts. Trainer verbinden das häufig mit einem bewegten Ellenbogen, der gleichzeitig zur Seite und nach unten wandert. Linkshänder: gespiegelt.</p>
 <p><b>Runde, breite Gruppe:</b> Keine Richtung erkennbar. Meist ein Release- oder Griffthema, oft auch Ermüdung. Hilfreich: Nahwurf-Release, Druckskala, kürzere Einheiten mit Pausen.</p>
@@ -717,7 +717,7 @@ export const tage = [
 <p><b>Board-Pflege:</b> Enge Gruppen auf die 20 belasten das Segment stark. Wenn du dein Board seit Beginn des Kurses noch nicht gedreht hast, ist heute ein guter Tag dafür. Ausgeleierte Felder führen zu Abprallern und verfälschen genau die Statistik, die du gerade aufbaust.</p>` },
       { titel: 'Übungs-Hintergrund: 100 Darts auf eine Zahl', html: `<p>Einer der heutigen Zusatzdrills ist eine verkürzte Form einer klassischen Übung: viele Darts auf eine einzige Zahl, gewertet mit 1 Punkt für ein Single, 2 für ein Doppel und 3 für ein Triple. Die Vollversion mit 100 Darts empfehlen mehrere deutsche und englische Trainingsratgeber, und sie ist ideal für einen Block von rund 15 Minuten.</p>
 <p>Ratgeber nennen für die Vollversion Werte, an denen du dich grob orientieren kannst: Etwa 70 bis 80 Punkte gelten als realistisches Startziel für Anfänger, 100 als anspruchsvoll und 120 als hohe Hürde selbst für langjährige Freizeitspieler. Das sind Ratgeberzahlen, keine Messungen – aber sie geben dir einen Rahmen.</p>
-<p>Heute wirfst du 60 Darts, also gut die Hälfte. Rechne für dich hoch: Dein Ergebnis mal 100 geteilt durch 60 ergibt einen ungefähren Wert für 100 Darts. Wenn du dabei in die Gegend von 70 kommst, bist du für Stufe 1 voll im Plan.</p>
+<p>Heute wirfst du 60 Darts, also gut die Hälfte. Rechne für dich hoch: Dein Ergebnis mal 100 geteilt durch 60 ergibt einen ungefähren Wert für 100 Darts. Kommst du hochgerechnet auf 30 bis 45 Punkte, bist du für Stufe 1 voll im Plan. Die Ratgeber meinen mit „Anfängern“ Spieler, die schon regelmäßig werfen – das entspricht in diesem Kurs eher dem Ende von Stufe 2.</p>
 <p>Warum diese Wertung so gut zu Gruppierung passt: Sie belohnt jeden Dart im Segment, nicht nur Triples. Ein Spieler, der enger gruppiert, sammelt hier zuverlässig Punkte, während Glückstreffer kaum ins Gewicht fallen. Gleichzeitig spürst du, wie wertvoll die Triple ist – ein Triple bringt so viel wie drei Singles.</p>` }
     ],
     fehler: [
@@ -764,7 +764,7 @@ export const tage = [
     { id: 't8-d6', titel: '60 Darts auf die 20 (1-2-3-Wertung)', minuten: 12, prio: 3,
       wie: `<p>Wirf <b>60 Darts (20 Aufnahmen)</b> auf die 20, Zielpunkt Triple-Mitte. Wertung: Single 20 = 1 Punkt, Double 20 = 2 Punkte, Triple 20 = 3 Punkte, alles andere 0. Zähle die Punkte zusammen.</p>`,
       eingabe: { typ: 'punkte', max: 180, label: 'Punkte aus 60 Darts (S=1, D=2, T=3)' },
-      ziel: { leicht: 30, normal: 42, schwer: 55 },
+      ziel: { leicht: 15, normal: 21, schwer: 27 },
       tipp: 'Strichliste mit drei Spalten (S, D, T) macht das Zählen leicht und zeigt dir gleichzeitig deine Höhenverteilung.',
       varianten: { leichter: '45 Darts.', schwerer: 'Jeden Dart einfrieren und keine Pause zwischen den Aufnahmen – Konzentration über alle 60 Darts halten.' } },
     { id: 't8-d7', titel: 'Handflächen-Gruppen', minuten: 10, prio: 3,
@@ -807,7 +807,7 @@ export const tage = [
 <p>Laut diesem Modell braucht ein Spieler mit Einsteiger-Streuung grob 50 bis 55 Darts, ein Anfänger mit etwas engerer Streuung etwa 40 bis 45. Ab Kneipenniveau sinkt der Wert Richtung 30, und selbst sehr gute Spieler landen nicht unter etwa 21 Darts – denn 21 Ziele brauchen mindestens 21 Darts.</p>
 <p>Echte Einsteiger liegen oft deutlich höher als das Modell, weil Abpraller, Darts neben dem Board und Konzentrationslöcher dazukommen. Darum ist der Meilenstein dieser Stufe bewusst erreichbar formuliert: 1 bis 20 in höchstens 65 Darts. Wer am Ende der Stufe unter 55 kommt, hat ein sehr solides Fundament.</p>
 <p>Diese Zahlen sind Richtwerte, keine Grenzen. Der beste Vergleich bleibt dein eigener Wert: Notiere heute deine Darts-Zahl und schreib dazu, an welchen Zahlen du hängen geblieben bist. In drei Tagen beim Stufentest siehst du, wie viel sich bewegt hat.</p>
-<p>Für später: Ab Stufe 2 wird Around the Clock schwerer, etwa mit nur dem schmalen äußeren Single-Feld oder nur mit Doppeln. Dann wird aus dem Aufwärmspiel wieder ein echter Test.</p>` },
+<p>Für später: Ab Stufe 2 wird Around the Clock schwerer, etwa wenn nur ein bestimmtes Single-Feld zählt oder nur Doppel. Dann wird aus dem Aufwärmspiel wieder ein echter Test.</p>` },
       { titel: 'Mentales: Geduld, wenn du hängen bleibst', html: `<p>Irgendwann im Around the Clock passiert es: Du stehst auf der 13 und triffst einfach nicht. Sechs Darts, neun Darts, zwölf Darts. Der Ärger steigt, die Routine wird kürzer, und plötzlich wirfst du hastig.</p>
 <p>Genau in diesem Moment trainierst du etwas, das später Legs entscheidet: das Doppel, das nicht fallen will. Die Situation ist dieselbe – ein Ziel, das sich verweigert, und eine wachsende Ungeduld.</p>
 <p><b>Was hilft:</b> Nach jeder verfehlten Aufnahme einen 3-R-Reset. Registrieren: wohin gingen die Darts? Vielleicht immer in dieselbe Nachbarzahl – dann hast du einen Hinweis. Rausatmen. Routine neu starten. Und dann bewusst einen kleineren Zielpunkt wählen, etwa die Mitte des großen Single-Felds statt „die 13“.</p>
@@ -829,7 +829,7 @@ export const tage = [
   },
   aufwaermen: { text: 'Lockern und Atem-Anker. Dann je 3 Darts auf die 20, 6, 3 und 11 – einmal um die vier Achsen des Boards, um alle Richtungen zu spüren.', minuten: 5 },
   drills: [
-    { id: 't9-d1', titel: 'Around the Clock mit Protokoll', minuten: 12, prio: 1,
+    { id: 't9-d1', titel: 'Around the Clock mit Protokoll', minuten: 14, prio: 1,
       wie: `<p>Around the Clock von <b>1 bis 20</b>: Jedes Feld der Zahl zählt, weiter erst nach Treffer. Zielpunkt ist die Mitte des großen Single-Felds. Notiere für jede Zahl, wie viele Darts du gebraucht hast. Am Ende markierst du die drei teuersten Zahlen.</p><p>Eintragen: benötigte Darts insgesamt.</p>`,
       eingabe: { typ: 'darts', label: 'Benötigte Darts für 1–20' },
       ziel: { leicht: 80, normal: 65, schwer: 52 },
@@ -872,7 +872,7 @@ export const tage = [
       tipp: 'Zielpunkt ist das große Single-Feld. Das Triple anzuvisieren kostet hier mehr Singles, als es Triples bringt.',
       varianten: { leichter: 'Nur 1 bis 10 und Bull (33 Darts) – Ergebnis mal zwei grob vergleichen.', schwerer: 'Reihenfolge rückwärts von 20 bis 1, dann Bull.' } }
   ],
-  challenge: { id: 't9-c', titel: 'Rückwärts-Uhr', minuten: 12,
+  challenge: { id: 't9-c', titel: 'Rückwärts-Uhr', minuten: 15,
     wie: `<p>Around the Clock rückwärts: von <b>20 bis 1</b>, jedes Feld der Zahl zählt, weiter erst nach Treffer. Zähle alle Darts bis zum Treffer auf die 1. Die ungewohnte Reihenfolge verhindert den Autopiloten.</p>`,
     eingabe: { typ: 'darts', label: 'Benötigte Darts für 20 bis 1' },
     medaillen: { bronze: 90, silber: 70, gold: 55 } },
@@ -883,7 +883,7 @@ export const tage = [
   tag: 10, stufe: 1, titel: 'Scoring-Grundlagen: Warum die Triple 20?', fokus: 'scoring', minuten: 45, test: false,
   lektion: {
     html: `<p>Bisher ging es vor allem um Bewegung. Heute geht es um Punkte. Im Spiel 501 musst du von 501 auf null kommen, und der größte Teil dieses Weges besteht aus <b>Scoring</b>: möglichst viele Punkte pro Aufnahme. Das wichtigste Ziel dafür ist die Triple 20 – aber warum eigentlich, und ist sie für dich schon das richtige Ziel?</p>
-<p><b>Die Rechnung.</b> Die Triple 20 bringt 60 Punkte, das ist das höchste Einzelfeld auf dem Board (das Bull bringt 50). Drei Triple 20 ergeben 180, das Maximum einer Aufnahme. Darunter liegt die große Single 20, die dir auch bei einem leicht zu tiefen Wurf noch 20 Punkte bringt.</p>
+<p><b>Die Rechnung.</b> Die Triple 20 bringt 60 Punkte, das ist das höchste Einzelfeld auf dem Board (das Bull bringt 50). Drei Triple 20 ergeben 180, das Maximum einer Aufnahme. Darunter liegt das innere Single-Feld der 20, das dir auch bei einem leicht zu tiefen Wurf noch 20 Punkte bringt.</p>
 <p><b>Die Nachbarn.</b> Links neben der 20 liegt die 5, rechts die 1. Ein seitlicher Fehlwurf ist also teuer. Bei der 19 sind es die 7 und die 3 – ein seitlicher Fehler kostet dort weniger. Deshalb ist die 19 die klassische Ausweichzahl: Wenn die 20 verdeckt ist oder dir an einem Tag gar nicht liegt, ist die Triple 19 mit 57 Punkten eine sehr gute Alternative.</p>
 <p><b>Was die Mathematik sagt.</b> Statistiker haben berechnet, dass die Mitte der Triple 20 nur bis zu einer bestimmten Streuung der beste Zielpunkt ist. Wer sehr breit streut, würde rein rechnerisch mit einem Zielpunkt in der Gegend der Triple 19 etwas mehr Punkte machen. Der Gewinn ist für Einsteiger aber klein, ein paar Punkte im Average. Der Lerneffekt eines festen Hauptziels ist dagegen groß. Darum bleibt in diesem Kurs die Triple 20 dein Hauptziel, die 19 lernst du heute als bewusste Ausweichoption kennen.</p>
 <p><b>Konstanz schlägt einzelne Triples.</b> Dein Scoring hängt weniger davon ab, wie oft du die Triple triffst, als davon, wie zuverlässig du im 20er-Segment bleibst. Eine Aufnahme mit drei Single 20 bringt 60 Punkte. Eine Triple 20 mit zwei Fehlwürfen in 5 und 1 bringt 66 – kaum mehr, obwohl sie sich nach viel mehr anfühlt. Ohne die Triple bringen 5, 1 und eine Single 20 nur noch 26.</p>
@@ -951,7 +951,7 @@ export const tage = [
     { id: 't10-d5', titel: '60 Darts auf die 19 (1-2-3-Wertung)', minuten: 12, prio: 3,
       wie: `<p><b>60 Darts (20 Aufnahmen)</b> auf die 19, Zielpunkt Triple-Mitte. Wertung: Single 19 = 1, Double 19 = 2, Triple 19 = 3, alles andere 0. Vergleiche mit deinem 20er-Wert von Tag 8.</p>`,
       eingabe: { typ: 'punkte', max: 180, label: 'Punkte aus 60 Darts auf die 19 (S=1, D=2, T=3)' },
-      ziel: { leicht: 28, normal: 40, schwer: 52 },
+      ziel: { leicht: 14, normal: 20, schwer: 26 },
       tipp: 'Wenn du auf die 19 deutlich mehr Punkte machst als auf die 20, notiere es – die 19 könnte deine Ausweichzahl werden.',
       varianten: { leichter: '45 Darts.', schwerer: 'Abwechselnd je eine Aufnahme auf 19 und 18, beide mit 1-2-3-Wertung.' } },
     { id: 't10-d6', titel: 'Virtueller Gegner 40+', minuten: 10, prio: 3,
@@ -1011,7 +1011,7 @@ export const tage = [
 <p>Und denk an die Profis: Selbst die Besten verfehlen mehr als jeden zweiten Doppeldart. Verfehlen gehört zum Doppel wie der Dart zum Board. Was zählt, ist, dass du ruhig bleibst und den nächsten Dart genauso wirfst wie den ersten.</p>` }
     ],
     fehler: [
-      { bild: 'Die Darts auf die D20 landen in der Triple oder im großen Single-Feld.', ursache: 'Du triffst die Höhe nicht, oft weil die Bewegung auf die Triple eingeschliffen ist.', korrektur: 'Zielpunkt bewusst auf die Mitte des Doppelfelds setzen und die Doppel-Zone (D20 plus kleines Single 20) zählen, bis die Höhe stimmt.' },
+      { bild: 'Die Darts auf die D20 landen in der Triple oder im großen Single-Feld.', ursache: 'Du triffst die Höhe nicht, oft weil die Bewegung auf die Triple eingeschliffen ist.', korrektur: 'Zielpunkt bewusst auf die Mitte des Doppelfelds setzen und die Doppel-Zone (D20 plus äußeres Single 20) zählen, bis die Höhe stimmt.' },
       { bild: 'Du vermeidest Fehlwürfe nach außen und triffst deshalb ständig innen.', ursache: 'Angst, „neben das Board“ zu werfen.', korrektur: 'Außen vorbei kostet nichts. Ziel auf die Mitte des Doppels – ein Dart darüber ist kein Fehler.' },
       { bild: 'Bei ungeraden Resten wirfst du direkt aufs Doppel.', ursache: 'Die Regel „ungerade: erst ein Single“ ist noch nicht verinnerlicht.', korrektur: 'Vor jedem Wurf laut sagen: gerade oder ungerade? Bei ungerade erst ein Single, das 32 oder 16 übrig lässt.' },
       { bild: 'Nach vielen Fehlwürfen wirst du hektisch und wirfst ohne Routine.', ursache: 'Frust über die niedrige Trefferquote.', korrektur: 'Erwartung anpassen: Einer von 20 bis 50 Darts ist normal. 3-R-Reset nach jeder Aufnahme ohne Treffer.' },
@@ -1022,8 +1022,8 @@ export const tage = [
   aufwaermen: { text: 'Lockern und Atem-Anker. Dann je 6 lockere Darts auf D20, D16 und D8 – einfach den äußeren Ring ansehen und das Gefühl für die Höhe suchen.', minuten: 5 },
   drills: [
     { id: 't11-d1', titel: 'Doppel-Zone 20', minuten: 12, prio: 1,
-      wie: `<p><b>10 Aufnahmen (30 Darts)</b> auf die Doppel 20, Zielpunkt Mitte des Doppelfelds. Gezählt wird jeder Dart, der in der D20 <b>oder</b> im kleinen Single-Feld der 20 (zwischen Triple- und Doppel-Ring) landet. So trainierst du die richtige Höhe für das oberste Doppel.</p><p>Notiere zusätzlich echte D20-Treffer im Tagebuch.</p>`,
-      eingabe: { typ: 'treffer', von: 30, label: 'Darts in D20 oder kleinem Single 20 (von 30)' },
+      wie: `<p><b>10 Aufnahmen (30 Darts)</b> auf die Doppel 20, Zielpunkt Mitte des Doppelfelds. Gezählt wird jeder Dart, der in der D20 <b>oder</b> im äußeren Single-Feld der 20 (zwischen Triple- und Doppel-Ring) landet. So trainierst du die richtige Höhe für das oberste Doppel.</p><p>Notiere zusätzlich echte D20-Treffer im Tagebuch.</p>`,
+      eingabe: { typ: 'treffer', von: 30, label: 'Darts in D20 oder äußerem Single 20 (von 30)' },
       ziel: { leicht: 7, normal: 11, schwer: 15 },
       tipp: 'Landen viele Darts in der Triple, wirfst du mit deiner Scoring-Bewegung. Zielpunkt bewusst höher setzen, Bewegung gleich lassen.',
       varianten: { leichter: 'Gezählt wird das ganze 20er-Segment oberhalb der Triple inklusive Triple.', schwerer: 'Gezählt werden nur Darts in der D20 selbst.' } },
@@ -1046,7 +1046,7 @@ export const tage = [
       tipp: 'Die kleinen Doppel unten rechts (D2, D3, D17) sind für viele besonders schwer. Notiere, welche Doppel du getroffen hast.',
       varianten: { leichter: 'Nur die Kursdoppel D20, D16, D10 und D8, dreimal hintereinander durchspielen (36 Darts).', schwerer: 'Das Original: Bei 0 oder weniger ist Schluss – wie weit kommst du?' } },
     { id: 't11-d5', titel: 'Halbierungskette ab 32', minuten: 12, prio: 3,
-      wie: `<p><b>15 Aufnahmen</b>, jede beginnt bei Rest <b>32</b> (D16). Landet ein Dart im Single der Zielzahl, halbiert sich der Rest, und du gehst aufs nächste Doppel (16 → D8, 8 → D4 usw.). Trifft ein Dart eine andere Zahl, rechnest du: Bleibt ein gerader Rest bis 40, geht es auf dieses Doppel weiter; ist er ungerade, wirfst du erst ein passendes Single. Fällt der Rest unter 2, ist es ein Bust. Darts außerhalb des Boards ändern nichts.</p><p>Eintragen: Aufnahmen, die mit einem Doppeltreffer enden.</p>`,
+      wie: `<p><b>15 Aufnahmen</b>, jede beginnt bei Rest <b>32</b> (D16). Landet ein Dart im Single der Zielzahl, halbiert sich der Rest, und du gehst aufs nächste Doppel (16 → D8, 8 → D4 usw.). Trifft ein Dart eine andere Zahl, rechnest du: Bleibt ein gerader Rest bis 40, geht es auf dieses Doppel weiter; ist er ungerade, wirfst du erst ein passendes Single. Bleibt genau 1 übrig, fällt der Rest unter 0 oder erreichst du 0 ohne Doppel, ist es ein Bust. Darts außerhalb des Boards ändern nichts.</p><p>Eintragen: Aufnahmen, die mit einem Doppeltreffer enden.</p>`,
       eingabe: { typ: 'punkte', max: 15, label: 'Gecheckte Aufnahmen ab Rest 32 (von 15)' },
       ziel: { leicht: 1, normal: 2, schwer: 4 },
       tipp: 'Diese Übung trainiert Rechnen und Zielen zugleich. Sag den neuen Rest nach jedem Dart laut, bevor du weiterwirfst.',
@@ -1090,7 +1090,7 @@ export const tage = [
 <p><b>5. Weitere Messwerte:</b> Je nach Zeitbudget wirfst du die Vergleichsdrills – denselben Basis-Drill wie an Tag 1, die 15/15/15-Routine, den Bull-Test oder das Singles Training. Jeder dieser Werte ist ein eigener Vergleichspunkt für später.</p>
 <p>Wenn du nur 15 Minuten hast, machst du Aufwärmen, Around the Clock und die Challenge. Das reicht für den Meilenstein. Die übrigen Drills kannst du an einem der nächsten Tage nachholen, solange du das Protokoll nicht veränderst.</p>
 <p>Nach dem Test trägst du alle Werte ein. Die App vergleicht sie mit deinem Start und schlägt dir vor, wie es weitergeht.</p>` },
-      { titel: 'Statistik: Warum ein Test schwankt – und wie du ihn richtig liest', html: `<p>Ein wichtiger Befund aus der Kursrecherche: Zehn Darts reichen statistisch nicht, um jemanden sicher einzustufen. Wer in Wahrheit nur jedes sechzehnte Doppel trifft, landet in fast jedem vierten Fünf-Dart-Test trotzdem einen Treffer. Und wer jedes fünfte trifft, bleibt in einem Drittel der Tests ganz ohne Treffer. Ein einzelner Treffer sagt also fast nichts.</p>
+      { titel: 'Statistik: Warum ein Test schwankt – und wie du ihn richtig liest', html: `<p>Ein wichtiger Befund aus der Kursrecherche: Zehn Darts reichen statistisch nicht, um jemanden sicher einzustufen. Wer in Wahrheit nur jedes sechzehnte Doppel trifft, landet in gut jedem vierten Fünf-Dart-Test trotzdem einen Treffer. Und wer jedes fünfte trifft, bleibt in einem Drittel der Tests ganz ohne Treffer. Ein einzelner Treffer sagt also fast nichts.</p>
 <p>Deshalb besteht der Stufentest nicht nur aus dem Einstufungstest, sondern aus mehreren Messungen mit deutlich mehr Darts. Around the Clock mit 50 bis 70 Darts, 10 Aufnahmen Scoring mit 30 Darts, der Basis-Drill mit 45 Darts – zusammen ergeben sie ein viel stabileres Bild als 10 Darts allein.</p>
 <p>Zwei Folgerungen für dich: Erstens, sei nicht enttäuscht, wenn der Einstufungstest heute nicht besser ausfällt als am Anfang. Er schwankt stark. Schau lieber auf die Segment-Treffer und die Nähe deiner Darts zum Ziel – die App wertet auch diese aus. Zweitens, freu dich über einen guten Wert, aber leite daraus nicht zu viel ab. Ein einzelner starker Tag ist schön, eine stabile Verbesserung über mehrere Messungen ist echter Fortschritt.</p>
 <p>Wenn du bei einem Meilenstein knapp scheiterst, ist das kein Urteil. Mit einem anderen Tagesverlauf hättest du ihn vielleicht geschafft. Darum bietet die App dir in solchen Fällen an, gezielt zu wiederholen statt alles neu zu beginnen.</p>` },
@@ -1125,7 +1125,7 @@ export const tage = [
   },
   aufwaermen: { text: 'Lockern und Atem-Anker. Dann je 2 Aufnahmen auf Triple 20, Triple 19 und dein Test-Doppel, zum Schluss zwei Runden Box-Atmung. Nicht länger als an anderen Tagen.', minuten: 6 },
   drills: [
-    { id: 't12-d1', titel: 'Meilenstein: Around the Clock', minuten: 12, prio: 1,
+    { id: 't12-d1', titel: 'Meilenstein: Around the Clock', minuten: 14, prio: 1,
       wie: `<p>Around the Clock von <b>1 bis 20</b>, jedes Feld der Zahl zählt, weiter erst nach Treffer. Zähle alle Darts bis zum Treffer auf die 20. Ein Durchgang, keine Wiederholung.</p><p><b>Meilenstein der Stufe: höchstens 65 Darts.</b></p>`,
       eingabe: { typ: 'darts', label: 'Benötigte Darts für 1–20' },
       ziel: { leicht: 80, normal: 65, schwer: 52 },
@@ -1142,7 +1142,7 @@ export const tage = [
       eingabe: { typ: 'treffer', von: 21, label: 'Treffer auf dein Doppel (von 21 Darts)' },
       ziel: { leicht: 1, normal: 2, schwer: 3 },
       tipp: 'Ein Treffer ist für Stufe 1 ein gutes Ergebnis. Achte auf die Höhe: Landen die Fehlwürfe außen, stimmt die Richtung.',
-      varianten: { leichter: 'Darts im Doppel oder knapp innen im kleinen Single-Feld zählen.', schwerer: '30 Darts statt 21, aber nur die ersten 21 werden eingetragen.' } },
+      varianten: { leichter: 'Darts im Doppel oder knapp innen im äußeren Single-Feld zählen.', schwerer: '30 Darts statt 21, aber nur die ersten 21 werden eingetragen.' } },
     { id: 't12-d4', titel: 'Singles Training (63 Darts)', minuten: 12, prio: 3,
       wie: `<p>Wie an Tag 9: Zahlen 1 bis 20, dann Bull, auf jede Zahl genau <b>3 Darts</b>, es geht immer weiter. Wertung: Single = 1, Double = 2, Triple = 3, Single-Bull = 1, Bull = 2. Vergleiche mit deinem Wert von Tag 9.</p>`,
       eingabe: { typ: 'punkte', max: 186, label: 'Punkte aus 63 Darts (S=1, D=2, T=3)' },
@@ -1164,7 +1164,7 @@ export const tage = [
     { id: 't12-d7', titel: '60 Darts auf die 20 (1-2-3-Wertung)', minuten: 12, prio: 3,
       wie: `<p><b>60 Darts</b> auf die 20, Zielpunkt Triple-Mitte. Wertung: Single 20 = 1, Double 20 = 2, Triple 20 = 3, alles andere 0. Vergleiche mit deinem Wert von Tag 8.</p>`,
       eingabe: { typ: 'punkte', max: 180, label: 'Punkte aus 60 Darts (S=1, D=2, T=3)' },
-      ziel: { leicht: 33, normal: 45, schwer: 58 },
+      ziel: { leicht: 17, normal: 23, schwer: 29 },
       tipp: 'Strichliste mit drei Spalten – so siehst du auch, wie sich deine Höhenverteilung verändert hat.',
       varianten: { leichter: '45 Darts.', schwerer: 'Jeden Dart einfrieren und ohne Pause durchwerfen.' } }
   ],
