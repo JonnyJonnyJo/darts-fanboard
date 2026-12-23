@@ -944,5 +944,255 @@ export const tage = [
       medaillen: { bronze: 750, silber: 850, gold: 960 } },
     reflexion: 'Welches Tempo hat dir heute die engste Gruppe gebracht? Wann hast du deine Reset-Pause eingesetzt, und hat sie geholfen?',
     hausaufgabe: 'Übe den Atem-Anker dreimal am Tag für eine Minute, etwa vor dem Essen: vier Sekunden ein, sechs Sekunden aus. Je vertrauter er dir ist, desto schneller wirkt er am Board.'
+  },
+  {
+    tag: 21, stufe: 2, titel: 'Checkouts bis 40: ungerade Reste', fokus: 'checkout', minuten: 45, test: false,
+    lektion: {
+      html: `<p>Gerade Reste bis 40 kennst du jetzt: Die Hälfte ist das Doppel. Aber was, wenn 37 übrig ist? Oder 23? Ein ungerader Rest lässt sich nie mit einem Doppel beenden, denn jedes Doppel ist eine gerade Zahl. Du brauchst also zuerst einen <b>Stellungswurf</b>, auch Setup genannt.</p>
+<p><b>Die Grundidee:</b> Mit einer Single machst du aus dem ungeraden Rest einen geraden, am besten deinen Wunschrest. Bei 37 wirfst du auf die Single 5 und hast dann 32 Rest, also D16. Bei 23 wirfst du auf die Single 7 und hast 16 Rest, also D8.</p>
+<p><b>Die Wunschreste</b> sind die aus der Doppel-Kette: <b>32, 16, 8, 4 und 2</b>. Sie lassen sich oft halbieren und verzeihen Fehlwürfe nach innen. Wer die 40er-Schule bevorzugt, stellt stattdessen auf 40 oder 20.</p>
+<p><b>Eine einfache Regel für den Kopf:</b> Zieh von deinem Rest den größten Wunschrest ab, der passt, und schau, ob eine Single übrig bleibt, die es auf dem Board gibt.</p>
+<ul>
+<li>33 bis 39: Single 1 bis 7, dann D16 (zum Beispiel 35 = 3 und D16).</li>
+<li>17 bis 31: Single 1 bis 15, dann D8 (zum Beispiel 27 = 11 und D8).</li>
+<li>9 bis 15: Single 1 bis 7, dann D4 (zum Beispiel 13 = 5 und D4).</li>
+<li>5 und 7: Single 1 oder 3, dann D2. Und 3 = Single 1, dann D1.</li>
+</ul>
+<p><b>Ziel für den Setup-Dart ist das große Single-Feld</b> zwischen Triple- und Doppelring. Es ist das breiteste Stück des Segments. Eine Triple brauchst du hier nicht, und bei kleinen Resten kann sie sogar schaden: Bei 7 Rest wäre eine T3 ein Bust.</p>
+<p><b>Der wichtigste Satz des Tages:</b> Der Setup-Dart verdient volle Konzentration. Er fühlt sich unwichtig an, weil er kein Doppel ist. Doch wer ihn nachlässig wirft, steht danach wieder auf einem ungeraden Rest und hat einen Dart verschenkt.</p>
+<p>Heute übst du das Rechnen, das Stellen und das Checken als Einheit. Am Ende sollst du jeden ungeraden Rest bis 39 ohne Zögern ansagen können.</p>`,
+      vertiefung: [
+        { titel: 'Die Tabelle im Kopf: 16er-Schule', html: `<p>Hier sind alle ungeraden Reste von 3 bis 39 mit einem Standardweg, der auf D16, D8, D4, D2 oder D1 führt. Alle Wege sind nachgerechnet.</p>
+<ul>
+<li><b>39</b> = 7, D16 · <b>37</b> = 5, D16 · <b>35</b> = 3, D16 · <b>33</b> = 1, D16</li>
+<li><b>31</b> = 15, D8 · <b>29</b> = 13, D8 · <b>27</b> = 11, D8 · <b>25</b> = 9, D8</li>
+<li><b>23</b> = 7, D8 · <b>21</b> = 5, D8 · <b>19</b> = 3, D8 · <b>17</b> = 1, D8</li>
+<li><b>15</b> = 7, D4 · <b>13</b> = 5, D4 · <b>11</b> = 3, D4 · <b>9</b> = 1, D4</li>
+<li><b>7</b> = 3, D2 · <b>5</b> = 1, D2 · <b>3</b> = 1, D1</li>
+</ul>
+<p>Erkennst du das Muster? Die Singles wiederholen sich: 7, 5, 3, 1 für die Bereiche über 32, über 8 und über 2. Nur der Bereich 17 bis 31 braucht mehr Zahlen, nämlich die ungeraden Singles von 1 bis 15.</p>
+<p>Du musst die Tabelle nicht heute auswendig lernen. Es reicht, das Prinzip zu verstehen: <b>Wunschrest abziehen, Single werfen, Doppel spielen.</b> Mit jedem Training sitzt ein Weg mehr im Kopf.</p>
+<p>Profis haben solche Wege fest gespeichert und entscheiden am Board nicht mehr. Trainer empfehlen genau das, weil eine Entscheidung unter Druck zusätzlich belastet. Je öfter du die Wege heute laut ansagst, desto schneller sind sie automatisch.</p>` },
+        { titel: 'Die 40er-Schule als Alternative', html: `<p>Nicht jeder mag die D16. Wer sich auf der D20 wohler fühlt, stellt ungerade Reste auf 40 oder 20 statt auf 32 oder 16.</p>
+<p><b>Beispiele aus der 40er-Schule:</b> 39 = 19 und D10, 37 = 17 und D10, 35 = 15 und D10, 33 = 13 und D10. Moment, warum D10 und nicht D20? Weil 39 minus 19 genau 20 ergibt, und 20 Rest heißt D10. Auf 40 stellen kannst du von einem Rest unter 40 natürlich nicht, also bleibt die nächste Station der 40er-Kette.</p>
+<p>Das zeigt die Schwäche dieser Schule bei Resten unter 40: Du landest oft auf der D10, einem seitlichen Doppel. Die 16er-Schule bringt dich dagegen öfter auf ein Doppel mit langer Halbierungskette.</p>
+<p>Über 40 sieht es anders aus. Bei 41 bis 60 ist die D20 ein starkes Ziel, weil du mit einer Single 20 oder einer anderen großen Zahl leicht auf 40 kommst. Darum geht es an einem späteren Tag dieser Stufe.</p>
+<p><b>Empfehlung:</b> Lerne für Reste bis 40 zuerst die 16er-Schule. Sie ist einheitlich und verzeiht mehr. Nutze die 40er-Wege als zweite Option, wenn dir eine Zahl im 16er-Weg nicht liegt. Beide Varianten sind gültig. Entscheidend ist, dass du dich <b>vorher</b> festlegst und nicht am Board grübelst.</p>` },
+        { titel: 'Wenn der Setup-Dart danebengeht', html: `<p>Kein Setup-Dart ist sicher. Es lohnt sich deshalb, die häufigsten Fehlwürfe einmal durchzurechnen, damit sie dich am Board nicht überraschen.</p>
+<p><b>Beispiel 39, Ziel Single 7:</b></p>
+<ul>
+<li>Single 7 getroffen: 32 Rest, D16. Plan erfüllt.</li>
+<li>Single 19 (rechter Nachbar): 20 Rest, D10. Auch gut.</li>
+<li>Single 16 (linker Nachbar): 23 Rest. Ungerade, also neu stellen: 7, dann D8.</li>
+<li>Triple 7: 39 − 21 = 18 Rest, D9. Gerade, also spielbar.</li>
+</ul>
+<p><b>Beispiel 3, Ziel Single 1:</b> Hier wird es tückisch. Triffst du die Single 1, bleibt 2 Rest und du gehst auf die D1. Triffst du aber die Triple 1, ist der Rest null ohne Doppel, also Bust. Triffst du die Double 1, bleibt genau 1 Punkt übrig, ebenfalls Bust. Bei sehr kleinen Resten zielst du deshalb bewusst auf das große Single-Feld, weit weg von Triple und Doppel.</p>
+<p><b>Beispiel 7, Ziel Single 3:</b> Eine Triple 3 wäre 9 Punkte, mehr als dein Rest. Bust.</p>
+<p>Die Lehre: Je kleiner der Rest, desto mehr kommt es auf das große Single-Feld an. Und nach jedem Dart rechnest du neu, wie in der Doppel-Kette gelernt.</p>` },
+        { titel: 'Warum der Setup-Dart unterschätzt wird', html: `<p>Viele Spieler werfen Setup-Darts mit halber Aufmerksamkeit. Der Kopf ist schon beim Doppel. Das Ergebnis: eine Single in der falschen Zahl, ein ungerader Rest und ein verlorener Dart.</p>
+<p><b>Drei Gründe, warum der Setup-Dart volle Konzentration verdient:</b></p>
+<ul>
+<li>Er ist ein Zieldart wie jeder andere, nur auf ein ungewohntes Feld. Die 13 oder die 11 wirfst du viel seltener als die 20.</li>
+<li>Er entscheidet, ob du danach eine echte Chance hast. Ohne gerade Zahl kein Doppel.</li>
+<li>Er wird unter Druck gern hastig geworfen, weil er sich „leicht“ anfühlt.</li>
+</ul>
+<p><b>So machst du es richtig:</b> Ansage „Single 7, dann D16“, volle Routine, Blick auf die Mitte des großen Single-Feldes. Erst wenn der Dart steckt, denkst du an das Doppel.</p>
+<p>Ein Grundsatz aus der Checkout-Lehre passt hierzu: Mit dem letzten Dart einer Aufnahme ist ein sicheres großes Single-Feld, das einen Standardrest hinterlässt, meist besser als ein riskanter Wurf. Wer bei 37 Rest nur noch einen Dart hat, stellt mit der Single 5 auf 32. Dann beginnt die nächste Aufnahme direkt auf dem Doppel.</p>
+<p>Heute bekommst du dafür einen eigenen Präzisions-Drill auf die typischen Setup-Zahlen.</p>` },
+        { titel: 'Around the Clock als Setup-Training', html: `<p>Für den Setup-Dart brauchst du Zahlen, die du sonst kaum wirfst: 1, 3, 5, 7, 9, 11, 13, 15. Ein einfacher Weg, sie alle zu trainieren, ist das gute alte <b>Around the Clock</b>: 1 bis 20 der Reihe nach, jedes Feld der Zahl zählt, erst nach einem Treffer geht es weiter.</p>
+<p>In Stufe 1 hast du dieses Spiel als Rundum-Test kennengelernt. Jetzt bekommt es einen neuen Sinn: Jede Zahl ist ein möglicher Setup-Dart. Wer Around the Clock in wenigen Darts schafft, hat für jede ungerade Restzahl ein gutes Gefühl.</p>
+<p><b>Eine Einordnung aus Modellrechnungen:</b> Unter 25 Darts für 1 bis 20 plus Bull gilt als stark, 25 bis 35 als solide, 35 bis 50 als Einsteigerniveau. Ohne Bull liegen die Werte etwas darunter. Das sind Modellwerte, keine gemessenen Normen. Viel wichtiger ist dein eigener Vergleich mit Stufe 1.</p>
+<p><b>Ein Tipp für das Protokoll:</b> Notiere bei jeder Zahl, wie viele Darts du gebraucht hast. Die drei oder vier teuersten Zahlen sind deine Problemzahlen. Liegen ungerade Setup-Zahlen darunter, wirfst du in den nächsten Tagen am Ende jeder Einheit ein paar Darts auf genau diese Felder.</p>
+<p>So wird ein Einsteiger-Spiel zu einem gezielten Checkout-Training.</p>` }
+      ],
+      fehler: [
+        { bild: 'Du wirfst bei einem ungeraden Rest direkt aufs Doppel', ursache: 'Gewohnheit aus dem Doppeltraining, Rest nicht geprüft.', korrektur: 'Vor jeder Aufnahme fragen: gerade oder ungerade? Bei ungerade erst die Single.' },
+        { bild: 'Der Setup-Dart landet in der Triple und du überwirfst dich', ursache: 'Ziel war die Triple-Gegend statt des großen Single-Feldes.', korrektur: 'Bei Setups immer die Mitte des großen Single-Feldes zwischen Triple- und Doppelring anvisieren.' },
+        { bild: 'Nach dem Setup stehst du am Board und rechnest lange', ursache: 'Der Weg wurde vorher nicht vollständig festgelegt.', korrektur: 'Vor dem ersten Dart den ganzen Weg ansagen: „5, dann D16“.' },
+        { bild: 'Der Setup-Dart geht hastig in die Nachbarzahl', ursache: 'Er wird als unwichtig empfunden und ohne Routine geworfen.', korrektur: 'Volle Routine auch für den Setup-Dart, Blick auf das große Single-Feld.' },
+        { bild: 'Bei 3 Rest überwirfst du dich mit einer D1 oder T1', ursache: 'Bei sehr kleinen Resten machen Doppel und Triple der Zahl einen Bust.', korrektur: 'Bewusst auf die Mitte des großen Single-Feldes der 1 zielen.' }
+      ],
+      merke: ['Ungerade? Erst eine Single, dann das Doppel.', 'Wunschreste: 32, 16, 8, 4, 2.', 'Setup auf das große Single-Feld, nicht auf die Triple.', 'Der Setup-Dart verdient volle Konzentration.']
+    },
+    aufwaermen: { text: 'Arm lockern, dann je 3 Darts auf die große 7, 5, 3 und 1, danach je 3 Darts auf D16 und D8. So kennst du heute schon alle Ziele der Lektion.', minuten: 6 },
+    drills: [
+      { id: 't21-d1', titel: 'Setup-Präzision', minuten: 12, prio: 1,
+        wie: `<p><b>45 Darts</b> als Setup-Würfe: je <b>9 Darts</b> (3 Aufnahmen) auf das große Single-Feld der 7, 5, 3, 1 und 15. Gezählt wird jeder Dart im richtigen Segment (Single, Double oder Triple, Hauptsache die Zahl stimmt).</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Setup-Darts im richtigen Segment (von 45)' },
+        ziel: { leicht: 20, normal: 24, schwer: 28 },
+        tipp: 'Leiden die unteren Zahlen 7 und 3 am meisten, setzt du bei tiefen Zielen falsch an. Ansatzpunkt etwas absenken, Bewegung und Tempo gleich lassen.',
+        varianten: { leichter: 'Nur 7, 5 und 3, je 9 Darts.', schwerer: 'Nur Darts im großen Single-Feld zählen, nicht Triple oder Double.' } },
+      { id: 't21-d2', titel: 'Ungerade Reste', minuten: 12, prio: 2,
+        wie: `<p>Je ein Durchgang mit 3 Darts auf diese Reste: <b>39, 35, 31, 27, 25, 21, 17, 15, 11, 7</b>. Danach die Liste ein zweites Mal, also 20 Durchgänge. Echte Regeln: Double Out, Bust beendet den Durchgang. Sag vor jedem Durchgang den Weg an.</p>
+<p>Zähle die gecheckten Durchgänge.</p>`,
+        eingabe: { typ: 'punkte', label: 'Gecheckte Reste (von 20)', max: 20 },
+        ziel: { leicht: 1, normal: 2, schwer: 4 },
+        tipp: 'Verlierst du viele Durchgänge schon beim Setup, ist der Dart zu hastig. Volle Routine auch für die Single.',
+        varianten: { leichter: '6 Darts pro Durchgang.', schwerer: 'Liste rückwärts und mit der 40er-Schule als Weg.' } },
+      { id: 't21-d3', titel: 'Kopfrechnen am Board', minuten: 12, prio: 2,
+        wie: `<p>Schreib die ungeraden Zahlen von 3 bis 39 auf Zettel und mische sie. Zieh <b>10 Zettel</b>. Für jede Zahl sagst du den Weg laut an, bevor du die Darts in die Hand nimmst, und wirfst dann einen Durchgang mit 3 Darts.</p>
+<p>Abhaken, wenn du bei allen 10 Resten ohne Zögern einen gültigen Weg genannt hast.</p>`,
+        eingabe: { typ: 'erledigt', label: '10 ungerade Reste mit Weg angesagt und geworfen' },
+        tipp: 'Brauchst du bei Zahlen zwischen 17 und 31 lange, merk dir: minus 16, und die Single bleibt übrig.',
+        varianten: { leichter: 'Die Tabelle aus der Vertiefung liegt sichtbar neben dir.', schwerer: '15 Zettel, und jeder Weg muss in höchstens drei Sekunden angesagt sein.' } },
+      { id: 't21-d4', titel: 'Große Singles', minuten: 10, prio: 2,
+        wie: `<p><b>15 Aufnahmen (45 Darts)</b>: je 5 Aufnahmen auf das große Single-Feld der 19, der 17 und der 15. Zähle jeden Dart im richtigen Segment.</p>
+<p>Diese drei Zahlen brauchst du oft als Setup, etwa bei 51 (19 und D16) oder 31 (15 und D8).</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Darts im richtigen Segment (von 45)' },
+        ziel: { leicht: 19, normal: 23, schwer: 27 },
+        tipp: 'Leidet die 17 (unten rechts) am meisten, kippt dein Handgelenk bei tiefen Zielen. Hand gerade auf der Linie durchziehen.',
+        varianten: { leichter: 'Nur 19 und 15.', schwerer: 'Pro Aufnahme ein Dart auf jede der drei Zahlen.' } },
+      { id: 't21-d5', titel: 'Kleine Reste, große Fallen', minuten: 12, prio: 3,
+        wie: `<p>Je ein Durchgang mit 3 Darts auf die Reste <b>9, 7, 5 und 3</b>, das Ganze viermal hintereinander, also 16 Durchgänge. Echte Regeln: Bei 3 Rest macht eine T1 oder D1 einen Bust, bei 7 Rest eine T3.</p>
+<p>Zähle die gecheckten Durchgänge.</p>`,
+        eingabe: { typ: 'punkte', label: 'Gecheckte Durchgänge (von 16)', max: 16 },
+        ziel: { leicht: 1, normal: 2, schwer: 3 },
+        tipp: 'Überwirfst du dich oft beim Setup, zielst du zu nah an Triple oder Doppel. Mitte des großen Single-Feldes anvisieren.',
+        varianten: { leichter: 'Nur 9 und 7, je achtmal.', schwerer: 'Ein Checkout zählt nur, wenn der Setup-Dart beim ersten Versuch sitzt.' } },
+      { id: 't21-d6', titel: 'Zielfelder D8 und D4', minuten: 10, prio: 3,
+        wie: `<p><b>45 Darts</b>: 24 auf die D8 und 21 auf die D4, jeweils in ganzen Aufnahmen. Das sind die Doppel, auf denen die meisten ungeraden Reste unter 32 enden. Zähle alle Treffer.</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Treffer auf D8 und D4 (von 45)' },
+        ziel: { leicht: 2, normal: 3, schwer: 5 },
+        tipp: 'Gehen bei der D4 viele Darts in die 18 oder 13, drehst du nach der D8 nicht weit genug zurück. Neu ausrichten, Füße bleiben.',
+        varianten: { leichter: 'Nur D8.', schwerer: 'Vor jeder Aufnahme zuerst einen Setup-Dart auf eine kleine Single, erst dann aufs Doppel.' } },
+      { id: 't21-d7', titel: 'Around the Clock 1 bis 20', minuten: 10, prio: 3,
+        wie: `<p>Around the Clock von <b>1 bis 20</b>: Jedes Feld der Zahl zählt, erst nach einem Treffer geht es weiter. Zähle alle Darts bis zum Treffer auf die 20 und notiere für jede Zahl, wie viele Darts du gebraucht hast.</p>`,
+        eingabe: { typ: 'darts', label: 'Benötigte Darts für 1 bis 20' },
+        ziel: { leicht: 48, normal: 40, schwer: 33 },
+        tipp: 'Hängst du an den unteren Zahlen 3, 17, 19 fest, ist der Winkel ungewohnt. Ansatzpunkt tiefer, Bewegung gleich.',
+        varianten: { leichter: 'Nur 1 bis 10.', schwerer: 'Nur das große Single-Feld zählt, Triple und Double nicht.' } }
+    ],
+    challenge: { id: 't21-c', titel: 'Checkout-Liste ungerade', minuten: 10,
+      wie: `<p>Je ein Durchgang mit 3 Darts auf diese Reste: <b>37, 33, 29, 23, 19, 13, 11, 9, 5, 3</b>. Echte Regeln: Double Out, Bust beendet den Durchgang. Den Weg sagst du vorher an. Zähle die gecheckten Reste.</p>`,
+      eingabe: { typ: 'punkte', label: 'Gecheckte Reste (von 10)', max: 10 },
+      medaillen: { bronze: 1, silber: 2, gold: 3 } },
+    reflexion: 'Bei welchen ungeraden Resten musstest du am längsten überlegen? Hast du den Setup-Dart mit voller Routine geworfen oder nebenbei?',
+    hausaufgabe: 'Lerne die vier Bereiche der 16er-Schule: 33 bis 39 auf D16, 17 bis 31 auf D8, 9 bis 15 auf D4, 5 und 7 auf D2. Lass dir zehn ungerade Zahlen nennen und sag die Single und das Doppel sofort an.'
+  },
+  {
+    tag: 22, stufe: 2, titel: 'Selbstanalyse: Dein Trefferbild lesen', fokus: 'mental', minuten: 45, test: false,
+    lektion: {
+      html: `<p>Ab einem gewissen Niveau steht kein Trainer mehr bei jedem Wurf neben dir. Du musst dein eigener Trainer werden. Dafür brauchst du die Fähigkeit zur <b>Selbstanalyse</b>: Du liest an deinem Trefferbild ab, was in deinem Wurf passiert, und korrigierst gezielt.</p>
+<p><b>Die Fehler-Landkarte für Rechtshänder</b> (Linkshänder spiegeln links und rechts):</p>
+<ul>
+<li><b>Zu tief:</b> Ellenbogen sackt im Wurf ab, zu wenig Tempo oder ein später Release, bei dem die Hand schon nach unten zeigt.</li>
+<li><b>Zu hoch:</b> Handgelenk schnippt nicht in Wurfrichtung, zu früher Release oder zu viel Tempo.</li>
+<li><b>Links daneben:</b> Der Rumpf dreht sich mit, oder das Gewicht liegt nicht stabil auf dem vorderen Fuß.</li>
+<li><b>Rechts daneben:</b> Der Ellenbogen bricht nach außen aus, oft mit einer Tendenz nach rechts unten.</li>
+<li><b>Zufällig in alle Richtungen:</b> meist ein Release-Problem oder ein wechselnder Griffdruck.</li>
+</ul>
+<p>Diese Zuordnungen stammen aus erfahrenem Trainer- und Spielerwissen, nicht aus Studien. Sie nennen die <b>häufigste</b> Ursache, nicht die einzige. Nimm sie als erste Spur, nicht als fertiges Urteil. Manchmal steckt hinter einem Fehlerbild auch ganz banal ein verbogener Flight oder eine lockere Spitze.</p>
+<p><b>Warum sich Selbstanalyse lohnt:</b> Wer seine Fehler selbst lesen kann, trainiert gezielter. Statt einfach mehr Darts zu werfen, arbeitest du genau an der Stelle, die dich Punkte kostet. Das ist der Kern dessen, was in der Forschung gezieltes Üben heißt: klares Ziel, ehrliches Feedback, volle Aufmerksamkeit.</p>
+<p><b>Daten statt Gefühl:</b> Das Gefühl täuscht. Viele Spieler glauben, „immer links“ zu werfen, obwohl ihre Darts eigentlich zu tief sind. Deshalb protokollierst du heute 30 Darts genau. Erst wenn ein Fehlerbild mehrfach auftritt, ist es ein Muster. Ein einzelner Ausreißer sagt nichts.</p>
+<p><b>Die Ein-Korrektur-Regel:</b> Ändere immer nur <b>eine Sache</b> auf einmal. Wer gleichzeitig Stand, Griff und Release verändert, weiß hinterher nicht, was geholfen hat. Such das häufigste Muster, wähle die wahrscheinlichste Ursache und teste eine Korrektur über mindestens 50 Darts, bevor du urteilst.</p>
+<p><b>Dein Trainingstagebuch:</b> Notiere nach jedem Training drei Dinge: einen Messwert, dein häufigstes Fehlerbild und was du dagegen getan hast. Die Akademie speichert deine Messwerte automatisch. Das Fehlerbild kennst nur du. Nach zwei Wochen erkennst du darin Entwicklungen, die dir sonst entgangen wären.</p>`,
+      vertiefung: [
+        { titel: 'Die Diagnose-Session Schritt für Schritt', html: `<p>Eine gute Diagnose folgt immer demselben Ablauf. Du kannst ihn ab heute jederzeit wiederholen, etwa einmal pro Woche oder wenn sich dein Wurf plötzlich fremd anfühlt.</p>
+<ol>
+<li><b>Werfen:</b> 30 Darts auf ein festes Ziel, am besten die T20 oder das Bull.</li>
+<li><b>Protokollieren:</b> Nach jedem Dart notierst du seine Lage relativ zum Ziel: T für Treffer, O für oben, U für unten, L für links, R für rechts, auch kombiniert wie UL.</li>
+<li><b>Auswerten:</b> Zähle die Buchstaben. Gibt es eine Richtung, die klar häufiger vorkommt als die anderen?</li>
+<li><b>Unterscheiden:</b> Liegt der Schwerpunkt deiner Gruppe verschoben? Dann ist es ein systematischer Fehler, oft Ausrichtung, Stand oder Zielpunkt. Ist die Gruppe nur breit, aber mittig? Dann ist es Streuung, oft Release, Griff oder Tempo.</li>
+</ol>
+<p>Diese Trennung zwischen mittlerem Fehler und Streuung ist übrigens genau die, die auch in Studien zum Werfen gemessen wird. Sie ist also kein Trainertrick, sondern ein sauberes Messkonzept.</p>
+<p><b>Warum gerade 30 Darts?</b> Mit weniger Darts siehst du Zufall statt Muster. Mit deutlich mehr wirst du müde und misst deine Ermüdung mit. 30 Darts sind ein guter Kompromiss für eine schnelle, aber ehrliche Diagnose.</p>
+<p><b>Ein Tipp zur Auswertung:</b> Mal dir ein kleines Fadenkreuz auf Papier und setz für jeden Dart einen Punkt in das passende Feld. Nach 30 Darts siehst du auf einen Blick, ob die Punkte eine Wolke um die Mitte bilden oder ob sie sich in einer Ecke sammeln.</p>` },
+        { titel: 'Die Ursachen genauer: Ellenbogen, Handgelenk, Rumpf', html: `<p>Die meisten Fehlerbilder lassen sich auf drei Körperstellen zurückführen. Wer sie kennt, findet schneller die passende Korrektur.</p>
+<p><b>Der Ellenbogen</b> ist der Drehpunkt deiner Wurfbewegung. Sackt er ab, gehen die Darts tief. Bricht er nach außen aus, gehen sie nach rechts oder rechts unten. Nach innen geklappt, wandern sie nach links. Viele gute Werfer heben den Ellenbogen gegen Ende der Bewegung leicht an. Eine kleine Bewegungsanalyse beschrieb bei einem Profi einen fast ruhigen Ellenbogen im Rückschwung, der erst kurz vor dem Abwurf leicht nach oben ging.</p>
+<p><b>Das Handgelenk</b> steuert vor allem die Höhe. Ein Schnippen, das nicht in Wurfrichtung zeigt, ist eine häufige Ursache für zu hohe Darts. Ein Handgelenk, das beim Loslassen eindreht, lenkt den Dart zur Seite.</p>
+<p><b>Der Rumpf</b> sollte ruhig bleiben. Dreht er sich mit oder lehnst du dich während des Wurfs nach vorn, verschiebt sich die Abwurfposition. Das zeigt sich oft als konstanter Seitenfehler.</p>
+<p><b>Ein guter Test für den Ellenbogen:</b> Fass mit der freien Hand locker unter deinen Wurfellenbogen und wirf ein paar Darts. Spürst du, dass er nach unten drückt oder zur Seite wandert? Dann hast du einen Kandidaten für dein Fehlerbild gefunden.</p>` },
+        { titel: 'Eine Korrektur und die Umbau-Delle', html: `<p>Die Ein-Korrektur-Regel klingt streng, hat aber einen einfachen Grund: Nur so kannst du eine Wirkung einer Ursache zuordnen. Trainer empfehlen außerdem, nach jeder Änderung mindestens 50 bis 100 Darts zu werfen, bevor man urteilt.</p>
+<p><b>Rechne mit einer Delle.</b> Nach einer Technikänderung wird man oft kurz schlechter. Die neue Bewegung ist ungewohnt, die alte saß tief. Die Lernforschung beschreibt, dass Fortschritt in Wellen kommt. Wer das nicht weiß, wechselt nach zwei schwachen Aufnahmen frustriert zurück und lernt nie, ob die Korrektur geholfen hätte.</p>
+<p><b>So gehst du mit einer Korrektur um:</b></p>
+<ul>
+<li>Formuliere sie in einem kurzen Satz, etwa „Ellenbogen bleibt oben“ oder „Stand drei Zentimeter nach links“.</li>
+<li>Teste sie mindestens über die Drills eines Trainingstages.</li>
+<li>Vergleiche erst dann mit deinem Protokoll von vorher.</li>
+<li>Hilft sie, bleibt sie. Hilft sie nicht, nimmst du sie zurück und testest die nächstwahrscheinliche Ursache.</li>
+</ul>
+<p>Systematische Fehler wie eine verschobene Gruppe lassen sich oft schnell beheben, manchmal schon durch eine kleine Änderung am Stand. Streuung braucht dagegen Geduld und viele saubere Wiederholungen. Erwarte bei Streuung keine Wunder an einem Tag.</p>` },
+        { titel: 'Feedback richtig dosieren', html: `<p>Darts hat einen großen Vorteil gegenüber vielen anderen Sportarten: Du siehst nach jedem Dart sofort, wo er gelandet ist. Dieses Ergebnis-Feedback ist kostenlos und ehrlich.</p>
+<p>Die Bewegungsforschung warnt aber vor zu viel zusätzlichem Technik-Feedback. Nach einer klassischen Idee macht ständiges Feedback abhängig, weil man sich darauf verlässt, statt selbst zu spüren. Die Studienlage dazu ist allerdings uneinheitlich. In einer Untersuchung war häufiges Feedback sogar hilfreich, solange es sich auf die Wirkung bezog und nicht auf den Körper.</p>
+<p><b>Was heißt das praktisch?</b></p>
+<ul>
+<li>Schraub nicht nach jedem Dart an deiner Technik. Sammle 30 Darts und schau dann auf das Muster.</li>
+<li>Nutze Videos gebündelt: einmal filmen, gründlich anschauen, eine Erkenntnis ableiten.</li>
+<li>Formuliere Rückmeldungen an dich selbst möglichst über das Ergebnis: „Die Gruppe liegt links“ statt „mein Ellenbogen ist falsch“.</li>
+<li>Bitte Mitspieler, dir nicht nach jeder Aufnahme Tipps zu geben. Eine Rückmeldung am Ende einer Serie ist wertvoller als zehn zwischendurch.</li>
+</ul>
+<p>Der Kurs folgt genau diesem Prinzip: Jeder Drill liefert dir am Ende eine Zahl, und die Reflexion fragt nach Mustern. So bekommst du zusammenfassendes Feedback, ohne im Detail zu ertrinken.</p>` },
+        { titel: 'Worauf du beim Werfen achtest', html: `<p>Wenn du eine Korrektur testest, stellt sich eine Frage: Woran denkst du beim Wurf? An den Ellenbogen oder an das Ziel?</p>
+<p>Eine Darts-Studie fand, dass Werfer genauer waren, wenn sie auf die Flugbahn und das Ziel achteten statt auf ihren Arm. Sie brauchten sogar weniger Vorbereitungszeit und ihre Muskeln arbeiteten sparsamer. Spätere Übersichtsarbeiten zeigen aber: Nach Korrektur für Verzerrungen in veröffentlichten Studien bleibt vom allgemeinen Effekt wenig übrig. In einer Studie mit Darts-Anfängern brachte der Fokus auf das Ziel keinen Vorteil.</p>
+<p><b>Die ehrliche Schlussfolgerung:</b> Es gibt keinen belegten Zauberfokus. Als Praxisregel hat sich aber bewährt:</p>
+<ul>
+<li>In kurzen Technikblöcken darfst du bewusst auf den Körper achten, etwa „Ellenbogen oben“.</li>
+<li>Bei gezählten Würfen, in Challenges und im Spiel ist dein Kopf beim Ziel, etwa „Mitte T20“.</li>
+</ul>
+<p>Probier heute selbst aus, welcher Hinweis dir die engere Gruppe bringt. Ein Drill vergleicht genau das. Vielleicht entdeckst du, dass dir ein Ziel-Hinweis hilft, vielleicht ein Körper-Hinweis. Beides ist in Ordnung, solange du es ehrlich misst. Wichtig ist nur, dass du im Spiel nicht über drei Dinge gleichzeitig nachdenkst. Ein Hinweis, ein Ziel, ein Wurf.</p>` }
+      ],
+      fehler: [
+        { bild: 'Du glaubst, immer links zu werfen, das Protokoll zeigt aber vor allem tiefe Darts', ursache: 'Das Gefühl erinnert sich an auffällige Fehlwürfe, nicht an Muster.', korrektur: 'Jede Diagnose mit Protokoll machen, nicht aus dem Gedächtnis.' },
+        { bild: 'Nach einer Korrektur wird es zwei Aufnahmen schlechter und du wechselst zurück', ursache: 'Die normale Umbau-Delle wird als Misserfolg gedeutet.', korrektur: 'Jede Korrektur mindestens 50 Darts testen, bevor du urteilst.' },
+        { bild: 'Du änderst gleichzeitig Stand und Griff', ursache: 'Ungeduld, möglichst schnell alles zu verbessern.', korrektur: 'Ein-Korrektur-Regel: nur die wahrscheinlichste Ursache des häufigsten Musters.' },
+        { bild: 'Darts eiern im Flug oder drehen sich', ursache: 'Finger lösen nicht gleichzeitig, oder Flight und Schaft sind beschädigt.', korrektur: 'Zuerst Material prüfen, dann den Release aus kurzer Distanz üben.' },
+        { bild: 'Pro Aufnahme ein einzelner, weit entfernter Ausreißer', ursache: 'Release-Fehler, absackender Ellenbogen oder ein beschädigter Dart.', korrektur: 'Prüfen, ob es immer derselbe Dart ist. Wenn ja: Material tauschen. Wenn nein: Video.' }
+      ],
+      merke: ['Das Trefferbild ist dein Trainer.', 'Erst Muster, dann Korrektur. Ein Ausreißer zählt nicht.', 'Immer nur eine Sache ändern und mindestens 50 Darts testen.', 'Verschoben heißt Ausrichtung, breit heißt Wiederholbarkeit.']
+    },
+    aufwaermen: { text: 'Schultern und Handgelenke lockern, Flights und Schäfte deiner Darts kurz auf Schäden prüfen, dann 5 lockere Aufnahmen auf die T20.', minuten: 6 },
+    drills: [
+      { id: 't22-d1', titel: '30-Dart-Protokoll', minuten: 12, prio: 1,
+        wie: `<p><b>10 Aufnahmen (30 Darts)</b> auf die T20. Notiere nach jedem Dart seine Lage: T (Treffer Triple), O, U, L, R oder Kombinationen wie UL. Zähle am Ende die Darts im 20er-Segment und bestimme dein häufigstes Fehlerbild.</p>
+<p>Schreib das Fehlerbild in einem Wort auf. Es ist die Grundlage für alle weiteren Drills heute.</p>`,
+        eingabe: { typ: 'treffer', von: 30, label: 'Darts im 20er-Segment beim Protokoll (von 30)' },
+        ziel: { leicht: 12, normal: 14, schwer: 17 },
+        tipp: 'Verlierst du beim Notieren den Rhythmus, notiere erst nach der Aufnahme alle drei Darts auf einmal.',
+        varianten: { leichter: 'Nur oben, unten oder Treffer notieren.', schwerer: '45 Darts und zusätzlich jeden Dart im Segment nach innerer oder äußerer Hälfte notieren.' } },
+      { id: 't22-d2', titel: 'Eine Korrektur', minuten: 12, prio: 2,
+        wie: `<p>Wähle eine Korrektur passend zu deinem häufigsten Fehlerbild und formuliere sie in einem Satz. Wirf damit <b>15 Aufnahmen (45 Darts)</b> auf die T20. Zähle die Darts im 20er-Segment und vergleiche das Trefferbild mit dem Protokoll.</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Darts im 20er-Segment mit Korrektur (von 45)' },
+        ziel: { leicht: 17, normal: 21, schwer: 25 },
+        tipp: 'Wird es in den ersten Aufnahmen schlechter, ist das die normale Umbau-Delle. Erst nach allen 45 Darts urteilen.',
+        varianten: { leichter: '10 Aufnahmen.', schwerer: 'Gleich danach 15 Aufnahmen ohne bewusste Korrektur, um zu sehen, ob sie schon automatisch läuft.' } },
+      { id: 't22-d3', titel: 'Bull-Diagnose', minuten: 10, prio: 2,
+        wie: `<p><b>10 Aufnahmen (30 Darts)</b> auf das Bull. Notiere nach jedem Dart die Lage (O, U, L, R oder Treffer). Am Bull ist jeder Fehler in jede Richtung gleich gut zu sehen. Zähle die Darts im Single-Bull oder Bullseye.</p>`,
+        eingabe: { typ: 'treffer', von: 30, label: 'Darts im Bull, 25 oder 50 (von 30)' },
+        ziel: { leicht: 3, normal: 5, schwer: 7 },
+        tipp: 'Zeigt die Bull-Diagnose ein anderes Muster als die T20, prüfe deinen Ansatzpunkt. Bei tieferen Zielen setzt du ihn vielleicht anders an.',
+        varianten: { leichter: '45 Darts.', schwerer: 'Nur das Bullseye zählt.' } },
+      { id: 't22-d4', titel: 'Release aus kurzer Distanz', minuten: 10, prio: 2,
+        wie: `<p>Stell dich etwa <b>1,2 bis 1,5 Meter</b> vor das Board und wirf <b>30 Darts</b> auf die T20. Achte nur auf das Flugbild: Fliegt der Dart gerade, ohne zu drehen oder zu eiern? Steckt er gerade im Board?</p>
+<p>Abhaken, wenn du das Flugbild geprüft und dir notiert hast, ob dein Release sauber ist.</p>`,
+        eingabe: { typ: 'erledigt', label: '30 Darts aus kurzer Distanz, Flugbild geprüft' },
+        tipp: 'Eiert der Dart auch aus kurzer Distanz, lösen deine Finger nicht gleichzeitig. Griff prüfen, Finger nicht zu weit vorn am Dart.',
+        varianten: { leichter: '15 Darts, dann 15 aus der normalen Distanz zum Vergleich.', schwerer: 'Mit Handy-Zeitlupe von der Seite filmen und den Release-Punkt bei 10 Würfen vergleichen.' } },
+      { id: 't22-d5', titel: 'Video von der Seite', minuten: 10, prio: 3,
+        wie: `<p>Filme <b>5 Aufnahmen</b> auf die T20 von der Seite, ruhig in Zeitlupe. Schau dir an: Wo startet die Hand? Bleibt der Ellenbogen ruhig? Zeigt die Hand nach dem Wurf zum Ziel? Leite eine Erkenntnis ab.</p>
+<p>Wirf danach <b>10 Aufnahmen</b> mit genau dieser Erkenntnis im Kopf und zähle die Darts im 20er-Segment.</p>`,
+        eingabe: { typ: 'treffer', von: 30, label: 'Darts im 20er-Segment nach dem Video (von 30)' },
+        ziel: { leicht: 12, normal: 14, schwer: 17 },
+        tipp: 'Siehst du im Video zu viel auf einmal, konzentriere dich nur auf den Ellenbogen. Er ist die häufigste Quelle für Fehler.',
+        varianten: { leichter: 'Ohne Video, ein Partner beobachtet nur den Ellenbogen.', schwerer: 'Zusätzlich von vorne filmen, um Seitenbewegungen zu sehen.' } },
+      { id: 't22-d6', titel: 'Doppel-Diagnose', minuten: 10, prio: 3,
+        wie: `<p><b>15 Aufnahmen (45 Darts)</b> auf die D16. Notiere bei jedem Fehlwurf: innen, außen, links oder rechts. Zähle die Treffer.</p>
+<p>Vergleiche das Muster mit deiner T20-Diagnose. Ist es dasselbe? Dann ist es ein Fehler in deiner Bewegung. Ist es anders? Dann liegt es eher an der Ausrichtung auf dieses Doppel.</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Treffer auf D16 (von 45)' },
+        ziel: { leicht: 2, normal: 3, schwer: 5 },
+        tipp: 'Liegen die Fehlwürfe bei der D16 vor allem in der 7, ist deine Schulter nicht ausgerichtet. Oberkörper minimal mitdrehen.',
+        varianten: { leichter: 'D20 statt D16.', schwerer: 'Dein Flop-Doppel aus dem Doppel-Rundgang.' } },
+      { id: 't22-d7', titel: 'Hinweis-Vergleich', minuten: 12, prio: 3,
+        wie: `<p><b>20 Aufnahmen</b> auf die T20 in zwei Blöcken. Block A (10 Aufnahmen) mit einem Körper-Hinweis, etwa „lockerer Arm“. Block B (10 Aufnahmen) mit einem Ziel-Hinweis, etwa „Dart fliegt in die Mitte“. Zähle die Darts im 20er-Segment über beide Blöcke und notiere die Blockwerte getrennt.</p>`,
+        eingabe: { typ: 'treffer', von: 60, label: 'Darts im 20er-Segment, beide Blöcke (von 60)' },
+        ziel: { leicht: 23, normal: 27, schwer: 32 },
+        tipp: 'Fühlt sich ein Hinweis verkrampft an, ist er zu lang. Höchstens zwei Wörter.',
+        varianten: { leichter: 'Je 5 Aufnahmen pro Block.', schwerer: 'Drei Blöcke mit einem dritten Hinweis deiner Wahl.' } }
+    ],
+    challenge: { id: 't22-c', titel: 'Analyse-Bucket', minuten: 10,
+      wie: `<p><b>12 Aufnahmen</b> auf die T20 mit deiner Korrektur des Tages und deiner Routine. Gesamtpunkte zählen. Vergleiche mit deinem Routine-Dutzend vom Anfang der Stufe.</p>`,
+      eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 12 Aufnahmen', max: 2160 },
+      medaillen: { bronze: 440, silber: 510, gold: 580 } },
+    reflexion: 'Was ist dein häufigstes Fehlerbild, und welche Korrektur hast du getestet? Hat sie geholfen, oder brauchst du mehr Darts für ein Urteil?',
+    hausaufgabe: 'Leg ein einfaches Trainingstagebuch an, auf Papier oder im Handy. Spalten: Datum, ein Messwert, häufigstes Fehlerbild, getestete Korrektur. Trag die heutigen Werte als erste Zeile ein.'
   }
 ];
