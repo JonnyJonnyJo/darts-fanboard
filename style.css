@@ -2000,3 +2000,10 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 /* Desktop: Menüleiste mittig zwischen Logo und rechten Knöpfen (23.12.) */
 @media(min-width:1200px){nav ul.nv-l{margin:0 auto;flex:1 1 auto;justify-content:center}}
 @media(min-width:1520px){nav .wrap{position:relative}nav .logo{margin-right:auto}nav ul.nv-l{position:absolute;left:50%;transform:translateX(-50%);flex:none;margin:0}}
+/* WM-Ergebnisse EN/NL (23.12.) */
+.wr-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px}
+.wr-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card,transparent)}
+.wr-list b{font-family:Oswald,sans-serif;font-size:18px}
+.wr-list .wr-d{flex-basis:100%;font-size:13px;opacity:.7}
+.wr-list .wr-w a{font-weight:700}
+.dh h2 small{font-size:.55em;text-transform:none;font-weight:500;opacity:.75}
