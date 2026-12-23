@@ -250,9 +250,12 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     let s = h2.replace('<article class="lead has-tci" id="newsLead"', '<article class="lead has-tci" id="newsLead" data-ssr="1"');
     const cut = id => { s = s.replace(new RegExp(`<section[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/div><\\/section>\\n?`), ''); };
     ['rangliste', 'turniere', 'spielplan', 'tools', 'wm', 'tipprunden'].forEach(cut);
+    // Der Spielplan-Abschnitt ist weg: Knopf „Spielplan“ im WM-Kasten auf die Spielplan-Seite statt ins Leere (#spielplan)
+    s = s.replace(/href="#spielplan"/g, `href="${{ de: '/darts-wm-spielplan/', en: '/en/world-darts-championship-schedule/', nl: '/nl/wk-darts-speelschema/' }[C]}"`);
     // News: Aufmacher + 2 Karten
     s = s.replace(/(<div class="newslist"[^>]*>)((?:\s*<article[\s\S]*?<\/article>)*)\s*(<\/div>)/, (m, o, inner, c) => { const cards = inner.match(/<article[\s\S]*?<\/article>/g) || []; return o + cards.slice(0, 2).join('') + c; });
-    const tiles = `<section class="band hmx" id="bereiche"><div class="wrap"><div class="hm-head"><div><h2>${T.tiles}</h2><p>${T.tilesS}</p></div></div><div class="tiles areas">${T.menu.slice(0, 6).map(([lab, href], i) => `<a class="tile" href="${href}"><em aria-hidden="true">${ICONS[i]}</em><b>${lab}</b><span>${T.tileTxt[i]}</span><i aria-hidden="true">→</i></a>`).join('')}</div></div></section>\n`;
+    // Kacheln ohne den Liveticker-Punkt (keine Unterseiten), sonst verrutschen Titel, Symbol und Beschreibung um eins
+    const tiles = `<section class="band hmx" id="bereiche"><div class="wrap"><div class="hm-head"><div><h2>${T.tiles}</h2><p>${T.tilesS}</p></div></div><div class="tiles areas">${T.menu.filter(m => m[2].length).slice(0, 6).map(([lab, href], i) => `<a class="tile" href="${href}"><em aria-hidden="true">${ICONS[i]}</em><b>${lab}</b><span>${T.tileTxt[i]}</span><i aria-hidden="true">→</i></a>`).join('')}</div></div></section>\n`;
     s = s.replace(/(<section[^>]*\bid="news"[^>]*>[\s\S]*?<\/div><\/section>\n?)/, `$1${tiles}`);
     fs.writeFileSync(fp, s);
   }
