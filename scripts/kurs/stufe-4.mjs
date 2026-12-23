@@ -164,18 +164,18 @@ export const tage = [
    {
     "id": "t37-d5",
     "titel": "Halbierer: 40 und 32",
-    "wie": "<p>Spiele abwechselnd fünfmal Rest 40 und fünfmal Rest 32, je eine Aufnahme (3 Darts). Landet ein Dart innen in der Single, spielst du die Halbierung weiter: 40 → Single 20 → 20 = D10; 32 → Single 16 → 16 = D8.</p>\n<p>Zähle die Checks aus 10 Aufnahmen.</p>",
+    "wie": "<p>Spiele abwechselnd zehnmal Rest 40 und zehnmal Rest 32, je eine Aufnahme (3 Darts). Landet ein Dart innen in der Single, spielst du die Halbierung weiter: 40 → Single 20 → 20 = D10; 32 → Single 16 → 16 = D8.</p>\n<p>Zähle die Checks aus 20 Aufnahmen.</p>",
     "minuten": 10,
     "prio": 3,
     "eingabe": {
      "typ": "treffer",
-     "von": 10,
-     "label": "Checks aus 10 Aufnahmen"
+     "von": 20,
+     "label": "Checks aus 20 Aufnahmen"
     },
     "ziel": {
-     "leicht": 3,
-     "normal": 4,
-     "schwer": 6
+     "leicht": 6,
+     "normal": 8,
+     "schwer": 12
     },
     "tipp": "Wenn du nach einer Single sofort wieder aufs alte Doppel zielst, hast du nicht umgeschaltet – sag den neuen Rest laut, bevor du wirfst.",
     "varianten": {
@@ -236,7 +236,7 @@ export const tage = [
    "vertiefung": [
     {
      "titel": "Die Rechnung im Kopf: zwei Schritte statt einer Tabelle",
-     "html": "<p>Die Formel „Rest minus 60 minus Doppel“ klingt nach Mathe, ist aber am Board in zwei Sekunden erledigt, wenn du sie in feste Schritte zerlegst.</p>\n<ol><li><b>Minus 100</b> (T20 plus D20): Ergibt sich eine Zahl zwischen 1 und 20, ist das deine Single. 114 minus 100 = 14, also 114 = T20 14 D20.</li>\n<li>Ist das Ergebnis zu klein oder magst du die D16 lieber, rechnest du <b>minus 92</b> (T20 plus D16). 104 minus 92 = 12, also 104 = T20 12 D16.</li></ol>\n<p>Bei Resten von 101 bis 109 ist der Weg über D16 oft der natürlichere, weil „minus 100“ nur sehr kleine Singles wie 3 oder 5 liefert. Kleine Singles sind nicht schlechter, aber sie liegen unten am Board, weit weg vom Scoring-Bereich. Ab 110 passt die D20 fast immer.</p>\n<p>Noch ein Trick für den Kopf: Der Rest nach einem T20-Treffer ist immer Rest minus 60 und liegt bei 101 bis 120 zwischen 41 und 60. Diese Reste kennst du aus Stufe 3 als Single plus Doppel. Du musst also im Grunde nur einen Rechenschritt machen und dann einen vertrauten Weg abrufen.</p>\n<p>Übe die beiden Schritte ohne Board: beim Warten, beim Spazierengehen, mit zufälligen Zahlen. Nach einer Woche sollte die Antwort schneller kommen als dein Griff zum nächsten Dart.</p>"
+     "html": "<p>Die Formel „Rest minus 60 minus Doppel“ klingt nach Mathe, ist aber am Board in zwei Sekunden erledigt, wenn du sie in feste Schritte zerlegst.</p>\n<ol><li><b>Minus 100</b> (T20 plus D20): Ergibt sich eine Zahl zwischen 1 und 20, ist das deine Single. 114 minus 100 = 14, also 114 = T20 14 D20.</li>\n<li>Ist das Ergebnis zu klein oder magst du die D16 lieber, rechnest du <b>minus 92</b> (T20 plus D16). 104 minus 92 = 12, also 104 = T20 12 D16.</li></ol>\n<p>Bei Resten von 101 bis 109 ist der Weg über D16 oft der natürlichere, weil „minus 100“ nur sehr kleine Singles wie 3 oder 5 liefert. Kleine Singles sind nicht schlechter, aber viele von ihnen, etwa die 2, 3, 7 oder 8, liegen weit weg vom gewohnten Scoring-Bereich. Ab 110 passt die D20 fast immer.</p>\n<p>Noch ein Trick für den Kopf: Der Rest nach einem T20-Treffer ist immer Rest minus 60 und liegt bei 101 bis 120 zwischen 41 und 60. Diese Reste kennst du aus Stufe 3 als Single plus Doppel. Du musst also im Grunde nur einen Rechenschritt machen und dann einen vertrauten Weg abrufen.</p>\n<p>Übe die beiden Schritte ohne Board: beim Warten, beim Spazierengehen, mit zufälligen Zahlen. Nach einer Woche sollte die Antwort schneller kommen als dein Griff zum nächsten Dart.</p>"
     },
     {
      "titel": "Fehlwurf-Bäume: was nach Single 20, 1 oder 5 bleibt",
@@ -244,7 +244,7 @@ export const tage = [
     },
     {
      "titel": "Bull oder Doppel? Was das Streumodell sagt",
-     "html": "<p>Bei 110 hast du die Wahl: T20 Bull mit zwei Darts oder T20 10 D20 mit drei. Welche Variante besser ist, hängt von deiner Treffsicherheit ab, und hier hilft das Streumodell aus unserer Recherche.</p>\n<p>Für einen Spieler mit einem Average um 55 liefert das Modell ungefähr diese Werte pro Dart: Bullseye knapp 9 Prozent, ein Doppel wie die D20 rund 20 Prozent, das große Single-Feld einer Zahl gut 80 Prozent. Das sind Modellzahlen, echte Spieler streuen oft stärker in der Höhe, aber die Rangfolge ist klar: Das Doppel ist mehr als doppelt so oft zu treffen wie das Bullseye.</p>\n<p>Daraus folgt eine einfache Regel: <b>Mit drei Darts spielst du über Single und Doppel, mit zwei Darts über das Bull.</b> Die Single kostet dich fast nichts, sie bringt dich aber auf ein Ziel, das du sicherer triffst.</p>\n<p>Eine Ausnahme gibt es: Steht dein Gegner bereits auf seinem Doppel und dir bleiben nur zwei Darts, ist das Bull die einzige Chance auf den Sieg in dieser Aufnahme. Dann wirfst du es, auch wenn die Quote klein ist. Wie das Bull sich anfühlt, misst du heute im Bull-Test. Notiere dein Ergebnis: Es ist die ehrlichste Grundlage für die Entscheidung, wann du im Match das Bull wählst und wann lieber den Umweg über Single und Doppel.</p>"
+     "html": "<p>Bei 110 hast du die Wahl: T20 Bull mit zwei Darts oder T20 10 D20 mit drei. Welche Variante besser ist, hängt von deiner Treffsicherheit ab, und hier hilft das Streumodell aus unserer Recherche.</p>\n<p>Für einen Spieler mit einem Average um 55 liefert das Modell ungefähr diese Werte pro Dart: Bullseye knapp 9 Prozent, ein Doppel wie die D20 rund 20 Prozent, das große Single-Feld einer Zahl rund 80 Prozent. Das sind Modellzahlen, echte Spieler streuen oft stärker in der Höhe, aber die Rangfolge ist klar: Das Doppel ist mehr als doppelt so oft zu treffen wie das Bullseye.</p>\n<p>Daraus folgt eine einfache Regel: <b>Mit drei Darts spielst du über Single und Doppel, mit zwei Darts über das Bull.</b> Die Single kostet dich fast nichts, sie bringt dich aber auf ein Ziel, das du sicherer triffst.</p>\n<p>Eine Ausnahme gibt es: Steht dein Gegner bereits auf seinem Doppel und dir bleiben nur zwei Darts, ist das Bull die einzige Chance auf den Sieg in dieser Aufnahme. Dann wirfst du es, auch wenn die Quote klein ist. Wie das Bull sich anfühlt, misst du heute im Bull-Test. Notiere dein Ergebnis: Es ist die ehrlichste Grundlage für die Entscheidung, wann du im Match das Bull wählst und wann lieber den Umweg über Single und Doppel.</p>"
     },
     {
      "titel": "Selbstanalyse: D20-Spieler oder D16-Spieler?",
@@ -252,7 +252,7 @@ export const tage = [
     },
     {
      "titel": "Ein Profi-Prinzip: das Zwei-Aufnahmen-Denken",
-     "html": "<p>Aus Spieler-Sicht ist ein Finish über 100 kein einzelner Versuch, sondern ein kleiner Plan über zwei Aufnahmen. Das ist kein Geheimwissen, sondern die logische Folge der Trefferquoten. Selbst auf hohem Niveau wird ein Großteil dieser Reste erst mit der zweiten Aufnahme gecheckt.</p>\n<p>Für dich bedeutet das:</p>\n<ul><li><b>Aufnahme 1:</b> Du spielst das T20-Muster. Klappt der Check, wunderbar. Klappt er nicht, ist das Ziel ein Rest bis 100 ohne Bogey, idealerweise ein gerader Rest bis 40.</li>\n<li><b>Aufnahme 2:</b> Du checkst einen Rest, den du kennst, mit voller Routine.</li></ul>\n<p>Die Unterscheidung klingt klein, verändert aber dein Verhalten: Ein Spieler, der nur an den Check denkt, wirft nach einem Fehlwurf oft weiter auf das ursprüngliche Ziel. Ein Spieler mit Zwei-Aufnahmen-Plan schaltet sofort auf „stellen“ um.</p>\n<p>Die heutige Challenge misst genau das. Du hast für jeden Rest zwei Aufnahmen. Am Ende zählt nicht, wie spektakulär die erste war, sondern ob die zweite einen bekannten Weg vor sich hatte.</p>"
+     "html": "<p>Aus Spieler-Sicht ist ein Finish über 100 kein einzelner Versuch, sondern ein kleiner Plan über zwei Aufnahmen. Das ist kein Geheimwissen, sondern die logische Folge der Trefferquoten. Auch gute Spieler checken viele dieser Reste erst mit der zweiten Aufnahme.</p>\n<p>Für dich bedeutet das:</p>\n<ul><li><b>Aufnahme 1:</b> Du spielst das T20-Muster. Klappt der Check, wunderbar. Klappt er nicht, ist das Ziel ein Rest bis 100 ohne Bogey, idealerweise ein gerader Rest bis 40.</li>\n<li><b>Aufnahme 2:</b> Du checkst einen Rest, den du kennst, mit voller Routine.</li></ul>\n<p>Die Unterscheidung klingt klein, verändert aber dein Verhalten: Ein Spieler, der nur an den Check denkt, wirft nach einem Fehlwurf oft weiter auf das ursprüngliche Ziel. Ein Spieler mit Zwei-Aufnahmen-Plan schaltet sofort auf „stellen“ um.</p>\n<p>Die heutige Challenge misst genau das. Du hast für jeden Rest zwei Aufnahmen. Am Ende zählt nicht, wie spektakulär die erste war, sondern ob die zweite einen bekannten Weg vor sich hatte.</p>"
     }
    ],
    "fehler": [
@@ -329,7 +329,7 @@ export const tage = [
     },
     "tipp": "Wenn die Single-Darts in die Nachbarn rutschen, ziel auf die Mitte des großen äußeren Feldes – dort ist das Segment am breitesten.",
     "varianten": {
-     "leichter": "Nimm nur Singles aus der oberen Board-Hälfte (20, 18, 16, 14, 12, 13).",
+     "leichter": "Nimm nur Singles aus der oberen Board-Hälfte (20, 18, 13, 14, 12, 9).",
      "schwerer": "Zähle nur Treffer im großen äußeren Single-Feld; Triple und Doppel gelten als daneben."
     }
    },
@@ -379,18 +379,18 @@ export const tage = [
    {
     "id": "t38-d5",
     "titel": "Rest-Ansage nach dem T20-Dart",
-    "wie": "<p>20 Reste zwischen 101 und 120 (alle außer 119, in beliebiger Reihenfolge). Erster Dart auf die T20. Sobald er steckt, sagst du in höchstens drei Sekunden laut den neuen Rest und den Weg. Dann wirfst du die zwei anderen Darts.</p>\n<p>Zähle die richtigen Ansagen; kontrolliere nach jeder Aufnahme.</p>",
+    "wie": "<p>Alle 19 Reste von 101 bis 120 außer 119, in beliebiger Reihenfolge. Erster Dart auf die T20. Sobald er steckt, sagst du in höchstens drei Sekunden laut den neuen Rest und den Weg. Dann wirfst du die zwei anderen Darts.</p>\n<p>Zähle die richtigen Ansagen; kontrolliere nach jeder Aufnahme.</p>",
     "minuten": 12,
     "prio": 3,
     "eingabe": {
      "typ": "treffer",
-     "von": 20,
-     "label": "Richtige Ansagen (von 20)"
+     "von": 19,
+     "label": "Richtige Ansagen (von 19)"
     },
     "ziel": {
-     "leicht": 14,
-     "normal": 17,
-     "schwer": 19
+     "leicht": 13,
+     "normal": 16,
+     "schwer": 18
     },
     "tipp": "Wenn dich die Nachbarzahlen bremsen, merke dir nur zwei Rechnungen: nach Single 1 ist der Rest um 1 kleiner, nach Single 5 um 5.",
     "varianten": {
@@ -470,7 +470,7 @@ export const tage = [
   "minuten": 45,
   "test": false,
   "lektion": {
-   "html": "<p>Kaum etwas sorgt am Board für so viel Jubel wie ein großes Finish. Die 170 ist das höchstmögliche: T20, T20, Bull. Du wirst sie nicht jeden Abend spielen. Aber du musst im richtigen Moment wissen, ob ein Check möglich ist, welcher Weg der beste ist und wann du besser nur stellst.</p>\n<p><b>Die Bull-Finishes:</b> 170 = T20 T20 Bull · 167 = T20 T19 Bull · 164 = T20 T18 Bull · 161 = T20 T17 Bull.</p>\n<p><b>Die T20-T20-Familie:</b> 160 = T20 T20 D20 · 156 = T20 T20 D18 · 152 = T20 T20 D16 · 144 = T20 T20 D12 · 140 = T20 T20 D10 · 136 = T20 T20 D8.</p>\n<p><b>Weitere wichtige Wege:</b> 157 = T20 T19 D20 · 154 = T20 T18 D20 · 150 = T20 T18 D18 · 141 = T20 T19 D12 · 132 = T20 T16 D12 · 130 = T20 T18 D8 (oder T20 20 Bull) · 124 = T20 T16 D8 · 121 = T17 T10 D20.</p>\n<p>Das Prinzip dahinter: Der erste Dart ist fast immer die T20, weil du sie am meisten trainierst. Danach stellst du dir nur eine Frage: <b>Kenne ich für den Rest einen Zwei-Dart-Weg?</b> Nach T20 bleiben bei 170 noch 110 = T20 Bull, bei 140 noch 80 = T20 D10. Große Finishes sind also nichts anderes als ein T20 plus ein Zwei-Dart-Finish, das du schon kennst.</p>\n<p>Genauso wichtig ist die <b>Bogey-Liste</b>: 159, 162, 163, 165, 166, 168 und 169 kannst du mit drei Darts nicht checken. Wer dort steht, spielt auf einen guten Rest. Wer sie kennt, vermeidet sie schon eine Aufnahme vorher.</p>\n<p>Und dann die Matchfrage: <b>Gehen oder stellen?</b> Steht dein Gegner noch weit über 100, kannst du von 140 aus auch scoren und dir für die nächste Aufnahme ein sicheres Finish stellen. Steht er auf einem Doppel, kann jede Aufnahme deine letzte sein. Dann versuchst du den Check, auch wenn er schwer ist. Diese Abwägung macht aus einem Werfer einen Matchspieler.</p>",
+   "html": "<p>Kaum etwas sorgt am Board für so viel Jubel wie ein großes Finish. Die 170 ist das höchstmögliche: T20, T20, Bull. Du wirst sie nicht jeden Abend spielen. Aber du musst im richtigen Moment wissen, ob ein Check möglich ist, welcher Weg der beste ist und wann du besser nur stellst.</p>\n<p><b>Die Bull-Finishes:</b> 170 = T20 T20 Bull · 167 = T20 T19 Bull · 164 = T20 T18 Bull · 161 = T20 T17 Bull.</p>\n<p><b>Die T20-T20-Familie:</b> 160 = T20 T20 D20 · 156 = T20 T20 D18 · 152 = T20 T20 D16 · 144 = T20 T20 D12 · 140 = T20 T20 D10 · 136 = T20 T20 D8.</p>\n<p><b>Weitere wichtige Wege:</b> 157 = T20 T19 D20 · 154 = T20 T18 D20 · 150 = T20 T18 D18 · 141 = T20 T19 D12 · 132 = T20 T16 D12 · 130 = T20 T18 D8 (oder T20 20 Bull) · 124 = T20 T16 D8 · 121 = T17 T10 D20.</p>\n<p>Das Prinzip dahinter: Der erste Dart ist fast immer die T20, weil du sie am meisten trainierst. Danach stellst du dir nur eine Frage: <b>Kenne ich für den Rest einen Zwei-Dart-Weg?</b> Nach T20 bleiben bei 170 noch 110 = T20 Bull, bei 140 noch 80 = T20 D10. Große Finishes sind also nichts anderes als ein T20 plus ein Zwei-Dart-Finish, das du schon kennst.</p>\n<p>Genauso wichtig ist die <b>Bogey-Liste</b>, die du aus Stufe 3 kennst: 159, 162, 163, 165, 166, 168 und 169 kannst du mit drei Darts nicht checken. Wer dort steht, spielt auf einen guten Rest. Wer sie kennt, vermeidet sie schon eine Aufnahme vorher.</p>\n<p>Und dann die Matchfrage: <b>Gehen oder stellen?</b> Steht dein Gegner noch weit über 100, kannst du von 140 aus auch scoren und dir für die nächste Aufnahme ein sicheres Finish stellen. Steht er auf einem Doppel, kann jede Aufnahme deine letzte sein. Dann versuchst du den Check, auch wenn er schwer ist. Diese Abwägung macht aus einem Werfer einen Matchspieler.</p>",
    "vertiefung": [
     {
      "titel": "Die Familien: große Finishes ohne Auswendiglernen",
@@ -960,7 +960,7 @@ export const tage = [
     },
     {
      "titel": "Bob’s 27: das klassische Druckspiel",
-     "html": "<p>Bob’s 27 wurde von Bob Anderson erfunden und gehört zu den bekanntesten Doppel-Trainingsspielen. In diesem Kurs gilt immer diese Fassung:</p>\n<ul><li>Du startest mit <b>27 Punkten</b>.</li>\n<li>Du spielst <b>D1 bis D20 und zum Schluss das Bull</b>, je drei Darts pro Ziel.</li>\n<li>Jeder Treffer bringt den Wert des Doppels: D1 = 2, D7 = 14, D20 = 40, Bull = 50.</li>\n<li>Verfehlst du mit allen drei Darts, wird der Wert des Doppels <b>abgezogen</b>.</li>\n<li>Fällt dein Stand auf <b>0 oder darunter</b>, ist das Spiel sofort vorbei.</li></ul>\n<p>Das Maximum liegt bei 1.437 Punkten. Was macht das Spiel so gut für Drucktraining? Am Anfang ist alles harmlos, D1 kostet nur 2 Punkte. Doch die Doppel werden wertvoller, und wer früh wenig gesammelt hat, steht ab etwa D10 bei jeder Aufnahme vor dem Aus.</p>\n<p>Belegte Niveaustaffeln gibt es kaum. Unser Kurs-Richtwert aus dem Streumodell: Ein Spieler deines Niveaus übersteht oft einen großen Teil der Doppel, scheitert aber häufig in der zweiten Hälfte. Deshalb zählst du heute die <b>überstandenen Ziele</b> und nicht die Punkte. Wer komplett durchkommt, notiert seine Punkte als persönlichen Bestwert.</p>"
+     "html": "<p>Bob’s 27 wurde von Bob Anderson erfunden und gehört zu den bekanntesten Doppel-Trainingsspielen. In diesem Kurs gilt immer diese Fassung:</p>\n<ul><li>Du startest mit <b>27 Punkten</b>.</li>\n<li>Du spielst <b>D1 bis D20 und zum Schluss das Bull</b>, je drei Darts pro Ziel.</li>\n<li>Jeder Treffer bringt den Wert des Doppels: D1 = 2, D7 = 14, D20 = 40, Bull = 50.</li>\n<li>Verfehlst du mit allen drei Darts, wird der Wert des Doppels <b>abgezogen</b>.</li>\n<li>Fällt dein Stand auf <b>0 oder darunter</b>, ist das Spiel sofort vorbei.</li></ul>\n<p>Das Maximum liegt bei 1.437 Punkten. Was macht das Spiel so gut für Drucktraining? Am Anfang ist alles harmlos, D1 kostet nur 2 Punkte. Doch die Doppel werden wertvoller, und wer früh wenig gesammelt hat, steht ab etwa D10 bei jeder Aufnahme vor dem Aus.</p>\n<p>Belegte Niveaustaffeln gibt es kaum. Unser Kurs-Richtwert aus dem Streumodell: Ein Spieler deines Niveaus übersteht oft einen großen Teil der Doppel, scheitert aber häufig in der zweiten Hälfte. Deshalb trägst du heute wie in Stufe 2 und 3 die <b>Runde ein, in der dein Spiel endet</b>, und nicht die Punkte. Wer komplett durchkommt, notiert seine Punkte als persönlichen Bestwert.</p>"
     },
     {
      "titel": "Gesundheit: Strafen mit Maß",
@@ -1004,7 +1004,7 @@ export const tage = [
     "id": "t41-d1",
     "titel": "Drei in Folge",
     "wie": "<p>Wähle dein Lieblingsdoppel. Du musst es in <b>drei aufeinanderfolgenden Aufnahmen</b> jeweils mindestens einmal treffen. Sobald du in einer Aufnahme triffst, ist sie beendet (die restlichen Darts bleiben in der Hand). Verfehlst du mit allen drei Darts, beginnt die Serie von vorn und du machst 10 Kniebeugen oder eine andere kleine Strafe.</p>\n<p>Zähle alle geworfenen Darts, bis die Serie steht. Nach 75 Darts brichst du ab und trägst 75 ein.</p>",
-    "minuten": 12,
+    "minuten": 13,
     "prio": 1,
     "eingabe": {
      "typ": "darts",
@@ -1045,22 +1045,22 @@ export const tage = [
    {
     "id": "t41-d3",
     "titel": "Bob’s 27",
-    "wie": "<p>Spiele Bob’s 27 nach den Regeln aus der Vertiefung: Start 27 Punkte, D1 bis D20 und Bull, je drei Darts, Treffer addieren den Doppelwert, drei Fehlwürfe ziehen ihn ab, Ende bei 0 oder darunter.</p>\n<p>Spiele bis zu zwei Durchgänge. Trage ein, wie viele Ziele du im besseren Durchgang überstanden hast (21 = komplett ohne Aus). Wenn du durchkommst, notiere die Punkte als persönlichen Bestwert.</p>",
+    "wie": "<p>Spiele Bob’s 27 nach den Regeln aus der Vertiefung: Start 27 Punkte, D1 bis D20 und Bull, je drei Darts, Treffer addieren den Doppelwert, drei Fehlwürfe ziehen ihn ab, Ende bei 0 oder darunter.</p>\n<p>Spiele bis zu zwei Durchgänge. Trage für den besseren Durchgang die Runde ein, in der das Spiel endete (D1 = 1 bis Bull = 21, alles überstanden = 22). Wenn du durchkommst, notiere die Punkte als persönlichen Bestwert.</p>",
     "minuten": 15,
     "prio": 2,
     "eingabe": {
      "typ": "punkte",
-     "max": 21,
-     "label": "Überstandene Ziele im besseren Durchgang (0–21)"
+     "max": 22,
+     "label": "Runde, in der das Spiel endete (1–21, alles überstanden = 22)"
     },
     "ziel": {
-     "leicht": 10,
-     "normal": 15,
-     "schwer": 20
+     "leicht": 11,
+     "normal": 16,
+     "schwer": 21
     },
     "tipp": "Wenn du immer an denselben Doppeln scheiterst, notiere sie – das sind deine Zusatzziele für die nächsten Doppel-Tage.",
     "varianten": {
-     "leichter": "Light-Variante: Du darfst ins Minus gehen und spielst bis zum Bull weiter; gezählt werden die Ziele bis zum ersten Minusstand.",
+     "leichter": "Light-Variante: Du darfst ins Minus gehen und spielst bis zum Bull weiter; eingetragen wird die Runde, in der du erstmals auf 0 oder darunter fällst.",
      "schwerer": "Starte mit 0 statt 27 Punkten – schon ein Fehlwurf auf D1 beendet das Spiel."
     }
    },
@@ -1132,18 +1132,18 @@ export const tage = [
   "challenge": {
    "id": "t41-c",
    "titel": "Muss-Treffer-Leiter",
-   "wie": "<p>Spiele die Doppel D1 bis D20 der Reihe nach, pro Doppel nur <b>eine</b> Aufnahme (3 Darts). Triffst du, geht es zum nächsten Doppel. Verfehlst du, ist die Leiter zu Ende. Du hast drei Versuche, der beste zählt. Trage die Anzahl der getroffenen Doppel in Folge ein.</p>",
+   "wie": "<p>Spiele die Doppel D1 bis D20 der Reihe nach, pro Doppel nur <b>eine</b> Aufnahme (3 Darts). Triffst du, geht es zum nächsten Doppel. Verfehlst du, ist die Leiter zu Ende. Du hast fünf Versuche, der beste zählt. Trage die Anzahl der getroffenen Doppel in Folge ein.</p>",
    "eingabe": {
     "typ": "punkte",
     "max": 20,
-    "label": "Doppel in Folge (bester von 3 Versuchen)"
+    "label": "Doppel in Folge (bester von 5 Versuchen)"
    },
    "medaillen": {
-    "bronze": 1,
-    "silber": 2,
-    "gold": 4
+    "bronze": 2,
+    "silber": 3,
+    "gold": 5
    },
-   "minuten": 12
+   "minuten": 10
   },
   "reflexion": "Was verändert sich bei dir körperlich, wenn ein Wurf plötzlich „zählt“ – Tempo, Atmung, Griff oder Blick?",
   "hausaufgabe": "Schreib deine Druck-Signatur in einem Satz auf (zum Beispiel „Ich werde schneller und halte die Luft an“) und lege den Zettel für morgen ans Board."
@@ -1172,7 +1172,7 @@ export const tage = [
     },
     {
      "titel": "Eine Beispielrunde zum Mitrechnen",
-     "html": "<p>Damit die Rechnung sitzt, hier ein vollständiges Spiel:</p>\n<ol><li><b>Start:</b> 40 Punkte.</li>\n<li><b>Runde 20:</b> Single 20, T20, daneben = 80 Punkte. Stand 120.</li>\n<li><b>Runde 19:</b> alle drei daneben. Halbierung: Stand 60.</li>\n<li><b>Doppel-Runde:</b> D16 getroffen = 32. Stand 92.</li>\n<li><b>Runde 18:</b> eine Single 18. Stand 110.</li>\n<li><b>Triple-Runde:</b> T19 getroffen = 57. Stand 167.</li>\n<li><b>Runde 17:</b> alle daneben. Halbierung von 167 ergibt 83,5, aufgerundet 84.</li>\n<li><b>Bull-Runde:</b> ein Single-Bull = 25. Endstand 109.</li></ol>\n<p>Du siehst: Zwei Nullrunden haben aus einem ordentlichen Spiel ein mittelmäßiges gemacht. Ohne die Nullrunde bei der 17 wären es weit über 190 Punkte gewesen. Genau deshalb lohnt es sich, in den späten Runden auf Sicherheit zu spielen.</p>\n<p>Rechne zur Übung eine Alternative durch: Hätte der Spieler in der Triple-Runde statt der T19 die T20 getroffen, stünde er nach dieser Runde bei 170 statt 167. Der Unterschied ist winzig. Die Nullrunde bei der 17 hat dagegen 84 Punkte gekostet. Diese Rechnung zeigt besser als jede Regel, warum Sicherheit in den späten Runden wichtiger ist als der Wert des Ziels.</p>\n<p>Notiere dir beim Spielen nach jeder Runde den Zwischenstand. Das ist nicht nur für die Auswertung nützlich, sondern trainiert auch das Kopfrechnen, das du im 501 für jeden Rest brauchst.</p>"
+     "html": "<p>Damit die Rechnung sitzt, hier ein vollständiges Spiel:</p>\n<ol><li><b>Start:</b> 40 Punkte.</li>\n<li><b>Runde 20:</b> Single 20, T20, daneben = 80 Punkte. Stand 120.</li>\n<li><b>Runde 19:</b> alle drei daneben. Halbierung: Stand 60.</li>\n<li><b>Doppel-Runde:</b> D16 getroffen = 32. Stand 92.</li>\n<li><b>Runde 18:</b> eine Single 18. Stand 110.</li>\n<li><b>Triple-Runde:</b> T19 getroffen = 57. Stand 167.</li>\n<li><b>Runde 17:</b> alle daneben. Halbierung von 167 ergibt 83,5, aufgerundet 84.</li>\n<li><b>Bull-Runde:</b> ein Single-Bull = 25. Endstand 109.</li></ol>\n<p>Du siehst: Zwei Nullrunden haben aus einem ordentlichen Spiel ein mittelmäßiges gemacht. Ohne die Nullrunde bei der 17 wären es weit über 190 Punkte gewesen. Genau deshalb lohnt es sich, in den späten Runden auf Sicherheit zu spielen.</p>\n<p>Rechne zur Übung eine Alternative durch: Hätte der Spieler in der Triple-Runde statt der T19 die T20 getroffen, stünde er nach dieser Runde bei 170 statt 167. Der Unterschied ist winzig. Die Nullrunde bei der 17 hat dagegen 83 Punkte gekostet. Diese Rechnung zeigt besser als jede Regel, warum Sicherheit in den späten Runden wichtiger ist als der Wert des Ziels.</p>\n<p>Notiere dir beim Spielen nach jeder Runde den Zwischenstand. Das ist nicht nur für die Auswertung nützlich, sondern trainiert auch das Kopfrechnen, das du im 501 für jeden Rest brauchst.</p>"
     },
     {
      "titel": "Druck ohne Strafe: warum das Halbieren wirkt",
@@ -1495,7 +1495,7 @@ export const tage = [
    {
     "id": "t43-d3",
     "titel": "Atem-Anker-Checkouts 41–60",
-    "wie": "<p>15 Reste zwischen 41 und 60 (zum Beispiel 41, 44, 47 … bis 59 und dazu 60). Je eine Aufnahme (3 Darts). Vor jedem einzelnen Dart atmest du bewusst aus. Zähle die Checks.</p>",
+    "wie": "<p>15 Reste zwischen 41 und 60 (zum Beispiel alle Reste von 41 bis 55). Je eine Aufnahme (3 Darts). Vor jedem einzelnen Dart atmest du bewusst aus. Zähle die Checks.</p>",
     "minuten": 12,
     "prio": 2,
     "eingabe": {
@@ -1604,7 +1604,7 @@ export const tage = [
   "challenge": {
    "id": "t43-c",
    "titel": "Puls-Leg",
-   "wie": "<p>Spiele ein Leg 301 mit Double-Out. Vor jeder Aufnahme, in der du ein Doppel werfen kannst (Rest 2–40 gerade oder 50, oder ein Finish mit dieser Aufnahme), machst du 10 Kniebeugen und zwei lange Ausatmungen. Spiele zwei Legs und trage die Darts des besseren ein.</p>",
+   "wie": "<p>Spiele zwei Legs 301 mit Double-Out. Vor jeder Aufnahme, in der du ein Doppel werfen kannst (Rest 2–40 gerade oder 50, oder ein Finish mit dieser Aufnahme), machst du 10 Kniebeugen und zwei lange Ausatmungen. Trage die Darts des besseren Legs ein.</p>",
    "eingabe": {
     "typ": "darts",
     "label": "Darts im besseren Puls-Leg 301"
@@ -1627,11 +1627,11 @@ export const tage = [
   "minuten": 45,
   "test": false,
   "lektion": {
-   "html": "<p>Im 501 wirfst du die meiste Zeit auf T20, T19 und dein Lieblingsdoppel. Doch Finishes verlangen auch andere Ziele: die T17 bei 91, die T14 bei 74, die T13 bei 71, die D7 nach einem Fehlwurf. Wer nur die 20 kennt, gerät bei ungewohnten Zielen ins Wanken, und das oft genau dann, wenn es um das Leg geht.</p>\n<p><b>Shanghai</b> ist das klassische Spiel, um das ganze Board zu trainieren. Die Regeln: Du spielst die Zahlen 1 bis 20 der Reihe nach, pro Zahl eine Aufnahme mit drei Darts. Gezählt wird nur die Zahl der jeweiligen Runde: Single = einfacher Wert, Doppel = doppelter, Triple = dreifacher Wert. In Runde 7 bringt eine T7 also 21 Punkte. Triffst du in einer Runde Single, Doppel und Triple derselben Zahl, ist das ein <b>Shanghai</b>. Im Spiel gegeneinander gewinnt ein Shanghai sofort, im Solo-Training dieses Kurses gibt es dafür 100 Bonuspunkte.</p>\n<p><b>Was du dabei lernst:</b></p>\n<ul><li><b>Jedes Segment hat seinen eigenen Winkel.</b> Die 3 und die 17 unten verlangen eine andere Flugbahn als die 20 oben. Bei der 6 und der 11 an den Seiten liegen Doppel- und Triplefeld fast senkrecht: Dort entscheidet die Seitengenauigkeit über das Feld, die Höhe über das Segment.</li>\n<li><b>Zielwechsel nach jeder Aufnahme.</b> Wie im Match stellst du dich ständig neu ein, ohne Einwerfphase.</li>\n<li><b>Risiko und Sicherheit.</b> Wer immer auf das Triple zielt, punktet höher, riskiert aber Fehlwürfe in die Nachbarn. Wer auf die Single geht, sammelt sicher. Probier heute beides und vergleiche.</li></ul>\n<p>Viele Spieler empfinden eine Board-Seite als ungewohnter als die andere. Welche, hängt von Wurfhand, Stand und Armführung ab. Bei Linkshändern ist es oft gespiegelt.</p>\n<p>Notiere dir heute nach jedem Spiel die drei Zahlen, die dir am schwersten fielen. Das sind wertvolle Zusatzziele, besonders wenn sie in deinen Finish-Wegen vorkommen. Zum Schluss lernst du die <b>JDC Challenge</b> kennen, einen Leistungstest, mit dem du dich über Farbgrade einordnen kannst.</p>",
+   "html": "<p>Im 501 wirfst du die meiste Zeit auf T20, T19 und dein Lieblingsdoppel. Doch Finishes verlangen auch andere Ziele: die T17 bei 91, die T14 bei 74, die T13 bei 71, die D7 nach einem Fehlwurf. Wer nur die 20 kennt, gerät bei ungewohnten Zielen ins Wanken, und das oft genau dann, wenn es um das Leg geht.</p>\n<p><b>Shanghai</b> ist das klassische Spiel, um das ganze Board zu trainieren. Die Regeln: Du spielst die Zahlen 1 bis 20 der Reihe nach, pro Zahl eine Aufnahme mit drei Darts. Gezählt wird nur die Zahl der jeweiligen Runde: Single = einfacher Wert, Doppel = doppelter, Triple = dreifacher Wert. In Runde 7 bringt eine T7 also 21 Punkte. Triffst du in einer Runde Single, Doppel und Triple derselben Zahl, ist das ein <b>Shanghai</b>. Im Spiel gegeneinander gewinnt ein Shanghai sofort, im Solo-Training dieses Kurses gibt es dafür 100 Bonuspunkte.</p>\n<p><b>Was du dabei lernst:</b></p>\n<ul><li><b>Jedes Segment hat seinen eigenen Winkel.</b> Die 3 und die 17 unten verlangen eine andere Flugbahn als die 20 oben. Bei der 6 und der 11 an den Seiten liegen Doppel- und Triplefeld fast senkrecht: Dort entscheidet die Seitengenauigkeit über das Feld, die Höhe über das Segment.</li>\n<li><b>Zielwechsel nach jeder Aufnahme.</b> Wie im Match stellst du dich ständig neu ein, ohne Einwerfphase.</li>\n<li><b>Risiko und Sicherheit.</b> Wer immer auf das Triple zielt, punktet höher, riskiert aber Fehlwürfe in die Nachbarn. Wer auf die Single geht, sammelt sicher. Probier heute beides und vergleiche.</li></ul>\n<p>Viele Spieler empfinden eine Board-Seite als ungewohnter als die andere. Welche, hängt von Wurfhand, Stand und Armführung ab. Bei Linkshändern ist es oft gespiegelt.</p>\n<p>Notiere dir heute nach jedem Spiel die drei Zahlen, die dir am schwersten fielen. Das sind wertvolle Zusatzziele, besonders wenn sie in deinen Finish-Wegen vorkommen. Zum Schluss spielst du wieder die <b>JDC Challenge</b> aus Stufe 3, einen Leistungstest, mit dem du dich über Farbgrade einordnen kannst.</p>",
    "vertiefung": [
     {
      "titel": "Geometrie des Boards: warum die Seiten anders sind",
-     "html": "<p>Ein paar Maße der Standardscheibe erklären, warum sich manche Zahlen schwerer anfühlen. Der Triple-Ring liegt zwischen 99 und 107 Millimetern vom Mittelpunkt, ist also nur 8 Millimeter tief. Der Doppel-Ring liegt zwischen 162 und 170 Millimetern, ebenfalls 8 Millimeter tief. Die Breite eines Segments wächst nach außen: Auf Höhe des Triple-Rings ist es gut 3 Zentimeter breit, auf Höhe des Doppel-Rings gut 5 Zentimeter.</p>\n<p>Daraus folgt: Für ein Triple musst du in einer Richtung auf etwa 4 Millimeter genau sein, in der anderen auf etwa 1,5 Zentimeter. Welche Richtung welche ist, hängt von der Lage der Zahl ab.</p>\n<ul><li><b>Oben und unten (20, 3):</b> Die Höhe entscheidet über das Feld, die Seite über das Segment.</li>\n<li><b>Rechts und links (6, 11):</b> Genau umgekehrt. Hier entscheidet die Seitengenauigkeit über das Feld, die Höhe über das Segment.</li></ul>\n<p>Viele Spieler streuen in der Höhe stärker als zur Seite; Statistiker, die Würfe vermessen haben, beschreiben dieses Muster jedenfalls häufig. Für solche Spieler können die Triples an den Seiten etwas leichter sein, als sie aussehen, weil die Höhenstreuung dort nur über das Segment entscheidet. Bei der 20 und der 3 ist es umgekehrt. Prüfe heute im Triple-Rundgang, ob das auch bei dir so ist.</p>"
+     "html": "<p>Ein paar Maße der Standardscheibe erklären, warum sich manche Zahlen schwerer anfühlen. Der Triple-Ring liegt zwischen 99 und 107 Millimetern vom Mittelpunkt, ist also nur 8 Millimeter tief. Der Doppel-Ring liegt zwischen 162 und 170 Millimetern, ebenfalls 8 Millimeter tief. Die Breite eines Segments wächst nach außen: Auf Höhe des Triple-Rings ist es gut 3 Zentimeter breit, auf Höhe des Doppel-Rings gut 5 Zentimeter.</p>\n<p>Daraus folgt: Für ein Triple musst du in einer Richtung auf etwa 4 Millimeter genau sein, in der anderen auf etwa 1,5 Zentimeter. Welche Richtung welche ist, hängt von der Lage der Zahl ab.</p>\n<ul><li><b>Oben und unten (20, 3):</b> Die Höhe entscheidet über das Feld, die Seite über das Segment.</li>\n<li><b>Rechts und links (6, 11):</b> Genau umgekehrt. Hier entscheidet die Seitengenauigkeit über das Feld, die Höhe über das Segment.</li></ul>\n<p>Viele Spieler streuen in der Höhe stärker als zur Seite; ein Statistiker-Team, das eigene Würfe vermessen hat, fand dieses Muster zum Beispiel bei einem der Autoren. Für solche Spieler können die Triples an den Seiten etwas leichter sein, als sie aussehen, weil die Höhenstreuung dort nur über das Segment entscheidet. Bei der 20 und der 3 ist es umgekehrt. Prüfe heute im Triple-Rundgang, ob das auch bei dir so ist.</p>"
     },
     {
      "titel": "Ungewohnte Ziele in deinen Finish-Wegen",
@@ -2300,7 +2300,7 @@ export const tage = [
     },
     {
      "titel": "Profi-Zahlen zur Beruhigung",
-     "html": "<p>Wenn ein Matchdart danebengeht, fühlt sich das oft wie persönliches Versagen an. Ein Blick auf die Zahlen relativiert das. Eine wissenschaftliche Auswertung von PDC-Daten aus dem Jahr 2019 kam für die damaligen Top 16 auf eine Doppelquote von rund 40 Prozent pro Dart. Selbst die Besten verfehlen also sechs von zehn Doppel-Darts.</p>\n<p>Weitere Beispiele aus Statistik-Auswertungen: Auf die D1 checkten PDC-Spieler seit 2017 nur in etwa 36 Prozent der Fälle. Für die D12 auf der Bühne lag der Schnitt laut einer Herstellerauswertung bei etwa 39 Prozent, der beste Spieler kam auf gut 47 Prozent.</p>\n<p>Für dein Niveau liegt die Doppelquote nach unserem Streumodell eher zwischen 15 und 25 Prozent pro Dart. Das heißt: Im Schnitt brauchst du vier bis sechs Darts für ein Doppel. Wer das weiß, wirft den dritten Matchdart mit derselben Ruhe wie den ersten, weil er kein Zeichen von Versagen ist, sondern Statistik.</p>\n<p>Eine Bielefelder Studie mit über 32.000 Checkout-Würfen von Profis fand übrigens im Mittel keinen Leistungsabfall unter Druck. Wer viel unter realistischen Bedingungen übt, bricht nicht ein. Genau das machst du heute.</p>"
+     "html": "<p>Wenn ein Matchdart danebengeht, fühlt sich das oft wie persönliches Versagen an. Ein Blick auf die Zahlen relativiert das. Eine wissenschaftliche Auswertung von PDC-Daten aus dem Jahr 2019 kam für die damaligen Top 16 auf eine Doppelquote von rund 40 Prozent pro Dart. Selbst die Besten verfehlen also sechs von zehn Doppel-Darts.</p>\n<p>Weitere Beispiele aus Statistik-Auswertungen: Auf die D1 checkten PDC-Spieler seit 2017 nur in etwa 36 Prozent der Fälle. Für die D12 auf der Bühne lag der Schnitt laut einer Herstellerauswertung bei etwa 39 Prozent, der beste Spieler kam auf gut 47 Prozent.</p>\n<p>Für dein Niveau liegt die Doppelquote nach unserem Streumodell eher zwischen 15 und 25 Prozent pro Dart. Das heißt: Im Schnitt brauchst du vier bis sieben Darts für ein Doppel. Wer das weiß, wirft den dritten Matchdart mit derselben Ruhe wie den ersten, weil er kein Zeichen von Versagen ist, sondern Statistik.</p>\n<p>Eine Bielefelder Studie mit über 32.000 Checkout-Würfen von Profis fand übrigens im Mittel keinen Leistungsabfall unter Druck. Wer viel unter realistischen Bedingungen übt, bricht nicht ein. Genau das machst du heute.</p>"
     },
     {
      "titel": "Welches Doppel unter Druck?",
@@ -2374,22 +2374,22 @@ export const tage = [
    {
     "id": "t47-d2",
     "titel": "Bob’s 27",
-    "wie": "<p>Bob’s 27 nach den Kursregeln: Start 27 Punkte, D1 bis D20 und Bull mit je drei Darts, jeder Treffer addiert den Doppelwert, drei Fehlwürfe ziehen ihn ab, Ende bei 0 oder darunter. Bis zu zwei Durchgänge. Trage die überstandenen Ziele im besseren Durchgang ein (21 = komplett ohne Aus) und vergleiche mit deinem Wert aus dem Druck-Training.</p>",
+    "wie": "<p>Bob’s 27 nach den Kursregeln: Start 27 Punkte, D1 bis D20 und Bull mit je drei Darts, jeder Treffer addiert den Doppelwert, drei Fehlwürfe ziehen ihn ab, Ende bei 0 oder darunter. Bis zu zwei Durchgänge. Trage für den besseren Durchgang die Runde ein, in der das Spiel endete (D1 = 1 bis Bull = 21, alles überstanden = 22), und vergleiche mit deinem Wert aus dem Druck-Training.</p>",
     "minuten": 15,
     "prio": 2,
     "eingabe": {
      "typ": "punkte",
-     "max": 21,
-     "label": "Überstandene Ziele im besseren Durchgang (0–21)"
+     "max": 22,
+     "label": "Runde, in der das Spiel endete (1–21, alles überstanden = 22)"
     },
     "ziel": {
-     "leicht": 10,
-     "normal": 15,
-     "schwer": 20
+     "leicht": 11,
+     "normal": 16,
+     "schwer": 21
     },
     "tipp": "Wenn du immer an denselben Doppeln scheiterst, nimm sie in deinen Aufwärm-Rundgang auf.",
     "varianten": {
-     "leichter": "Light-Variante: ins Minus gehen erlaubt, gezählt werden die Ziele bis zum ersten Minusstand.",
+     "leichter": "Light-Variante: ins Minus gehen erlaubt, eingetragen wird die Runde, in der du erstmals auf 0 oder darunter fällst.",
      "schwerer": "Rückwärts von D20 bis D1, dann Bull."
     }
    },
@@ -2630,22 +2630,22 @@ export const tage = [
    {
     "id": "t48-d4",
     "titel": "Bob’s 27 – der Vergleich",
-    "wie": "<p>Bob’s 27 nach den Kursregeln (Start 27, D1 bis D20 und Bull, je drei Darts, Treffer addieren, drei Fehlwürfe ziehen ab, Ende bei 0 oder darunter). Bis zu zwei Durchgänge. Trage die überstandenen Ziele im besseren Durchgang ein und vergleiche mit deinen Werten aus dieser Stufe.</p>",
+    "wie": "<p>Bob’s 27 nach den Kursregeln (Start 27, D1 bis D20 und Bull, je drei Darts, Treffer addieren, drei Fehlwürfe ziehen ab, Ende bei 0 oder darunter). Bis zu zwei Durchgänge. Trage für den besseren Durchgang die Runde ein, in der das Spiel endete (D1 = 1 bis Bull = 21, alles überstanden = 22), und vergleiche mit deinen Werten aus dieser Stufe.</p>",
     "minuten": 15,
     "prio": 2,
     "eingabe": {
      "typ": "punkte",
-     "max": 21,
-     "label": "Überstandene Ziele im besseren Durchgang (0–21)"
+     "max": 22,
+     "label": "Runde, in der das Spiel endete (1–21, alles überstanden = 22)"
     },
     "ziel": {
-     "leicht": 10,
-     "normal": 15,
-     "schwer": 20
+     "leicht": 11,
+     "normal": 16,
+     "schwer": 21
     },
     "tipp": "Wenn du in der zweiten Hälfte scheiterst, liegt es oft an den ungeraden Doppeln – sie gehören in dein Training für Stufe 5.",
     "varianten": {
-     "leichter": "Light-Variante: ins Minus gehen erlaubt, gezählt werden die Ziele bis zum ersten Minusstand.",
+     "leichter": "Light-Variante: ins Minus gehen erlaubt, eingetragen wird die Runde, in der du erstmals auf 0 oder darunter fällst.",
      "schwerer": "Nur ein Durchgang."
     }
    },
