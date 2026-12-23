@@ -108,7 +108,7 @@ const OCHE_W = {
   "noBonus": "There are no bonus questions for this tournament.",
   "progress": "{0} of {1} picked",
   "dayDone": "Match day finished",
-  "tapHint": "Choose the score you expect for each match, then tap “Save picks” below. You can change them until the match starts.",
+  "tapHint": "Choose the score you expect for each match, then tap “Save picks” below. You can change them until picks close (start of the session).",
   "wins": "{0} wins",
   "yourTip": "Your pick",
   "noTip": "No pick",
@@ -230,7 +230,7 @@ const OCHE_W = {
   "steps": [
    [
     "Pick the score",
-    "One tap per match, for example 3-1. You can change it until the match starts."
+    "One tap per match, for example 3-1. You can change it until picks close (start of the session)."
    ],
    [
     "Collect points",
@@ -243,7 +243,7 @@ const OCHE_W = {
   ],
   "tkTips": "Picks for {0}",
   "lockIn": "closes {0}",
-  "allTippedDay": "All picked. You can change them until each match starts.",
+  "allTippedDay": "All picked. You can change them until picks close (start of each session).",
   "tkEdit": "View",
   "tkBonus": "Bonus questions",
   "tkBonusOpen": [
@@ -402,7 +402,7 @@ const OCHE_W = {
   "noBonus": "Voor dit toernooi zijn er geen bonusvragen.",
   "progress": "{0} van {1} voorspeld",
   "dayDone": "Speeldag afgelopen",
-  "tapHint": "Kies bij elke partij de uitslag die je verwacht en tik dan onderaan op „Voorspellingen opslaan“. Wijzigen kan tot de partij begint.",
+  "tapHint": "Kies bij elke partij de uitslag die je verwacht en tik dan onderaan op „Voorspellingen opslaan“. Wijzigen kan tot de sluiting (begin van de sessie).",
   "wins": "{0} wint",
   "yourTip": "Jouw voorspelling",
   "noTip": "Geen voorspelling",
@@ -524,7 +524,7 @@ const OCHE_W = {
   "steps": [
    [
     "Uitslag voorspellen",
-    "Eén tik per partij, bijvoorbeeld 3-1. Wijzigen kan tot de partij begint."
+    "Eén tik per partij, bijvoorbeeld 3-1. Wijzigen kan tot de sluiting (begin van de sessie)."
    ],
    [
     "Punten verzamelen",
@@ -537,7 +537,7 @@ const OCHE_W = {
   ],
   "tkTips": "Voorspellingen voor {0}",
   "lockIn": "sluit {0}",
-  "allTippedDay": "Alles voorspeld. Wijzigen kan tot de partij begint.",
+  "allTippedDay": "Alles voorspeld. Wijzigen kan tot de sluiting (begin van de sessie).",
   "tkEdit": "Bekijken",
   "tkBonus": "Bonusvragen",
   "tkBonusOpen": [
