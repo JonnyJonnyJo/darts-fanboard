@@ -122,10 +122,10 @@ const nextWmTxt = S => S.next ? `Die nächste WM, die <b>Darts-WM 2028</b>, läu
 export function runde4Pages(c) {
   const { data, DRAW, GER, oom, esc, slugify, write, page, intro, crumbNav, crumbs, pages, SITE, tippPromo, plSlugs, wmId, plTour } = c;
   const pl = n => plSlugs.has(slugify(n)) ? `<a href="/spieler/${slugify(n)}/">${esc(n)}</a>` : esc(n);
-  const art = (url, h) => ({ '@context': 'https://schema.org', '@type': 'Article', headline: h, inLanguage: 'de', author: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + '/redaktion/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png' } }, mainEntityOfPage: SITE + url, dateModified: new Date().toISOString().slice(0, 10) });
-  const mk = ({ url, crumb, parent, title, desc, h1, lead, body, faq, ld = [], freq = 'monthly', noindex = false, pri = '0.8' }) => {
+  const art = (url, h, mod = '2026-12-22') => ({ '@context': 'https://schema.org', '@type': 'Article', headline: h, inLanguage: 'de', author: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + '/redaktion/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png' } }, mainEntityOfPage: SITE + url, dateModified: mod }); // festes Datum der letzten inhaltlichen Änderung (nicht „heute“: sonst wirkt jede Seite täglich neu)
+  const mk = ({ url, crumb, parent, title, desc, h1, lead, body, faq, ld = [], freq = 'monthly', noindex = false, pri = '0.8', mod }) => {
     const trail = [['Darts aktuell', '/'], ...(parent ? [parent] : []), [crumb, url]];
-    let html = page({ title, desc, url, type: 'article', ld: [crumbs(trail), art(url, title.split(' | ')[0]), ...(faq ? [faqLd(faq)] : []), ...ld] },
+    let html = page({ title, desc, url, type: 'article', ld: [crumbs(trail), art(url, title.split(' | ')[0], mod), ...(faq ? [faqLd(faq)] : []), ...ld] },
       intro(h1, lead, crumbNav([['Startseite', '/'], ...(parent ? [parent] : []), [crumb, url]]), [url, title.split(' | ')[0] + ' 🎯']) + `<section class="band"><div class="wrap prose rg">${body}${faq ? `<h2 id="faq">Häufige Fragen</h2><div class="faq">${faq.map(([q, x]) => `<details><summary>${esc(q)}</summary><p>${esc(x)}</p></details>`).join('')}</div>` : ''}</div></section><section class="band"><div class="wrap">${tippPromo}</div></section>`, []);
     if (noindex) html = /<meta name="robots" content="[^"]*">/.test(html) ? html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,follow">') : html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">');
     write(url.slice(1) + 'index.html', html);
