@@ -251,7 +251,7 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     const cut = id => { s = s.replace(new RegExp(`<section[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/div><\\/section>\\n?`), ''); };
     ['rangliste', 'turniere', 'spielplan', 'tools', 'wm', 'tipprunden'].forEach(cut);
     // Der Spielplan-Abschnitt ist weg: Knopf „Spielplan“ im WM-Kasten auf die Spielplan-Seite statt ins Leere (#spielplan)
-    s = s.replace(/href="#spielplan"/g, `href="${{ de: '/darts-wm-spielplan/', en: '/en/world-darts-championship-schedule/', nl: '/nl/wk-darts-speelschema/' }[C]}"`);
+    s = s.replace(/href="#spielplan"/g, `href="${{ de: '/darts-wm-spielplan/', en: '/en/darts-world-championship-schedule/', nl: '/nl/wk-darts-speelschema/' }[C]}"`);
     // News: Aufmacher + 2 Karten
     s = s.replace(/(<div class="newslist"[^>]*>)((?:\s*<article[\s\S]*?<\/article>)*)\s*(<\/div>)/, (m, o, inner, c) => { const cards = inner.match(/<article[\s\S]*?<\/article>/g) || []; return o + cards.slice(0, 2).join('') + c; });
     // Kacheln ohne den Liveticker-Punkt (keine Unterseiten), sonst verrutschen Titel, Symbol und Beschreibung um eins
