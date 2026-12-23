@@ -4,8 +4,8 @@ export const stufen = [{
  "n": 4,
  "name": "Matchpraxis",
  "ziel": "Du spielst 501 mit Plan: Du kennst Checkout-Wege bis 170 samt Plan B nach einem Fehlwurf, hältst unter Druck an deiner Routine fest und wirfst deine Doppel auch dann sauber, wenn es zählt.",
- "fuer": "Für Spieler mit sicherem Scoring um 50–58 Punkte pro Aufnahme, die Checkouts bis 100 kennen und jetzt Legs und Matches gewinnen wollen.",
- "meilenstein": "Drei Legs 501 (Double-Out) im Schnitt in höchstens 27 Darts (entspricht einem 3-Dart-Average von gut 55) und eine Doppelquote von mindestens 20 % über die Test-Legs."
+ "fuer": "Für Spieler mit einem 3-Dart-Average von etwa 50–58, die Checkouts bis 100 kennen und jetzt Legs und Matches gewinnen wollen.",
+ "meilenstein": "Drei Legs 501 (Double-Out) im Schnitt in höchstens 27 Darts (entspricht einem 3-Dart-Average von gut 55) und eine Doppelquote von mindestens 20 % über fünf Test-Legs."
 }];
 
 export const tage = [

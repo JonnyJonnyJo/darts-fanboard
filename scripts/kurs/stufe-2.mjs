@@ -5,7 +5,7 @@ export const stufen = [
     name: 'Konstanz',
     ziel: 'Du wirfst mit fester Pre-Shot-Routine, gruppierst deine Darts eng im Segment, scorest im Schnitt über 40 Punkte pro Aufnahme und checkst Reste bis 60 mit klarem Plan.',
     fuer: 'Für Spieler mit sauberer Grundtechnik (3-Dart-Average etwa 25–40), die jetzt Beständigkeit, eine eigene Routine und erste Doppel-Sicherheit aufbauen wollen.',
-    meilenstein: 'Mindestens 420 Punkte in 10 Aufnahmen auf die 20, Bob\'s 27 frühestens in Runde 8 (D8) beenden und 301 Double Out in max. 36 Darts.'
+    meilenstein: 'Mindestens 420 Punkte in 10 Aufnahmen auf die 20, Bob\'s 27 mindestens bis Runde 8 (D8) durchhalten und 301 (Double-Out) in max. 36 Darts.'
   }
 ];
 
@@ -1341,7 +1341,7 @@ export const tage = [
 <li>und dein erstes komplettes Leg <b>301 Double Out</b> mit Zählung.</li>
 </ul>
 <p><b>So läuft der Test:</b> Zuerst wiederholst du den Einstufungstest: 5 Darts auf ein Doppel deiner Wahl und 5 Darts auf die Triple 20. Tippe auf der Scheibe genau an, wo jeder Dart gelandet ist. Danach folgen die Meilenstein-Drills und als Abschluss ein Leg 301.</p>
-<p><b>Der Meilenstein der Stufe:</b> mindestens <b>420 Punkte in 10 Aufnahmen</b> auf die 20, <b>Bob's 27 frühestens in Runde 8</b> (D8) beenden und <b>301 Double Out in höchstens 36 Darts</b>.</p>
+<p><b>Der Meilenstein der Stufe:</b> mindestens <b>420 Punkte in 10 Aufnahmen</b> auf die 20, <b>Bob's 27 mindestens bis Runde 8</b> (D8) durchhalten und <b>301 Double Out in höchstens 36 Darts</b>.</p>
 <p><b>Worauf es heute ankommt:</b></p>
 <ol>
 <li><b>Behandle den Test wie ein Spiel.</b> Kurz einwerfen mit deiner Sequenz, dann zählt jeder Dart. Kein Neustart, wenn es schlecht beginnt.</li>

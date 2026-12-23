@@ -6,7 +6,7 @@ export const stufen = [
     "n": 3,
     "name": "Scoring & Finish",
     "ziel": "Du punktest konstant um 50 pro Aufnahme, weichst bei Blockaden sicher auf T19 oder T18 aus, meidest die Bogey-Zahlen und spielst jeden Rest von 2 bis 100 mit einem festen Standardweg, auch nach einem halben Treffer.",
-    "fuer": "Für Spieler, die Stand, Griff und Wurf im Griff haben, ihre Pfeile gruppieren und Doppel bis 40 auschecken können (3-Dart-Average etwa 45–55).",
+    "fuer": "Für Spieler, die Stand, Griff und Wurf im Griff haben, ihre Pfeile gruppieren und Doppel bis 40 auschecken können (3-Dart-Average etwa 40–50).",
     "meilenstein": "10 Aufnahmen auf die T20 mit mindestens 480 Punkten und mindestens 4 von 10 zufälligen Finishes zwischen 41 und 80 gecheckt, mit je zwei Aufnahmen (6 Darts)."
   }
 ];
