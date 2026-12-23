@@ -204,16 +204,22 @@
      Streuung = RMS-Abstand der Darts von ihrem eigenen Mittelpunkt, Richtungsfehler = Mittelpunkt der Gruppe minus Ziel (dx rechts+, dy hoch+).
      Kennzahl D = Mittel der Wertungs-Abstände beider Ziele. Kalibriert per Simulation (normalverteilte Würfe auf T20):
        Ø-Abstand ≈ 50 mm ~ Average 35 · 35 mm ~ 42 · 27 mm ~ 49 · 22 mm ~ 56 · 19 mm ~ 65
-     Stufe nach D:  ≤ 20 mm → 5 · ≤ 26 → 4 · ≤ 34 → 3 · ≤ 48 → 2 · sonst 1
-     Korrekturen:   ≥ 4 Treffer (von 10) → +1 Stufe (max. 5) · 0 Treffer und Stufe ≥ 4 → −1 · ≥ 2 Fehlwürfe neben das Board → höchstens Stufe 2
+     Stufe (seit 23.12. nach Treffern, nicht nach Abstand – der Abstand stufte zu gut ein, weil ein Pfeil in der S20 nur ~20 mm neben der T20 liegt):
+       Punkte P = 3 × Volltreffer + 1 × „nah dran“ (gleiche Zahl bzw. beim Bull die 25, oder ≤ 15 mm vom Ziel, ohne Volltreffer) – max. 30
+       P ≤ 6 → 1 · ≤ 12 → 2 · ≤ 17 → 3 · ≤ 22 → 4 · sonst 5
+       Deckel nach Volltreffern (von 10): 0–1 → höchstens 2 · 2 → höchstens 3 · 3–4 → höchstens 4 · ab 5 → 5
+       (Richtwert: Average 60 trifft T20 und Doppel je ~20–25 % ⇒ 2–3 Treffer von 10 ⇒ Stufe 3–4.)
+       ≥ 2 Fehlwürfe neben das Board → höchstens Stufe 2
      Tags:  Richtung (tief/hoch/links/rechts), wenn der gemeinsame Richtungsfehler einer Achse ≥ 10 mm ist UND größer als sein
             Standardfehler (Streuung je Achse / √n) – sonst ist er bei 10 Darts nicht von Zufall zu unterscheiden. Pro Achse höchstens ein Tag.
             streuung: RMS-Streuung ≥ 45 mm. doppel: Doppel-Abstand ≥ 1,15 × T20-Abstand oder (0 Doppel-Treffer und Doppel-Abstand > 35 mm).
             t20: umgekehrt. */
-  const LEVELS = [{ n: 5, max: 20 }, { n: 4, max: 26 }, { n: 3, max: 34 }, { n: 2, max: 48 }];
+  const LEVELS = [{ n: 5, min: 23 }, { n: 4, min: 18 }, { n: 3, min: 13 }, { n: 2, min: 7 }];
   function evalSet(code, darts) {
     const c = targetCenter(code), on = darts.filter(Boolean);
     const hits = on.filter(p => fieldAt(p.x, p.y).code === code).length;
+    const num = code === 'BULL' ? null : code.slice(1);
+    const near = on.filter((p, i) => { const f = fieldAt(p.x, p.y).code; if (f === code) return false; if (Math.hypot(p.x - c.x, p.y - c.y) <= 15) return true; return code === 'BULL' ? f === '25' : f.slice(1) === num && f !== 'OUT'; }).length;
     const dist = on.map(p => Math.hypot(p.x - c.x, p.y - c.y));
     const misses = darts.length - on.length;
     const mean = on.length ? dist.reduce((a, b) => a + b, 0) / on.length : null;
@@ -221,16 +227,17 @@
     let cx = null, cy = null, spread = null;
     if (on.length) { cx = on.reduce((a, p) => a + p.x, 0) / on.length; cy = on.reduce((a, p) => a + p.y, 0) / on.length; }
     if (on.length >= 2) spread = Math.sqrt(on.reduce((a, p) => a + (p.x - cx) ** 2 + (p.y - cy) ** 2, 0) / on.length);
-    return { code, c, n: darts.length, on: on.length, hits, misses, mean, score, spread, cen: on.length ? { x: cx, y: cy } : null, bias: on.length ? { dx: cx - c.x, dy: cy - c.y } : null };
+    return { code, c, n: darts.length, on: on.length, hits, near, misses, mean, score, spread, cen: on.length ? { x: cx, y: cy } : null, bias: on.length ? { dx: cx - c.x, dy: cy - c.y } : null };
   }
   function evalTest(t) {
     const d = evalSet(t.dbl, t.d), tt = evalSet('T20', t.t);
     const D = (d.score + tt.score) / 2;
     const hits = d.hits + tt.hits, misses = d.misses + tt.misses;
-    let lvl = 1; for (const L of LEVELS) if (D <= L.max) { lvl = L.n; break; }
+    const near = d.near + tt.near, P = 3 * hits + near;
+    let lvl = 1; for (const L of LEVELS) if (P >= L.min) { lvl = L.n; break; }
     const levelD = lvl; const why = [];
-    if (hits >= 4 && lvl < 5) { lvl++; why.push(`${hits} Volltreffer von 10 – dafür gibt es eine Stufe obendrauf.`); }
-    if (hits === 0 && lvl >= 4) { lvl--; why.push('Noch kein Volltreffer – deshalb eine Stufe vorsichtiger.'); }
+    const cap = hits <= 1 ? 2 : hits === 2 ? 3 : hits <= 4 ? 4 : 5;
+    if (lvl > cap) { lvl = cap; why.push(`Mit ${hits} Volltreffer${hits === 1 ? '' : 'n'} von 10 starten wir höchstens in Stufe ${cap} – nah dran zählt, aber Treffer entscheiden.`); }
     if (misses >= 2 && lvl > 2) { lvl = 2; why.push(`${misses} Pfeile neben dem Board – erst die Konstanz, dann das Tempo.`); }
     // gemeinsamer Richtungsfehler und Streuung
     const sets = [d, tt].filter(s => s.on);
@@ -247,10 +254,10 @@
     if (spread != null && spread >= 45) tags.push('streuung');
     if (d.score >= tt.score * 1.15 || (d.hits === 0 && d.score > 35)) tags.push('doppel');
     if (tt.score >= d.score * 1.15 || (tt.hits === 0 && tt.score > 35)) tags.push('t20');
-    return { d, t: tt, D, hits, misses, level: lvl, levelD, why, bias, spread, tags };
+    return { d, t: tt, D, P, near, hits, misses, level: lvl, levelD, why, bias, spread, tags };
   }
   const de1 = v => v.toLocaleString('de-DE', { maximumFractionDigits: 1 });
-  const nextLevelGap = D => { const L = [...LEVELS].reverse().find(l => D > l.max); return L ? `Bis Stufe ${L.n}: Ø-Abstand ≤ ${L.max} mm (jetzt ${de1(D)} mm).` : 'Du liegst bereits im besten Bereich.'; };
+  const nextLevelGap = P => { const L = [...LEVELS].reverse().find(l => P < l.min); return L ? `Bis Stufe ${L.n}: ${L.min} Punkte (jetzt ${P}).` : 'Du liegst bereits im besten Bereich.'; };
   const dirText = b => {
     if (!b) return 'keine Pfeile im Board';
     const v = Math.abs(b.dy) < 4 ? '' : `${Math.round(Math.abs(b.dy))} mm ${b.dy < 0 ? 'zu tief' : 'zu hoch'}`;
@@ -423,7 +430,7 @@
           <div class="k-level"><span>Empfohlene Startstufe</span><b>${ev.level}</b><em>${esc(st.name || 'Stufe ' + ev.level)}</em></div>
           <p class="k-lead">${ev.level <= 1 ? 'Ehrlich: Da ist noch viel Luft – und genau das ist die beste Ausgangslage. In Stufe 1 baust du Stand, Griff und Wurf so auf, dass jeder Pfeil gleich fliegt.' : ev.level <= 2 ? 'Gute Basis! Die Grundbewegung sitzt, jetzt geht es darum, die Pfeile enger zusammenzubringen.' : ev.level <= 3 ? 'Starker Start. Du triffst regelmäßig in die Nähe des Ziels – jetzt machen wir aus Nähe Punkte und Checkouts.' : ev.level <= 4 ? 'Richtig stark. Deine Gruppe ist eng, jetzt geht es um Finishing und Konstanz unter Druck.' : 'Top-Niveau im Test. Ab jetzt trainierst du wie ein Ligaspieler mit Pro-Routinen.'}</p>
           ${strong.length ? `<p class="k-small"><b>Was schon gut ist:</b> ${esc(strong.join(' · '))}</p>` : ''}
-          <p class="k-small"><b>Wie die Stufe entsteht:</b> Ø-Abstand beider Ziele ${de1(ev.D)} mm → Stufe ${ev.levelD}${ev.why.length ? '. ' + esc(ev.why.join(' ')) : '.'} ${esc(nextLevelGap(ev.D))}</p>
+          <p class="k-small"><b>Wie die Stufe entsteht:</b> ${ev.hits} Volltreffer × 3 + ${ev.near} × nah dran = ${ev.P} Punkte (von 30) → Stufe ${ev.levelD}${ev.why.length ? '. ' + esc(ev.why.join(' ')) : '.'} ${esc(nextLevelGap(ev.P))} Ø-Abstand zum Ziel: ${de1(ev.D)} mm.</p>
         </div>
       </div>
       <div class="k-stats">${statCard(ev.d, 'Doppel ' + tLabel(t.dbl))}${statCard(ev.t, 'Triple 20')}</div>
