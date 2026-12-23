@@ -1086,7 +1086,8 @@
   }
   function placementResultHtml() {
     const t = S.tests[S.tests.length - 1], ev = evalTest(t);
-    const pick = S._pick || ev.level;
+    // gespeicherte Auswahl nie über der aktuellen Empfehlung (z. B. nach geänderter Einstufung)
+    const pick = S._pick && S._pick <= ev.level ? S._pick : ev.level;
     return resultView(t, ev, {
       footer: `<h3 class="k-h3">Wo möchtest du starten?</h3><p class="k-small">Wir empfehlen Stufe ${ev.level}. Du kannst bewusst tiefer einsteigen – die Ziele werden dann automatisch etwas anspruchsvoller.</p>
         <div class="k-stagepick" role="radiogroup" aria-label="Startstufe">${[1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="${pick === n}" class="${pick === n ? 'on' : ''}${n === ev.level ? ' rec' : ''}" data-act="pickStage" data-v="${n}"${n > ev.level ? ' disabled' : ''}><b>${n}</b><span>${esc(stufe(n).name)}</span>${n === ev.level ? '<em>empfohlen</em>' : ''}</button>`).join('')}</div>
@@ -1211,7 +1212,7 @@
       }
       case 'pickStage': S._pick = +v; render(); break;
       case 'redoPlacement': S.tests.pop(); S._pick = null; startTest('start'); render(); break;
-      case 'startCourse': { const p = S._pick || S.rec || 1; S.startStufe = p; S.cur = (p - 1) * 12 + 1; S.onboarded = true; delete S._pick; save(); location.hash = 'heute'; render(); toast(`Los geht's: Stufe ${p}, Tag ${S.cur}.`); break; }
+      case 'startCourse': { const lv = S.tests.length ? evalTest(S.tests[S.tests.length - 1]).level : (S.rec || 1); const p = S._pick && S._pick <= lv ? S._pick : lv; S.startStufe = p; S.cur = (p - 1) * 12 + 1; S.onboarded = true; delete S._pick; save(); location.hash = 'heute'; render(); toast(`Los geht's: Stufe ${p}, Tag ${S.cur}.`); break; }
       case 'read': case 'warm': { if (!n) return; const r = rec(n); r[a] = !r[a]; save(); el.classList.toggle('on', r[a]); el.setAttribute('aria-pressed', r[a]); el.querySelector('span').textContent = a === 'read' ? (r[a] ? 'Gelesen' : 'Lektion gelesen') : (r[a] ? 'Aufgewärmt' : 'Aufwärmen erledigt'); updateDay(n); break; }
       case 'toggle': { const id = el.dataset.id, r = rec(n); if (id === '__c') r.c = r.c ? null : 1; else if (r.r[id]) delete r.r[id]; else r.r[id] = 1; save(); const on = id === '__c' ? !!r.c : !!r.r[id]; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); el.querySelector('span').textContent = on ? 'Erledigt' : ((id === '__c' ? day(n).challenge.eingabe : drillsFor(n).find(d => d.id === id).eingabe).label || 'Als erledigt markieren'); updateDay(n, id); break; }
       case 'step': { const id = el.dataset.id, dn = id === '__bonus' ? bonusDay : n, inEl = (el.closest('.k-num') || root).querySelector('input'); if (!dn || !inEl) return; const cur = inEl.value === '' ? null : +inEl.value; const nv = cur == null ? (+el.dataset.d > 0 ? 1 : 0) : cur + +el.dataset.d; const vv = setVal(id, String(nv), dn); inEl.value = vv ?? ''; if (id !== '__bonus') updateDay(dn, id); else bonusFb(); break; }
