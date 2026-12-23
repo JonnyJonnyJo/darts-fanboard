@@ -37,7 +37,7 @@ td input[type=number]{width:60px;text-align:center}
   <p id="msg" aria-live="polite"></p>
   <section id="login" hidden>
     <h2>Anmelden</h2>
-    <form class="row" id="loginForm"><input id="email" type="email" required placeholder="Admin-E-Mail" autocomplete="email"><button type="submit">Login-Link senden</button></form>
+    <form class="row" id="loginForm"><input id="email" aria-label="Admin-E-Mail" type="email" required placeholder="Admin-E-Mail" autocomplete="email"><button type="submit">Login-Link senden</button></form>
     <p class="note">Nach dem Klick auf den Link in der E-Mail landest du wieder hier. Dein Konto muss in Supabase als Admin markiert sein (siehe Anleitung).</p>
   </section>
 
@@ -46,7 +46,7 @@ td input[type=number]{width:60px;text-align:center}
       <div class="row" style="justify-content:space-between"><h2>Spiele importieren</h2><button class="sec" id="logout" type="button">Abmelden</button></div>
       <div class="row"><label for="tour" style="font-weight:700">Turnier:</label><select id="tour" style="flex:1 1 260px"></select></div>
       <p class="note">Gilt für Import, Ergebnisse und Langzeit-Tipps auf dieser Seite. Eine Zeile pro Spiel: <b>Runde;Datum Uhrzeit;Spieler 1;Spieler 2;Best of</b> – Zeit in deutscher Zeit. Bei der WM ergibt sich die Satzdistanz aus der Runde, sonst die Best-of-Zahl angeben (z. B. 11 für Best of 11 Legs).</p>
-      <textarea id="csv" placeholder="1. Runde;11.12.2026 20:00;Luke Littler;Max Mustermann&#10;1. Runde;11.12.2026 20:00;Spieler C;Spieler D"></textarea>
+      <textarea id="csv" aria-label="Spiele importieren, eine Zeile pro Spiel" placeholder="1. Runde;11.12.2026 20:00;Luke Littler;Max Mustermann&#10;1. Runde;11.12.2026 20:00;Spieler C;Spieler D"></textarea>
       <div class="row"><button id="import" type="button">Spiele anlegen</button><span class="note" id="csvInfo"></span></div>
     </section>
 
@@ -54,10 +54,10 @@ td input[type=number]{width:60px;text-align:center}
       <h2>News veröffentlichen</h2>
       <p class="note">Neue Meldungen erscheinen oben auf der Startseite vor den fest eingebauten. Mit „Top-Meldung“ landet sie im großen Kasten ganz oben. Bitte eigene Worte verwenden und die Quelle verlinken.</p>
       <form id="newsForm" style="display:grid;gap:8px">
-        <div class="row"><input id="nTag" placeholder="Rubrik, z. B. WM 2027" maxlength="40" required style="flex:1 1 200px"><input id="nDate" type="date" required style="flex:0 1 180px"><label class="row" style="gap:6px"><input id="nTop" type="checkbox" style="min-height:auto;width:20px;height:20px"> Top-Meldung</label></div>
-        <input id="nTitle" placeholder="Überschrift" maxlength="140" required>
-        <textarea id="nText" placeholder="Kurzer Text (2–3 Sätze)" maxlength="600" required style="min-height:90px;font-family:inherit;font-size:16px"></textarea>
-        <div class="row"><input id="nUrl" type="url" placeholder="Link zur Quelle (https://…)" style="flex:1 1 300px"><input id="nSrc" placeholder="Name der Quelle" maxlength="60" style="flex:0 1 200px"></div>
+        <div class="row"><input id="nTag" aria-label="Rubrik" placeholder="Rubrik, z. B. WM 2027" maxlength="40" required style="flex:1 1 200px"><input id="nDate" aria-label="Datum der Meldung" type="date" required style="flex:0 1 180px"><label class="row" style="gap:6px"><input id="nTop" type="checkbox" style="min-height:auto;width:20px;height:20px"> Top-Meldung</label></div>
+        <input id="nTitle" aria-label="Überschrift" placeholder="Überschrift" maxlength="140" required>
+        <textarea id="nText" aria-label="Kurzer Text" placeholder="Kurzer Text (2–3 Sätze)" maxlength="600" required style="min-height:90px;font-family:inherit;font-size:16px"></textarea>
+        <div class="row"><input id="nUrl" aria-label="Link zur Quelle" type="url" placeholder="Link zur Quelle (https://…)" style="flex:1 1 300px"><input id="nSrc" aria-label="Name der Quelle" placeholder="Name der Quelle" maxlength="60" style="flex:0 1 200px"></div>
         <div><button type="submit">News veröffentlichen</button></div>
       </form>
       <div class="scroll"><table><thead><tr><th>Datum</th><th>Rubrik</th><th>Überschrift</th><th></th></tr></thead><tbody id="newsRows"></tbody></table></div>

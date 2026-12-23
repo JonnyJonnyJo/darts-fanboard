@@ -1,13 +1,13 @@
-# Ally Pally Fanboard – Darts-WM 2026/27 mit Tippspiel
+# Darts aktuell – Darts-WM 2026/27 mit Tippspiel
 
 **Stand 25.11.2026 – alles ist eingerichtet:**
-- Seite: https://jonnyjonnyjo.github.io/darts-fanboard/ (GitHub-Repository `JonnyJonnyJo/darts-fanboard`, GitHub Pages)
+- Seite: https://dartsaktuell.com/ (GitHub-Repository `JonnyJonnyJo/darts-fanboard`, GitHub Pages)
 - Datenbank & Login: Supabase-Projekt `darts-fanboard` (Frankfurt), Projekt-ID `puxtqvnafzrbmynaefza`
 - Inhalte (News, Turnierkalender, Sieger, WM-Paarungen & Ergebnisse) stehen in der Datenbank und werden von einem geplanten Claude-Auftrag zweimal täglich aktualisiert. Regeln dafür: `CLAUDE-UPDATE.md`.
 - Paarungen und Ergebnisse landen damit direkt im Tippspiel – die Rangliste rechnet sofort neu.
 
 Änderungen an der Seite selbst (Design, Texte, Rechtsseiten): Datei im Repository auf GitHub bearbeiten → wird automatisch veröffentlicht.
-Die Dateien in `data/` sind nur noch Reserve, falls die Datenbank einmal nicht erreichbar ist.
+Ist die Datenbank beim Bauen nicht erreichbar, versucht es der Build mehrmals und bricht dann ab: Die alte Version bleibt online, der Lauf unter **Actions** ist rot, und der nächste geplante Lauf versucht es erneut. Die Reserve-Dateien `news.json`, `events.json`, `matches.json` und `oom.csv` in `data/` werden nur noch beim Bauen auf dem eigenen Rechner benutzt.
 
 Die folgenden Abschnitte beschreiben die Einrichtung von Grund auf – zum Nachschlagen.
 
@@ -25,7 +25,8 @@ Die folgenden Abschnitte beschreiben die Einrichtung von Grund auf – zum Nachs
 | `tippspiel.js` | Logik für Login, Tipps und Rangliste |
 | `config.js` | Hier trägst du deine Supabase-Zugangsdaten ein |
 | `admin.html` | Verwaltung für dich: Spiele anlegen, Ergebnisse eintragen, Langzeit-Tipps auflösen |
-| `supabase/schema.sql` | Datenbank, Sicherheitsregeln und Punkteberechnung |
+| `supabase/schema.sql` | Grundgerüst der Datenbank vom Start (nur für ein neues, leeres Projekt) |
+| `supabase/darts_sync.sql` | Kopie der Live-Sync-Funktionen aus der Datenbank |
 | `impressum.html`, `datenschutz.html`, `teilnahmebedingungen.html` | Vorlagen – gelb markierte Stellen ausfüllen |
 
 Solange `config.js` leer ist, läuft das Tippspiel im **Demo-Modus** (Tipps nur im eigenen Browser). So kannst du alles vorher anschauen.
@@ -39,6 +40,8 @@ Solange `config.js` leer ist, läuft das Tippspiel im **Demo-Modus** (Tipps nur 
 3. Ein sicheres Datenbank-Passwort vergeben (brauchst du später nicht mehr, aber gut aufheben).
 
 ## 2. Datenbank einrichten
+
+> **Nur für ein neues, leeres Projekt.** `schema.sql` ist der Stand vom Start; Turniere, Tipprunden, Forum, Newsletter und die heutigen Punkteregeln fehlen darin. In der laufenden Datenbank bricht das Skript deshalb ab, ohne etwas zu ändern. Den aktuellen Stand exportiert die Supabase-CLI (nach `supabase login` und `supabase link --project-ref puxtqvnafzrbmynaefza`) mit `supabase db dump --schema public,darts_sync -f schema-aktuell.sql`.
 
 1. Im Projekt links **SQL Editor** öffnen, **New query**.
 2. Den kompletten Inhalt von `supabase/schema.sql` hineinkopieren und **Run** klicken.
@@ -136,11 +139,12 @@ Nach dem Finale (bzw. sobald es feststeht) die richtigen Antworten in `admin.htm
 3. Ergebnis eintragen → Rangliste prüfen.
 4. Testspiel wieder löschen.
 
-## Punkteregeln (in `supabase/schema.sql`, Funktion `leaderboard`)
+## Punkteregeln (in der Datenbank, Funktion `tip_points`)
 
 - Exaktes Satzergebnis: 4 Punkte
+- Richtiger Sieger, Satzabstand um genau 1 daneben: 3 Punkte
 - Richtiger Sieger: 2 Punkte
-- Langzeit-Tipps: Punkte laut Frage (Weltmeister 10, Vize 6, sonst 5)
+- Langzeit-Tipps: Punkte laut Frage (bei der WM: Weltmeister 10, Vize 6, sonst 5)
 - Gleichstand: mehr exakte Treffer liegen vorne
 
 Fremde Tipps sind erst nach dem Anwurf sichtbar, nach Tippschluss lässt die Datenbank keine Änderungen mehr zu, und niemand kann sich selbst zum Admin machen.

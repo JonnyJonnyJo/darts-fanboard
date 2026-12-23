@@ -1,7 +1,7 @@
 # Redaktionsregeln für das automatische Update
 
-Diese Datei steuert den geplanten Claude-Auftrag, der die Fanseite „Ally Pally Fanboard“
-(https://jonnyjonnyjo.github.io/darts-fanboard/) aktuell hält. Die Seite ist deutschsprachig und eine **inoffizielle Fanseite**.
+Diese Datei steuert den geplanten Claude-Auftrag, der die Fanseite „Darts aktuell“
+(https://dartsaktuell.com/) aktuell hält. Die Seite ist deutschsprachig und eine **inoffizielle Fanseite**.
 
 ## Wo die Inhalte stehen
 
