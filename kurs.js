@@ -5,7 +5,8 @@
    3. Einstufungstest: interaktive Scheibe mit Lupe, Zoom, Nachjustieren, Tastatur; Auswertung (Schwellen siehe EINSTUFUNG)
    4. Kursplan: Tagesansicht, adaptive Regeln (siehe ADAPTIV), Stufentests, Wiederholungswoche
    5. Fortschritt: Plan-Übersicht, Serie, Medaillen, Kurven, Test-Vergleich, Urkunde (druckbar)
-   Der Lehrplan kommt als JSON von window.KURS_URL ({ stufen, tage, schwaechen }). */
+   6. Tagesziel & Tagesplan (Bauplan v2): 15–90 Min. pro Tag, Plan aus dem Drill-Pool (siehe TAGESPLAN), Timer, Wochenminuten
+   Der Lehrplan kommt als JSON von window.KURS_URL ({ stufen, tage, schwaechen }) – v1 und v2 werden beim Laden vereinheitlicht (normDay). */
 (() => {
   'use strict';
   const root = document.getElementById('kurs-app');
@@ -28,6 +29,12 @@
   const FOKUS = { stand: 'Stand', griff: 'Griff', zielen: 'Zielen', wurf: 'Wurf', rhythmus: 'Rhythmus', atmung: 'Atmung', gruppierung: 'Gruppierung', scoring: 'Scoring', doppel: 'Doppel', checkout: 'Checkout', bull: 'Bull', mental: 'Mentales', match: 'Matchplay', test: 'Stufentest', remedial: 'Schwächen-Training' };
   const DIFF = { leicht: 'Leicht', normal: 'Normal', schwer: 'Schwer' };
   const MEDAL = ['', 'Bronze', 'Silber', 'Gold'];
+  // Tagesziel (Duolingo-Prinzip): Minuten, Name, was drin ist
+  const GOALS = [[15, 'Locker', 'Kern-Drills + Challenge'], [30, 'Normal', 'Kern + ein, zwei empfohlene Drills'], [45, 'Ernsthaft', 'Der volle Standard-Tag'], [60, 'Intensiv', 'Fast der ganze Drill-Pool'], [90, 'Profi', 'Alles, was der Tag hergibt']];
+  const GOAL_MIN = GOALS.map(g => g[0]);
+  const goalName = m => (GOALS.find(g => g[0] === m) || [m, m + ' Min.'])[1];
+  const PRIO = { 1: 'Kern', 2: 'Empfohlen', 3: 'Zusatz' };
+  const TEST_MIN = 5; // Board-Test am Stufentest-Tag
   const TAG_NAME = { tief: 'Zu tief', hoch: 'Zu hoch', links: 'Zu weit links', rechts: 'Zu weit rechts', streuung: 'Große Streuung', doppel: 'Doppel-Schwäche', t20: 'Scoring-Schwäche (T20)', druck: 'Druck', kopf: 'Konzentration & Rhythmus' };
   const ICON = {
     flame: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2s5 4.6 5 10a5 5 0 0 1-10 0c0-2 1-3.7 1-3.7S9 10 10.5 10C10.5 6 12 2 12 2zm0 20a8 8 0 0 1-8-8c0-3.3 1.8-6.1 3.3-7.8l1.3 1.2C7.3 9 6 11.2 6 14a6 6 0 0 0 12 0c0-2.4-.9-4.6-2-6.3l1.6-1.1C18.9 8.5 20 11.1 20 14a8 8 0 0 1-8 8z"/></svg>',
@@ -39,12 +46,16 @@
     star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>',
     back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>',
     next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+    reset: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>',
+    book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5zM12 6v13.5"/></svg>',
     cloud: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 19a5 5 0 0 1-.6-10A6 6 0 0 1 18 8.6 4.5 4.5 0 0 1 17.5 19z"/></svg>'
   };
   const medalSvg = (m, size = 28) => m ? `<svg class="k-medal k-m${m}" width="${size}" height="${size}" viewBox="0 0 32 32" role="img" aria-label="${MEDAL[m]}-Medaille"><path d="M10 2h5l3 8h-5zM22 2h-5l-3 8h5z" class="k-ribbon"/><circle cx="16" cy="20" r="10"/><circle cx="16" cy="20" r="6.5" class="k-mi"/></svg>` : '';
 
   /* ---------- Speicher ---------- */
-  const LS = 'darts_kurs_v1', VERSION = 1;
+  const LS = 'darts_kurs_v1', VERSION = 2; // Schlüssel bleibt, Version 2 = Tagesziel (goal, goalToday) + Minuten im Log
   const blank = () => ({
     v: VERSION, updated: 0, created: Date.now(),
     onboarded: false, hand: 'R', name: '',
@@ -57,13 +68,20 @@
     dates: [],          // Kalendertage mit abgeschlossenem Training (ISO)
     stufeDone: {},      // { [n]: { ts, level } }
     notice: null,       // Hinweis der adaptiven Logik für den nächsten Tag
-    repeatWeek: null, draft: null
+    repeatWeek: null, draft: null,
+    goal: null,         // Tagesziel in Minuten (15/30/45/60/90), null = noch nicht gewählt
+    goalToday: null     // { date: ISO, min } – „nur heute anders“
   });
+  // Migration: v1 → v2 ohne Datenverlust (alle alten Felder bleiben, neue kommen dazu). Unbekannte neuere Versionen werden nicht verworfen.
   const migrate = s => {
-    if (!s || typeof s !== 'object' || s.v !== VERSION) return blank();
+    if (!s || typeof s !== 'object' || !(+s.v >= 1)) return blank();
     const b = blank();
     for (const k of Object.keys(b)) if (s[k] === undefined) s[k] = b[k];
     if (!Array.isArray(s.queue)) s.queue = [];
+    if (!Array.isArray(s.log)) s.log = [];
+    if (!GOAL_MIN.includes(s.goal)) s.goal = null;
+    if (s.goalToday && !(GOAL_MIN.includes(s.goalToday.min) && typeof s.goalToday.date === 'string')) s.goalToday = null;
+    if (s.v < VERSION) s.v = VERSION;
     return s;
   };
   let S;
@@ -100,7 +118,7 @@
         const { data, error } = await this.sb.from('kurs_progress').select('state,updated_at').eq('user_id', this.user.id).maybeSingle();
         if (error) throw error;
         const rs = data && data.state;
-        if (rs && rs.v === VERSION && (rs.updated || 0) > (S.updated || 0)) {
+        if (rs && +rs.v >= 1 && (rs.updated || 0) > (S.updated || 0)) {
           S = migrate(rs); save(false); this.at = Date.now(); this.status = 'ok';
           toast('Dein Kursstand wurde aus deinem Konto geladen.'); render();
         } else if (S.onboarded && (!rs || (S.updated || 0) > (rs.updated || 0))) await this.push();
@@ -472,6 +490,7 @@
         angeboten, den letzten Tag zu wiederholen. Das Modul ergibt sich aus dem Fokus der verfehlten Tage (Doppel/Checkout → doppel,
         Scoring → t20, Gruppierung/Bull → streuung, Mentales/Matchplay → druck, Rhythmus/Atmung → kopf, Technik → Richtungs-Tag aus dem Test).
      c) Unabhängig davon wird an jedem 3. Kurstag (keine Testtage) ein Schwächen-Drill aus den Tags des letzten Board-Tests eingestreut (rotierend).
+        Seit v2 (Tagesziel): Drills aus b) sind immer eingeplant, Drills aus c) nur, wenn sie ins Tagesziel passen (sonst unter „Zusatz-Drills“), siehe TAGESPLAN.
      d) Ein Tag ist „stark“, wenn die Challenge Gold ist und alle Drills mit Ziel „schwer“ erreichen. Dann gibt es eine Bonus-Challenge
         (Gold-Wert +15 % bzw. bei „darts“ −15 %). Zwei starke Tage in Folge ⇒ Angebot, den nächsten Tag zu überspringen (nicht vor Testtagen).
      e) Stufentest (Tag 12/24/36/48/60) bestanden, wenn die Meilenstein-Drills mindestens „normal“ erreichen ODER der Board-Test eine höhere
@@ -502,7 +521,7 @@
     for (const x of r.extra || []) out.push(x);
     return [...new Set(out)].filter(x => W[x] && W[x].drill && !(r.noExtra || []).includes(x));
   }
-  const drillsFor = n => { const t = day(n); return [...(t.drills || []).map(d => ({ ...d, extra: false })), ...extrasFor(n).map(tg => ({ ...K.schwaechen[tg].drill, extra: tg, tipp: K.schwaechen[tg].drill.tipp || (K.schwaechen[tg].fixes || [])[0] }))]; };
+  const drillsFor = n => { const t = day(n); return [...(t.drills || []).map(d => ({ ...d, extra: false })), ...extrasFor(n).map(tg => ({ ...K.schwaechen[tg].drill, minuten: K.schwaechen[tg].drill.minuten > 0 ? K.schwaechen[tg].drill.minuten : 10, prio: 2, extra: tg, tipp: K.schwaechen[tg].drill.tipp || (K.schwaechen[tg].fixes || [])[0] }))]; };
   function dayMode(n) {
     if (isDone(n)) return 'done';
     const nx = nextDay();
@@ -517,6 +536,97 @@
     for (const d of drillsFor(n)) if (measured(d) && d.ziel && !r.diff[d.id]) { const a = d.extra ? 'normal' : autoDiff(t.fokus); r.diff[d.id] = easier ? down[a] : a; ch = true; }
     if (ch) save(false);
   }
+
+  /* TAGESPLAN – Regeln (Bauplan v2, „Tagesziel wie bei Duolingo“)
+     Tagesziel G = S.goalToday (nur heute) oder S.goal (dauerhaft, Standard 30). Toleranz tol = max(3, 10 % von G).
+     1. Aufwärmen (aufwaermen.minuten; v1-Text: 5 Min.) – bei G = 15 auf 3 Min. gekürzt
+     2. alle prio-1-Drills (Kern) + Challenge (+ 5 Min. Board-Test am Stufentest-Tag) – immer, auch wenn das G schon übersteigt
+     3. Schwächen-Drills: nach zwei schwachen Tagen eingeschobene (ADAPTIV b) immer; eingestreute (ADAPTIV c) nur, wenn sie ins Budget
+        passen – sie werden aber VOR allen prio-2-Drills geprüft (minuten aus den Daten, sonst 10)
+     4. prio-2-, dann prio-3-Drills in Datenreihenfolge, jeweils nur wenn die Summe ≤ G + tol bleibt (passt einer nicht, wird der nächste geprüft)
+     5. mindestens 15 Min.: liegt die Summe darunter, kommen weitere Drills dazu
+     Alles andere steht unter „Mehr Zeit? Zusatz-Drills“ (optional). Gewertet werden eingeplante + ausgefüllte Zusatz-Drills.
+     Abgeschlossene Tage behalten ihren Plan (aus dem Log), auch wenn das Tagesziel später geändert wird. */
+  const tolOf = g => Math.max(3, Math.round(g * 0.1));
+  const goalFor = (date = isoDay()) => S.goalToday && S.goalToday.date === date ? S.goalToday.min : (S.goal || 30);
+  const lastEntry = n => { for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].d === n) return S.log[i]; return null; };
+  function planFor(n) {
+    const t = day(n), r = peek(n) || {}, all = drillsFor(n);
+    const e = isDone(n) ? lastEntry(n) : null;
+    const G = e && e.goal ? e.goal : goalFor(), lim = G + tolOf(G);
+    const warm = G <= 15 ? Math.min(3, t.aufwaermen.minuten) : t.aufwaermen.minuten;
+    const fixed = warm + (t.challenge ? t.challenge.minuten : 0) + (t.test ? TEST_MIN : 0);
+    let plan = [], rest = [];
+    if (e) {
+      const ids = new Set((e.plan || e.drills.map(d => d.id)));
+      for (const d of all) (ids.has(d.id) ? plan : rest).push(d);
+    } else {
+      const forced = new Set(r.extra || []);
+      let sum = fixed;
+      const add = d => { plan.push(d); sum += d.minuten; };
+      all.filter(d => !d.extra && d.prio === 1).forEach(add);
+      all.filter(d => d.extra && forced.has(d.extra)).forEach(add);
+      for (const d of [...all.filter(d => d.extra && !forced.has(d.extra)), ...all.filter(d => !d.extra && d.prio === 2), ...all.filter(d => !d.extra && d.prio === 3)]) {
+        if (sum + d.minuten <= lim) add(d); else rest.push(d);
+      }
+      while (sum < 15 && rest.length) add(rest.shift());
+      // Anzeige in Datenreihenfolge (Kern zuerst), Schwächen-Drills hinter dem Kern
+      const ord = d => (d.extra ? 1.5 : d.prio) * 100 + all.indexOf(d);
+      plan.sort((a, b) => ord(a) - ord(b)); rest.sort((a, b) => ord(a) - ord(b));
+    }
+    const total = fixed + plan.reduce((a, d) => a + d.minuten, 0);
+    return { G, warm, plan, rest, total, ids: new Set(plan.map(d => d.id)) };
+  }
+  const drillDone = (d, r) => d.eingabe && d.eingabe.typ === 'erledigt' ? !!(r.r || {})[d.id] : (r.r || {})[d.id] != null;
+  // erledigte Trainingsminuten (Board-Zeit): Aufwärmen, eingeplante + ausgefüllte Zusatz-Drills, Challenge, Board-Test
+  function doneMin(n, P = planFor(n)) {
+    const t = day(n), r = peek(n) || { r: {} };
+    let m = r.warm ? P.warm : 0;
+    for (const d of [...P.plan, ...P.rest]) if (drillDone(d, r)) m += d.minuten;
+    if (t.challenge && (t.challenge.eingabe.typ === 'erledigt' ? !!r.c : r.c != null)) m += t.challenge.minuten;
+    if (t.test && r.testIdx != null) m += TEST_MIN;
+    return m;
+  }
+  const readMin = html => Math.max(1, Math.round(String(html || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 200));
+
+  /* ---------- Timer pro Drill (Start/Pause, sanfter Ton + Vibration am Ende, Bildschirm bleibt an) ---------- */
+  const TM = { id: null, total: 0, left: 0, run: false, end: 0, iv: 0, ac: null, wl: null };
+  const mmss = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  function tmPaint() {
+    root.querySelectorAll('[data-timer]').forEach(el => {
+      const id = el.dataset.timer, min = +el.dataset.min, mine2 = TM.id === id;
+      const left = mine2 ? TM.left : min * 60, run = mine2 && TM.run, fin = mine2 && TM.left <= 0;
+      const b = el.querySelector('[data-act="timer"]'), tx = el.querySelector('.k-tm-t');
+      tx.textContent = fin ? 'Zeit um' : mmss(Math.ceil(left));
+      b.innerHTML = (run ? ICON.pause : ICON.play) + `<span>${run ? 'Pause' : mine2 && !fin && TM.left < TM.total ? 'Weiter' : 'Timer'}</span>`;
+      b.setAttribute('aria-label', `${run ? 'Timer pausieren' : 'Timer starten'} (${Math.ceil(left / 60)} Min.)`);
+      el.classList.toggle('run', run); el.classList.toggle('fin', fin);
+      el.style.setProperty('--p', mine2 && TM.total ? (1 - TM.left / TM.total).toFixed(3) : 0);
+      const rs = el.querySelector('[data-act="timerReset"]'); if (rs) rs.hidden = !mine2;
+    });
+  }
+  function tone() {
+    try {
+      const ac = TM.ac; if (!ac) return;
+      [0, .35, .7].forEach((dt, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = i === 2 ? 880 : 660; g.gain.setValueAtTime(0.0001, ac.currentTime + dt); g.gain.exponentialRampToValueAtTime(0.12, ac.currentTime + dt + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dt + 0.3); o.connect(g).connect(ac.destination); o.start(ac.currentTime + dt); o.stop(ac.currentTime + dt + 0.32); });
+    } catch (e) { /* egal */ }
+  }
+  const wake = on => { try { if (on && navigator.wakeLock && !TM.wl) navigator.wakeLock.request('screen').then(w => { TM.wl = w; }).catch(() => {}); else if (!on && TM.wl) { TM.wl.release(); TM.wl = null; } } catch (e) { /* egal */ } };
+  function tmTick() {
+    TM.left = Math.max(0, (TM.end - Date.now()) / 1000);
+    if (TM.left <= 0) { clearInterval(TM.iv); TM.run = false; wake(false); tone(); if (navigator.vibrate && !reduced()) try { navigator.vibrate([180, 90, 180]); } catch (e) { /* egal */ } toast('Zeit um – trag dein Ergebnis ein.'); }
+    tmPaint();
+  }
+  function tmToggle(id, min) {
+    if (TM.id !== id) { clearInterval(TM.iv); TM.id = id; TM.total = TM.left = min * 60; TM.run = false; }
+    if (!TM.ac) try { const A = window.AudioContext || window.webkitAudioContext; if (A) TM.ac = new A(); } catch (e) { /* egal */ }
+    if (TM.ac && TM.ac.state === 'suspended') TM.ac.resume().catch(() => {});
+    if (TM.run) { TM.left = Math.max(0, (TM.end - Date.now()) / 1000); TM.run = false; clearInterval(TM.iv); wake(false); }
+    else { if (TM.left <= 0) TM.left = TM.total; TM.end = Date.now() + TM.left * 1000; TM.run = true; clearInterval(TM.iv); TM.iv = setInterval(tmTick, 250); wake(true); }
+    tmPaint();
+  }
+  const tmReset = () => { clearInterval(TM.iv); TM.id = null; TM.run = false; wake(false); tmPaint(); };
+  const timerHtml = (id, min) => `<div class="k-tm" data-timer="${esc(id)}" data-min="${min}"><button type="button" class="k-tm-b" data-act="timer" data-id="${esc(id)}" data-min="${min}"></button><span class="k-tm-t" role="timer" aria-live="off"></span><button type="button" class="k-tm-r" data-act="timerReset" aria-label="Timer zurücksetzen" hidden>${ICON.reset}</button><i class="k-tm-bar" aria-hidden="true"></i></div>`;
 
   /* ---------- Tagesansicht ---------- */
   function inputHtml(id, inp, v, dis) {
@@ -543,17 +653,39 @@
     const nextT = m < 3 ? c.medaillen[['bronze', 'silber', 'gold'][m]] : null;
     return `<span class="k-fb ${m ? 'ok' : 'miss'}">${m ? `${MEDAL[m]}!` : 'Diesmal keine Medaille.'}${nextT != null ? ` Noch ${Math.abs(nextT - v)} bis ${MEDAL[m + 1]}.` : ' Mehr geht nicht.'}</span>`;
   }
-  function stepsState(n) {
-    const t = day(n), r = peek(n) || { r: {} }, ds = drillsFor(n);
-    return [
-      ['Lektion', !!r.read], ['Aufwärmen', !!r.warm],
-      ['Drills', ds.every(d => r.r[d.id] != null)],
-      ['Challenge', t.challenge ? (t.challenge.eingabe.typ === 'erledigt' ? !!r.c : r.c != null) : true],
-      ...(t.test ? [['Board-Test', r.testIdx != null]] : []),
-      ['Reflexion', !!(r.notiz && r.notiz.trim())]
-    ];
+  // Zeitleiste „Dein Plan heute“ mit Fortschrittsring (Board-Minuten); Lektion/Reflexion zählen nicht zur Board-Zeit
+  function timelineHtml(n, P = planFor(n)) {
+    const t = day(n), r = peek(n) || { r: {} }, dm = Math.min(doneMin(n, P), 9999);
+    const pct = clamp(P.total ? dm / P.total : 0, 0, 1), C = 2 * Math.PI * 26;
+    const it = [['Lektion', `${readMin(t.lektion.html)} Min. lesen`, !!r.read, 'lH', 'read']];
+    it.push(['Aufwärmen', `${P.warm} Min.`, !!r.warm, 'wH']);
+    if (t.test) it.push(['Board-Test', `${TEST_MIN} Min.`, r.testIdx != null, 'btH']);
+    P.plan.forEach((d, i) => it.push([d.extra ? 'Schwächen-Drill' : `Drill ${i + 1}`, `${d.minuten} Min.`, drillDone(d, r), 'dH-' + d.id, '', d.titel]));
+    if (t.challenge) it.push(['Challenge', `${t.challenge.minuten} Min.`, t.challenge.eingabe.typ === 'erledigt' ? !!r.c : r.c != null, 'cH']);
+    it.push(['Reflexion', 'Notiz', !!(r.notiz && r.notiz.trim()), 'rH', 'read']);
+    const extraDone = P.rest.filter(d => drillDone(d, r));
+    return `<div class="k-tlw">
+      <div class="k-ring" role="img" aria-label="${dm} von ca. ${P.total} Minuten erledigt"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" class="k-ring-bg"/><circle cx="30" cy="30" r="26" class="k-ring-fg${dm >= P.total ? ' full' : dm <= 0 ? ' zero' : ''}" stroke-dasharray="${(pct * C).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${dm}</b><small>/${P.total} Min.</small></div>
+      <ol class="k-tl">${it.map(([l, m, ok, tgt, k, sub]) => `<li class="${ok ? 'ok' : ''}${k ? ' k-tl-' + k : ''}"><button type="button" data-act="jump" data-v="${esc(tgt)}"><span class="k-tl-c">${ok ? ICON.check : ''}</span><span class="k-tl-l">${esc(l)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="k-tl-m">${esc(m)}</span></button></li>`).join('')}
+      ${extraDone.length ? `<li class="ok k-tl-x"><button type="button" data-act="jump" data-v="xH"><span class="k-tl-c">${ICON.star}</span><span class="k-tl-l">Zusatz-Drills<small>${extraDone.length} freiwillig erledigt</small></span><span class="k-tl-m">+${extraDone.reduce((a, d) => a + d.minuten, 0)} Min.</span></button></li>` : ''}</ol></div>`;
   }
-  const stepsHtml = n => `<ol class="k-steps">${stepsState(n).map(([l, ok]) => `<li class="${ok ? 'ok' : ''}"><span>${ok ? ICON.check : ''}</span>${l}</li>`).join('')}</ol>`;
+  let goalOpen = false, goalTodayPref = true, goalSel = null;
+  function goalChips(scope, cur) {
+    return `<div class="k-goals" role="radiogroup" aria-label="Tagesziel in Minuten">${GOALS.map(([m, name, what]) => `<button type="button" role="radio" aria-checked="${cur === m}" class="k-goal${cur === m ? ' on' : ''}" data-act="goal" data-v="${m}" data-scope="${scope}"><b>${m}<small> Min.</small></b><span>${name}</span>${scope === 'onb' ? `<em>${what}</em>` : ''}</button>`).join('')}</div>`;
+  }
+  function planBoxHtml(n, mode, P) {
+    const today = S.goalToday && S.goalToday.date === isoDay();
+    const edit = mode === 'active' || mode === 'optional';
+    return `<section class="k-card k-planbox" aria-labelledby="pH"><div class="k-planbox-h"><div><p class="k-eyebrow">${mode === 'done' ? 'Dein Plan an diesem Tag' : 'Dein Plan heute'}</p><h3 class="k-h3" id="pH">ca. ${P.total} Min. Training</h3>
+        <p class="k-small">Tagesziel <b>${P.G} Min. · ${esc(goalName(P.G))}</b>${today && mode !== 'done' ? ` – nur heute (sonst ${S.goal || 30} Min.)` : ''}${P.rest.length && mode !== 'done' ? ` · ${P.rest.length} Zusatz-Drill${P.rest.length === 1 ? '' : 's'} für mehr Zeit` : ''}</p></div></div>
+      ${timelineHtml(n, P)}
+      ${edit ? `<details class="k-goalbox"${goalOpen ? ' open' : ''}><summary>Wie viel Zeit hast du heute?</summary>
+        ${goalChips('day', P.G)}
+        <label class="k-check"><input type="checkbox" data-goaltoday${goalTodayPref ? ' checked' : ''}> Nur für heute ändern${S.goal ? ` (sonst ${S.goal} Min.)` : ''}</label>
+        ${today ? `<button type="button" class="k-link" data-act="goalReset">Zurück zu ${S.goal || 30} Min.</button>` : ''}
+        <p class="k-small">Kern-Drills und Challenge sind immer dabei. Mehr Zeit = mehr empfohlene Drills aus dem Pool des Tages.</p></details>` : ''}
+    </section>`;
+  }
   function noticeHtml(n, mode) {
     const out = [];
     const N = S.notice;
@@ -574,51 +706,75 @@
     if (mode === 'optional' && !isDone(n)) out.push(`<div class="k-note" role="note"><b>${n < (S.startStufe - 1) * 12 + 1 ? 'Durch die Einstufung übersprungen' : peek(n) && peek(n).skipped ? 'Übersprungen' : 'Freiwillig'}</b><p>Du kannst diesen Tag jederzeit freiwillig trainieren. Dein Plan geht danach normal weiter.</p></div>`);
     return out.join('');
   }
+  function lessonHtml(t, r, mode, dis) {
+    const L = t.lektion, vt = L.vertiefung, fe = L.fehler;
+    const rm = readMin(L.html) + vt.reduce((a, v) => a + readMin(v.html), 0);
+    return `<section class="k-card k-lesson" aria-labelledby="lH"><details class="k-les"${r.read && mode !== 'preview' ? '' : ' open'}><summary><h3 class="k-h3" id="lH" tabindex="-1">Lektion</h3><span class="k-les-s">${r.read ? 'gelesen · aufklappen' : ''}</span><span class="k-les-t">${ICON.book}${readMin(L.html)} Min.${vt.length ? ` · mit Vertiefung ${rm} Min.` : ''}</span></summary>
+        <div class="k-prose">${san(L.html)}</div>
+        ${L.merke.length ? `<div class="k-merke"><b>Merke</b><ul>${L.merke.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
+        ${fe.length ? `<h4 class="k-h4">Typische Fehlerbilder</h4><ul class="k-errs">${fe.map(f => `<li class="k-err"><p class="k-err-b"><span>Fehlerbild</span>${esc(f.bild)}</p><p><span>Ursache</span>${esc(f.ursache)}</p><p class="k-err-k"><span>Korrektur</span>${esc(f.korrektur)}</p></li>`).join('')}</ul>` : ''}
+        ${vt.length ? `<h4 class="k-h4">Vertiefung <small>${vt.length} Kapitel zum Aufklappen</small></h4><div class="k-weak">${vt.map((v, i) => `<details class="k-acc k-vt"><summary><span class="k-vt-n">${i + 1}</span><span class="k-vt-t">${esc(v.titel)}</span><small>${readMin(v.html)} Min.</small></summary><div class="k-prose">${san(v.html)}</div></details>`).join('')}</div>` : ''}
+        </details><button type="button" class="k-done-btn k-sm${r.read ? ' on' : ''}" data-act="read" aria-pressed="${!!r.read}"${dis ? ' disabled' : ''}>${ICON.check}<span>${r.read ? 'Gelesen' : 'Lektion gelesen'}</span></button>
+      </section>`;
+  }
   function dayHtml(n) {
     const t = day(n);
     if (!t) return `<div class="k-card"><p>Diesen Tag gibt es (noch) nicht.</p><a class="k-btn" href="#heute">Zu heute</a></div>`;
     const mode = dayMode(n), dis = mode === 'preview' || mode === 'done';
     if (mode === 'active' || mode === 'optional') freezeDiff(n);
-    const r = peek(n) || { r: {}, diff: {} }, st = stufe(t.stufe), ds = drillsFor(n);
+    const r = peek(n) || { r: {}, diff: {} }, st = stufe(t.stufe), P = planFor(n);
     const c = t.challenge;
     const prev = n > 1 ? n - 1 : null, nxt = n < 60 && day(n + 1) ? n + 1 : null;
     const testT = r.testIdx != null ? S.tests[r.testIdx] : null;
+    const restOpen = P.rest.some(d => drillDone(d, r));
     return `<article class="k-day" aria-labelledby="dayH">
       <div class="k-daynav"><a class="k-ib" ${prev ? `href="#tag-${prev}"` : 'aria-disabled="true"'} aria-label="Vorheriger Tag">${ICON.back}</a><span>Tag <b>${n}</b> von 60</span><a class="k-ib" ${nxt ? `href="#tag-${nxt}"` : 'aria-disabled="true"'} aria-label="Nächster Tag">${ICON.next}</a></div>
       <header class="k-dayhead">
         <p class="k-eyebrow">Stufe ${t.stufe} · ${esc(st.name)}${t.test ? ' · Stufentest' : ''}</p>
         <h2 class="k-h" id="dayH">${esc(t.titel)}</h2>
-        <div class="k-meta"><span>${ICON.target}${esc(FOKUS[t.fokus] || t.fokus)}</span><span>${ICON.clock}${t.minuten} Min.</span>${mode === 'done' ? `<span class="k-ok">${ICON.check}Abgeschlossen</span>` : ''}</div>
-        ${stepsHtml(n)}
+        <div class="k-meta"><span>${ICON.target}${esc(FOKUS[t.fokus] || t.fokus)}</span><span>${ICON.clock}ca. ${P.total} Min.</span>${mode === 'done' ? `<span class="k-ok">${ICON.check}Abgeschlossen</span>` : ''}</div>
       </header>
       ${noticeHtml(n, mode)}
       ${mode === 'done' ? doneSummary(n) : ''}
-      <section class="k-card k-lesson" aria-labelledby="lH"><details class="k-les"${r.read && mode !== 'preview' ? '' : ' open'}><summary><h3 class="k-h3" id="lH">Lektion</h3><span class="k-les-s">${r.read ? 'gelesen · aufklappen' : ''}</span></summary><div class="k-prose">${san(t.lektion && t.lektion.html)}</div>
-        ${(t.lektion && t.lektion.merke || []).length ? `<div class="k-merke"><b>Merke</b><ul>${t.lektion.merke.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
-        </details><button type="button" class="k-done-btn k-sm${r.read ? ' on' : ''}" data-act="read" aria-pressed="${!!r.read}"${dis ? ' disabled' : ''}>${ICON.check}<span>${r.read ? 'Gelesen' : 'Lektion gelesen'}</span></button>
-      </section>
-      <section class="k-card" aria-labelledby="wH"><h3 class="k-h3" id="wH">Aufwärmen</h3><p>${esc(t.aufwaermen)}</p>
-        <button type="button" class="k-done-btn k-sm${r.warm ? ' on' : ''}" data-act="warm" aria-pressed="${!!r.warm}"${dis ? ' disabled' : ''}>${ICON.check}<span>${r.warm ? 'Aufgewärmt' : 'Aufwärmen erledigt'}</span></button>
+      ${planBoxHtml(n, mode, P)}
+      ${lessonHtml(t, r, mode, dis)}
+      <section class="k-card" aria-labelledby="wH"><div class="k-drill-top"><h3 class="k-h3" id="wH" tabindex="-1">Aufwärmen</h3><span class="k-chipline"><span class="k-pill">${ICON.clock}${P.warm} Min.</span></span></div><p>${esc(t.aufwaermen.text)}</p>
+        ${P.warm < t.aufwaermen.minuten ? `<p class="k-small">Heute in der Kurzfassung: ${P.warm} statt ${t.aufwaermen.minuten} Minuten – nimm die ersten Würfe davon mit voller Konzentration.</p>` : ''}
+        <div class="k-row k-row-tight">${dis ? '' : timerHtml('__warm', P.warm)}<button type="button" class="k-done-btn k-sm${r.warm ? ' on' : ''}" data-act="warm" aria-pressed="${!!r.warm}"${dis ? ' disabled' : ''}>${ICON.check}<span>${r.warm ? 'Aufgewärmt' : 'Aufwärmen erledigt'}</span></button></div>
       </section>
       ${t.test ? testDaySection(n, testT, dis) : ''}
-      <h3 class="k-sect">Drills</h3>
-      ${ds.map((d, i) => drillHtml(d, i, n, r, dis)).join('')}
-      ${c ? `<section class="k-card k-chal" aria-labelledby="cH"><p class="k-eyebrow">Challenge des Tages</p><h3 class="k-h3" id="cH">${esc(c.titel)}</h3><div class="k-prose">${san(c.wie)}</div>
+      <h3 class="k-sect">Drills <small>${P.plan.length} eingeplant · ca. ${P.plan.reduce((a, d) => a + d.minuten, 0)} Min.</small></h3>
+      ${P.plan.map((d, i) => drillHtml(d, i, n, r, dis)).join('')}
+      ${c ? `<section class="k-card k-chal" aria-labelledby="cH"><div class="k-drill-top"><p class="k-eyebrow">Challenge des Tages</p><span class="k-chipline"><span class="k-pill">${ICON.clock}${c.minuten} Min.</span></span></div><h3 class="k-h3" id="cH" tabindex="-1">${esc(c.titel)}</h3><div class="k-prose">${san(c.wie)}</div>
         ${c.medaillen ? `<div class="k-medals" role="list">${[1, 2, 3].map(m => `<div role="listitem" class="k-mrow${medalOf(r.c, c.medaillen, low(c.eingabe)) >= m ? ' got' : ''}" data-m="${m}">${medalSvg(m, 30)}<span>${MEDAL[m]}</span><b>${esc(goalText(c.eingabe, c.medaillen[['', 'bronze', 'silber', 'gold'][m]]).replace(/^mind\. |^max\. /, low(c.eingabe) ? '≤ ' : '≥ '))}</b></div>`).join('')}</div>` : ''}
+        ${dis ? '' : `<div class="k-row k-row-tight">${timerHtml('__c', c.minuten)}</div>`}
         ${inputHtml('__c', c.eingabe, r.c, dis)}<div class="k-fbw" id="fb-__c">${c.medaillen ? chFb(c, n) : ''}</div>
         ${r.bonus ? `<p class="k-small">${ICON.star} Bonus-Challenge: Ziel ${esc(goalText(c.eingabe, r.bonus.ziel))}${r.bonus.v != null ? ` – geschafft mit ${r.bonus.v}${meets(r.bonus.v, r.bonus.ziel, low(c.eingabe)) ? ' ✓' : ''}` : ''}</p>` : ''}
       </section>` : ''}
-      <section class="k-card" aria-labelledby="rH"><h3 class="k-h3" id="rH">Reflexion</h3><p>${esc(t.reflexion)}</p>
+      ${P.rest.length && !(mode === 'done' && !restOpen) ? `<details class="k-more"${restOpen ? ' open' : ''}><summary id="xH" tabindex="-1"><span><b>Mehr Zeit? Zusatz-Drills</b><small>${P.rest.length} Drill${P.rest.length === 1 ? '' : 's'} · ca. ${P.rest.reduce((a, d) => a + d.minuten, 0)} Min. · freiwillig, ausgefüllte zählen mit</small></span></summary>
+        ${P.rest.map((d, i) => drillHtml(d, P.plan.length + i, n, r, dis, true)).join('')}</details>` : ''}
+      <section class="k-card" aria-labelledby="rH"><h3 class="k-h3" id="rH" tabindex="-1">Reflexion</h3><p>${esc(t.reflexion)}</p>
         <label class="k-vh" for="notiz">Deine Notiz</label><textarea id="notiz" data-note rows="3" placeholder="Deine Gedanken – nur für dich">${esc(r.notiz || '')}</textarea></section>
+      ${t.hausaufgabe ? `<aside class="k-card k-hw" aria-label="Hausaufgabe"><p class="k-eyebrow">Hausaufgabe · ohne Board</p><p>${esc(t.hausaufgabe)}</p></aside>` : ''}
       <div class="k-finish">${mode === 'done' ? `<button type="button" class="k-btn k-ghost" data-act="again" data-v="${n}">Tag nochmal trainieren</button><a class="k-btn" href="#heute">${nextDay() ? `Weiter zu Tag ${nextDay()}` : 'Zur Übersicht'}</a>` : mode === 'preview' ? `<a class="k-btn" href="#heute">Zum aktuellen Tag</a>` : `<p class="k-small" id="finMsg" aria-live="polite"></p><button type="button" class="k-btn k-big" data-act="finish" data-v="${n}">Tag ${n} abschließen</button>`}</div>
     </article>`;
   }
-  function drillHtml(d, i, n, r, dis) {
+  const varHtml = (d, df) => {
+    const v = d.varianten; if (!v || !(v.leichter || v.schwerer)) return '';
+    const show = df === 'leicht' ? [['Leichter', v.leichter]] : df === 'schwer' ? [['Schwerer', v.schwerer]] : [['Zu schwer?', v.leichter], ['Zu leicht?', v.schwerer]];
+    return show.filter(x => x[1]).map(([l, tx]) => `<p class="k-var"><b>${l}</b> ${esc(tx)}</p>`).join('');
+  };
+  function drillHtml(d, i, n, r, dis, zusatz = false) {
     const df = r.diff[d.id] || 'normal', lo = low(d.eingabe);
-    return `<section class="k-card k-drill${d.extra ? ' k-extra' : ''}" aria-labelledby="dH${i}">
-      <div class="k-drill-h"><span class="k-no">${d.extra ? ICON.star : i + 1}</span><div><p class="k-eyebrow">${d.extra ? `Schwächen-Training · ${esc(TAG_NAME[d.extra] || d.extra)}` : 'Drill ' + (i + 1)}</p><h3 class="k-h3" id="dH${i}">${esc(d.titel)}</h3></div></div>
+    const tag = d.extra ? `Schwächen-Training · ${esc(TAG_NAME[d.extra] || d.extra)}` : zusatz ? 'Zusatz-Drill' : 'Drill ' + (i + 1);
+    const pr = d.extra ? 'Schwäche' : PRIO[d.prio];
+    return `<section class="k-card k-drill${d.extra ? ' k-extra' : ''}${zusatz ? ' k-zus' : ''}" aria-labelledby="dH-${esc(d.id)}">
+      <div class="k-drill-h"><span class="k-no">${d.extra ? ICON.star : zusatz ? '+' : i + 1}</span><div><p class="k-eyebrow">${tag}</p><h3 class="k-h3" id="dH-${esc(d.id)}" tabindex="-1">${esc(d.titel)}</h3>
+        <span class="k-chipline"><span class="k-pill">${ICON.clock}${d.minuten} Min.</span><span class="k-pill k-pr${d.extra ? 'x' : d.prio}">${pr}</span></span></div></div>
       <div class="k-prose">${san(d.wie)}</div>
       ${measured(d) && d.ziel ? `<div class="k-diff" role="radiogroup" aria-label="Schwierigkeit">${['leicht', 'normal', 'schwer'].map(k => `<button type="button" role="radio" aria-checked="${df === k}" class="${df === k ? 'on' : ''}" data-act="diff" data-id="${esc(d.id)}" data-v="${k}"${dis ? ' disabled' : ''}><span>${DIFF[k]}</span><b>${lo ? '≤' : '≥'} ${d.ziel[k]}${d.eingabe.typ === 'prozent' ? ' %' : ''}</b></button>`).join('')}</div>` : ''}
+      <div class="k-vars" id="var-${esc(d.id)}">${varHtml(d, measured(d) && d.ziel ? df : 'normal')}</div>
+      ${dis ? '' : `<div class="k-row k-row-tight">${timerHtml(d.id, d.minuten)}</div>`}
       ${inputHtml(d.id, d.eingabe, r.r[d.id], dis)}
       <div class="k-fbw" id="fb-${esc(d.id)}">${drillFb(d, n)}</div>
       ${d.tipp ? `<p class="k-tipp"><b>Tipp:</b> ${esc(d.tipp)}</p>` : ''}
@@ -627,10 +783,10 @@
   }
   function testDaySection(n, testT, dis) {
     const first = S.tests[0];
-    if (!testT) return `<section class="k-card k-testcall"><p class="k-eyebrow">Teil des Stufentests</p><h3 class="k-h3">Board-Test: 5 Darts Doppel + 5 Darts T20</h3><p>Der gleiche Test wie zu Beginn. So siehst du schwarz auf weiß, wie viel enger deine Pfeile heute liegen.</p>
+    if (!testT) return `<section class="k-card k-testcall"><p class="k-eyebrow">Teil des Stufentests</p><h3 class="k-h3" id="btH" tabindex="-1">Board-Test: 5 Darts Doppel + 5 Darts T20</h3><p>Der gleiche Test wie zu Beginn. So siehst du schwarz auf weiß, wie viel enger deine Pfeile heute liegen.</p>
       <button type="button" class="k-btn" data-act="dayTest" data-v="${n}"${dis ? ' disabled' : ''}>Board-Test starten</button></section>`;
     const ev = evalTest(testT);
-    return `<section class="k-card"><p class="k-eyebrow">Board-Test · ${fmtDate(testT.ts)}</p><h3 class="k-h3">Dein Vergleich mit dem Start</h3>${first && first !== testT ? compareHtml(first, testT) : ''}${resultBoard(testT, ev, 'Board-Test heute')}
+    return `<section class="k-card"><p class="k-eyebrow">Board-Test · ${fmtDate(testT.ts)}</p><h3 class="k-h3" id="btH" tabindex="-1">Dein Vergleich mit dem Start</h3>${first && first !== testT ? compareHtml(first, testT) : ''}${resultBoard(testT, ev, 'Board-Test heute')}
       ${dis ? '' : `<button type="button" class="k-link" data-act="dayTest" data-v="${n}">Board-Test wiederholen</button>`}</section>`;
   }
   function compareHtml(a, b) {
@@ -654,7 +810,7 @@
   /* ---------- Tag abschließen + adaptive Auswertung ---------- */
   function missing(n) {
     const t = day(n), r = peek(n) || { r: {} }, out = [];
-    drillsFor(n).forEach((d, i) => { if (measured(d) && r.r[d.id] == null) out.push(d.extra ? 'Schwächen-Drill' : `Drill ${i + 1}`); });
+    planFor(n).plan.forEach((d, i) => { if (measured(d) && r.r[d.id] == null) out.push(d.extra ? 'Schwächen-Drill' : `Drill ${i + 1}`); });
     if (t.challenge && measured(t.challenge) && r.c == null) out.push('Challenge');
     if (t.test && r.testIdx == null) out.push('Board-Test');
     return out;
@@ -663,7 +819,9 @@
     const miss = missing(n);
     if (miss.length) { const m = $('#finMsg'); if (m) { m.textContent = `Noch offen: ${miss.join(', ')}. Trag die Ergebnisse ein – nur so kann sich dein Plan anpassen.`; m.classList.add('warn'); } return; }
     const t = day(n), r = rec(n), c = t.challenge;
-    const drills = drillsFor(n).map(d => {
+    const P = planFor(n), mins = doneMin(n, P);
+    // gewertet: eingeplante Drills + freiwillig ausgefüllte Zusatz-Drills
+    const drills = [...P.plan, ...P.rest.filter(d => drillDone(d, r))].map(d => {
       const v = r.r[d.id], lo = low(d.eingabe);
       if (!measured(d) || !d.ziel) return { id: d.id, typ: d.eingabe.typ, v: v ?? null, extra: d.extra || false };
       const df = r.diff[d.id] || 'normal';
@@ -675,7 +833,7 @@
     const verfehlt = total > 0 && fails * 2 > total;
     const stark = chMedal === 3 && core.every(d => d.grade === 3);
     r.done = Date.now(); r.runs = (r.runs || 0) + 1;
-    const entry = { d: n, ts: r.done, date: isoDay(), stufe: t.stufe, fokus: t.fokus, drills, ch: c ? { v: r.c ?? null, typ: c.eingabe.typ, medal: chMedal, gold: c.medaillen ? c.medaillen.gold : null } : null, verfehlt, stark, runs: r.runs };
+    const entry = { d: n, ts: r.done, date: isoDay(), stufe: t.stufe, fokus: t.fokus, drills, ch: c ? { v: r.c ?? null, typ: c.eingabe.typ, medal: chMedal, gold: c.medaillen ? c.medaillen.gold : null } : null, verfehlt, stark, runs: r.runs, plan: P.plan.map(d => d.id), goal: P.G, min: mins };
     const prevE = S.log[S.log.length - 1];
     S.log.push(entry);
     if (!S.dates.includes(entry.date)) S.dates.push(entry.date);
@@ -747,7 +905,7 @@
     const bonus = stark && c && c.medaillen && !t.test ? (() => { const g = c.medaillen.gold, lo = low(c.eingabe); let z = lo ? Math.max(1, Math.floor(g * 0.85)) : Math.ceil(g * 1.15); z = Math.min(z, maxOf(c.eingabe)); rec(n).bonus = rec(n).bonus || { ziel: z, v: null }; bonusDay = n; save(false); return `<div class="k-note k-note-good"><b>${ICON.star} Bonus-Challenge freigeschaltet</b><p>Gold war dir zu wenig? Wiederhole „${esc(c.titel)}“ mit dem Ziel <b>${esc(goalText(c.eingabe, z))}</b>.</p>${inputHtml('__bonus', c.eingabe, rec(n).bonus.v, false)}<div class="k-fbw" id="fb-bonus"></div></div>`; })() : '';
     openDialog(`<div class="k-celebrate${reduced() ? '' : ' anim'}" aria-hidden="true">${e.ch && e.ch.medal ? medalSvg(e.ch.medal, 84) : `<span class="k-bigcheck">${ICON.check}</span>`}</div>
       <h2 class="k-h">Tag ${n} geschafft!</h2>
-      <ul class="k-sumlist">${core.length ? `<li>${core.filter(d => d.met).length} von ${core.length} Drill-Zielen erreicht</li>` : ''}${e.ch && e.ch.v != null ? `<li>Challenge: ${e.ch.v} ${UNIT[e.ch.typ] || ''} – ${e.ch.medal ? MEDAL[e.ch.medal] : 'keine Medaille'}</li>` : ''}<li>${ICON.flame} Serie: ${streak} ${streak === 1 ? 'Tag' : 'Tage'}</li></ul>
+      <ul class="k-sumlist">${core.length ? `<li>${core.filter(d => d.met).length} von ${core.length} Drill-Zielen erreicht</li>` : ''}${e.ch && e.ch.v != null ? `<li>Challenge: ${e.ch.v} ${UNIT[e.ch.typ] || ''} – ${e.ch.medal ? MEDAL[e.ch.medal] : 'keine Medaille'}</li>` : ''}<li>${ICON.clock} ${e.min} Min. trainiert · ${dayMin(e.date) >= e.goal ? `Tagesziel (${e.goal} Min.) erreicht` : `Tagesziel ${e.goal} Min. – heute ${dayMin(e.date)} Min.`}</li><li>${ICON.flame} Serie: ${streak} ${streak === 1 ? 'Tag' : 'Tage'}</li></ul>
       ${msgs.map(m => `<p>${esc(m)}</p>`).join('')}${testHtml2}${bonus}
       <div class="k-row"><button type="button" class="k-btn" data-act="closeGo" data-v="${nx || ''}">${nx ? `Weiter zu Tag ${nx}` : 'Zum Fortschritt'}</button><button type="button" class="k-btn k-ghost" data-act="closeGo" data-v="fortschritt">Fortschritt</button></div>`, 'k-dlg-fin', () => { bonusDay = null; render(); });
   }
@@ -760,6 +918,50 @@
     const sorted = [...set].sort(); let run = 0, prev = null;
     for (const s of sorted) { const t = new Date(s + 'T12:00:00'); run = prev && Math.round((t - prev) / 864e5) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = t; }
     return { cur, best, today: set.has(isoDay()) };
+  }
+  /* Minuten & Tagesziel-Erfüllung aus dem Log. Alte (v1-)Einträge ohne min: Richtwert des Tages; ohne goal gelten sie als erfüllt. */
+  const entryMin = l => l.min != null ? l.min : ((day(l.d) || {}).minuten || 30);
+  const dayMin = date => S.log.filter(l => l.date === date).reduce((a, l) => a + entryMin(l), 0);
+  function dayGoalMet(date) {
+    const es = S.log.filter(l => l.date === date); if (!es.length) return null;
+    if (es.some(l => l.goal == null)) return true;
+    return dayMin(date) >= Math.max(...es.map(l => l.goal));
+  }
+  const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+  function weekMins(nW) {
+    const m0 = monday(new Date()), out = [];
+    for (let w = nW - 1; w >= 0; w--) {
+      const a = new Date(m0); a.setDate(a.getDate() - 7 * w); let m = 0, met = 0;
+      for (let i = 0; i < 7; i++) { const d = new Date(a); d.setDate(d.getDate() + i); const iso = isoDay(d); m += dayMin(iso); if (dayGoalMet(iso)) met++; }
+      out.push({ a, m, met });
+    }
+    return out;
+  }
+  function weekChart(wk) {
+    const W = 640, H = 200, P = { l: 44, r: 12, t: 16, b: 30 };
+    const max = Math.max(60, ...wk.map(w => w.m)), top = Math.ceil(max / 60) * 60;
+    const bw = (W - P.l - P.r) / wk.length, Y = v => P.t + (1 - v / top) * (H - P.t - P.b);
+    let g = '';
+    for (let i = 0; i <= 3; i++) { const v = top * i / 3; g += `<line class="k-grid" x1="${P.l}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="k-ax" x="${P.l - 8}" y="${Y(v)}" text-anchor="end" dominant-baseline="central">${Math.round(v)}</text>`; }
+    const lab = (w, i) => i === wk.length - 1 ? 'diese Woche' : fmtShort(w.a);
+    const bars = wk.map((w, i) => { const x = P.l + i * bw + bw * .2, h = Y(0) - Y(w.m), tip = `Woche ab ${fmtShort(w.a)}: ${w.m} Min., Tagesziel an ${w.met} ${w.met === 1 ? 'Tag' : 'Tagen'} erreicht`;
+      return `<g class="k-wb${i === wk.length - 1 ? ' cur' : ''}" tabindex="0" data-tip="${esc(tip)}"><title>${esc(tip)}</title><rect class="k-wb-hit" x="${P.l + i * bw}" y="${P.t}" width="${bw}" height="${H - P.t - P.b}"/>${w.m ? `<path d="M${x} ${Y(0)}V${(Y(0) - h + Math.min(4, h)).toFixed(1)}q0 -${Math.min(4, h)} ${Math.min(4, h)} -${Math.min(4, h)}H${(x + bw * .6 - Math.min(4, h)).toFixed(1)}q${Math.min(4, h)} 0 ${Math.min(4, h)} ${Math.min(4, h)}V${Y(0)}Z"/>` : ''}<text class="k-ax" x="${x + bw * .3}" y="${H - 10}" text-anchor="middle">${esc(lab(w, i))}</text></g>`; }).join('');
+    const table = `<details class="k-tbl"><summary>Als Tabelle</summary><div class="k-tablewrap"><table><thead><tr><th>Woche ab</th><th>Minuten</th><th>Tagesziel erreicht</th></tr></thead><tbody>${wk.map(w => `<tr><th scope="row">${fmtShort(w.a)}</th><td>${w.m}</td><td>${w.met} von 7 Tagen</td></tr>`).join('')}</tbody></table></div></details>`;
+    return `<figure class="k-chart"><figcaption>Trainingsminuten pro Woche</figcaption><div class="k-chartbox"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Trainingsminuten der letzten 8 Wochen, diese Woche ${wk[wk.length - 1].m} Minuten">${g}${bars}</svg><div class="k-tip" hidden></div></div>${table}</figure>`;
+  }
+  // Kalender der letzten 5 Wochen: Flamme = Tagesziel erreicht, Punkt = trainiert, aber unter dem Ziel
+  function calendarHtml() {
+    const today = isoDay(), m0 = monday(new Date()); m0.setDate(m0.getDate() - 28);
+    const cells = []; let met = 0;
+    for (let i = 0; i < 35; i++) {
+      const d = new Date(m0); d.setDate(d.getDate() + i); const iso = isoDay(d), g = dayGoalMet(iso), mn = dayMin(iso), fut = iso > today;
+      if (g) met++;
+      const lbl = `${d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}: ${fut ? 'kommt noch' : g ? `Tagesziel erreicht (${mn} Min.)` : g === false ? `${mn} Min. trainiert, Ziel nicht erreicht` : 'kein Training'}`;
+      cells.push(`<li class="${g ? 'met' : g === false ? 'part' : ''}${iso === today ? ' today' : ''}${fut ? ' fut' : ''}" title="${esc(lbl)}"><span class="k-vh">${esc(lbl)}</span><span aria-hidden="true">${g ? ICON.flame : ''}<i>${d.getDate()}</i></span></li>`);
+    }
+    return `<h3 class="k-h3">Tagesziel-Kalender</h3><p class="k-small">Tagesziel aktuell ${goalFor()} Min. · in den letzten 5 Wochen an <b>${met}</b> ${met === 1 ? 'Tag' : 'Tagen'} erreicht.</p>
+      <div class="k-cal"><ol class="k-cal-h" aria-hidden="true">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(x => `<li>${x}</li>`).join('')}</ol><ol class="k-cal-g">${cells.join('')}</ol></div>
+      <p class="k-legend k-cal-l"><span class="k-cal-k met">${ICON.flame}</span>Tagesziel erreicht <span class="k-cal-k part"></span>trainiert, unter dem Ziel</p>`;
   }
   const bestMedal = n => { let m = 0; for (const l of S.log) if (l.d === n && l.ch && l.ch.medal > m) m = l.ch.medal; return m; };
   function planHtml() {
@@ -807,7 +1009,8 @@
     const sk = streaks(), med = [0, 0, 0, 0];
     const doneDays = K.tage.filter(t => isDone(t.tag));
     doneDays.forEach(t => med[bestMedal(t.tag)]++);
-    const mins = S.log.reduce((a, l) => a + ((day(l.d) || {}).minuten || 0), 0);
+    const mins = S.log.reduce((a, l) => a + entryMin(l), 0);
+    const wk = weekMins(8), thisWeek = wk[wk.length - 1].m;
     const tests = S.tests.map((t, i) => ({ t, e: evalTest(t), i }));
     const s1 = { name: 'Doppel', pts: tests.filter(x => x.e.d.score != null).map(x => ({ x: x.i, y: x.e.d.score, xl: fmtShort(x.t.ts), tl: (x.t.ctx === 'start' ? 'Einstufung' : x.t.day ? 'Tag ' + x.t.day : 'Test') + ' ' + fmtShort(x.t.ts) })) };
     const s2 = { name: 'T20', pts: tests.filter(x => x.e.t.score != null).map(x => ({ x: x.i, y: x.e.t.score, xl: fmtShort(x.t.ts), tl: (x.t.ctx === 'start' ? 'Einstufung' : x.t.day ? 'Tag ' + x.t.day : 'Test') + ' ' + fmtShort(x.t.ts) })) };
@@ -819,8 +1022,10 @@
         <div class="k-kpi k-kpi-fl"><span>Serie</span><b>${ICON.flame}${sk.cur}</b><small>${sk.today ? 'heute erledigt' : sk.cur ? 'heute trainieren hält sie' : 'starte heute'}</small></div>
         <div class="k-kpi"><span>Längste Serie</span><b>${sk.best}</b></div>
         <div class="k-kpi"><span>Medaillen</span><b class="k-kpi-m">${[3, 2, 1].map(m => `<em title="${MEDAL[m]}">${medalSvg(m, 22)}${med[m]}</em>`).join('')}</b></div>
-        <div class="k-kpi"><span>Trainingszeit</span><b>${Math.floor(mins / 60)}<small> h </small>${mins % 60}<small> min</small></b></div>
+        <div class="k-kpi"><span>Trainingszeit</span><b>${Math.floor(mins / 60)}<small> h </small>${mins % 60}<small> min</small></b><small>diese Woche ${thisWeek} Min.</small></div>
       </div>
+      <section class="k-card">${calendarHtml()}</section>
+      <section class="k-card">${weekChart(wk)}</section>
       <section class="k-card">${lineChart({ id: 'chT', title: 'Board-Test: Ø Abstand zum Ziel', yUnit: 'mm', lowerBetter: true, series: [s1, s2] })}
         ${tests.length < 2 ? '<p class="k-small">Die Kurve wächst mit jedem Stufentest (Tag 12, 24, 36 …). Du kannst den Board-Test auch zwischendurch unter „Mehr“ machen.</p>' : ''}</section>
       <section class="k-card">${lineChart({ id: 'chC', title: 'Challenges: Ergebnis in % vom Gold-Wert', yUnit: '%', ref: 100, series: [{ name: 'Challenge', pts: chPts }] })}</section>
@@ -856,6 +1061,8 @@
       <section class="k-card"><h3 class="k-h3">Dein Profil</h3>
         <label class="k-field">Name (für Urkunden)<input type="text" data-name value="${esc(S.name)}" maxlength="60" autocomplete="name"></label>
         <div class="k-field"><span>Wurfhand</span><div class="k-seg" role="radiogroup" aria-label="Wurfhand">${[['R', 'Rechts'], ['L', 'Links']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${S.hand === k}" class="${S.hand === k ? 'on' : ''}" data-act="hand" data-v="${k}">${l}</button>`).join('')}</div></div></section>
+      <section class="k-card" aria-labelledby="gSet"><h3 class="k-h3" id="gSet">Tagesziel</h3><p>Wie viel Zeit hast du normalerweise pro Tag? Danach richtet sich dein Tagesplan.</p>${goalChips('ever', S.goal || 30)}
+        ${S.goalToday && S.goalToday.date === isoDay() ? `<p class="k-small">Heute gilt ausnahmsweise ${S.goalToday.min} Min. <button type="button" class="k-link" data-act="goalReset">Zurücksetzen</button></p>` : ''}</section>
       <section class="k-card"><h3 class="k-h3">Speichern & Sync</h3><p class="k-sync" data-sync></p>
         <p data-login hidden><a class="k-btn k-ghost k-sm" href="/darts-tippspiel/tippabgabe/#login">Mit Tippspiel-Konto anmelden</a></p></section>
       <section class="k-card"><h3 class="k-h3">Board-Test</h3><p>Mach den Test aus 5 Darts Doppel + 5 Darts T20 zwischendurch erneut. Er aktualisiert deine Schwächen-Drills – deine Stufe bleibt.</p><button type="button" class="k-btn k-ghost" data-act="freeTest">Board-Test machen</button>
@@ -870,7 +1077,7 @@
       <p class="k-eyebrow">Darts-Akademie</p>
       <h2 class="k-h">Dein persönlicher Weg vom Anfänger zum Pro-Training</h2>
       <p class="k-lead">60 Trainingstage in 5 Stufen. Jeden Tag eine kurze Lektion, Drills mit Zielen und eine Challenge am Board. Der Kurs misst deine Ergebnisse und passt sich an – leichter, wenn es hakt, schneller, wenn du durchstartest.</p>
-      <ol class="k-how"><li><b>Einstufungstest</b><span>5 Darts auf dein Lieblingsdoppel, 5 auf die T20 – du tippst auf der Scheibe an, wo sie stecken.</span></li><li><b>Dein Plan</b><span>Startstufe, Schwächen und passende Extra-Drills aus deinen Pfeilen.</span></li><li><b>Täglich besser</b><span>20–60 Minuten am Tag, Medaillen, Serie und Stufentests mit Urkunde.</span></li></ol>
+      <ol class="k-how"><li><b>Einstufungstest</b><span>5 Darts auf dein Lieblingsdoppel, 5 auf die T20 – du tippst auf der Scheibe an, wo sie stecken.</span></li><li><b>Dein Plan</b><span>Startstufe, Schwächen und passende Extra-Drills aus deinen Pfeilen.</span></li><li><b>Täglich besser</b><span>Du wählst 15–90 Minuten pro Tag – die App baut daraus deinen Plan. Medaillen, Serie und Stufentests mit Urkunde.</span></li></ol>
       <div class="k-need"><b>Du brauchst:</b> eine Steeldarts-Scheibe (Bullmitte 1,73 m hoch, Abwurflinie 2,37 m entfernt), deine Pfeile und ca. 10 Minuten.</div>
       <div class="k-field"><span>Mit welcher Hand wirfst du?</span><div class="k-seg" role="radiogroup" aria-label="Wurfhand">${[['R', 'Rechts'], ['L', 'Links']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${S.hand === k}" class="${S.hand === k ? 'on' : ''}" data-act="hand" data-v="${k}">${l}</button>`).join('')}</div></div>
       <div class="k-row"><button type="button" class="k-btn k-big" data-act="begin">Einstufungstest starten</button></div>
@@ -894,7 +1101,7 @@
     const tabs = [['heute', 'Heute'], ['plan', 'Plan'], ['fortschritt', 'Fortschritt'], ['mehr', 'Mehr']];
     const cur = rt.v === 'tag' ? (rt.n === nx ? 'heute' : 'plan') : rt.v;
     const st = nx ? day(nx).stufe : 5;
-    return `<div class="k-top"><div class="k-sum"><div><span>Stufe</span><b>${st}</b></div><div><span>Tag</span><b>${nx || 60}<small>/60</small></b></div><div class="k-fl${sk.today ? ' on' : ''}"><span>Serie</span><b>${ICON.flame}${sk.cur}</b></div><div class="k-sum-bar" aria-hidden="true"><i style="width:${(K.tage.filter(t => isDone(t.tag)).length / 60) * 100}%"></i></div></div>
+    return `<div class="k-top"><div class="k-sum"><div><span>Stufe</span><b>${st}</b></div><div><span>Tag</span><b>${nx || 60}<small>/60</small></b></div><div class="k-fl${sk.today ? ' on' : ''}"><span>Serie</span><b>${ICON.flame}${sk.cur}</b></div>${S.goal ? `<div class="k-gl"><span>Ziel</span><b>${goalFor()}<small> Min.</small></b></div>` : ''}<div class="k-sum-bar" aria-hidden="true"><i style="width:${(K.tage.filter(t => isDone(t.tag)).length / 60) * 100}%"></i></div></div>
       <div class="k-tabs" role="navigation" aria-label="Kurs-Bereiche">${tabs.map(([k, l]) => `<a href="#${k}" class="${cur === k ? 'on' : ''}"${cur === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</div></div>`;
   }
   let lastView = '';
@@ -911,6 +1118,7 @@
       if (rt.v === 'plan') body = planHtml();
       else if (rt.v === 'fortschritt') body = progressHtml();
       else if (rt.v === 'mehr') body = settingsHtml();
+      else if (S.goal == null) { body = goalScreenHtml(); key = 'goal'; }
       else if (rt.v === 'tag') body = dayHtml(rt.n);
       else { const nx = nextDay(); body = nx ? dayHtml(nx) : completeHtml(); }
       html = headHtml(rt) + `<div class="k-view">${body}</div>`;
@@ -920,10 +1128,20 @@
     paintSync();
     if (T && T.phase !== 'pick') { bindBoard(); if (boardFocus) { const sv = $('.kb-svg'); sv.focus({ preventScroll: true }); T.kb = true; paintBoard(); } }
     bindCharts();
+    tmPaint();
     if (key !== lastView) {
       if (lastView) { const top = root.getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top, behavior: reduced() ? 'auto' : 'smooth' }); }
       lastView = key;
     }
+  }
+  function goalScreenHtml() {
+    const cur = goalSel || S.goal || 30, migrated = S.log.length > 0;
+    return `<div class="k-card k-goalscreen"><p class="k-eyebrow">${migrated ? 'Neu in der Darts-Akademie' : 'Letzter Schritt'}</p>
+      <h2 class="k-h">Wie viel Zeit hast du pro Tag?</h2>
+      <p class="k-lead">Wähle dein Tagesziel. Daraus baut die App jeden Tag deinen Plan: Kern-Drills und Challenge sind immer dabei, mit mehr Zeit kommen empfohlene Drills aus dem Pool dazu. ${migrated ? 'Dein bisheriger Fortschritt bleibt komplett erhalten.' : ''}</p>
+      ${goalChips('onb', cur)}
+      <p class="k-small">Du kannst das jederzeit unter „Mehr“ ändern – oder direkt im Tagesplan „nur für heute“, wenn du mal mehr oder weniger Zeit hast. Regelmäßig 15 Minuten bringen mehr als einmal pro Woche zwei Stunden.</p>
+      <div class="k-row"><button type="button" class="k-btn k-big" data-act="goalStart">Mit ${cur} Minuten pro Tag starten</button></div></div>`;
   }
   function completeHtml() {
     return `<div class="k-card k-welcome"><p class="k-eyebrow">Geschafft</p><h2 class="k-h">Alle 60 Trainingstage abgeschlossen</h2><p class="k-lead">Du hast die Darts-Akademie durchgezogen. Halte dein Niveau mit 3–4 Einheiten pro Woche: Tage aus Stufe 4 und 5 kannst du jederzeit im Plan wiederholen.</p>
@@ -944,7 +1162,7 @@
     const t = day(n);
     if (id === '__c') { const el = $('#fb-__c'); if (el && t.challenge.medaillen) el.innerHTML = chFb(t.challenge, n); const v = (peek(n) || {}).c; root.querySelectorAll('.k-mrow').forEach(el2 => el2.classList.toggle('got', medalOf(v, t.challenge.medaillen, low(t.challenge.eingabe)) >= +el2.dataset.m)); }
     else if (id) { const d = drillsFor(n).find(x => x.id === id); const el = root.querySelector(`[id="fb-${CSS.escape(id)}"]`); if (d && el) el.innerHTML = drillFb(d, n); }
-    const steps = $('.k-steps'); if (steps) steps.outerHTML = stepsHtml(n);
+    const tl = $('.k-tlw'); if (tl) tl.outerHTML = timelineHtml(n);
     const m = $('#finMsg'); if (m && m.classList.contains('warn')) { const mi = missing(n); m.textContent = mi.length ? `Noch offen: ${mi.join(', ')}.` : 'Alles eingetragen – du kannst abschließen.'; }
   }
   function bonusFb() {
@@ -997,7 +1215,22 @@
       case 'read': case 'warm': { if (!n) return; const r = rec(n); r[a] = !r[a]; save(); el.classList.toggle('on', r[a]); el.setAttribute('aria-pressed', r[a]); el.querySelector('span').textContent = a === 'read' ? (r[a] ? 'Gelesen' : 'Lektion gelesen') : (r[a] ? 'Aufgewärmt' : 'Aufwärmen erledigt'); updateDay(n); break; }
       case 'toggle': { const id = el.dataset.id, r = rec(n); if (id === '__c') r.c = r.c ? null : 1; else if (r.r[id]) delete r.r[id]; else r.r[id] = 1; save(); const on = id === '__c' ? !!r.c : !!r.r[id]; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); el.querySelector('span').textContent = on ? 'Erledigt' : ((id === '__c' ? day(n).challenge.eingabe : drillsFor(n).find(d => d.id === id).eingabe).label || 'Als erledigt markieren'); updateDay(n, id); break; }
       case 'step': { const id = el.dataset.id, dn = id === '__bonus' ? bonusDay : n, inEl = (el.closest('.k-num') || root).querySelector('input'); if (!dn || !inEl) return; const cur = inEl.value === '' ? null : +inEl.value; const nv = cur == null ? (+el.dataset.d > 0 ? 1 : 0) : cur + +el.dataset.d; const vv = setVal(id, String(nv), dn); inEl.value = vv ?? ''; if (id !== '__bonus') updateDay(dn, id); else bonusFb(); break; }
-      case 'diff': { const r = rec(n); r.diff[el.dataset.id] = v; save(); const grp = el.parentElement; grp.querySelectorAll('button').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); updateDay(n, el.dataset.id); break; }
+      case 'diff': { const r = rec(n); r.diff[el.dataset.id] = v; save(); const grp = el.parentElement; grp.querySelectorAll('button').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); const d = drillsFor(n).find(x => x.id === el.dataset.id), vEl = root.querySelector(`[id="var-${CSS.escape(el.dataset.id)}"]`); if (d && vEl) vEl.innerHTML = varHtml(d, v); updateDay(n, el.dataset.id); break; }
+      case 'goal': {
+        const m = +v; if (!GOAL_MIN.includes(m)) return;
+        const sc = el.dataset.scope;
+        if (sc === 'onb') { goalSel = m; render(); break; }
+        if (sc === 'day' && goalTodayPref && S.goal) { S.goalToday = m === S.goal ? null : { date: isoDay(), min: m }; }
+        else { S.goal = m; S.goalToday = null; }
+        goalOpen = sc === 'day'; save(); render(); toast(sc === 'day' && goalTodayPref && S.goal && m !== S.goal ? `Nur heute: ${m} Minuten. Morgen gilt wieder dein Tagesziel von ${S.goal} Min.` : `Tagesziel: ${m} Minuten (${goalName(m)}).`);
+        if (sc === 'day') requestAnimationFrame(() => root.querySelector(`.k-goalbox [data-v="${m}"]`)?.focus({ preventScroll: true }));
+        break;
+      }
+      case 'goalReset': S.goalToday = null; goalOpen = true; save(); render(); break;
+      case 'goalStart': { const m = goalSel || S.goal || 30; S.goal = m; S.goalToday = null; goalSel = null; save(); render(); toast(`Tagesziel ${m} Minuten – dein Plan steht.`); break; }
+      case 'jump': { const tg = document.getElementById(v); if (!tg) return; const det = tg.closest('details'); if (det && !det.open && tg.tagName !== 'SUMMARY') det.open = true; tg.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); tg.focus({ preventScroll: true }); break; }
+      case 'timer': tmToggle(el.dataset.id, +el.dataset.min); break;
+      case 'timerReset': tmReset(); break;
       case 'dropExtra': { const r = rec(n); if (!r.noExtra.includes(v)) r.noExtra.push(v); save(); render(); break; }
       case 'finish': finishDay(+v); break;
       case 'again': { const r = rec(+v); r.done = null; r.r = {}; r.c = null; r.diff = {}; r.read = r.warm = false; r.bonus = null; if (day(+v).test) r.testIdx = null; save(); render(); break; }
@@ -1028,12 +1261,25 @@
     else if (el.dataset.name != null) { S.name = el.value.slice(0, 60); save(); const p = document.getElementById('certPrev'); if (p && certN) p.innerHTML = certHtml(certN); }
   });
   document.addEventListener('change', e => { const el = e.target; if (!mine(el)) return; if (el.dataset.in != null) { const n = el.dataset.in === '__bonus' ? bonusDay : curDayN(); if (!n) return; const v = setVal(el.dataset.in, el.value, n); el.value = v ?? ''; if (el.dataset.in !== '__bonus') updateDay(n, el.dataset.in); } });
+  document.addEventListener('change', e => { const el = e.target; if (mine(el) && el.dataset.goaltoday != null) goalTodayPref = el.checked; });
+  document.addEventListener('toggle', e => { const el = e.target; if (el.classList && el.classList.contains('k-goalbox')) goalOpen = el.open; }, true);
   window.addEventListener('hashchange', () => { if (T && T.ctx !== 'start') { T = null; S.draft = null; save(false); } closeDialog(); render(); });
 
   /* ---------- Start ---------- */
+  // v1 → v2 vereinheitlichen: aufwaermen als String, fehlende minuten/prio/vertiefung/fehler → Standardwerte
+  const posMin = (v, def, lo, hi) => { v = Math.round(+v); return v > 0 && isFinite(v) ? clamp(v, lo, hi) : def; };
+  function normDay(t) {
+    const w = t.aufwaermen;
+    const L = t.lektion || {};
+    return { ...t,
+      aufwaermen: typeof w === 'string' || !w ? { text: String(w || ''), minuten: 5 } : { text: String(w.text || ''), minuten: posMin(w.minuten, 5, 1, 15) },
+      lektion: { ...L, vertiefung: Array.isArray(L.vertiefung) ? L.vertiefung.filter(v => v && v.html) : [], fehler: Array.isArray(L.fehler) ? L.fehler.filter(f => f && f.bild) : [], merke: Array.isArray(L.merke) ? L.merke : [] },
+      drills: (t.drills || []).map(d => ({ ...d, minuten: posMin(d.minuten, 10, 1, 60), prio: [1, 2, 3].includes(d.prio) ? d.prio : 1 })),
+      challenge: t.challenge ? { ...t.challenge, minuten: posMin(t.challenge.minuten, 8, 1, 30) } : null };
+  }
   root.innerHTML = '<div class="k-card k-loading" aria-busy="true"><span class="k-spin" aria-hidden="true"></span> Kurs wird geladen …</div>';
   const load = () => fetch(window.KURS_URL || '/kurs-data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
-    K = { stufen: j.stufen || [], tage: (j.tage || []).slice().sort((a, b) => a.tag - b.tag), schwaechen: j.schwaechen || {} };
+    K = { stufen: j.stufen || [], tage: (j.tage || []).map(normDay).sort((a, b) => a.tag - b.tag), schwaechen: j.schwaechen || {} };
     if (!K.tage.length) throw new Error('leer');
     if (S.draft && S.draft.phase) T = S.draft;
     if (S.cur > 60 && !S.queue.length) S.cur = 61;
