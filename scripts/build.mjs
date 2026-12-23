@@ -1200,6 +1200,30 @@ ${tippPromo}</div></section>`;
   pages.push({ url, pri: '0.7', freq: 'weekly' });
 }
 
+/* ---------- lastmod nach Inhalt (23.12.2026, SEO): Bisher bekam jede Seite bei jedem Build das heutige Datum – Google ignoriert lastmod,
+   wenn es nicht stimmt, und IndexNow meldete täglich alle ~650 Seiten als „geändert“. Jetzt: Prüfsumme des Seiteninhalts (ohne ?v=-Versionsnummern)
+   wird in /sitemap-lastmod.json mit veröffentlicht; der nächste Build (nur auf GitHub) übernimmt das alte Datum, solange sich die Seite nicht geändert hat. ---------- */
+{
+  let prev = {};
+  if (process.env.CI) {
+    try { const r = await fetch(SITE + '/sitemap-lastmod.json', { headers: { 'Cache-Control': 'no-cache' } }); if (r.ok) prev = await r.json(); }
+    catch (err) { console.warn('sitemap-lastmod.json nicht geladen, alle Seiten mit heutigem Datum:', err.message); }
+  }
+  const cur = {}; let kept = 0;
+  for (const p of pages) {
+    if (p.mod || cur[p.url]) continue;
+    const f = path.join(OUT, p.url.endsWith('/') ? p.url.slice(1) + 'index.html' : p.url.slice(1));
+    if (!fs.existsSync(f)) continue;
+    const h = crypto.createHash('sha1').update(fs.readFileSync(f, 'utf8').replace(/\?v=[0-9a-f]{8}/g, '')).digest('hex').slice(0, 12);
+    const old = prev[p.url];
+    p.mod = Array.isArray(old) && old[0] === h && /^\d{4}-\d{2}-\d{2}$/.test(old[1]) ? old[1] : now;
+    if (p.mod !== now) kept++;
+    cur[p.url] = [h, p.mod];
+  }
+  write('sitemap-lastmod.json', JSON.stringify(cur));
+  console.log(`lastmod: ${kept} von ${Object.keys(cur).length} Seiten unverändert seit dem letzten Build`);
+}
+
 /* ---------- sitemap.xml (erst hier, damit auch Tagesseiten, WM-Ergebnisse, Darts-Fragen und Ratgeber drinstehen) ---------- */
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
