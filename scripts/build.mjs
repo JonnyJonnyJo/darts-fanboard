@@ -56,6 +56,8 @@ try {
   const n = JSON.parse(rd('data/news.json')), e = JSON.parse(rd('data/events.json')), m = JSON.parse(rd('data/matches.json'));
   data = { news: n.items || [], events: e.upcoming || [], winners: e.winners || [], matches: (m.matches || []).map(x => ({ ...x, round: x.round, best_of: x.best_of })) };
 }
+// Spiele einer Session haben dieselbe Startzeit: Reihenfolge wie im Liveticker nach Spielnummer (ext_key), sonst zeigen Spielplan & Co. eine zufällige Reihenfolge (23.12.2026)
+data.matches.sort((a, b) => String(a.starts_at || '').localeCompare(String(b.starts_at || '')) || String(a.ext_key || a.id || '').localeCompare(String(b.ext_key || b.id || ''), 'en', { numeric: true }));
 data.tagesplan = [];
 try { data.tagesplan = await rest(`tagesplan?select=*&day=gte.${new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10)}&order=day,starts_at.nullslast,id`); console.log(`Supabase: ${data.tagesplan.length} Tagesplan-Spiele`); } catch (err) { console.warn('Tagesplan nicht geladen:', err.message); if (process.env.TP_FILE) data.tagesplan = JSON.parse(fs.readFileSync(process.env.TP_FILE, 'utf8')); }
 // Sichtbares Themen-Etikett vereinheitlichen: alte Zeilen tragen noch „WM 2026/27“, die Seite nennt das Turnier überall „WM 2027“
@@ -425,7 +427,8 @@ if (data.matches.length) {
   const days = [...new Set(data.matches.map(m => dayOf(m.starts_at)))].sort();
   const gerM = data.matches.filter(m => GER.has(m.player1) || GER.has(m.player2));
   const gerBox = gerM.length ? `<div class="wm-ger"><h2>Die Deutschen bei der WM</h2>${mCards(gerM, { showDay: true })}<p class="wm-tv">TV: ${TV_DE}</p></div>` : '';
-  const nav = `<div class="wm-days" role="navigation" aria-label="Spieltage">${days.map(d => `<a href="#tag-${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' })}</a>`).join('')}</div>`;
+  const today0 = dayOf(new Date().toISOString()); // heutigen Spieltag hervorheben, damit man nicht durch alle Tage scrollen muss (23.12.2026)
+  const nav = `<div class="wm-days" role="navigation" aria-label="Spieltage">${days.map(d => d === today0 ? `<a class="on" aria-current="date" href="#tag-${d}">Heute</a>` : `<a href="#tag-${d}">${new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' })}</a>`).join('')}</div>`;
   gerStatic = gerBox ? `<div class="wrap">${gerBox}</div>` : '';
   staticMatches = `<div class="wrap"><h2>Alle Paarungen nach Sessions</h2><p>Alle Zeiten in deutscher Zeit. Die Anwurfzeiten der einzelnen Spiele sind ungefähre Angaben der PDC – je nach Spieldauer geht es etwas früher oder später los. Tippschluss ist für alle Spiele einer Session der Session-Beginn. Live im TV: <b>${TV_DE}</b>. Deutsche Spieler sind markiert.</p>${nav}${days.map(d => {
     const rows = data.matches.filter(m => dayOf(m.starts_at) === d).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
@@ -758,7 +761,10 @@ ${tPromo}
   let tMatches = '';
   if (data.matches.length) {
     const days = [...new Set(data.matches.map(m => tDay(m.starts_at)))].sort();
-    tMatches = `<div class="wrap"><h2>${T.matchesH}</h2>${days.map(d => `<h3>${loc(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h3>${mCards(data.matches.filter(m => tDay(m.starts_at) === d).sort((a, b) => a.starts_at.localeCompare(b.starts_at)), { lang: C, tz: L.tz, locale: L.locale, rt: L.rt })}`).join('')}</div>`;
+    const tToday = tDay(new Date().toISOString()), TODAY = { en: 'Today', nl: 'Vandaag' }[C] || 'Today';
+    // Tagesleiste wie auf der deutschen Seite (vorher fehlte sie: über 60 000 px scrollen bis heute, 23.12.2026)
+    const tNavD = `<div class="wm-days" role="navigation" aria-label="${C === 'nl' ? 'Speeldagen' : 'Match days'}">${days.map(d => d === tToday ? `<a class="on" aria-current="date" href="#day-${d}">${TODAY}</a>` : `<a href="#day-${d}">${loc(d, { day: 'numeric', month: C === 'en' ? 'short' : 'numeric' })}</a>`).join('')}</div>`;
+    tMatches = `<div class="wrap"><h2>${T.matchesH}</h2>${tNavD}${days.map(d => `<h3 id="day-${d}">${loc(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h3>${mCards(data.matches.filter(m => tDay(m.starts_at) === d).sort((a, b) => a.starts_at.localeCompare(b.starts_at)), { lang: C, tz: L.tz, locale: L.locale, rt: L.rt })}`).join('')}</div>`;
   }
   const S = P.schedule, sUrl = MAP['/darts-wm-spielplan/'];
   out(`${sUrl.slice(4)}index.html`, tPage({ title: S.title, desc: S.desc, url: sUrl, de: '/darts-wm-spielplan/', ld: [crumbs([['Darts aktuell', home], [S.crumb, sUrl]]),
@@ -955,7 +961,8 @@ for (const C of ['de', 'en', 'nl']) {
     const ms = data.matches.filter(m => m.player1 === p.name || m.player2 === p.name).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
     const rows = ms.map(m => { const me1 = m.player1 === p.name, opp = me1 ? m.player2 : m.player1, done = m.sets1 != null && m.sets2 != null;
       const my = me1 ? m.sets1 : m.sets2, th = me1 ? m.sets2 : m.sets1, oppP = plMap.get(opp) ? `<a href="${plBase}${slugify(opp)}/">${esc(opp)}</a>` : esc(opp);
-      return `<tr${done ? (my > th ? ' class="win"' : ' class="loss"') : ''}><td>${dOf(m.starts_at)}</td><td>${tOf(m.starts_at)}</td><td>${esc(rt[m.round] || m.round)}</td><td>${oppP}</td><td>${done ? `${my}:${th}` : '–'}</td></tr>`; }).join('');
+      const L = i => ` data-l="${esc(String(X.th[i] || '').replace(/<[^>]+>/g, ''))}"`; // Beschriftung für die gestapelte Handy-Ansicht (vorher leer, 23.12.2026)
+      return `<tr${done ? (my > th ? ' class="win"' : ' class="loss"') : ''}><td${L(0)}>${dOf(m.starts_at)}</td><td${L(1)}>${tOf(m.starts_at)}</td><td${L(2)}>${esc(rt[m.round] || m.round)}</td><td${L(3)}>${oppP}</td><td${L(4)}>${done ? `${my}:${th}` : '–'}</td></tr>`; }).join('');
     const lost = ms.find(m => m.sets1 != null && m.sets2 != null && ((m.player1 === p.name) ? m.sets1 < m.sets2 : m.sets2 < m.sets1));
     const nextM = ms.find(m => m.sets1 == null && new Date(m.starts_at) > new Date());
     const mvN = r && r.prev_rank ? r.prev_rank - r.rank : 0;
@@ -1078,9 +1085,14 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
       const top = st === 'live' ? '<div class="lt-top"><span class="lt-badge live"><span class="lt-dot"></span>Live</span></div>' : st === 'done' ? '<div class="lt-top"><span class="lt-badge done">Beendet</span></div>' : '';
       return `${head}<li class="lt-m ${st}">${top}${row(r.player1, sc(r.s1, r.ls1), w1)}${row(r.player2, sc(r.s2, r.ls2), w2)}</li>`; }).join('')}</ol>`; }).join('');
   };
-  const evInfo = d => { const ev = evOn(d); if (!ev.length) { const n = nextEv(d); return `<p>${d === D0 ? 'Heute' : 'An diesem Tag'} steht kein großes PDC-Turnier an.${n ? ` Weiter geht es mit <b>${esc(n.name)}</b> (${esc(n.location || '')}) ab ${dLbl(n.start)}.` : ''}</p>`; }
+  // Spielfreie Tage mitten in der WM (Weihnachtspause 24.–26.12.): nicht „WM läuft, SPORT1 überträgt“ melden, sondern Pause + nächster Spieltag (23.12.2026)
+  const wmPause = d => { const ms = data.matches.filter(m => m.starts_at); if (ms.some(m => bOf(m.starts_at) === d) || !ms.some(m => bOf(m.starts_at) < d)) return null;
+    const nx = ms.filter(m => bOf(m.starts_at) > d).sort((a, b) => a.starts_at.localeCompare(b.starts_at))[0]; if (!nx) return null;
+    const ev = evOn(d).find(e => /WM/.test(e.name)); if (!ev) return null;
+    return { ev, txt: `<b>${esc(ev.name)}</b>: ${d === D0 ? 'heute' : 'an diesem Tag'} spielfrei${/-12-2[4-6]$/.test(d) ? ' (Weihnachtspause)' : ''}. Weiter geht es am <b>${dLbl(bOf(nx.starts_at))}</b> um ${tOf(nx.starts_at)} Uhr – <a href="/darts-wm-spielplan/">zum Spielplan</a>.` }; };
+  const evInfo = d => { const pz = wmPause(d); const ev = evOn(d).filter(e => !pz || e !== pz.ev); if (pz && !ev.length) return `<p>${pz.txt}</p>`; if (!ev.length) { const n = nextEv(d); return `<p>${d === D0 ? 'Heute' : 'An diesem Tag'} steht kein großes PDC-Turnier an.${n ? ` Weiter geht es mit <b>${esc(n.name)}</b> (${esc(n.location || '')}) ab ${dLbl(n.start)}.` : ''}</p>`; }
     return `<ul class="dh-ev">${ev.map(e => `<li><b>${esc(e.name)}</b>${e.location ? ` – ${esc(e.location)}` : ''} <span class="note">(${dShort(e.start)}${e.end && e.end !== e.start ? ' bis ' + dShort(e.end) : ''})</span></li>`).join('')}</ul>`; };
-  const tvInfo = d => { const ev = evOn(d), rows = rowsFor(d); if (!ev.length && !rows.length) return '<p>Heute gibt es kein großes PDC-Turnier im Fernsehen.</p>';
+  const tvInfo = d => { const pz = wmPause(d), ev = evOn(d).filter(e => !pz || e !== pz.ev), rows = rowsFor(d); if (pz && !ev.length && !rows.length) return `<p>Heute keine Live-Übertragung – ${pz.txt.replace(/^<b>[^<]*<\/b>: heute /, 'die Darts-WM ist heute ')}</p>`; if (!ev.length && !rows.length) return '<p>Heute gibt es kein großes PDC-Turnier im Fernsehen.</p>';
     const tv = {}; rows.forEach(r => { if (r.tv) tv[r.event] = r.tv; });
     return `<ul class="dh-ev">${[...new Set([...ev.map(e => e.name), ...rows.map(r => r.event)])].filter(n => n !== 'WM-Auslosung' || true).map(n => `<li><b>${esc(n)}</b>: ${tv[n] ? esc(tv[n]) : /WM/.test(n) ? WMTV : 'Übertragung bei DAZN; ob und wann zusätzlich das Free-TV (SPORT1) zeigt, steht im aktuellen Programm des Senders'}</li>`).join('')}</ul>`; };
   const newsOn = d => data.news.filter(n => String(n.date).slice(0, 10) === d).slice(0, 8);
@@ -1091,7 +1103,7 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
   const faq = qs => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const r0 = rowsFor(D0), r1 = rowsFor(D1), rp = rowsFor(DP);
   const evNames = d => evOn(d).map(e => e.name).join(', ');
-  const sum0 = r0.length ? `${r0.length} Spiele (${[...new Set(r0.map(r => r.event))].join(', ')}), davon ${r0.filter(done).length} beendet` : (evNames(D0) ? `heute läuft: ${evNames(D0)}` : 'heute kein großes PDC-Turnier');
+  const sum0 = r0.length ? `${r0.length} Spiele (${[...new Set(r0.map(r => r.event))].join(', ')}), davon ${r0.filter(done).length} beendet` : wmPause(D0) ? `heute spielfrei bei der Darts-WM${/-12-2[4-6]$/.test(D0) ? ' (Weihnachtspause)' : ''}` : (evNames(D0) ? `heute läuft: ${evNames(D0)}` : 'heute kein großes PDC-Turnier');
   const DH = [
     { url: '/darts-heute/', title: `Darts heute (${dShort(D0)}): Spiele, Ergebnisse, TV & Live-Ticker | Darts aktuell`, desc: `Darts heute, ${dLbl(D0)}: ${sum0}. Alle Spiele mit Uhrzeit, Ergebnisse, wer überträgt (TV & Stream) und der Live-Ticker.`, h1: 'Darts <span>heute</span>',
       lead: `${dLbl(D0)}: alle Darts-Spiele des Tages mit Uhrzeit und Ergebnis, die TV-Übertragung und der Live-Ticker – auf einen Blick.`,
@@ -1158,7 +1170,7 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
     const out = new Map(); for (const m of done) out.set(loser(m), m);
     const field = new Set(all.flatMap(m => [m.player1, m.player2]).filter(n => !/^(tbd|tba)$/i.test(n)));
     const alive = [...field].filter(n => !out.has(n)).sort((a, b) => a.localeCompare(b));
-    const curRound = ROUNDS.find(r => all.some(m => m.round === r)) || '1. Runde';
+    const curRound = [...ROUNDS].reverse().find(r => all.some(m => m.round === r && !isDone(m))) || ROUNDS.find(r => all.some(m => m.round === r)) || '1. Runde'; // früheste Runde mit offenen Spielen (vorher: späteste eingetragene → „läuft die 3. Runde“, obwohl die 2. noch lief)
     const finM = done.find(m => m.round === 'Finale' && m.sets1 !== m.sets2); // nach dem Finale: Weltmeister statt „aktuell läuft“ (Runde 4)
     const finTxt = finM ? `${winner(finM)} ist Weltmeister 2027 (${Math.max(finM.sets1, finM.sets2)}:${Math.min(finM.sets1, finM.sets2)} im Finale gegen ${loser(finM)})` : '';
     const stand = new Date().toLocaleString('de-DE', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: TZ });

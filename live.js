@@ -88,7 +88,8 @@
       const badge = st === 'live' ? `<span class="lt-badge live"><span class="lt-dot"></span>${TX.live}</span>` : st === 'done' ? `<span class="lt-badge done">${TX.done}</span>` : st === 'up' ? `<span class="lt-badge up">${TX.upN}</span>` : '';
       const e = (st === 'up' || st === 'next') && EST.get(m), kick = e ? `<span class="lt-kick">${e.exact ? TX.kick : TX.kickCa} ${new Date(e.t).toLocaleTimeString(TX.loc, { hour: '2-digit', minute: '2-digit', timeZone: TX.tz })}${TX.uhr}</span>` : '';
       const top = badge || legs || kick ? `<div class="lt-top">${badge}${legs}${kick}</div>` : '';
-      const note = st === 'live' && m.live_note ? `<p class="lt-note">${esc(m.live_note)}</p>` : '';
+      // live_note wird nur auf Deutsch gepflegt → auf EN/NL nicht anzeigen (23.12.2026)
+      const note = st === 'live' && m.live_note && LANG === 'de' ? `<p class="lt-note">${esc(m.live_note)}</p>` : '';
       const sc = v => v != null ? v : st === 'live' ? 0 : '–';
       const row = (n, s, w) => `<div class="lt-pl${w ? ' win' : ''}">${flag(n)}<span class="lt-n">${esc(n)}</span><b class="lt-s">${sc(s)}</b></div>`;
       const can = st === 'done', op = can && openD.has(m.id);

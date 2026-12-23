@@ -189,7 +189,7 @@ ${fs1 && fs2 ? tbl(['Finale', esc(champ), esc(ru)], [['Average', num(fs1.average
       return [pl(g), lost ? `Aus ${esc(inR(lost.round))}` : champ === g ? '<b>Weltmeister</b>' : last ? `noch dabei (zuletzt ${esc(last.round)})` : 'noch nicht gespielt', ms.map(m => `${m.player1 === g ? esc(m.player2) : esc(m.player1)} ${res(g, m)}`).join(', ') || '–']; });
     const best = ger.map(g => { const ms = pathOf(g); const wins = ms.filter(m => win(m) === g); return [g, wins.length ? ri(wins[wins.length - 1].round) + 1 : ri((ms[0] || {}).round || '1. Runde')]; }).sort((x, y) => y[1] - x[1])[0];
     const gerHtml = ger.length ? `<h2 id="deutsche">Die Deutschen bei der WM 2027</h2>${tbl(['Spieler', 'Ergebnis', 'Spiele'], gerRows)}<p>Mehr dazu unter <a href="/darts-wm-deutsche-spieler/">Deutsche bei der WM</a>. Bestes deutsches WM-Ergebnis bleibt das Halbfinale von Gabriel Clemens 2023.</p>` : '';
-    const body = `${byline('eigene Spieldaten (Ergebnisse und Statistiken aus der Spiel-Datenbank), PDC', fin ? fmtD(fin.starts_at.slice(0, 10)) : STAND)}<div class="wm-days" role="navigation" aria-label="Inhalt">${fin ? '<a href="#weltmeister">Weltmeister</a>' : '<a href="#stand">Stand</a>'}${ko ? '<a href="#ko">K.-o.-Runden</a>' : ''}${statsHtml ? '<a href="#rekorde">Bestwerte</a>' : ''}${gerHtml ? '<a href="#deutsche">Deutsche</a>' : ''}<a href="#wm2028">WM 2028</a></div>
+    const body = `${byline('eigene Spieldaten (Ergebnisse und Statistiken aus der Spiel-Datenbank), PDC', fin ? fmtD(fin.starts_at.slice(0, 10)) : fmtD(new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })))}<div class="wm-days" role="navigation" aria-label="Inhalt">${fin ? '<a href="#weltmeister">Weltmeister</a>' : '<a href="#stand">Stand</a>'}${ko ? '<a href="#ko">K.-o.-Runden</a>' : ''}${statsHtml ? '<a href="#rekorde">Bestwerte</a>' : ''}${gerHtml ? '<a href="#deutsche">Deutsche</a>' : ''}<a href="#wm2028">WM 2028</a></div>
 ${top}${ko}${statsHtml}${prizeHtml}${gerHtml}
 <h2 id="wm2028">Wie geht es weiter?</h2><p>${nextWmTxt(S)}</p><p>Schon im Februar startet die <a href="/premier-league-darts/">Premier League Darts 2027</a> mit erstmals zehn Spielern, der zweite Spieltag ist am 11. Februar in Berlin. Alle Turniere stehen im <a href="/darts-turniere/">Turnierkalender</a>, wer was zeigt unter <a href="/darts-im-tv/">Darts im TV</a>.</p>
 <p class="co-near"><a href="/darts-weltmeister/">Alle Weltmeister</a><a href="/darts-wm-ergebnisse/">WM-Ergebnisse</a><a href="/darts-wm-turnierbaum/">Turnierbaum</a><a href="/darts-rekorde/">Darts-Rekorde</a></p>`;
@@ -466,7 +466,9 @@ export function wmNachher({ OUT, S, esc, slugify }) {
   } else {
     // vor dem Finale: Ausblick-Box nur auf der WM-Übersicht
     const f = 'darts-wm/index.html', h = rd(f);
-    if (h) { const h2 = afterHero(h, `<section class="band"><div class="wrap">${ahead.replace('<p>', '<p class="note">')}</div></section>`); if (h2) { wr(f, h2); n++; } else console.warn('WM-Übersicht: Kopfbereich nicht gefunden'); }
+    // unter den Kacheln statt ganz oben: während der laufenden WM ist der Premier-League-Hinweis nicht das Wichtigste (23.12.2026)
+    const hook = '<h2 style="margin-top:34px">';
+    if (h) { const h2 = h.includes(hook) ? h.replace(hook, `${ahead.replace('<p>', '<p class="note" style="margin-top:22px">')}${hook}`) : afterHero(h, `<section class="band"><div class="wrap">${ahead.replace('<p>', '<p class="note">')}</div></section>`); if (h2) { wr(f, h2); n++; } else console.warn('WM-Übersicht: Kopfbereich nicht gefunden'); }
   }
   console.log(`Runde 4: WM-Seiten ${S.champ ? 'auf Weltmeister ' + S.champ + ' umgestellt' : 'mit Ausblick'} (${n})`);
 }

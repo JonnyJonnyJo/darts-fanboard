@@ -85,7 +85,7 @@
       const wd = new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short' });
       return `<button type="button" class="dchip${d === day ? ' on' : ''}" data-day="${d}" aria-pressed="${d === day}">${wd} ${fmtDay(d)}</button>`;
     }).join('');
-    const rows = matches.filter(m => dayOf(m.starts_at) === day).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+    const rows = matches.filter(m => dayOf(m.starts_at) === day).sort((a, b) => a.starts_at.localeCompare(b.starts_at) || String(a.key || '').localeCompare(String(b.key || ''), 'en', { numeric: true }));
     let lastTime = '';
     $('wmList').innerHTML = rows.map(m => {
       const time = new Date(m.starts_at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
