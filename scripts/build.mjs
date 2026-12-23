@@ -1357,3 +1357,11 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
     fs.writeFileSync(p, h); n++; } };
   walkN(OUT); console.log('noindex,follow:', n, 'dünne Seiten');
 }
+
+/* ---------- App „dartsaktuell: Live & Tippspiel“: Banner (Android-Handys), Boxen, Fußlink – schaltet sich ein, sobald die Play-Seite online ist (scripts/app-banner.mjs) ---------- */
+{
+  const { appStoreState, appBanner } = await import('./app-banner.mjs');
+  const st = await appStoreState();
+  const n = appBanner({ OUT, st });
+  console.log(`App-Banner: ${st.a || st.i ? 'AN' : 'aus'} (${st.why})${n.pages ? `, Banner ${n.banner}, Boxen ${n.boxes}, Fußlink ${n.foot} Seiten` : ''}`);
+}
