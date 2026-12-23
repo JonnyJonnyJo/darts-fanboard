@@ -1297,7 +1297,7 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .mc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:8px 0 18px}
 .mc-top{font-size:13px;color:var(--soft)}.mc-top b{color:var(--ink);font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.02em}
 .lt-m.de::before{background:var(--gold,#e9bd3a)}
-.wm-days{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.wm-days a{flex:none;padding:8px 14px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:600}
+.wm-days{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.wm-days a{flex:none;padding:8px 14px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:600}.wm-days a.on{background:var(--green);border-color:var(--green);color:#fff}
 .wm-sess{display:flex;align-items:center;gap:10px;margin:18px 0 8px!important}
 @media(max-width:560px){.mc-list{grid-template-columns:1fr}}
 
@@ -1351,6 +1351,8 @@ a.pl{background:none!important;border:0!important;border-bottom:1px dotted curre
 .oom tr.de td{background:light-dark(#fff8df,#2a2410)!important}
 .oom tr.de td:first-child{box-shadow:inset 4px 0 0 #e9bd3a}
 @media(max-width:560px){.oom{font-size:15px}.oom td{padding:10px 8px}.oom th{padding:10px 8px}.oom-rk{width:40px}.oom-pl{gap:8px}.oom-pl .lt-f{width:24px;height:16px}}
+/* schmale Handys (360–400 px): Preisgeld wurde rechts abgeschnitten (23.12.2026) */
+@media(max-width:400px){.oom{font-size:14px}.oom td,.oom th{padding:9px 5px}.oom th{font-size:11px;letter-spacing:0}.oom td:first-child,.oom th:first-child{padding-left:8px}.oom td:last-child,.oom th:last-child{padding-right:10px}.oom-rk{width:34px}.oom-rk b{min-width:28px;height:28px;font-size:14px;padding:0 4px}.oom .mv{width:26px}.oom-pn{gap:6px}.oom-pl .lt-f{width:20px;height:14px}.oom-pz{font-size:13px}}
 
 /* Liveticker: laufendes Spiel oben, "Als Nächstes" statt falschem LIVE (12.12.2026) */
 .lt-now{margin:0 0 16px;padding:12px 14px 14px;border-radius:20px;background:color-mix(in srgb,var(--cta) 12%,transparent);border:1px solid color-mix(in srgb,var(--cta) 45%,transparent)}
@@ -1489,6 +1491,9 @@ nav .burger{flex:none}
 .rg-t{margin:12px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rg-t th,.rg-t td{padding:9px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}.rg-t td:first-child{white-space:normal}
 .rg-t thead th{border-top:0;background:var(--tint);font-weight:700}
+/* Handy: gestapelte Tabellen behalten ihre Beschriftung links (vorher überschrieb .rg-t das Einrücken → Etiketten unsichtbar, jede Zelle eine eigene Zeile) */
+.pl-sb thead{display:none}.pl-sb tbody tr:first-child td{border-top:0}.pl-sb td:last-child{white-space:normal}
+@media(max-width:600px){.rg-t.stack td{padding:3px 12px;padding-inline-start:calc(8em + 12px);border-top:0;white-space:normal}.rg-t.stack tr+tr{box-shadow:inset 0 1px var(--line)}.kt-scroll>table.stack tr{padding-inline:14px}.kt-scroll>table.stack tr+tr{box-shadow:inset 0 1px var(--line)}}
 .rg h2{scroll-margin-top:80px}
 .aff-note{background:var(--hl);border:1px solid var(--hl-line);border-radius:10px;padding:10px 14px;font-size:14px}
 .rg .aff{font-weight:700;white-space:nowrap}

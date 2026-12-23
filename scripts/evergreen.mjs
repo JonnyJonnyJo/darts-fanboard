@@ -84,7 +84,7 @@ export const BIO = {
 export function bioBlock(slug, esc) {
   const b = BIO[slug]; if (!b) return '';
   const rows = [['Geboren', `${b.bornTxt}${b.place ? ' in ' + b.place : ''}`], ...(b.nick ? [['Spitzname', b.nick]] : []), ...(b.home ? [['Wohnort', b.home]] : []), ...(b.since ? [['Karriere', b.since]] : [])];
-  return `<h2>Steckbrief</h2>${tbl(['Angabe', 'Wert'], rows.map(([k, v]) => [`<b>${k}</b>`, esc(v)]))}<p>${esc(b.txt)}</p><h2>Größte Erfolge</h2><ul>${b.best.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${byline(`<a href="${b.wiki}" rel="noopener" target="_blank">Wikipedia</a>, PDC`)}`;
+  return `<h2>Steckbrief</h2>${tbl(['Angabe', 'Wert'], rows.map(([k, v]) => [`<b>${k}</b>`, esc(v)])).replace('class="stack rg-t', 'class="rg-t pl-sb')}<p>${esc(b.txt)}</p><h2>Größte Erfolge</h2><ul>${b.best.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${byline(`<a href="${b.wiki}" rel="noopener" target="_blank">Wikipedia</a>, PDC`)}`;
 }
 export function bioLd(slug, name, url, SITE) {
   const b = BIO[slug]; if (!b) return null;

@@ -242,7 +242,7 @@ ${PG.promo}</div></section>`;
       const eur = a => '€' + (Math.round(a * 1.17 / 1000) * 1000).toLocaleString(loc);
       out(p.url, PG.page({ title: p.title, desc: p.desc, url: p.url, de: '/darts-wm-preisgeld/', ld: [crumbs([['Darts aktuell', home], [p.crumb, p.url]]), faqLd(p.faq)] },
         PG.intro(p.h1, p.intro, PG.crumbs([[PG.T.home, home], [p.crumb, p.url]]), [p.url, p.share])
-        + `<section class="band"><div class="wrap"><div class="kt-scroll"><table class="stack"><thead><tr><th>${p.th[0]}</th>${p.th.slice(1).map(h => `<th class="r">${h}</th>`).join('')}</tr></thead><tbody>${p.rows.map((l, i) => `<tr><td>${l}</td><td class="r">${n[i]}</td><td class="r"><b>${gbp(v[i])}</b></td>${p.euro ? `<td class="r">${eur(v[i])}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+        + `<section class="band"><div class="wrap"><div class="kt-scroll"><table class="stack"><thead><tr><th>${p.th[0]}</th>${p.th.slice(1).map(h => `<th class="r">${h}</th>`).join('')}</tr></thead><tbody>${p.rows.map((l, i) => `<tr><td data-l="${p.th[0]}">${l}</td><td class="r" data-l="${p.th[1]}">${n[i]}</td><td class="r" data-l="${p.th[2]}"><b>${gbp(v[i])}</b></td>${p.euro ? `<td class="r" data-l="${p.th[3] || ''}">${eur(v[i])}</td>` : ''}</tr>`).join('')}</tbody></table></div>
 <p class="note">${p.note}</p>
 <h2>${p.rankH}</h2><p>${p.rankP(oomUrl)}</p>
 <h2>${x.hFaq}</h2>${faqHtml(p.faq)}
