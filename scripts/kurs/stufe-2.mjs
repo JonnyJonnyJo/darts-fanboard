@@ -355,5 +355,362 @@ export const tage = [
       medaillen: { bronze: 560, silber: 650, gold: 740 } },
     reflexion: 'Wie viele Aufnahmen unter 40 hattest du heute, und gab es ein Muster, wann sie aufgetreten sind? War der dritte Dart dein schwächster?',
     hausaufgabe: 'Rechne für deine 15 Aufnahmen aus der Challenge den Average aus (Punkte geteilt durch 15). Rechne dann, wie hoch er gewesen wäre, wenn deine drei schwächsten Aufnahmen je 45 Punkte gehabt hätten. Der Unterschied zeigt dir, was Ausreißer kosten.'
+  },
+  {
+    tag: 16, stufe: 2, titel: 'Doubles Around the Clock', fokus: 'doppel', minuten: 45, test: false,
+    lektion: {
+      html: `<p>Ohne Doppel kein Leg. Und die ehrliche Wahrheit lautet: Viele Spieler mit ordentlichem Scoring verlieren ihre Spiele am Doppel. Modellrechnungen zeigen außerdem, dass Spieler auf deinem Niveau einen großen Teil ihrer Darts pro Leg nur auf das Doppel werfen. Doppeltraining lohnt sich für dich also überproportional. Ab heute bekommt es deshalb einen festen Platz in deinem Plan.</p>
+<p><b>Doubles Around the Clock</b> funktioniert wie das normale Around the Clock, nur dass jede Zahl als <b>Doppel</b> getroffen werden muss: D1, D2, D3 bis D20. Weil das Doppelfeld schmal ist, dauert das spürbar länger. Darum spielst du die Challenge heute mit einem festen Dart-Budget und schaust, wie weit du kommst.</p>
+<p><b>Was du dabei lernst:</b></p>
+<ul>
+<li>Jedes Doppel liegt in einem <b>anderen Winkel</b>. Oben (D20) wirfst du fast wie beim Scoring, nur höher. Seitlich (D6, D11) steht das Doppelfeld senkrecht. Unten (D3) ist der Winkel des Unterarms ein anderer.</li>
+<li>Du lernst, wie viel <b>Platz</b> du jeweils hast. Bei seitlichen Doppeln ist ein Höhenfehler harmlos und ein Seitenfehler tödlich. Bei D20 und D3 ist es genau umgekehrt.</li>
+<li>Du entdeckst Lieblings- und Problemdoppel. Das ist wertvolles Wissen für spätere Checkout-Entscheidungen.</li>
+</ul>
+<p><b>Zielpunkt:</b> Visiere die Mitte des Doppelfeldes an. Ein Dart, der außen vorbeigeht, kostet dich im Spiel keinen Restpunkt. Ein Dart, der nach innen in die Single fällt, verändert dagegen deinen Rest.</p>
+<p><b>Ehrliche Erwartung:</b> Eine Doppelquote von 6 bis 12 Prozent pro Dart ist in Stufe 2 völlig normal. Auf einen Treffer kommen also acht bis fünfzehn Fehlwürfe. Wer das weiß, bleibt gelassen. Zum Vergleich: Selbst Weltklasseprofis treffen ihre Doppel laut einer Auswertung von PDC-Daten nur mit rund 40 Prozent. Auch sie verfehlen also mehr als jeden zweiten Dart.</p>
+<p>Feiere jeden Treffer kurz innerlich, und behandle jeden Fehlwurf als neutrale Information. Am Ende des Tages kennst du deine drei besten und drei schwächsten Doppel. Dieses Wissen nimmst du mit in die nächsten Tage, wenn es um Bob's 27 und die ersten echten Checkouts geht.</p>`,
+      vertiefung: [
+        { titel: 'Die Geometrie der Doppel: breit oder hoch?', html: `<p>Der Doppelring ist an jeder Stelle des Boards nur 8 Millimeter tief. Seine Länge entlang des Rings beträgt pro Segment dagegen gut 5 Zentimeter. Das Doppelfeld ist also ein langes, sehr schmales Band.</p>
+<p>Daraus folgt etwas Wichtiges: <b>Ganz oben und ganz unten</b> (D20, D3) liegt dieses Band waagerecht. Seitlich hast du dort viel Platz, aber in der Höhe nur 8 Millimeter. Jeder Höhenfehler wirft dich sofort aus dem Feld, ein Seitenfehler von zwei Zentimetern ist dagegen oft noch ein Treffer.</p>
+<p><b>Ganz links und ganz rechts</b> (D11, D6) steht das Band senkrecht. Jetzt ist es genau andersherum: In der Höhe hast du reichlich Spielraum, zur Seite nur 8 Millimeter.</p>
+<p>Dazwischen, etwa bei D16, D8, D18 oder D13, liegt das Band schräg. Dort zählen Höhen- und Seitenfehler gemischt.</p>
+<p><b>Warum das für dich wichtig ist:</b> Viele Spieler streuen in der Höhe stärker als zur Seite, weil Tempo und Release-Zeitpunkt nie ganz gleich sind. In einer statistischen Arbeit zu Darts war das bei einem der Autoren deutlich messbar. Wer so wirft, trifft seitliche Doppel womöglich leichter als D20. Ob das bei dir so ist, zeigt dir heute der Vergleich von D20 und D3 mit D6 und D11. Notiere das Ergebnis, es hilft dir später bei der Wahl deines Lieblingsdoppels.</p>` },
+        { titel: 'Außen vorbei ist besser als innen vorbei', html: `<p>Im Spiel 501 oder 301 musst du mit einem Doppel genau auf null kommen. Was passiert, wenn du es verfehlst? Das hängt davon ab, wo der Dart landet.</p>
+<p><b>Außen vorbei</b> heißt: Der Dart steckt außerhalb des Doppelrings im Nummernring oder trifft das Board gar nicht. Er zählt null Punkte. Dein Rest bleibt unverändert, und du hast mit dem nächsten Dart dieselbe Chance noch einmal.</p>
+<p><b>Innen vorbei</b> heißt: Der Dart fällt in das große Single-Feld der Zahl. Bei 32 Rest (D16) bringt eine Single 16 dich auf 16 Rest, also D8. Das ist noch harmlos. Bei 40 Rest bringt die Single 20 dich auf 20, also D10. Bei 38 Rest dagegen bleibt nach einer Single 19 ein Rest von 19, und der ist ungerade. Dann brauchst du erst wieder einen Stellungswurf.</p>
+<p><b>Seitlich vorbei</b> heißt: Der Dart landet im Nachbarsegment, und je nachdem ändert sich dein Rest unangenehm.</p>
+<p>Viele Trainer empfehlen deshalb, eher die Mitte oder sogar die äußere Hälfte des Doppelfeldes anzuvisieren als die innere Kante. Übertreib es aber nicht: Wer sich zu weit nach außen orientiert, trifft das Board irgendwann gar nicht mehr. Heute findest du die Balance, indem du nach jeder Aufnahme kurz notierst, ob deine Fehlwürfe eher innen oder außen lagen.</p>` },
+        { titel: 'Was Profi-Statistiken über Doppel verraten', html: `<p>Doppel sind auch für die Besten schwer. Eine wissenschaftliche Auswertung von PDC-Daten aus dem Jahr 2019 kam für die Top 16 auf eine mittlere Doppelquote von etwa 40 Prozent pro Dart. Auf der D20 lag die Quote je nach Spieler zwischen etwa 27 und 47 Prozent.</p>
+<p>Noch spannender sind die Unterschiede zwischen den Doppeln. Laut einer Statistikanalyse von Dartsnews trafen PDC-Spieler die D1 seit 2017 nur mit 35,7 Prozent. Das Bull, die D3, die D5 und die D19 schnitten in dieser Auswertung noch schlechter ab. Ungerade und selten geübte Doppel sind also auch bei Profis Schwachstellen.</p>
+<p><b>Was lernst du daraus?</b></p>
+<ul>
+<li>Es gibt kein Doppel, das „einfach“ ist. Jeder Spieler hat Stärken und Schwächen.</li>
+<li>Die großen Unterschiede zwischen einzelnen Profis zeigen: Das Lieblingsdoppel ist eine persönliche Sache.</li>
+<li>Gerade die unbeliebten Doppel lohnen das Training, weil sie im Spiel trotzdem auftauchen.</li>
+</ul>
+<p>Für dein Selbstbild ist eine Zahl besonders hilfreich: Wer 20 Prozent seiner Doppel trifft, trifft halb so gut wie ein Weltklasseprofi. Davon bist du in Stufe 2 noch ein Stück entfernt. Aber der Abstand ist kleiner, als viele glauben, und er schrumpft mit jedem gezielten Training.</p>` },
+        { titel: 'Doppeltraining ist zäh: so bleibst du dran', html: `<p>Kein Training fühlt sich so mühsam an wie Doppeltraining. Beim Scoring bekommst du bei fast jedem Dart Punkte. Beim Doppel bekommst du oft zehn Darts lang gar nichts. Das zermürbt, wenn man nicht darauf vorbereitet ist.</p>
+<p><b>Drei Strategien helfen:</b></p>
+<ul>
+<li><b>Zähle mehr als nur Treffer.</b> Notiere auch Darts, die den Doppelring nur knapp verfehlt haben oder außen vorbeigingen. So siehst du Fortschritt, bevor er in der Trefferquote ankommt.</li>
+<li><b>Arbeite mit festen Budgets.</b> „60 Darts, dann ist Schluss“ ist leichter auszuhalten als „bis ich D20 getroffen habe“. Darum hat die heutige Challenge ein festes Budget.</li>
+<li><b>Feiere den Treffer, nicht die Quote.</b> Ein Doppeltreffer ist in Stufe 2 ein echtes Erfolgserlebnis. Nimm ihn bewusst wahr.</li>
+</ul>
+<p>Hilfreich ist auch die Erkenntnis aus der Gewohnheitsforschung: Neue tägliche Abläufe brauchen im Mittel mehrere Wochen, bis sie automatisch laufen. Ein ausgelassener Tag schadet dabei kaum. Wichtig ist, dass du regelmäßig wiederkommst.</p>
+<p>Und noch etwas: Doppeltraining ist Routinetraining. Jeder Doppel-Dart ist eine Gelegenheit, deine Pre-Shot-Routine unter leichtem Druck zu üben. Genau das brauchst du später, wenn ein Leg auf dem Spiel steht.</p>` },
+        { titel: 'Dein Doppel-Protokoll: Top 3 und Flop 3', html: `<p>Am Ende des heutigen Tages sollst du wissen, welche Doppel dir liegen und welche nicht. Dafür brauchst du ein einfaches Protokoll.</p>
+<p><b>So geht es:</b> Nimm den Drill mit drei Darts pro Doppel (D1 bis D20 plus Bull) und notiere für jedes Doppel die Treffer. Mit nur drei Darts pro Doppel ist das Ergebnis natürlich zufällig. Darum ist es nur ein erster Hinweis, kein Urteil.</p>
+<p><b>Was du suchst, sind Gruppen:</b> Triffst du oben (D20, D1, D5) besser als unten (D3, D17, D19)? Liegen dir die linken Doppel (D11, D14, D8) mehr als die rechten (D6, D13, D10)? Solche Muster sind aussagekräftiger als ein einzelnes Doppel.</p>
+<p>Wiederhole das Protokoll in den nächsten Wochen. Ein Ratgeber empfiehlt, solche Rundgänge regelmäßig, etwa monatlich, zu wiederholen und die Gesamtzahl der Darts zu vergleichen. Meist sind ein bis zwei Doppel deutlich teurer als der Rest. Genau die übst du dann gezielt.</p>
+<p><b>Praktisch:</b> Schreib dir deine Top 3 und Flop 3 auf. Die Top 3 sind Kandidaten für dein Lieblingsdoppel, das du in den nächsten Tagen für Checkouts brauchst. Die Flop 3 bekommen ab jetzt regelmäßig ein paar Extra-Darts am Ende deiner Einheit.</p>` }
+      ],
+      fehler: [
+        { bild: 'Bei der D3 fallen die Darts unten aus dem Board', ursache: 'Du bremst bei unteren Zielen ab und schwingst nicht durch.', korrektur: 'Auch bei tiefen Zielen voll ausstrecken. Der Arm zeigt nach dem Wurf auf das Doppel.' },
+        { bild: 'Bei der D20 gehen viele Darts über das Board hinaus', ursache: 'Zu viel Kraft oder zu früher Release, weil du „höher“ werfen willst.', korrektur: 'Gleiches Tempo wie bei der T20. Nur der Blickpunkt wandert nach oben, nicht die Kraft.' },
+        { bild: 'Bei D11 (links) fallen die Darts nach innen in die Single', ursache: 'Das Handgelenk dreht beim Release ein (Rechtshänder).', korrektur: 'Hand gerade auf der Ziellinie durchziehen. Linkshänder: dasselbe Bild eher bei D6.' },
+        { bild: 'Nach dem ersten Fehlwurf auf ein neues Doppel folgen hektische Würfe', ursache: 'Ungeduld, weil es beim Doppel scheinbar nicht vorangeht.', korrektur: 'Festes Budget akzeptieren und vor jedem Dart dieselbe Kurzroutine.' },
+        { bild: 'Seitliche Doppel gelingen besser als D20, obwohl die 20 dein Hauptziel ist', ursache: 'Deine Streuung in der Höhe ist größer als zur Seite.', korrektur: 'Kein Fehler, sondern eine Information: Tempo und Release-Zeitpunkt gleichmäßiger machen und das Ergebnis bei der Wahl des Lieblingsdoppels nutzen.' }
+      ],
+      merke: ['Jedes Doppel hat seinen eigenen Winkel.', 'Oben und unten zählt die Höhe, seitlich die Breite.', 'Außen vorbei kostet nichts, innen vorbei verändert den Rest.', '6 bis 12 Prozent Doppelquote sind in Stufe 2 normal.']
+    },
+    aufwaermen: { text: 'Schultern lockern, dann je 3 Darts auf D20, D6, D3 und D11, also einmal in alle vier Richtungen. Danach 2 lockere Aufnahmen auf die T20.', minuten: 5 },
+    drills: [
+      { id: 't16-d1', titel: 'Oben und unten', minuten: 12, prio: 1,
+        wie: `<p><b>20 Aufnahmen (60 Darts)</b> im Wechsel: eine Aufnahme auf die D20, eine auf die D3. Zähle alle Doppeltreffer.</p>
+<p>Notiere nebenbei mit kleinen Strichen, ob deine Fehlwürfe eher zu hoch oder zu tief waren. Das ist bei diesen beiden Doppeln der entscheidende Fehler.</p>`,
+        eingabe: { typ: 'treffer', von: 60, label: 'Treffer auf D20 und D3 (von 60)' },
+        ziel: { leicht: 2, normal: 4, schwer: 6 },
+        tipp: 'Fallen die Darts bei der D3 zu tief aus dem Board, beschleunigst du nicht durch. Auch bei unteren Zielen voll ausstrecken.',
+        varianten: { leichter: 'Zähle auch Darts im großen Single-Feld direkt unter bzw. über dem Doppel.', schwerer: 'Eine Aufnahme ohne Treffer kostet einen schon gezählten Treffer.' } },
+      { id: 't16-d2', titel: 'Seitliche Doppel', minuten: 10, prio: 2,
+        wie: `<p><b>15 Aufnahmen (45 Darts)</b> im Wechsel auf die D6 (rechts) und die D11 (links). Zähle alle Doppeltreffer.</p>
+<p>Vergleiche danach mit den Werten von D20 und D3. Welche Richtung liegt dir mehr?</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Treffer auf D6 und D11 (von 45)' },
+        ziel: { leicht: 2, normal: 3, schwer: 5 },
+        tipp: 'Gehen bei der D11 viele Darts nach innen in die Single, dreht dein Handgelenk beim Release ein. Hand gerade durchziehen.',
+        varianten: { leichter: 'Nur D6 oder nur D11, je nachdem, welches dir besser liegt.', schwerer: 'Dazu D14 und D13, also vier seitliche Doppel im Wechsel.' } },
+      { id: 't16-d3', titel: 'Doppel-Rundgang mit 3 Darts', minuten: 12, prio: 2,
+        wie: `<p>Je <b>3 Darts</b> auf D1, D2, D3 bis D20 und zum Schluss 3 Darts aufs Bullseye. Es geht immer weiter, auch ohne Treffer. Das sind genau 63 Darts.</p>
+<p>Notiere für jedes Doppel die Treffer. Daraus ermittelst du deine Top 3 und Flop 3.</p>`,
+        eingabe: { typ: 'treffer', von: 63, label: 'Doppeltreffer im Rundgang (von 63)' },
+        ziel: { leicht: 3, normal: 5, schwer: 7 },
+        tipp: 'Leidet die zweite Hälfte des Rundgangs, lässt deine Konzentration nach. Nach D10 eine kurze Pause und dann mit voller Routine weiter.',
+        varianten: { leichter: 'Zähle auch Darts, die das Doppelfeld knapp außen verfehlen.', schwerer: 'Rückwärts von D20 nach D1 und nur der erste Dart jeder Aufnahme zählt doppelt.' } },
+      { id: 't16-d4', titel: 'Rote Doppel', minuten: 10, prio: 2,
+        wie: `<p>Je <b>3 Darts</b> auf die roten Doppel eines Standardboards: D20, D18, D13, D10, D2, D3, D7, D8, D14 und D12. Das sind 30 Darts. Zähle alle Treffer.</p>
+<p>Prüfe an deinem Board kurz, ob die Farben übereinstimmen. Die Reihenfolge führt dich einmal rund um das Board.</p>`,
+        eingabe: { typ: 'treffer', von: 30, label: 'Treffer auf den roten Doppeln (von 30)' },
+        ziel: { leicht: 1, normal: 2, schwer: 4 },
+        tipp: 'Stimmen die Treffer oben, aber nicht unten, ist dein Wurfwinkel bei tiefen Zielen anders. Unteren Ansatzpunkt prüfen, Bewegung gleich lassen.',
+        varianten: { leichter: 'Nur die fünf oberen roten Doppel, je 6 Darts.', schwerer: 'Danach die grünen Doppel und beide Werte vergleichen.' } },
+      { id: 't16-d5', titel: 'Lieblingsdoppel und Nachbarn', minuten: 10, prio: 3,
+        wie: `<p><b>45 Darts</b>: 15 auf die D16, dann 15 auf die D8 und 15 auf die D7. D8 und D7 sind die beiden Nachbarn der 16. Zähle alle Doppeltreffer.</p>
+<p>Wer ein anderes Lieblingsdoppel hat, nimmt dieses und seine beiden Nachbarn.</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Doppeltreffer auf D16, D8 und D7 (von 45)' },
+        ziel: { leicht: 2, normal: 3, schwer: 5 },
+        tipp: 'Landen die Darts bei der D16 oft in der 8 oder 7, richtest du nur den Arm aus statt den Oberkörper. Schulter in die Ziellinie drehen.',
+        varianten: { leichter: '30 Darts nur auf D16.', schwerer: 'Pro Aufnahme ein Dart auf jedes der drei Doppel.' } },
+      { id: 't16-d6', titel: 'Startroutine 15/15/15', minuten: 10, prio: 3,
+        wie: `<p>Ein Drill, wie ihn auch Profis zum Start einer Einheit nutzen: <b>15 Darts</b> auf die D16, <b>15 Darts</b> auf die D20 und <b>15 Darts</b> aufs Bullseye (50). Zähle alle Treffer.</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Treffer auf D16, D20 und Bullseye (von 45)' },
+        ziel: { leicht: 2, normal: 3, schwer: 5 },
+        tipp: 'Leidet das Bull am meisten, schaust du aufs ganze Zentrum statt auf einen Punkt. Den Blick auf die Mitte des Bullseye einrasten.',
+        varianten: { leichter: 'Beim Bull zählt auch das Single-Bull (25).', schwerer: 'Nur der erste Dart jeder Aufnahme zählt doppelt.' } },
+      { id: 't16-d7', titel: 'Flop-Doppel gezielt', minuten: 10, prio: 3,
+        wie: `<p>Nimm dein schwächstes Doppel aus dem Rundgang (bei Gleichstand das höhere). Wirf <b>15 Aufnahmen (45 Darts)</b> darauf und zähle die Treffer.</p>
+<p>Notiere nach jeder Aufnahme in einem Wort, wo die Fehlwürfe lagen: innen, außen, links oder rechts.</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Treffer auf dem Flop-Doppel (von 45)' },
+        ziel: { leicht: 1, normal: 3, schwer: 4 },
+        tipp: 'Liegen fast alle Fehlwürfe auf derselben Seite, ist es ein Ausrichtungsfehler. Stand wenige Zentimeter verschieben statt den Arm zu verdrehen.',
+        varianten: { leichter: 'Zähle auch Darts, die das Doppelfeld berühren und im Draht stecken bleiben.', schwerer: 'Zwei Flop-Doppel im Wechsel, Aufnahme für Aufnahme.' } }
+    ],
+    challenge: { id: 't16-c', titel: 'Doubles Around the Clock – 60 Darts', minuten: 12,
+      wie: `<p>Doubles Around the Clock ab D1: Erst wenn das aktuelle Doppel getroffen ist, geht es weiter zum nächsten. Du hast <b>genau 60 Darts</b> (20 Aufnahmen).</p>
+<p>Eingetragen wird die höchste Zahl, deren Doppel du getroffen hast. Hast du zum Beispiel D1 bis D5 geschafft, trägst du 5 ein. Alle 20 geschafft: 20.</p>`,
+      eingabe: { typ: 'punkte', label: 'Höchstes getroffenes Doppel nach 60 Darts (0–20)', max: 20 },
+      medaillen: { bronze: 3, silber: 5, gold: 8 } },
+    reflexion: 'Welche Doppel fallen dir leicht, welche schwer? Notiere deine Top 3 und Flop 3. Liegen deine Fehlwürfe eher innen oder eher außen?',
+    hausaufgabe: 'Schau dir ein Board (oder ein Foto davon) an und präge dir die Reihenfolge der Zahlen am Rand ein: 20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5. Sag sie zweimal auswendig auf. Wer die Nachbarn kennt, versteht seine Fehlwürfe sofort.'
+  },
+  {
+    tag: 17, stufe: 2, titel: 'Umschalten: T20 oder T19?', fokus: 'scoring', minuten: 45, test: false,
+    lektion: {
+      html: `<p>Du wirfst den ersten Dart in die T20, den zweiten knapp darüber, und plötzlich ist das Triple <b>verdeckt</b>. Der dritte Dart würde an Schaft oder Flight abprallen oder abgelenkt werden. Was tun? Gute Spieler haben dafür eine klare Regel, und heute bekommst du deine.</p>
+<p><b>Die Blockade erkennen:</b> Eine Blockade liegt vor, wenn ein oder zwei Darts so in oder vor der T20 stecken, dass du deinen Zielpunkt von der Abwurflinie aus nicht mehr frei siehst. Prüfe das mit einem kurzen Blick aus deiner normalen Wurfposition, nicht von der Seite.</p>
+<p><b>Die drei Optionen:</b></p>
+<ul>
+<li><b>Auf die T19 wechseln:</b> der häufigste Weg. Die 19 liegt unten links, weit weg von der Blockade. Ihre Nachbarn sind 7 und 3, ein Fehlwurf zur Seite ist dort sogar etwas billiger als bei der 20.</li>
+<li><b>Den Zielpunkt verschieben:</b> Du zielst auf den noch freien Teil der T20. Das erfordert schon gute Kontrolle und ist eher etwas für später.</li>
+<li><b>Trotzdem draufhalten:</b> Manchmal rutscht ein Dart durch. Als Strategie ist das aber ein Glücksspiel.</li>
+</ul>
+<p><b>Deine Regel für Stufe 2:</b> Wenn die T20 verdeckt ist, wechselst du für den Rest der Aufnahme auf die T19. Die Entscheidung fällt <b>vor</b> der Routine, nie während des Ausholens. Wer beim Ausholen noch überlegt, wirft unsicher.</p>
+<p><b>Warum das Umschalten trainiert werden muss:</b> Ein anderes Zielfeld bedeutet einen anderen Winkel. Ungeübt kostet der Wechsel Punkte, geübt bringt er dir Aufnahmen wie 60 + 20 + 57 = 137 statt 60 + 20 + 1 = 81. Außerdem lernst du, Entscheidungen schnell und sauber zu treffen. Diese Fähigkeit brauchst du später bei jedem Checkout.</p>
+<p>Für Linkshänder gilt dasselbe Prinzip. Manche bevorzugen als Ausweichfeld auch die T18 rechts oben. Probier heute beide Varianten aus und entscheide dann, was dir liegt. Wichtig ist nur, dass du ein festes Ausweichfeld hast und es nicht jedes Mal neu überlegst. Ein festes Ausweichfeld spart Kopfarbeit genau in dem Moment, in dem du sie am wenigsten gebrauchen kannst.</p>`,
+      vertiefung: [
+        { titel: 'Die 19 in Zahlen: kein schlechtes Ausweichziel', html: `<p>Viele Spieler empfinden die 19 als „zweite Wahl“. Die Zahlen sagen etwas anderes. Eine wissenschaftliche Auswertung von PDC-Daten kam für die Top 16 des Jahres 2019 auf eine Trefferquote von 41,2 Prozent auf die T20 und 41,7 Prozent auf die T19. Die T18 lag bei 36,9 Prozent, die T17 bei 33,5 Prozent. Die 19 ist also, zumindest bei den Besten, praktisch gleichwertig.</p>
+<p>Dazu kommt die Umgebung. Die T20 liegt zwischen T5 und T1, also zwischen 15 und 3 Punkten. Die T19 liegt zwischen T7 und T3, also zwischen 21 und 9 Punkten. Ein Seitenfehler ist bei der 19 deshalb etwas weniger teuer.</p>
+<p>Statistiker haben in einer bekannten Arbeit zum optimalen Zielpunkt gezeigt, dass für Spieler mit größerer Streuung das rechnerische Optimum sogar in der Gegend der T19 liegt. Erst ab einer gewissen Präzision wird die T20-Mitte der beste Zielpunkt.</p>
+<p><b>Warum bleibt die 20 trotzdem dein Hauptziel?</b> Weil der Gewinn durch einen anderen Zielpunkt auf deinem Niveau klein ist und ein festes Hauptziel das Lernen erleichtert. Die 19 ist dein zweites Standbein: Wer sie fast so sicher spielt wie die 20, verliert bei einer Blockade kaum Punkte.</p>` },
+        { titel: 'Wie du den Winkel wechselst, ohne den Stand zu ändern', html: `<p>Beim Wechsel von der 20 auf die 19 bleiben deine Füße, wo sie sind. Das ist die wichtigste Regel. Wer für jedes Ziel den Stand verschiebt, hat bald keinen festen Stand mehr.</p>
+<p><b>Was sich ändert, ist die Ausrichtung:</b></p>
+<ul>
+<li>Der Oberkörper dreht minimal mit, sodass Schulter, Ellenbogen und Hand wieder auf einer Linie zum neuen Ziel liegen.</li>
+<li>Der Ansatzpunkt vor dem Gesicht wandert etwas tiefer, weil das Ziel tiefer liegt.</li>
+<li>Der Blick wird komplett neu gesetzt, auf einen kleinen Punkt in der T19.</li>
+</ul>
+<p>Was sich nicht ändert: Griff, Tempo, Release und Follow-through. Die Bewegung bleibt dieselbe, nur ihre Richtung ist eine andere.</p>
+<p>Ein typischer Fehler ist, nur den Unterarm nach links unten zu „biegen“, während die Schulter noch auf die 20 zeigt. Dann schwingt der Arm nicht mehr gerade, und die Darts landen oft in der 7 oder 3. Trainer beschreiben Rumpf und Ellenbogen als häufigste Quellen für Seitenfehler, und genau die geraten bei einem halbherzigen Wechsel durcheinander.</p>
+<p><b>Ein guter Selbsttest:</b> Nach dem Wurf auf die T19 bleibt die Hand im Follow-through stehen. Zeigt sie auf die 19 oder noch in Richtung 20? Wenn Letzteres, hast du nur den Arm gedreht.</p>` },
+        { titel: 'Die Entscheidung vor der Routine', html: `<p>Ein Wurf besteht aus zwei Phasen: Entscheiden und Ausführen. Probleme entstehen, wenn sie sich vermischen. Wer beim Ausholen noch überlegt, ob er nicht doch lieber auf die 19 wirft, bringt Zweifel in die Bewegung.</p>
+<p><b>Die Lösung ist eine klare Reihenfolge:</b></p>
+<ol>
+<li>Darts im Board ansehen und entscheiden: frei oder verdeckt?</li>
+<li>Ziel innerlich ansagen: „T20“ oder „T19“.</li>
+<li>Erst dann die Routine starten. Ab jetzt wird nicht mehr entschieden.</li>
+</ol>
+<p>Ändert sich während der Routine dein Gefühl, setz ab und beginne von vorn. Das kostet zwei Sekunden, ein halbherziger Wurf kostet Punkte.</p>
+<p>Aus der Lernforschung kennt man einen passenden Gedanken: Wer zwischen verschiedenen Aufgaben wechselt, übt immer auch das Umschalten selbst mit. Wechselndes Üben fühlt sich im Training zäher an als stures Wiederholen, gilt aber als gut für Behalten und Übertragung. Für Wurfaufgaben ist die Befundlage gemischt, für Einsteiger ist zu viel Abwechslung oft zu viel.</p>
+<p>Deshalb dosiert der Kurs das: Heute gibt es klare, feste Wechsel. Erst in späteren Stufen kommen zufällige Zielwechsel und Spielsituationen dazu.</p>` },
+        { titel: 'Blockaden: härter werfen oder drumherum?', html: `<p>Nicht jede Blockade ist gleich. Steckt ein Dart unterhalb der Triple im Single-Feld, ist die T20 oft noch frei erreichbar. Steckt er direkt in der Triple, ist sie meist nur noch teilweise sichtbar. Und stecken zwei Darts darin, ist sie praktisch zu.</p>
+<p>In einem Artikel über seine Regeln fürs Finishen unter Druck wird der Profi Stephen Bunting damit wiedergegeben, dass man bei einem verdeckten Ziel entweder etwas härter wirft oder um die Blockade herumspielt. Beides sind Lösungen für Spieler, die ihren Wurf sehr gut kontrollieren.</p>
+<p><b>Für dich heißt das in Stufe 2:</b> Härter werfen ist keine Option, denn es verändert genau die Bewegung, die du gerade stabil machst. „Drumherum“ heißt bei dir: auf die T19 wechseln. Das ist die einfachste und verlässlichste Lösung.</p>
+<p><b>Eine Faustregel für die Praxis:</b> Wenn du deinen Zielpunkt aus der normalen Wurfposition nicht mehr vollständig siehst, ist die T20 zu. Kein langes Abwägen.</p>
+<p>Übrigens: Abpraller kommen auch bei freier Bahn vor, etwa an Drähten oder bei stumpfen Spitzen. Wer viele Abpraller hat, sollte zuerst die Spitzen und den Zustand des Boards prüfen. Glatt polierte Spitzen rutschen leichter an Drähten ab.</p>` },
+        { titel: 'Rechnen lernen: was ein guter Wechsel wert ist', html: `<p>Lass uns das Umschalten einmal durchrechnen. Angenommen, nach zwei Darts steckt eine Blockade in der T20.</p>
+<p><b>Szenario A, du hältst drauf:</b> Der Dart prallt ab (0), rutscht in die Single 20 (20) oder wird in die 1 oder 5 abgelenkt. Gelegentlich geht er doch in die Triple. Im Schnitt ist das ein unsicherer Dart.</p>
+<p><b>Szenario B, du wechselst auf die T19:</b> Freie Bahn. Selbst wenn du die Triple nicht triffst, landest du mit einer ordentlichen Chance in der Single 19 (19 Punkte), sonst in 7 oder 3.</p>
+<p>Der Wert liegt nicht in einer einzelnen Aufnahme, sondern in der Summe. Wer pro Einheit fünf- bis zehnmal blockiert ist, verschenkt ohne Wechsel schnell 50 bis 100 Punkte.</p>
+<p><b>Noch ein Rechenbeispiel für das Spiel:</b> Die 19 hilft dir auch beim Stellen von Resten. Steht dein Gegner auf 80 und du auf 141, kann eine Aufnahme mit 60, 20 und 19 dir 42 Rest lassen. Das sind 99 Punkte, und 42 ist mit 10 und D16 gut zu checken. Mit diesem Denken beschäftigst du dich in dieser Stufe noch ausführlich.</p>
+<p>Heute gilt: Jede Aufnahme bewusst entscheiden, Ziel ansagen, Routine, werfen. Mehr braucht es nicht.</p>` }
+      ],
+      fehler: [
+        { bild: 'Nach dem Wechsel auf die 19 landen viele Darts in der 7 oder 3', ursache: 'Nur der Unterarm wurde gedreht, die Schulter zeigt noch zur 20.', korrektur: 'Oberkörper minimal mitdrehen, bis Schulter, Ellenbogen und Hand auf die 19 zeigen. Füße bleiben stehen.' },
+        { bild: 'Die 19 liegt dir ständig zu hoch, Richtung Bull', ursache: 'Ansatzpunkt wie bei der 20, obwohl das Ziel tiefer liegt.', korrektur: 'Ansatzpunkt minimal absenken, Bewegung und Tempo gleich lassen.' },
+        { bild: 'Du wechselst erst beim Ausholen um und der Dart geht irgendwohin', ursache: 'Entscheidung und Ausführung vermischen sich.', korrektur: 'Erst entscheiden und ansagen, dann Routine. Bei Zweifel absetzen und neu beginnen.' },
+        { bild: 'Du wechselst auch bei freier T20 aus Unsicherheit', ursache: 'Die Blockade-Regel ist nicht klar definiert.', korrektur: 'Faustregel: Nur wenn der Zielpunkt aus der Wurfposition nicht vollständig sichtbar ist.' },
+        { bild: 'Linkshänder: Die 19 fühlt sich weit weg an', ursache: 'Für Linkshänder liegt die 19 auf der schwierigeren Seite.', korrektur: 'Die T18 rechts oben als Ausweichfeld testen und das bessere Feld festlegen.' }
+      ],
+      merke: ['T20 verdeckt? Rest der Aufnahme auf die T19.', 'Entscheidung vor der Routine, nie beim Ausholen.', 'Füße bleiben, Oberkörper und Blick richten sich neu aus.', 'Die 19 ist ein vollwertiges Ziel, kein Notnagel.']
+    },
+    aufwaermen: { text: 'Schultern und Handgelenke lockern, dann 3 Aufnahmen auf die T20 und 3 Aufnahmen auf die T19, jeweils mit Routine. Achte beim Wechsel auf die Ausrichtung des Oberkörpers.', minuten: 5 },
+    drills: [
+      { id: 't17-d1', titel: 'Wechsel-Drill', minuten: 10, prio: 1,
+        wie: `<p><b>15 Aufnahmen</b>: Die ersten beiden Darts immer auf die T20, der dritte Dart immer auf die T19, egal ob blockiert oder nicht. So trainierst du den Winkelwechsel ganz gezielt.</p>
+<p>Zähle, wie oft der dritte Dart im 19er-Segment steckt.</p>`,
+        eingabe: { typ: 'treffer', von: 15, label: 'Dritter Dart im 19er-Segment (von 15)' },
+        ziel: { leicht: 5, normal: 7, schwer: 9 },
+        tipp: 'Landet der dritte Dart oft in der 7, zeigt deine Schulter noch zur 20. Vor dem Wechsel Oberkörper bewusst neu ausrichten.',
+        varianten: { leichter: 'Erst Dart drei auf die große 19 statt auf die Triple, das Segment zählt.', schwerer: 'Nur Darts in der Single 19 oberhalb der Triple oder in der T19 zählen.' } },
+      { id: 't17-d2', titel: '19er-Scoring', minuten: 12, prio: 2,
+        wie: `<p><b>15 Aufnahmen</b> nur auf die T19, Gesamtpunkte zählen. Ziel ist, dass sich die 19 genauso vertraut anfühlt wie die 20.</p>
+<p>Vergleiche das Ergebnis mit deinem 15er-Scoring auf die 20.</p>`,
+        eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 15 Aufnahmen auf die 19', max: 2565 },
+        ziel: { leicht: 560, normal: 650, schwer: 740 },
+        tipp: 'Landen die Darts oberhalb der T19 Richtung Bull, setzt du zu hoch an. Ansatzpunkt etwas absenken, Bewegung gleich lassen.',
+        varianten: { leichter: '10 Aufnahmen, Ziele um ein Drittel senken.', schwerer: '20 Aufnahmen; Ziel: Average auf der 19 höchstens 3 Punkte unter dem auf der 20.' } },
+      { id: 't17-d3', titel: 'Dreiecks-Wechsel 20, 19, 18', minuten: 10, prio: 2,
+        wie: `<p><b>15 Aufnahmen</b>: Dart 1 auf die T20, Dart 2 auf die T19, Dart 3 auf die T18. Zähle jeden Dart, der im richtigen Segment steckt (Single, Double oder Triple der Zielzahl).</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Darts im jeweils richtigen Segment (von 45)' },
+        ziel: { leicht: 17, normal: 20, schwer: 24 },
+        tipp: 'Leidet vor allem die 18, drehst du nach der 19 zu wenig zurück. Ziel ansagen und Blick komplett neu setzen.',
+        varianten: { leichter: 'Nur 20 und 19 im Wechsel.', schwerer: 'Nur Darts in der Triple oder im inneren Single-Feld zählen.' } },
+      { id: 't17-d4', titel: 'Münzwurf-Ansage', minuten: 10, prio: 2,
+        wie: `<p><b>15 Aufnahmen</b>. Vor jeder Aufnahme entscheidet eine Münze (oder eine Zufalls-App): Kopf = T20, Zahl = T19. Die ganze Aufnahme geht auf dieses Ziel. Gesamtpunkte zählen.</p>
+<p>So übst du, das Ziel ohne Vorbereitung anzunehmen und die Routine trotzdem sauber auszuführen.</p>`,
+        eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 15 Aufnahmen', max: 2700 },
+        ziel: { leicht: 550, normal: 640, schwer: 730 },
+        tipp: 'Wirst du nach einem Wechsel schlechter, startest du die Routine zu früh. Erst Ziel ansagen, dann Fuß, Atem, Punkt.',
+        varianten: { leichter: 'Die Münze entscheidet nur alle zwei Aufnahmen.', schwerer: 'Die Münze entscheidet vor jedem einzelnen Dart.' } },
+      { id: 't17-d5', titel: 'Blockade-Entscheidung', minuten: 12, prio: 3,
+        wie: `<p><b>20 Aufnahmen</b> auf die T20. Nach den ersten beiden Darts prüfst du aus der Wurfposition: Ist der Zielpunkt frei, geht Dart drei auf die T20, sonst auf die T19.</p>
+<p>Zähle, wie oft der dritte Dart im gewählten Segment steckt. Notiere nebenbei, wie oft du gewechselt hast.</p>`,
+        eingabe: { typ: 'treffer', von: 20, label: 'Dritter Dart im gewählten Segment (von 20)' },
+        ziel: { leicht: 8, normal: 10, schwer: 12 },
+        tipp: 'Zögerst du lange bei der Entscheidung, ist die Regel zu weich. Zielpunkt vollständig sichtbar? Ja oder nein, ohne Abwägen.',
+        varianten: { leichter: 'Entscheidung schon nach dem ersten Dart treffen und dann zwei Darts auf das gewählte Ziel.', schwerer: 'Gezählt wird nur, wenn die gesamte Aufnahme 60+ Punkte hat.' } },
+      { id: 't17-d6', titel: 'Volle Aufnahmen auf die 19', minuten: 10, prio: 3,
+        wie: `<p><b>15 Aufnahmen</b> auf die T19. Gezählt wird jede Aufnahme, in der <b>alle drei Darts</b> im 19er-Segment stecken.</p>`,
+        eingabe: { typ: 'punkte', label: 'Aufnahmen mit 3 Darts im 19er-Segment (von 15)', max: 15 },
+        ziel: { leicht: 1, normal: 2, schwer: 3 },
+        tipp: 'Fällt meist ein Dart in die 3 (rechts), drehst du beim Release das Handgelenk. Hand gerade auf der Linie zur 19 durchziehen.',
+        varianten: { leichter: 'Aufnahmen mit mindestens 2 Darts im Segment zählen.', schwerer: 'Volle Aufnahme nur mit mindestens einer T19.' } },
+      { id: 't17-d7', titel: 'Virtueller Gegner auf der 19', minuten: 12, prio: 3,
+        wie: `<p>Wie das Spiel gegen den virtuellen Gegner, aber nur auf die T19: Jede Aufnahme mit <b>41 oder mehr</b> bringt dir einen Punkt, jede darunter dem Gegner. Wer zuerst 10 Punkte hat, gewinnt (höchstens 19 Aufnahmen).</p>`,
+        eingabe: { typ: 'punkte', label: 'Deine Punkte bei Spielende (10 = gewonnen)', max: 10 },
+        ziel: { leicht: 6, normal: 8, schwer: 10 },
+        tipp: 'Kommen die Gegnerpunkte vor allem durch Darts in der 3 und 7, streust du seitlich. Prüfe, ob der Dart vor dem Gesicht in der Ziellinie startet.',
+        varianten: { leichter: 'Schwelle 30.', schwerer: 'Schwelle 57, also mindestens eine Triple oder drei gute Singles.' } }
+    ],
+    challenge: { id: 't17-c', titel: 'Freie Entscheidung', minuten: 10,
+      wie: `<p><b>12 Aufnahmen</b> Scoring. Jede Aufnahme beginnt auf der T20. Gewechselt wird auf die T19 nur bei echter Blockade, also wenn dein Zielpunkt nicht mehr frei sichtbar ist. Gesamtpunkte zählen.</p>`,
+      eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 12 Aufnahmen', max: 2160 },
+      medaillen: { bronze: 440, silber: 510, gold: 580 } },
+    reflexion: 'Wie oft hast du heute gewechselt? Hat sich der Wechsel nach einigen Aufnahmen natürlicher angefühlt? Liegt dir die 19 vielleicht sogar besser als die 20?',
+    hausaufgabe: 'Notiere dir die drei Nachbarpaare: 20 zwischen 5 und 1, 19 zwischen 7 und 3, 18 zwischen 1 und 4. Überlege für jedes Paar, welcher Fehlwurf dich am meisten kostet. Das ist die Seite, auf die du bei diesem Ziel besonders achten musst.'
+  },
+  {
+    tag: 18, stufe: 2, titel: 'Bob\'s 27', fokus: 'doppel', minuten: 45, test: false,
+    lektion: {
+      html: `<p><b>Bob's 27</b> ist eines der bekanntesten Doppel-Trainingsspiele überhaupt. Erfunden hat es der frühere Profi Bob Anderson. Es ist hart, ehrlich und gerade deshalb so beliebt: Es zeigt dir unbarmherzig, wie sicher deine Doppel wirklich sind.</p>
+<p><b>Die Regeln (so gelten sie im ganzen Kurs):</b></p>
+<ul>
+<li>Du startest mit <b>27 Punkten</b>.</li>
+<li>Du wirfst der Reihe nach auf <b>D1, D2, D3 bis D20</b> und zum Schluss auf das <b>Bullseye</b>, jeweils mit <b>3 Darts</b>.</li>
+<li>Jeder Treffer bringt den <b>Wert des Doppels</b> als Pluspunkte: D1 = 2, D2 = 4 bis D20 = 40, Bullseye = 50. Drei Treffer zählen dreifach.</li>
+<li>Triffst du in einer Runde <b>kein einziges Mal</b>, wird der Wert des Doppels einmal <b>abgezogen</b>.</li>
+<li>Fällst du auf <b>0 oder weniger</b>, ist das Spiel vorbei.</li>
+</ul>
+<p><b>Beispiel:</b> Du verfehlst D1 (27 − 2 = 25), triffst D2 einmal (25 + 4 = 29), verfehlst D3 (29 − 6 = 23), verfehlst D4 (23 − 8 = 15) und verfehlst D5 (15 − 10 = 5). Jetzt brauchst du die D6 unbedingt, sonst endet das Spiel in Runde 6.</p>
+<p><b>Warum dieses Spiel so wertvoll ist:</b> Bob's 27 trainiert nicht nur alle Doppel, sondern auch <b>Druck</b>. Ab einem niedrigen Punktestand fühlt sich jeder Dart an wie ein Matchdart. Genau das erlebst du im echten Spiel. Wer hier seine Routine durchzieht, hat sie auch in der Liga.</p>
+<p><b>Ehrliche Einordnung:</b> Modellrechnungen zeigen, dass Spieler mit weniger als etwa 15 Prozent Doppelquote fast immer vor D20 ausscheiden. In Stufe 2 endet das Spiel deshalb meist irgendwo zwischen D5 und D10. Das ist kein Versagen, sondern dein Ausgangswert. Darum trägst du heute ein, <b>in welcher Runde</b> dein Spiel endete.</p>
+<p>Zusätzlich spielst du heute <b>Bob's 27 light</b>: gleiche Ziele, aber das Spiel endet nie. So übst du alle 21 Runden, auch die, die du im echten Spiel noch selten erreichst.</p>`,
+      vertiefung: [
+        { titel: 'Die Mathematik von Bob\'s 27', html: `<p>Bob's 27 ist streng, weil die Abzüge schnell wachsen. Wer die ersten vier Doppel verfehlt, hat nach D4 nur noch 7 Punkte (27 − 2 − 4 − 6 − 8). Die D5 kostet 10, also ist ohne Treffer in Runde 5 Schluss.</p>
+<p><b>Wie viele Treffer brauchst du für Runde 8?</b> Ein Beispiel: Du triffst nur die D3 und die D5 je einmal und verfehlst den Rest bis D7. Dann rechnest du 27 − 2 − 4 + 6 − 8 + 10 − 12 − 14 = 3. Du bist noch im Spiel und erreichst die D8. Zwei Treffer in den ersten sieben Runden reichen also, wenn sie an der richtigen Stelle fallen.</p>
+<p>Das zeigt die Logik des Spiels: Frühe Treffer sind wenig wert, verlängern aber dein Leben. Späte Treffer sind viel wert, aber du musst sie erst einmal erreichen.</p>
+<p><b>Das Maximum:</b> Wer jeden Dart trifft, holt 27 + 3 × 420 für D1 bis D20 plus 3 × 50 für das Bull, also <b>1.437 Punkte</b>. Das schafft niemand.</p>
+<p><b>Eine grobe Einordnung</b> aus Modellrechnungen, keine gemessenen Werte: Ausscheiden vor D20 ist typisch für Einsteiger. Überleben mit bis zu 100 Punkten ist Kneipenniveau, 100 bis 250 Ligaspieler, 250 bis 400 Top-Amateur, darüber Profi-Bereich. Ein Ratgeber nennt 400 als gut und 600 als sehr gut. Für Stufe 2 ist „frühestens in Runde 8 ausscheiden“ ein starkes Ziel.</p>` },
+        { titel: 'Bob\'s 27 light: warum es zwei Versionen gibt', html: `<p>Das Problem der Originalversion für Einsteiger ist offensichtlich: Wer nach fünf oder sechs Runden ausscheidet, wirft nie auf die D12, D17 oder das Bull. Genau diese Doppel bleiben dann ungeübt.</p>
+<p>Deshalb nutzt der Kurs in Stufe 1 und 2 zusätzlich <b>Bob's 27 light</b>. Die Regeln sind dieselben, mit einem Unterschied: <b>Das Spiel endet nie.</b> Fällst du unter null, spielst du einfach weiter, bis das Bull geworfen ist. Gezählt wird die Zahl der Runden, in denen du mindestens einen Treffer hattest, von 0 bis 21. Den Endstand kannst du zusätzlich notieren, auch wenn er negativ ist.</p>
+<p>Die Recherche für diesen Kurs empfiehlt genau so eine entschärfte Version für Einsteiger. Andere Varianten, die du vielleicht kennst, lassen ebenfalls Minuspunkte zu oder spielen nur einige ausgewählte Doppel mehrmals.</p>
+<p><b>Wichtig ist die klare Trennung:</b> „Bob's 27“ heißt im Kurs immer die Originalversion mit Ende bei 0 oder darunter. Die Light-Version ist immer als solche benannt. Ab Stufe 3 spielst du nur noch das Original.</p>
+<p>Light ist übrigens kein Spiel ohne Druck. Jede Runde ohne Treffer fühlt sich schlecht an, und du willst die Zahl der getroffenen Runden steigern. Es ist nur ein Spiel, das dich nicht nach fünf Minuten nach Hause schickt.</p>` },
+        { titel: 'Die kleinen Doppel: wo dein Spiel entschieden wird', html: `<p>In Stufe 2 entscheidet sich Bob's 27 in den ersten fünf bis acht Runden. Die kleinen Doppel D1 bis D8 sind deshalb heute besonders wichtig, und sie liegen über das ganze Board verteilt.</p>
+<ul>
+<li><b>D1</b> liegt oben, direkt rechts neben der 20.</li>
+<li><b>D2</b> liegt unten rechts, zwischen 15 und 17.</li>
+<li><b>D3</b> liegt ganz unten, zwischen 17 und 19.</li>
+<li><b>D4</b> liegt oben rechts, zwischen 18 und 13.</li>
+<li><b>D5</b> liegt oben links, direkt neben der 20.</li>
+<li><b>D6</b> liegt ganz rechts, <b>D7</b> unten links, <b>D8</b> links.</li>
+</ul>
+<p>Du springst also in den ersten Runden kreuz und quer über das Board. Jedes Doppel verlangt einen anderen Winkel und eine neue Ausrichtung. Wer das nicht gewohnt ist, verliert hier die meisten Punkte.</p>
+<p>Wie schwer gerade die kleinen Zahlen sind, zeigt eine Statistik aus dem Profibereich: Die D1 wurde von PDC-Spielern seit 2017 nur mit 35,7 Prozent getroffen, die D3 und die D5 lagen laut derselben Analyse noch darunter. Profis treffen diese Doppel also schlechter als ihre Lieblingsdoppel. Für dich gilt das erst recht.</p>
+<p>Darum gibt es heute einen eigenen Drill für D1 bis D5. Wer dort zwei Treffer mehr landet, kommt in Bob's 27 oft mehrere Runden weiter.</p>` },
+        { titel: 'Druck ist trainierbar', html: `<p>Bob's 27 erzeugt Druck auf natürliche Weise: Je tiefer dein Punktestand, desto mehr hängt am nächsten Dart. Das ist gewollt, und es hat einen guten Grund.</p>
+<p>In einer Studie lernten Darts-Anfänger das Werfen unter zwei Bedingungen. Die eine Gruppe trainierte normal, die andere unter leichter Angst: Sie warf von einer niedrigen Position an einer Kletterwand. Anschließend wurden beide Gruppen unter starker Angst getestet. Die Gruppe mit leichtem Drucktraining hielt ihre Leistung, die andere fiel ab.</p>
+<p>Die Lehre daraus: <b>Wer nur entspannt trainiert, ist auf Druck nicht vorbereitet.</b> Wer regelmäßig unter leichtem Druck übt, gewöhnt sich daran. Auch die Profi-Daten passen dazu: Bei sehr geübten Spielern war im Mittel kein Einbruch unter Druck messbar.</p>
+<p><b>So nutzt du Bob's 27 als Drucktraining:</b></p>
+<ul>
+<li>Nimm das Spiel ernst. Kein Neustart, wenn es schlecht beginnt.</li>
+<li>Achte gerade bei niedrigem Punktestand auf deine Routine. Genau dann wird sie gern übersprungen.</li>
+<li>Bemerke die Anspannung, ohne sie zu bekämpfen. Herzklopfen und feuchte Hände sind normale Aktivierung, kein Zeichen von Schwäche.</li>
+</ul>
+<p>Nach dem Spiel notierst du, in welcher Runde du am nervösesten warst. Diese Information ist so wertvoll wie die Punktzahl.</p>` },
+        { titel: 'Taktik und Einstellung für dein Spiel', html: `<p>Bob's 27 hat keine echte Taktik, denn das Ziel ist immer vorgegeben. Trotzdem gibt es eine richtige Einstellung.</p>
+<p><b>Jede Runde ist neu.</b> Ein verpasstes Doppel ist kein Grund, das nächste hektisch zu werfen. Nach einer Runde ohne Treffer machst du den 3-R-Reset: registrieren, rausatmen, Routine.</p>
+<p><b>Ziel neu einrichten.</b> Weil jedes Doppel woanders liegt, nimmst du dir vor jeder Runde zwei Sekunden: Ziel ansagen, Oberkörper ausrichten, Blick auf die Mitte des Doppelfeldes. Die Füße bleiben dabei stehen.</p>
+<p><b>Nicht rechnen beim Werfen.</b> Den Punktestand schreibst du nach der Runde auf. Während der Runde denkst du nur an den nächsten Dart. Wer beim Ausholen „ich habe nur noch 5 Punkte“ denkt, wirft selten gut.</p>
+<p><b>Ehrlich bleiben.</b> Ein Dart, der auf dem Draht liegt und nicht eindeutig im Doppel steckt, zählt nicht. Ehrliche Werte sind die Grundlage dafür, dass die Akademie deinen Plan richtig anpasst.</p>
+<p>Und zum Schluss: Notiere dein Ergebnis mit Datum. Bob's 27 ist ein Spiel, das du über Monate immer wieder spielen wirst. Die Entwicklung deiner Endrunde ist einer der schönsten Fortschrittsbeweise, die es im Darts gibt.</p>` }
+      ],
+      fehler: [
+        { bild: 'Bei niedrigem Punktestand werden die Würfe hastig', ursache: 'Druck verkürzt die Routine oder lässt sie ganz ausfallen.', korrektur: 'Gerade jetzt die volle Routine vor dem ersten Dart der Runde, dann die Kurzroutine.' },
+        { bild: 'Die Darts landen bei D2 und D3 zu tief und fallen aus dem Board', ursache: 'Bei unteren Zielen wird der Wurf abgebremst.', korrektur: 'Voll ausstrecken, die Hand zeigt nach dem Wurf auf das Doppel.' },
+        { bild: 'D1 und D5 gehen in die 20', ursache: 'Die Gewohnheit zieht den Arm zum Hauptziel.', korrektur: 'Ziel laut ansagen und den Oberkörper bewusst nach rechts bzw. links ausrichten.' },
+        { bild: 'Viele Darts fallen innen ins Single-Feld', ursache: 'Du zielst vorsichtig auf die innere Kante des Doppels.', korrektur: 'Die Mitte oder sogar die äußere Hälfte des Doppelfeldes anvisieren.' },
+        { bild: 'Nach dem Ausscheiden willst du sofort neu starten', ursache: 'Frust und der Wunsch, das Ergebnis zu korrigieren.', korrektur: 'Ergebnis notieren und erst den nächsten Drill machen. Ein Ergebnis pro Tag zählt.' }
+      ],
+      merke: ['Start 27, D1 bis D20 plus Bull, je 3 Darts.', 'Treffer: plus Doppelwert je Treffer. Kein Treffer: einmal minus Doppelwert.', 'Bei 0 oder weniger ist Schluss.', 'Light-Version: gleiche Ziele, aber das Spiel endet nie.']
+    },
+    aufwaermen: { text: 'Schultern lockern, dann einmal um das Board: je 2 Darts auf D1, D2, D3, D4 und D5. Danach 2 Aufnahmen auf dein Lieblingsdoppel.', minuten: 5 },
+    drills: [
+      { id: 't18-d1', titel: 'Bob\'s 27 light', minuten: 14, prio: 1,
+        wie: `<p>Je <b>3 Darts</b> auf D1 bis D20 und dann 3 Darts aufs Bullseye, insgesamt 63 Darts. Das Spiel endet <b>nicht</b> bei null, du spielst immer alle 21 Runden.</p>
+<p>Gezählt wird die Zahl der Runden, in denen du <b>mindestens einen Treffer</b> hattest. Notiere zusätzlich deinen Endstand nach den Regeln von Bob's 27, auch wenn er negativ ist.</p>`,
+        eingabe: { typ: 'punkte', label: 'Runden mit mindestens einem Treffer (von 21)', max: 21 },
+        ziel: { leicht: 3, normal: 5, schwer: 7 },
+        tipp: 'Bleiben die Treffer vor allem in der zweiten Hälfte aus, lässt deine Konzentration nach. Nach D10 eine kurze Pause einlegen.',
+        varianten: { leichter: 'Nur D1 bis D10 plus Bull, also 11 Runden.', schwerer: 'Gezählt werden Runden mit mindestens zwei Treffern.' } },
+      { id: 't18-d2', titel: 'Lieblingsdoppel sichern', minuten: 12, prio: 2,
+        wie: `<p><b>15 Aufnahmen (45 Darts)</b> auf die D16 oder dein Lieblingsdoppel aus dem Doppel-Rundgang. Zähle die Treffer. So sammelst du Selbstvertrauen für die Challenge.</p>`,
+        eingabe: { typ: 'treffer', von: 45, label: 'Treffer auf dem Lieblingsdoppel (von 45)' },
+        ziel: { leicht: 2, normal: 3, schwer: 5 },
+        tipp: 'Fallen alle Fehlwürfe nach innen, zielst du zu vorsichtig. Die Mitte des Doppelfeldes anvisieren.',
+        varianten: { leichter: '30 Darts.', schwerer: 'Ein Treffer zählt nur, wenn er mit dem ersten oder zweiten Dart der Aufnahme fällt.' } },
+      { id: 't18-d3', titel: 'Die kleinen Doppel D1 bis D5', minuten: 10, prio: 2,
+        wie: `<p>Je <b>6 Darts</b> (2 Aufnahmen) auf D1, D2, D3, D4 und D5, insgesamt 30 Darts. Zähle alle Treffer.</p>
+<p>Genau diese Doppel entscheiden in Stufe 2, wie weit du bei Bob's 27 kommst.</p>`,
+        eingabe: { typ: 'treffer', von: 30, label: 'Treffer auf D1 bis D5 (von 30)' },
+        ziel: { leicht: 1, normal: 2, schwer: 4 },
+        tipp: 'Gehen die Darts bei D1 und D5 in die 20, zieht dich die Gewohnheit zum Hauptziel. Ziel ansagen und Oberkörper bewusst ausrichten.',
+        varianten: { leichter: 'Zähle auch Darts, die außen knapp am Doppel vorbeigehen.', schwerer: 'Rückwärts von D5 nach D1 und danach noch einmal vorwärts, 60 Darts.' } },
+      { id: 't18-d4', titel: 'Bob\'s 27 mit Kursdoppeln', minuten: 10, prio: 2,
+        wie: `<p>Eine kurze Variante: Je <b>3 Darts</b> auf D20, D16, D10 und D8, und das dreimal hintereinander, insgesamt 36 Darts. Zähle alle Treffer.</p>
+<p>Diese vier Doppel sind die, auf denen du in den nächsten Wochen die meisten Legs beendest.</p>`,
+        eingabe: { typ: 'treffer', von: 36, label: 'Treffer auf D20, D16, D10, D8 (von 36)' },
+        ziel: { leicht: 1, normal: 3, schwer: 4 },
+        tipp: 'Leidet die D10 (rechts) am meisten, steht dein Arm bei seitlichen Zielen nicht auf der Linie. Schulter mitdrehen.',
+        varianten: { leichter: 'Nur D20 und D16, je 18 Darts.', schwerer: 'Mit Punktestand nach Bob-Regeln ab 27; bei 0 oder darunter ist der Drill beendet und du trägst die bis dahin erzielten Treffer ein.' } },
+      { id: 't18-d5', titel: 'Die Mitte des Spiels: D6 bis D15', minuten: 10, prio: 3,
+        wie: `<p>Je <b>3 Darts</b> auf D6, D7, D8 bis D15, insgesamt 30 Darts. Zähle alle Treffer.</p>
+<p>Diese Runden erreichst du bei Bob's 27 bald regelmäßig. Hier wird es teurer: D10 kostet schon 20 Punkte.</p>`,
+        eingabe: { typ: 'treffer', von: 30, label: 'Treffer auf D6 bis D15 (von 30)' },
+        ziel: { leicht: 1, normal: 2, schwer: 4 },
+        tipp: 'Leiden die Doppel unten links (D7, D16, D8), dreht sich dein Körper nicht weit genug. Füße bleiben, Oberkörper richtet sich aus.',
+        varianten: { leichter: 'Nur die geraden Doppel D6 bis D14, je 6 Darts.', schwerer: 'Gleich danach D16 bis D20 dazunehmen, 45 Darts.' } },
+      { id: 't18-d6', titel: 'Fünf Leben auf D8', minuten: 10, prio: 3,
+        wie: `<p>Du hast <b>5 Leben</b>. Wirf Aufnahmen auf die D8. Jede Aufnahme ohne Treffer kostet ein Leben. Zähle alle Treffer, bis das letzte Leben weg ist (höchstens 20 Aufnahmen).</p>
+<p>So entsteht Druck wie in Bob's 27, nur auf einem einzigen Doppel.</p>`,
+        eingabe: { typ: 'punkte', label: 'Treffer auf D8, bis alle Leben weg sind', max: 60 },
+        ziel: { leicht: 1, normal: 2, schwer: 3 },
+        tipp: 'Wirst du nach jedem verlorenen Leben schneller, greift dein Reset nicht. Nach jedem Lebensverlust einen Schritt zurück und neu ansetzen.',
+        varianten: { leichter: '7 Leben.', schwerer: '3 Leben.' } },
+      { id: 't18-d7', titel: 'Die Bull-Runde', minuten: 10, prio: 3,
+        wie: `<p>Die letzte Runde von Bob's 27 ist das Bull. Wirf <b>10 Aufnahmen (30 Darts)</b> auf das Bull und zähle jeden Dart im Single-Bull (25) oder Bullseye (50).</p>
+<p>Zum Vergleich: Ein Ratgeber nennt für 30 Darts nur aufs Bullseye etwa 1 Treffer für Anfänger und 2 für Kneipenspieler. Hier zählt der ganze Bull-Bereich.</p>`,
+        eingabe: { typ: 'treffer', von: 30, label: 'Darts im Bull, 25 oder 50 (von 30)' },
+        ziel: { leicht: 3, normal: 5, schwer: 7 },
+        tipp: 'Fallen die Darts vor allem unter das Bull, sackt dein Ellenbogen ab. Hand nach dem Wurf zum Ziel zeigen lassen.',
+        varianten: { leichter: '45 Darts, Ziele um die Hälfte erhöhen.', schwerer: 'Nur das Bullseye (50) zählt.' } }
+    ],
+    challenge: { id: 't18-c', titel: 'Bob\'s 27', minuten: 10,
+      wie: `<p>Eine komplette Partie <b>Bob's 27</b> nach den Regeln aus der Lektion: Start 27, D1 bis D20 und Bullseye, Ende bei 0 oder darunter.</p>
+<p>Trage die Runde ein, in der das Spiel endete: D1 = 1 bis D20 = 20, Bull-Runde = 21. Hast du alles überstanden, trägst du 22 ein und notierst deine Endpunktzahl als neuen Vergleichswert.</p>`,
+      eingabe: { typ: 'punkte', label: 'Runde, in der das Spiel endete (1–21, alles überstanden = 22)', max: 22 },
+      medaillen: { bronze: 6, silber: 8, gold: 11 } },
+    reflexion: 'In welcher Runde warst du am nervösesten? Hast du deine Routine bei niedrigem Punktestand durchgezogen oder verkürzt?',
+    hausaufgabe: 'Rechne einmal auf Papier: Welche Treffer hättest du in deinem heutigen Spiel zusätzlich gebraucht, um die D10 zu erreichen? Diese kleine Rechnung zeigt dir, wie viel ein einzelner früher Treffer wert ist.'
   }
 ];
