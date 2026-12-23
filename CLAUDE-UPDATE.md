@@ -38,7 +38,7 @@ Nie `drop`, `truncate` oder `delete` ohne `where`.
 - **Immer eigene Worte.** Niemals Sätze aus Artikeln übernehmen, keine wörtlichen Zitate. Fakten zusammenfassen.
 - `title`: deutsch, max. 110 Zeichen, sachlich-sportlich. `teaser`: 1–3 Sätze, max. 420 Zeichen (wer, was, Ergebnis).
 - `url`: https-Link zum Artikel, auf dem die Meldung beruht; `source`: Name der Seite.
-- `tag`: Turnier oder Thema (z. B. „WM 2026/27“, „Grand Slam“, „European Tour“). `when_label`: kurze Anzeige wie `So 22.11.` oder `Vorschau · 27.–29.11.` (max. 40 Zeichen).
+- `tag`: Turnier oder Thema (z. B. „WM 2027“, „Grand Slam“, „European Tour“). `when_label`: kurze Anzeige wie `So 22.11.` oder `Vorschau · 27.–29.11.` (max. 40 Zeichen).
 - Genau **eine** Meldung hat `is_top = true` – die wichtigste aktuelle Geschichte (während der WM fast immer WM). Vor dem Setzen einer neuen Top-Meldung: `update news set is_top = false where is_top;`
 - Pro Lauf höchstens 5 neue Meldungen. Entwickelt sich eine Geschichte weiter, die bestehende Zeile aktualisieren statt eine zweite anzulegen.
 - **Keine Meldungen löschen.** Jede Meldung hat eine eigene Seite (`/news/<slug>/`), die Google schon kennt; gelöschte Zeilen werden zu 404-Fehlern (bis 22.12. sind so 24 Seiten verschwunden). Kurze oder veraltete Meldungen nimmt der Build selbst aus dem Google-Index (siehe unten).

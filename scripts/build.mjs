@@ -47,7 +47,7 @@ try {
   if (!n.length) throw new Error('keine News');
   data = {
     news: n.map(r => ({ id: r.id, slug0: r.slug, body: r.body, top: r.is_top, tag: r.tag, title: r.title, teaser: r.teaser, url: r.url, source: r.source, date: r.published_at, when: r.when_label || whenOf(r.published_at) })),
-    events: e.map(r => ({ start: r.starts_on, end: r.ends_on, name: r.name, location: r.location })),
+    events: e.map(r => ({ start: r.starts_on, end: r.ends_on, name: r.name, location: r.location, flag: r.flag })),
     winners: w, matches: m
   };
   console.log(`Supabase: ${data.news.length} News, ${data.events.length} Termine, ${data.matches.length} Spiele`);
@@ -58,6 +58,8 @@ try {
 }
 data.tagesplan = [];
 try { data.tagesplan = await rest(`tagesplan?select=*&day=gte.${new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10)}&order=day,starts_at.nullslast,id`); console.log(`Supabase: ${data.tagesplan.length} Tagesplan-Spiele`); } catch (err) { console.warn('Tagesplan nicht geladen:', err.message); if (process.env.TP_FILE) data.tagesplan = JSON.parse(fs.readFileSync(process.env.TP_FILE, 'utf8')); }
+// Sichtbares Themen-Etikett vereinheitlichen: alte Zeilen tragen noch „WM 2026/27“, die Seite nennt das Turnier überall „WM 2027“
+for (const n of data.news) if (n.tag === 'WM 2026/27') n.tag = 'WM 2027';
 data.news.sort((a, b) => String(b.date).localeCompare(String(a.date)) || (b.id > a.id ? 1 : -1));
 
 /* ---------- PDC-Weltrangliste (Order of Merit) ---------- */
@@ -569,7 +571,7 @@ const tpLd = [crumbs([['Darts aktuell', '/'], ['Darts Tippspiel', '/darts-tippsp
   { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Darts Tippspiel WM 2027', url: SITE + '/darts-tippspiel/', inLanguage: 'de-DE', dateModified: TPL_DE.dateModified }];
 
 write('darts-tippspiel/index.html', page(
-  { title: 'Darts Tippspiel WM 2027: kostenlos tippen mit Live-Tabelle | Darts aktuell', desc: `Kostenloses Darts Tippspiel zur WM 2026/27${TP_LIVE && TP_LIVE.players ? ` mit ${TP_LIVE.players} Mitspielern` : ''}: Ergebnisse tippen, Live-Tabelle verfolgen und eine eigene Tipprunde für Dartclub, Büro oder Freunde gründen. Ohne Einsatz.`, url: '/darts-tippspiel/', ld: tpLd },
+  { title: 'Darts Tippspiel WM 2027: kostenlos tippen mit Live-Tabelle | Darts aktuell', desc: `Kostenloses Darts Tippspiel zur WM 2027${TP_LIVE && TP_LIVE.players ? ` mit ${TP_LIVE.players} Mitspielern` : ''}: Ergebnisse tippen, Live-Tabelle verfolgen und eine eigene Tipprunde für Dartclub, Büro oder Freunde gründen. Ohne Einsatz.`, url: '/darts-tippspiel/', ld: tpLd },
   intro('Darts Tippspiel zur WM 2027: die <span>Oche-Liga</span>', `${TPL_DE.introAdd ? esc(TPL_DE.introAdd) + ' ' : ''}Kostenloses Darts Tippspiel zur WM im Ally Pally: Ergebnis mit einem Fingertipp tippen, Punkte sammeln und in der eigenen Tipprunde gegen Freunde, Dartclub oder Kollegen antreten. Ohne Einsatz, ohne Passwort.`, crumbNav([['Startseite', '/'], ['Darts Tippspiel', '/darts-tippspiel/']]), ['/darts-tippspiel/', 'Tipp mit mir in der Oche-Liga – Darts-WM 2027 und mehr, kostenloses Tippspiel mit eigener Tipprunde 🎯']).replace('</p></div>', `</p><div class="cta-join">${waInvite('de')}<a class="btn-forum" href="/darts-tippspiel/forum/">💬 Tipprunden-Forum</a></div>${TPL_DE.stats}</div>`)
   + section('tippspiel') + TPL_DE.body + tpGuide,
   ['db', 'tipp']
@@ -1261,21 +1263,21 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
   const HL = {
     de: { file: 'index.html', loc: 'de-DE', tz: TZ, tipp: '/darts-tippspiel/', sched: '/darts-wm-spielplan/', wm: 'WM', rounds: true,
       openT: 'Nächster Tippschluss: {0}', openN: '{0} Partien warten auf deinen Tipp.', openOne: '1 Partie wartet auf deinen Tipp.', openGo: 'Jetzt tippen', tour: 'Darts-WM 2027',
-      weekH: 'Diese <span>Woche</span>', weekS: 'Was in der Darts-Welt gerade läuft – alle Zeiten deutsche Zeit.', weekA: 'Zum Spielplan', today: 'Heute', free: 'Kein PDC-Turnier',
+      weekH: 'Diese <span>Woche</span>', weekS: 'Was in der Darts-Welt gerade läuft – alle Zeiten deutsche Zeit.', weekA: 'Zum Spielplan', today: 'Heute', free: 'Kein PDC-Turnier', rest: 'spielfrei', xmas: 'Weihnachtspause',
       stepsH: 'Tipp<span>runden</span>', stepsS: 'Gründe eine Runde für Verein, Stammtisch oder Büro – eure eigene Tabelle, kostenlos und ohne Einsatz.',
       steps: [['Runde gründen', 'Namen eingeben, fertig. Dauert keine Minute.'], ['Link teilen', 'Per WhatsApp an Verein, Kumpels oder Kollegen schicken.'], ['Gegeneinander tippen', 'Nach jedem Spiel siehst du, wer vorne liegt.']],
       stepsC: 'Tipprunde gründen', toolsH: 'Selbst <span>werfen</span>', toolsS: 'Die Werkzeuge für dein eigenes Board.',
       tools: [['/darts-punkte-rechner/', 'Punkte-Rechner', 'Board antippen, Rest und Average laufen mit – für 1 bis 4 Spieler.'], ['/checkout-rechner/', 'Checkout-Rechner', 'Der beste Weg zum Finish, von 170 bis 2.'], ['/darts-scorer/', 'Darts-Scorer', 'Zähl dein Spiel am Handy mit, mit Statistik.'], ['/darts-regeln/', 'Darts-Regeln', '501, Double-Out, Sätze und Legs einfach erklärt.']] },
     en: { file: 'en/index.html', loc: 'en-GB', tz: 'Europe/London', tipp: '/en/darts-predictor/', sched: '/en/darts-world-championship-schedule/', wm: 'Worlds', rounds: false,
       openT: 'Next deadline: {0}', openN: '{0} matches waiting for your prediction.', openOne: '1 match waiting for your prediction.', openGo: 'Predict now', tour: 'World Darts Championship 2027',
-      weekH: 'This <span>week</span>', weekS: 'What’s on in the darts world – all times UK time.', weekA: 'Full schedule', today: 'Today', free: 'No PDC event',
+      weekH: 'This <span>week</span>', weekS: 'What’s on in the darts world – all times UK time.', weekA: 'Full schedule', today: 'Today', free: 'No PDC event', rest: 'no play', xmas: 'Christmas break',
       stepsH: 'Private <span>leagues</span>', stepsS: 'Start a league for your club, pub team or office – your own table, free and with no stakes.',
       steps: [['Start a league', 'Pick a name, done. Takes less than a minute.'], ['Share the link', 'Send it to your club, mates or colleagues on WhatsApp.'], ['Predict head to head', 'After every match you see who’s on top.']],
       stepsC: 'Start a league', toolsH: 'Throw <span>yourself</span>', toolsS: 'Tools for your own board.',
       tools: [['/en/darts-scorer/', 'Darts scorer', 'Tap the board, remaining score and average update live.'], ['/en/darts-checkout-chart/', 'Checkout chart', 'The best route to the finish, from 170 down to 2.'], ['/en/darts-rules/', 'Darts rules', '501, double-out, sets and legs explained simply.']] },
     nl: { file: 'nl/index.html', loc: 'nl-NL', tz: TZ, tipp: '/nl/wk-darts-poule/', sched: '/nl/wk-darts-speelschema/', wm: 'WK', rounds: false,
       openT: 'Volgende deadline: {0}', openN: '{0} wedstrijden wachten op je voorspelling.', openOne: '1 wedstrijd wacht op je voorspelling.', openGo: 'Nu voorspellen', tour: 'WK darts 2027',
-      weekH: 'Deze <span>week</span>', weekS: 'Wat er nu speelt in de dartswereld – alle tijden Nederlandse tijd.', weekA: 'Naar het speelschema', today: 'Vandaag', free: 'Geen PDC-toernooi',
+      weekH: 'Deze <span>week</span>', weekS: 'Wat er nu speelt in de dartswereld – alle tijden Nederlandse tijd.', weekA: 'Naar het speelschema', today: 'Vandaag', free: 'Geen PDC-toernooi', rest: 'speelvrij', xmas: 'Kerstpauze',
       stepsH: 'Eigen <span>poules</span>', stepsS: 'Start een poule voor je club, café of kantoor – jullie eigen stand, gratis en zonder inzet.',
       steps: [['Poule starten', 'Naam invullen, klaar. Kost nog geen minuut.'], ['Link delen', 'Stuur hem via WhatsApp naar je club, vrienden of collega’s.'], ['Tegen elkaar voorspellen', 'Na elke wedstrijd zie je wie bovenaan staat.']],
       stepsC: 'Poule starten', toolsH: 'Zelf <span>gooien</span>', toolsS: 'Handige tools voor je eigen bord.',
@@ -1296,7 +1298,8 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
       const rounds = [...new Set(ms.map(m => m.round))];
       const ev = data.events.filter(e => e.start <= iso && (e.end || e.start) >= iso && !(ms.length && e.flag === 'wm'));
       const items = (ms.length ? [`<li class="wk-wm"><b>${L.wm}</b>${L.rounds && rounds.length === 1 ? ` · ${esc(rounds[0])}` : ''}<span>${times.join(' · ')}</span></li>`] : [])
-        .concat(ev.slice(0, 2).map(e => `<li><b>${esc(e.name)}</b>${e.location && !/Uhr/.test(e.location) ? `<span>${esc(e.location)}</span>` : ''}</li>`));
+        // WM-Tag ohne Spiele (z. B. 24.–26.12.): „Weihnachtspause“/„spielfrei“ statt des Spielorts, damit es nicht nach Spielbetrieb aussieht
+        .concat(ev.slice(0, 2).map(e => { const pause = e.flag === 'wm' && !ms.length && e.start < iso && (e.end || e.start) > iso && data.matches.length; return `<li><b>${esc(e.flag === 'wm' && /^Darts-WM \d{4}$/.test(e.name) ? L.tour : e.name)}</b>${pause ? `<span>${/-12-2[456]$/.test(iso) ? L.xmas : L.rest}</span>` : e.location && !/Uhr/.test(e.location) ? `<span>${esc(e.location)}</span>` : ''}</li>`; }));
       const isT = iso === todayIso;
       return `<div class="wk-d${isT ? ' on' : ''}${items.length ? '' : ' off'}"><p class="wk-h"><span>${d.toLocaleDateString(L.loc, { weekday: 'short', timeZone: 'UTC' })}</span><b>${d.getUTCDate()}</b>${isT ? `<em>${L.today}</em>` : ''}</p>${items.length ? `<ul>${items.join('')}</ul>` : `<p class="wk-free">${L.free}</p>`}</div>`;
     }).join('');
