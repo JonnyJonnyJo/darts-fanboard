@@ -590,7 +590,7 @@ forumPage('/darts-tippspiel/forum/', 'Tipprunden-Forum: Darts-WM Tippspiel disku
   'Tipprunden-<span>Forum</span>', 'Diskutier mit den anderen Tippern über Spiele, Tipps und die Tabelle – oder stell eine Frage zum Tippspiel. Schreiben mit deinem Tippspiel-Konto.',
   [['Startseite', '/'], ['Darts Tippspiel', '/darts-tippspiel/'], ['Forum', '/darts-tippspiel/forum/']], 'tippspiel');
 forumPage('/forum/', 'Verbesserungsvorschläge für Darts aktuell – Forum | Darts aktuell', 'Was fehlt, was nervt, was wünschst du dir? Schlag Verbesserungen für dartsaktuell.com vor und stimm für die Ideen der anderen ab.',
-  'Verbesserungs&shy;<span>vorschläge</span>', 'Was fehlt dir auf Darts aktuell, was können wir besser machen? Schreib deinen Vorschlag oder gib bestehenden Ideen einen Daumen hoch – wir lesen alles und markieren, was geplant und umgesetzt ist.',
+  'Deine <span>Vorschläge</span>', 'Was fehlt dir auf Darts aktuell, was können wir besser machen? Schreib deinen Vorschlag oder gib bestehenden Ideen einen Daumen hoch – wir lesen alles und markieren, was geplant und umgesetzt ist.',
   [['Startseite', '/'], ['Über uns', '/ueber-uns/'], ['Verbesserungsvorschläge', '/forum/']], 'feedback');
 // Tippabgabe: nur Anmeldung + Tippen, ohne Erklärungen drumherum (20.12.2026, Wunsch Jonas)
 write('darts-tippspiel/tippabgabe/index.html', page(

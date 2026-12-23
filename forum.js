@@ -30,6 +30,7 @@
   const name = r => esc((r.profiles && r.profiles.display_name) || 'Mitspieler');
 
   async function list() {
+    if (root.dataset.title) document.title = root.dataset.title; // nach „Zurück“ aus einem Thema
     root.innerHTML = `<p class="fo-wait">${T.load}</p>`;
     if (!sb) { root.innerHTML = `<p class="fo-wait">${T.err}keine Verbindung</p>`; return; }
     let q = sb.from('forum_threads').select('id,title,body,created_at,last_at,replies,votes,status,pinned,hidden,user_id,profiles!forum_threads_user_id_fkey(display_name)').eq('board', BOARD).order('pinned', { ascending: false });
@@ -78,7 +79,7 @@
 
   root.addEventListener('click', async e => {
     const b = e.target.closest('button, a'); if (!b) return;
-    if (b.matches('[data-login]')) { try { localStorage.setItem('oche_next', location.pathname + location.hash); } catch (x) {} location.href = '/darts-tippspiel/tippabgabe/'; return; }
+    if (b.matches('[data-login]')) { try { localStorage.setItem('oche_next', location.pathname + location.hash); } catch (x) {} location.href = '/darts-tippspiel/tippabgabe/' + (user ? '' : '#login'); return; }
     if (b.matches('[data-new]')) return newForm();
     if (b.matches('[data-sort]')) { sort = b.dataset.sort; return list(); }
     if (b.matches('.fo-back')) { e.preventDefault(); history.pushState(null, '', location.pathname); document.title = root.dataset.title || document.title; return list(); }
