@@ -56,13 +56,13 @@ export const flagSvg = (c, lang = 'de', cls = 'fl') => FLAGS[c] ? `<svg class="$
 /* ---------- Texte & Navigation ---------- */
 const L = {
   de: { home: '/', pl: '/spieler/', menu: [
-    ['WM 2027', '/darts-wm/', [['Spielplan', '/darts-wm-spielplan/'], ['Ergebnisse', '/darts-wm-ergebnisse/'], ['Turnierbaum', '/darts-wm-turnierbaum/'], ['Auslosung', '/darts-wm-auslosung/'], ['Deutsche bei der WM', '/darts-wm-deutsche-spieler/'], ['Preisgeld', '/darts-wm-preisgeld/'], ['Heute im TV', '/darts-heute-im-tv/'], ['Liveticker', '/liveticker/']]],
+    ['WM 2027', '/darts-wm/', [['Spielplan', '/darts-wm-spielplan/'], ['Ergebnisse', '/darts-wm-ergebnisse/'], ['Turnierbaum', '/darts-wm-turnierbaum/'], ['Auslosung', '/darts-wm-auslosung/'], ['Deutsche bei der WM', '/darts-wm-deutsche-spieler/'], ['Preisgeld', '/darts-wm-preisgeld/'], ['WM 2027: Bilanz', '/darts-wm-2027/'], ['Heute im TV', '/darts-heute-im-tv/'], ['Liveticker', '/liveticker/']]],
     ['Liveticker', '/liveticker/', []],
     ['Tippspiel', '/darts-tippspiel/', [['Tippabgabe', '/darts-tippspiel/tippabgabe/'], ['Oche-Liga', '/darts-tippspiel/'], ['Tipprunden-Forum', '/darts-tippspiel/forum/'], ['Tabelle', '/darts-tippspiel/tabelle/'], ['Tipprunde gründen', '/darts-tippspiel/#gruenden'], ['Teilnahmebedingungen', '/teilnahmebedingungen/']]],
     ['Spieler', '/spieler/', [['Alle Spieler A–Z', '/spieler/'], ['Weltrangliste', '/pdc-weltrangliste/'], ['Deutsche Spieler', '/spieler/#ger']]],
     ['News', '/news/', [['Aktuelle News', '/news/'], ['Ergebnisse gestern', '/darts-ergebnisse-gestern/'], ['Ergebnisse heute', '/darts-ergebnisse-heute/']]],
-    ['Turniere', '/darts-turniere/', [['Turnierkalender', '/darts-turniere/'], ['Darts heute', '/darts-heute/'], ['Weltmeister', '/darts-weltmeister/']]],
-    ['Selbst spielen', '/darts-punkte-rechner/', [['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/'], ['Darts-Tipps: besser werden', '/darts-tipps/'], ['Darts-Spiele', '/darts-spiele/'], ['Darts-Begriffe', '/darts-begriffe/'], ['Dartscheibe aufhängen', '/dartscheibe-aufhaengen/'], ['Ausrüstung & Kaufberatung', '/dart-ausruestung/']]],
+    ['Turniere', '/darts-turniere/', [['Turnierkalender', '/darts-turniere/'], ['Premier League 2027', '/premier-league-darts/'], ['Darts in Deutschland', '/darts-in-deutschland/'], ['Darts im TV', '/darts-im-tv/'], ['Darts heute', '/darts-heute/'], ['Weltmeister', '/darts-weltmeister/'], ['Preisgeld', '/darts-preisgeld/'], ['Rekorde', '/darts-rekorde/']]],
+    ['Selbst spielen', '/darts-punkte-rechner/', [['Darts-Kurs: 60 Tage zum Profi', '/darts-kurs/'], ['Punkte-Rechner', '/darts-punkte-rechner/'], ['Checkout-Rechner', '/checkout-rechner/'], ['Darts-Scorer', '/darts-scorer/'], ['Darts-Regeln', '/darts-regeln/'], ['Darts-Tipps: besser werden', '/darts-tipps/'], ['Darts-Spiele', '/darts-spiele/'], ['Darts-Begriffe', '/darts-begriffe/'], ['Dartscheibe aufhängen', '/dartscheibe-aufhaengen/'], ['Ausrüstung & Kaufberatung', '/dart-ausruestung/']]],
     ['Über uns', '/ueber-uns/', [['Über uns', '/ueber-uns/'], ['Redaktion', '/redaktion/'], ['Verbesserungsvorschläge', '/forum/']]]
   ], open: 'Menü öffnen', close: 'Menü schließen', allPl: 'Alle Spieler', allPlH: 'Alle <span>Spieler</span>', allPlS: 'Profile mit Weltranglistenplatz, Preisgeld und WM-Weg – sortiert nach Ländern.',
     rank: 'Weltrangliste', prize: 'Preisgeld (2 Jahre)', wmS: 'WM 2027', inWm: 'dabei', notWm: 'nicht dabei', out: 'ausgeschieden', alive: 'noch im Rennen', noRank: 'ohne Platz',
@@ -250,9 +250,12 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     let s = h2.replace('<article class="lead has-tci" id="newsLead"', '<article class="lead has-tci" id="newsLead" data-ssr="1"');
     const cut = id => { s = s.replace(new RegExp(`<section[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/div><\\/section>\\n?`), ''); };
     ['rangliste', 'turniere', 'spielplan', 'tools', 'wm', 'tipprunden'].forEach(cut);
+    // Der Spielplan-Abschnitt ist weg: Knopf „Spielplan“ im WM-Kasten auf die Spielplan-Seite statt ins Leere (#spielplan)
+    s = s.replace(/href="#spielplan"/g, `href="${{ de: '/darts-wm-spielplan/', en: '/en/darts-world-championship-schedule/', nl: '/nl/wk-darts-speelschema/' }[C]}"`);
     // News: Aufmacher + 2 Karten
     s = s.replace(/(<div class="newslist"[^>]*>)((?:\s*<article[\s\S]*?<\/article>)*)\s*(<\/div>)/, (m, o, inner, c) => { const cards = inner.match(/<article[\s\S]*?<\/article>/g) || []; return o + cards.slice(0, 2).join('') + c; });
-    const tiles = `<section class="band hmx" id="bereiche"><div class="wrap"><div class="hm-head"><div><h2>${T.tiles}</h2><p>${T.tilesS}</p></div></div><div class="tiles areas">${T.menu.slice(0, 6).map(([lab, href], i) => `<a class="tile" href="${href}"><em aria-hidden="true">${ICONS[i]}</em><b>${lab}</b><span>${T.tileTxt[i]}</span><i aria-hidden="true">→</i></a>`).join('')}</div></div></section>\n`;
+    // Kacheln ohne den Liveticker-Punkt (keine Unterseiten), sonst verrutschen Titel, Symbol und Beschreibung um eins
+    const tiles = `<section class="band hmx" id="bereiche"><div class="wrap"><div class="hm-head"><div><h2>${T.tiles}</h2><p>${T.tilesS}</p></div></div><div class="tiles areas">${T.menu.filter(m => m[2].length).slice(0, 6).map(([lab, href], i) => `<a class="tile" href="${href}"><em aria-hidden="true">${ICONS[i]}</em><b>${lab}</b><span>${T.tileTxt[i]}</span><i aria-hidden="true">→</i></a>`).join('')}</div></div></section>\n`;
     s = s.replace(/(<section[^>]*\bid="news"[^>]*>[\s\S]*?<\/div><\/section>\n?)/, `$1${tiles}`);
     fs.writeFileSync(fp, s);
   }

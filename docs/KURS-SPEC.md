@@ -1,0 +1,114 @@
+# Darts-Akademie – Bauplan (verbindlich für alle Beteiligten)
+
+Ziel: Ein deutschsprachiger, adaptiver Darts-Kurs auf **/darts-kurs/**, der so gut ist, dass man ihn verkaufen könnte.
+Vom Anfänger zum Pro-Niveau-Training in **60 Trainingstagen, 5 Stufen à 12 Tage**. Tägliche Lektion + Drills + Challenge am Board.
+Start: **Einstufungstest** – 5 Darts auf ein Doppel nach Wahl, dann 5 Darts auf die Triple 20. Der Nutzer tippt auf einer
+interaktiven Dartscheibe an, wo jeder Pfeil gelandet ist. Daraus: Startstufe, Schwächen (Tags), persönlicher Plan.
+
+Sprache: Deutsch, Du-Form, klar, motivierend, fachlich korrekt. Keine erfundenen Fakten über reale Profis
+(keine Zitate, keine erfundenen Zahlen). Allgemein bekannte Trainingsspiele sind ok (Bob's 27, 121, Around the Clock,
+Shanghai, Halve-It, Doubles Around the Clock, JDC-Challenge, Catch 40 …) – Regeln korrekt wiedergeben.
+Board-Maße (Standard): Abwurf 237 cm, Bullmitte 173 cm, Diagonale 293,4 cm.
+
+## Dateien und Zuständigkeiten (strikt getrennt – nur eigene Dateien ändern!)
+| Datei | Wer |
+|---|---|
+| `scripts/kurs/stufen-1-2.mjs` (Tage 1–24, Stufen-Infos 1–2) | Agent Inhalt A |
+| `scripts/kurs/remedial.mjs` (Schwächen-Module) | Agent Inhalt A |
+| `scripts/kurs/stufen-3-5.mjs` (Tage 25–60, Stufen-Infos 3–5) | Agent Inhalt B |
+| `kurs.js`, `scripts/kurs-page.mjs`, CSS-Block am **Ende** von `style.css` zwischen `/* === KURS START === */` und `/* === KURS END === */` | Agent App |
+| `scripts/build.mjs`, `scripts/v2.mjs`, `scripts/kurs/index.mjs`, `docs/KURS-SPEC.md` | Hauptsession (nicht anfassen) |
+
+`scripts/kurs/index.mjs` führt alles zusammen und wird beim Build als `/kurs-data.json` ausgeliefert
+(`window.KURS_URL` zeigt darauf). Validierung: `node scripts/kurs/check.mjs` (Hauptsession) prüft das Schema.
+
+## Datenschema
+
+```js
+// stufen-1-2.mjs / stufen-3-5.mjs
+export const stufen = [ // genau die eigenen Stufen
+  { n: 1, name: 'Fundament', ziel: 'Ein Satz, was man nach der Stufe kann', fuer: 'Für wen diese Stufe gedacht ist',
+    meilenstein: 'Messbares Abschlussziel, z. B. „Around the Clock (Singles) in max. 45 Darts“' },
+];
+export const tage = [ /* Day-Objekte, fortlaufend, lückenlos */ ];
+```
+
+### Day
+```js
+{
+  tag: 1,                 // 1..60, fortlaufend
+  stufe: 1,               // 1..5 (Tage 1–12 = 1, 13–24 = 2, 25–36 = 3, 37–48 = 4, 49–60 = 5)
+  titel: 'Der richtige Stand',
+  fokus: 'stand',         // einer aus FOKUS (s. u.)
+  minuten: 30,            // realistische Gesamtdauer 20–60
+  lektion: {
+    html: '<p>…</p><ul><li>…</li></ul>',   // 150–400 Wörter, nur <p>,<ul>,<ol>,<li>,<b>,<i>; Theorie + Warum
+    merke: ['Kurzer Merksatz 1', 'Merksatz 2', 'Merksatz 3']  // 2–4
+  },
+  aufwaermen: 'Ein bis zwei Sätze: konkretes Aufwärmen (z. B. 3 Minuten lockere Würfe auf die 20).',
+  drills: [               // 2–3 Drills
+    {
+      id: 't1-d1',        // eindeutig: t<tag>-d<n>
+      titel: 'Stand-Check mit Spiegel',
+      wie: '<p>Genaue Anleitung …</p>',   // was, wie oft, worauf achten
+      eingabe: { typ: 'treffer', von: 30, label: 'Treffer in der 20 (von 30 Darts)' },
+      ziel: { leicht: 8, normal: 12, schwer: 16 },   // Zielwert je Schwierigkeit
+      tipp: 'Ein Fehlerbild + Korrektur in einem Satz.'
+    }
+  ],
+  challenge: {            // genau 1, Abschluss des Tages, Medaillen
+    id: 't1-c',
+    titel: '20er-Bucket',
+    wie: '<p>…</p>',
+    eingabe: { typ: 'punkte', label: 'Gesamtpunkte nach 10 Aufnahmen' },
+    medaillen: { bronze: 300, silber: 400, gold: 500 }
+  },
+  reflexion: 'Eine Frage zum Nachdenken nach dem Training.',
+  test: false             // true NUR an Tag 12, 24, 36, 48, 60 (Zwischen-/Abschlusstest der Stufe)
+}
+```
+
+**eingabe.typ**
+- `treffer` – Anzahl Treffer, `von` = Anzahl Darts (Pflicht). Höher = besser.
+- `punkte` – Gesamtpunkte (optional `max`). Höher = besser.
+- `darts` – benötigte Darts (z. B. Around the Clock). **Niedriger = besser** → Zielwerte: leicht > normal > schwer, Medaillen bronze > silber > gold.
+- `prozent` – Quote 0–100. Höher = besser.
+- `erledigt` – nur abhaken (für Technik-/Mentalübungen ohne Messwert). Dann `ziel`/`medaillen` weglassen.
+
+Zielwerte müssen **realistisch** zur Stufe passen (Stufe 1: Freizeitspieler, 3-Dart-Average ~20–35; Stufe 3: ~45–55;
+Stufe 5: Ligaspieler mit 60–75+, Pro-Routinen). Lieber erreichbar und motivierend als frustrierend.
+
+**FOKUS**: `stand`, `griff`, `zielen`, `wurf`, `rhythmus`, `atmung`, `gruppierung`, `scoring`, `doppel`, `checkout`, `bull`, `mental`, `match`, `test`.
+
+**test: true** (Tage 12/24/36/48/60): Die App zeigt dort automatisch den interaktiven Einstufungstest erneut
+(5 Darts Doppel nach Wahl + 5 Darts T20) **und** die Day-Drills. Inhalt liefert eine Lektion „Was du erreicht hast /
+worauf es im Test ankommt“ + 1–2 Drills mit dem Meilenstein der Stufe + Challenge.
+
+## Schwächen-Module (`remedial.mjs`)
+```js
+export const schwaechen = {
+  tief:     { titel: 'Pfeile landen zu tief', warum: '<p>…</p>', fixes: ['…','…','…'], drill: { id:'r-tief', titel, wie, eingabe, ziel } },
+  hoch:     { … }, links: { … }, rechts: { … },
+  streuung: { … },  // große Streuung / keine Gruppierung
+  doppel:   { … },  // schwach auf Doppel
+  t20:      { … },  // schwach auf T20 / Scoring
+  druck:    { … },  // nachlassen unter Druck (für spätere Stufen, z. B. wenn Challenges unter dem Ziel)
+  kopf:     { … }   // Konzentration / Rhythmus verloren
+};
+```
+Für Rechtshänder formuliert, mit Hinweis für Linkshänder, wo Links/Rechts sich vertauscht.
+
+## App-Verhalten (Agent App)
+- Einstufungstest: SVG-Dartscheibe (korrekte Segmentfolge 20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5; Radien in mm:
+  Bull 6,35 / Single-Bull 15,9 / Triple 99–107 / Double 162–170), Antippen = Landepunkt, Zoom auf Ziel, Knopf „daneben (Board verfehlt)“,
+  Rückgängig. Doppel zuerst frei wählen (D1–D20, Bull).
+- Auswertung: Treffer, mittlerer Abstand zum Ziel (mm), Streuung, Richtungsfehler (dx/dy) → Tags (`tief`,`hoch`,`links`,`rechts`,`streuung`,`doppel`,`t20`),
+  Startstufe 1–5 (Startstufe n ⇒ Start an Tag (n-1)*12+1). Ehrliche, verständliche Auswertung mit Grafik (Pfeile auf dem Board).
+- Plan: heutiger Tag, Lektion, Drills mit Eingabe, Challenge mit Medaille, Reflexion, „Tag abschließen“.
+- Adaptiv: Schwierigkeit pro Drill (leicht/normal/schwer) aus den letzten Ergebnissen; zweimal Ziel verfehlt ⇒ Wiederholungstag
+  oder Schwächen-Modul einschieben; Gold/„schwer“ übertroffen ⇒ Bonus-Challenge bzw. Angebot, einen Tag zu überspringen.
+  Schwächen-Tags aus Tests steuern, welche Schwächen-Drills eingestreut werden.
+- Fortschritt: Kalender/Streak, Kurven je Messwert, Medaillen, Stufen-Urkunde (druckbar), Test-Vergleich (Start vs. jetzt).
+- Speicherung: `localStorage` (`darts_kurs_v1`); wenn mit Tippspiel-Konto angemeldet (gleicher Supabase-Client wie tippspiel.js),
+  Sync in Tabelle `public.kurs_progress (user_id uuid pk default auth.uid(), state jsonb, updated_at)` – RLS: nur eigene Zeile.
+- Ohne JavaScript: Seite zeigt den kompletten Lehrplan (alle 60 Tagestitel, Stufenbeschreibungen) statisch – gut für Google.

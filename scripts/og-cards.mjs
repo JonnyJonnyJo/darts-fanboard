@@ -39,23 +39,27 @@ h1{margin-top:16px;font-size:${title.length > 60 ? 46 : title.length > 36 ? 56 :
 
 fs.mkdirSync(path.join(OUT, 'og'), { recursive: true });
 const list = [];
-for (const [dir, kicker] of AREAS) {
+// Runde 4: auch die deutschen Hauptseiten (Ratgeber, WM-Seiten, Premier League, TV …) bekommen eine eigene Karte – nur indexierbare
+const SKIP = new Set(['en', 'nl', 'og', 'data', 'img', 'fonts', 'vendor', 'spieler', 'forum', 'klick', 'erinnerung-abmelden']);
+const TOP = fs.readdirSync(OUT, { withFileTypes: true }).filter(d => d.isDirectory() && !SKIP.has(d.name)).map(d => d.name);
+for (const [dir, kicker] of [...AREAS, ['', 'Darts aktuell', TOP]]) {
   const base = path.join(OUT, dir);
   if (!fs.existsSync(base)) continue;
-  for (const name of fs.readdirSync(base)) {
+  for (const name of (dir === '' ? TOP : fs.readdirSync(base))) {
     const f = path.join(base, name, 'index.html');
     if (!fs.existsSync(f)) continue;
     let html = fs.readFileSync(f, 'utf8');
     if (!html.includes(`content="${DEF}"`)) continue; // hat schon ein eigenes Bild
+    if (dir === '' && /<meta name="robots" content="[^"]*noindex/.test(html)) continue;
     const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1];
     if (!h1) continue;
     const title = strip(h1).slice(0, 110);
     const subRaw = (html.match(/<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/) || [])[1];
     const sub = subRaw ? strip(subRaw).slice(0, 120) : '';
-    const key = `${dir.replace(/\//g, '-')}-${name}`.slice(0, 120);
+    const key = (dir ? `${dir.replace(/\//g, '-')}-${name}` : `de-${name}`).slice(0, 120);
     fs.writeFileSync(path.join(OUT, 'og', `${key}.html`), card(kicker, title, sub));
     const img = `${SITE}/og/${key}.png`;
-    html = html.split(`content="${DEF}"`).join(`content="${img}"`).split(`"image":"${DEF}"`).join(`"image":"${img}"`);
+    html = html.split(`content="${DEF}"`).join(`content="${img}"`).split(`"image":"${DEF}"`).join(`"image":"${img}"`).split(`"image":["${DEF}"]`).join(`"image":["${img}"]`); // auch NewsArticle (Bild als Liste)
     fs.writeFileSync(f, html);
     list.push(key);
   }

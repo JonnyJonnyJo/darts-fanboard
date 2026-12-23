@@ -75,7 +75,7 @@ export function rulesPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS
   for (const lang of ['de', 'en', 'nl']) {
     const c = C[lang], home = lang === 'de' ? '/' : `/${lang}/`;
     const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-    const art = { '@context': 'https://schema.org', '@type': 'Article', headline: c.title.split(' | ')[0], inLanguage: lang, author: { '@type': 'Person', name: 'Jonas Rembrink' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png' } }, mainEntityOfPage: SITE + c.url, dateModified: new Date().toISOString().slice(0, 10) };
+    const art = { '@context': 'https://schema.org', '@type': 'Article', headline: c.title.split(' | ')[0], inLanguage: lang, author: { '@type': 'Person', name: 'Jonas Rembrink' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png' } }, mainEntityOfPage: SITE + c.url, dateModified: '2026-12-22' };
     const items = [['Darts aktuell', home], [c.crumb, c.url]];
     const toc = `<div class="wm-days" role="navigation">${c.s.map(([h], i) => `<a href="#r${i + 1}">${esc(h)}</a>`).join('')}</div>`;
     const body = `<section class="band"><div class="wrap prose">${toc}${c.s.map(([h, t], i) => `<h2 id="r${i + 1}">${esc(h)}</h2><p>${t}</p>`).join('')}
