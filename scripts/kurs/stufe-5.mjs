@@ -7,7 +7,7 @@ export const stufen = [
     n: 5,
     name: 'Pro-Routine',
     ziel: 'Du trainierst wie ein ambitionierter Ligaspieler: in Blöcken, mit eigener Statistik, mit fester Einspiel- und Turnierroutine und mit einem Trainingsplan, der dich auch nach dem Kurs weiterbringt.',
-    fuer: 'Für Spieler mit sicherem Scoring um 55–65 Punkte pro Aufnahme, die Matchpraxis haben und Liga- oder Turnierniveau erreichen und dauerhaft halten wollen.',
+    fuer: 'Für Spieler mit einem 3-Dart-Average von etwa 55–65, die Matchpraxis haben und Liga- oder Turnierniveau erreichen und dauerhaft halten wollen.',
     meilenstein: 'Drei Legs 501 (Double-Out) im Schnitt in höchstens 24 Darts – das entspricht einem 3-Dart-Average von gut 62 – und im Meilenstein-Doppeltest (40 Darts auf D20, D16, D10, D8 im Wechsel) eine Doppelquote von mindestens 25 % (10 Treffer).'
   }
 ];
@@ -198,7 +198,7 @@ export const tage = [
 <p>Belegte Profiwerte gibt es auch: In der erwähnten Auswertung der Top 16 von 2019 lag die T20-Quote bei 41,2 %, die T19 bei 41,7 %, die T18 bei 36,9 % und die T17 bei 33,5 %. Spannend: Die T19 war im Schnitt nicht schlechter als die T20.</p>
 <p>Was heißt das für dich? Wenn du deine T20-Treffer pro Block zählst, kannst du dein Potenzial grob abschätzen. Liegt dein tatsächlicher Scoring-Wert deutlich <b>unter</b> dem, was die Formel erwartet, verlierst du Punkte in den Nachbarfeldern 1 und 5. Dann lohnt sich Gruppierungsarbeit mehr als Triple-Jagd. Liegt er darüber, ist deine Gruppe eng und du triffst die Single 20 sehr sicher – dann bringt dir jedes zusätzliche Triple viel.</p>` },
         { titel: 'Wohin zielen? T20, T19 und deine Streuung', html: `<p>Mathematiker haben untersucht, welcher Zielpunkt bei welcher Streuung die meisten Punkte bringt. Das Ergebnis einer bekannten Arbeit von Tibshirani, Price und Taylor: Die Mitte der T20 ist nur dann der beste Zielpunkt, wenn deine Streuung klein genug ist – im Modell bis etwa 16 Millimeter. Wird sie größer, rückt der optimale Punkt in Richtung T19.</p>
-<p>Der Grund liegt in den Nachbarn. Die 20 liegt zwischen der 1 und der 5 – ein seitlicher Fehlwurf kostet dich 15 bis 19 Punkte gegenüber der Single 20. Die 19 liegt zwischen der 7 und der 3. Ein Fehlwurf dort ist weniger teuer, und die 16 und 17 darunter sind ebenfalls ordentliche Zahlen.</p>
+<p>Der Grund liegt in den Nachbarn. Die 20 liegt zwischen der 1 und der 5 – ein seitlicher Fehlwurf kostet dich 15 bis 19 Punkte gegenüber der Single 20. Die 19 liegt zwischen der 7 und der 3. Ein Fehlwurf dort ist weniger teuer, und auch die übernächsten Felder 16 und 17 sind noch ordentliche Zahlen.</p>
 <p>Für dich als Spieler in Stufe 5 gilt trotzdem: <b>Die T20 bleibt dein Hauptziel.</b> Deine Streuung liegt auf diesem Niveau in einem Bereich, in dem der Unterschied klein ist, und ein festes Hauptziel hat einen großen Lernvorteil. Die T19 ist dein bewusster Plan B.</p>
 <p>Wann wechselst du?</p>
 <ul>
@@ -337,7 +337,7 @@ export const tage = [
         { titel: 'Statistik: Doppelquote ist nicht gleich Checkout-Quote', html: `<p>In Apps, Fernsehgrafiken und Vereinsstatistiken tauchen zwei verschiedene Größen unter ähnlichem Namen auf. Wer sie verwechselt, zieht falsche Schlüsse.</p>
 <p><b>Doppelquote pro Dart:</b> Treffer geteilt durch Darts aufs Doppel. Das ist die Zahl, die Profi-Statistiken meistens meinen, wenn von „Checkout-Prozent“ die Rede ist. Ein Spieler mit 40 % braucht im Mittel 2,5 Darts pro gechecktem Leg auf dem Doppel, ein Spieler mit 25 % braucht 4.</p>
 <p><b>Checkout-Quote pro Gelegenheit:</b> Wie oft wird ein Leg beendet, wenn du auf einem Finish stehst? Manche Apps zählen so – pro Aufnahme oder pro Gelegenheit statt pro Dart. Diese Zahl ist automatisch höher, weil eine Aufnahme bis zu drei Darts enthält.</p>
-<p>Ein Beispiel: Du hast in einem Leg auf 32 Rest drei Darts, triffst mit dem dritten die D8 nach zweimal Single. Pro Dart warst du einmal von drei Versuchen erfolgreich – 33 %. Pro Gelegenheit warst du in einer Aufnahme erfolgreich – 100 %. Beide Zahlen sind „richtig“, aber sie messen etwas anderes.</p>
+<p>Ein Beispiel: Du stehst auf 32 Rest und hast drei Darts. Der erste landet in der Single 16, der zweite verfehlt die D8 nach außen, der dritte trifft die D8. Pro Dart warst du einmal von drei Versuchen erfolgreich – 33 %. Pro Gelegenheit warst du in einer Aufnahme erfolgreich – 100 %. Beide Zahlen sind „richtig“, aber sie messen etwas anderes.</p>
 <p>Die Akademie nutzt durchgehend die Doppelquote pro Dart. Wenn du eine App verwendest, schau einmal in der Hilfe nach, wie sie zählt, bevor du deine Werte vergleichst. Und noch ein Detail: Gezählt werden nur Darts, mit denen du tatsächlich hättest checken können. Ein Setup-Dart auf die Single 16 bei 48 Rest ist kein Doppel-Dart.</p>` },
         { titel: 'Profi-Wissen: Auch die Besten verfehlen mehr als jeden zweiten Dart', html: `<p>Es hilft, die eigenen Zahlen an echten Profi-Daten zu messen statt an Fernsehmomenten. Eine wissenschaftliche Auswertung von PDC-Daten der Top 16 aus dem Jahr 2019 ergab eine mittlere Doppelquote von etwa 40 %. Auf die D20 lagen die einzelnen Spieler zwischen rund 27 und 47 % – riesige Unterschiede selbst in der Weltspitze.</p>
 <p>Andere Auswertungen zeigen dasselbe Muster: Auf die D1 checkten PDC-Spieler seit 2017 nur in etwa 35,7 % der Fälle, und laut derselben Analyse sind das Bull, die D3, die D5 und die D19 noch schwieriger. Auf die D12 lag der Bühnenschnitt in einer anderen Auswertung bei rund 39 %, der beste Spieler bei 47,3 %.</p>
@@ -348,7 +348,7 @@ export const tage = [
 <li><b>Ungeliebte Doppel lohnen sich.</b> Gerade weil kaum jemand die D7 oder D9 gern trainiert, bringt dort schon wenig Training einen spürbaren Vorteil.</li>
 </ul>` },
         { titel: 'Halbierungsketten: warum die D16 so beliebt ist', html: `<p>Ein Fehlwurf aufs Doppel landet häufig innen in der Single. Wie schlimm das ist, hängt davon ab, welcher Rest dann übrig bleibt. Hier kommt die <b>Halbierungslogik</b> ins Spiel.</p>
-<p><b>32 (D16):</b> Single 16 lässt 16 (D8). Single 8 lässt 8 (D4). Single 4 lässt 4 (D2). Single 2 lässt 2 (D1). Du kannst fünfmal in die Single werfen und stehst immer noch auf einem Doppel – ohne einen einzigen Setup-Dart.</p>
+<p><b>32 (D16):</b> Single 16 lässt 16 (D8). Single 8 lässt 8 (D4). Single 4 lässt 4 (D2). Single 2 lässt 2 (D1). Du kannst viermal in die Single werfen und stehst immer noch auf einem Doppel – ohne einen einzigen Setup-Dart.</p>
 <p><b>40 (D20):</b> Single 20 lässt 20 (D10), Single 10 lässt 10 (D5). Danach bleibt bei Single 5 ein ungerader Rest von 5. Die Kette ist kürzer, dafür liegt die D20 dort, wo du beim Scoring ohnehin zielst.</p>
 <p><b>36 (D18):</b> Single 18 lässt 18 (D9), Single 9 lässt 9 – ungerade. Nur eine Halbierung.</p>
 <p>Auch seitliche Fehlwürfe spielen eine Rolle. Neben der D16 liegen die 8 und die 7. Ein Pfeil in die Single 8 bei 32 Rest lässt 24 (D12) – gerade, also gut. Ein Pfeil in die 7 lässt 25 – ungerade, du brauchst einen Setup-Dart. Bei 40 Rest führen beide seitlichen Fehlwürfe in die 1 (Rest 39) oder die 5 (Rest 35) zu ungeraden Resten.</p>
@@ -356,10 +356,10 @@ export const tage = [
         { titel: 'Biomechanik: Höhe gegen Seite', html: `<p>Die Doppel liegen ringförmig am Rand. Das bedeutet: Je nachdem, wo ein Doppel auf dem Board liegt, verlangt es eine andere Art von Genauigkeit.</p>
 <ul>
 <li><b>Oben und unten (D20, D3, D19, D17):</b> Das Feld liegt waagerecht. Seitliche Abweichungen verzeiht es ein wenig, aber Höhe ist alles. Hier zeigt sich, ob dein Tempo und dein Release gleichmäßig sind.</li>
-<li><b>Links und rechts (D11, D6, D14, D13):</b> Das Feld steht senkrecht. Die Höhe ist großzügiger, die Seite muss stimmen. Hier zeigt sich, ob dein Ellenbogen auf der Linie bleibt und dein Körper ruhig ist.</li>
-<li><b>Schräg (D16, D8, D12, D5 und andere):</b> Eine Mischung aus beidem.</li>
+<li><b>Links und rechts (D11, D8, D14, D6, D13, D10):</b> Das Feld steht (fast) senkrecht. Die Höhe ist großzügiger, die Seite muss stimmen. Hier zeigt sich, ob dein Ellenbogen auf der Linie bleibt und dein Körper ruhig ist.</li>
+<li><b>Schräg (D16, D12, D18, D2 und andere):</b> Eine Mischung aus beidem.</li>
 </ul>
-<p>In Untersuchungen zur Streuung von Dartspielern fiel auf, dass viele Werfer in der Höhe stärker streuen als zur Seite. Für dich als Rechtshänder heißt das oft: Die D20 und die D3 fallen schwerer als die D6 oder die D11, obwohl die D6 weiter vom Zentrum der Bewegung entfernt wirkt. Bei Linkshändern ist das Muster ähnlich, nur die Seiten wechseln.</p>
+<p>Viele Werfer streuen in der Höhe stärker als zur Seite. Das ist vor allem Trainererfahrung; in einer bekannten statistischen Darts-Arbeit zeigte sich dieses Muster zum Beispiel bei einem der Autoren. Wenn es auf dich zutrifft, fallen dir die D20 und die D3 schwerer als die D6 oder die D11 – unabhängig davon, ob du mit rechts oder links wirfst.</p>
 <p>Wenn du in deiner Statistik feststellst, dass waagerechte Doppel deutlich schlechter laufen als senkrechte, arbeite an Tempo und Release (Tempo-Leiter, Nahdistanz-Release aus früheren Stufen). Ist es umgekehrt, kontrolliere Ausrichtung, Fußposition und Ellenbogen.</p>` },
         { titel: 'Übungs-Hintergrund: die Doppel-Werkzeuge dieser Einheit', html: `<p>Die Drills des Tages stammen aus bekannten Trainingsquellen und haben jeweils eine eigene Aufgabe:</p>
 <ul>
@@ -444,7 +444,7 @@ export const tage = [
         wie: `<p>Starte auf der D20 und arbeite dich abwärts bis D1, dann zum Bull. Pro Doppel hast du eine Aufnahme (3 Darts). Ein Treffer bringt dich zum nächsten Doppel. Eine Aufnahme ohne Treffer kostet ein Leben – du bleibst dann auf demselben Doppel. Nach dem dritten verlorenen Leben ist Schluss.</p>
 <p>Trag ein, wie viele Doppel du geschafft hast (max. 21).</p>`,
         eingabe: { typ: 'punkte', max: 21, label: 'Geschaffte Doppel bis zum dritten Lebensverlust' },
-        ziel: { leicht: 4, normal: 7, schwer: 10 },
+        ziel: { leicht: 3, normal: 5, schwer: 8 },
         tipp: 'Wird dein Wurf nach dem zweiten verlorenen Leben langsamer und vorsichtiger, ist das Druck – genau dafür ist die Übung da. Gleiches Tempo, bewusst ausatmen.',
         varianten: { leichter: 'Fünf Leben.', schwerer: 'Zwei Leben – und das Bull zählt nur als Bullseye.' }
       }
@@ -504,7 +504,7 @@ export const tage = [
 <p>Eine Besonderheit ist die 50. Mit drei Darts in der Hand nehmen viele Spieler lieber einen Weg über ein Single, zum Beispiel 18 und D16 oder 10 und D20, weil die Single ein großes Feld ist. Mit einem einzigen Dart geht nur das Bull. Das ist eine Frage des persönlichen Geschmacks und deiner Bull-Quote – schau in deiner Statistik nach.</p>
 <p>Bei den Zwei-Dart-Bull-Finishes gilt: Sie sind Notlösungen. 104 mit zwei Darts geht nur über T18 Bull. Hast du drei Darts, ist T19 15 D16 oder ein ähnlicher Weg meist die bessere Wahl, weil die Single ein viel größeres Ziel ist als das Bull.</p>
 <p>Wichtig ist auch hier die Fehlwurf-Planung: Bei 170 bleibt nach einer Single 20 mit dem ersten Dart ein Rest von 150 – mit zwei Darts kein Finish mehr. Dann nutzt du die beiden übrigen Darts, um einen guten Rest für die nächste Aufnahme zu bauen, statt blind weiter aufs Bull zu zielen.</p>` },
-        { titel: 'Mentales: Entscheidungen vorher treffen', html: `<p>Druck entsteht im Checkout oft nicht beim Wurf, sondern beim <b>Rechnen</b>. Wer am Board erst überlegen muss, welcher Weg sinnvoll ist, verbraucht Konzentration, die für den Wurf fehlt. Trainer empfehlen deshalb einhellig: Wege vorher festlegen, damit die Entscheidung am Board keine Entscheidung mehr ist.</p>
+        { titel: 'Mentales: Entscheidungen vorher treffen', html: `<p>Druck entsteht im Checkout oft nicht beim Wurf, sondern beim <b>Rechnen</b>. Wer am Board erst überlegen muss, welcher Weg sinnvoll ist, verbraucht Konzentration, die für den Wurf fehlt. Viele Trainer empfehlen deshalb: Wege vorher festlegen, damit die Entscheidung am Board keine Entscheidung mehr ist.</p>
 <p>Ein guter Ablauf am Board sieht so aus:</p>
 <ol>
 <li><b>Rest lesen</b> und den festgelegten Weg im Kopf abrufen.</li>
@@ -553,7 +553,7 @@ export const tage = [
 <p>Ist das gelungen, wirfst du mit zwei weiteren Darts auf das Doppel. Gezählt wird aber nur, ob das <b>Stellen</b> gelungen ist.</p>`,
         eingabe: { typ: 'treffer', von: 20, label: 'Gelungene Setups (von 20)' },
         ziel: { leicht: 12, normal: 15, schwer: 17 },
-        tipp: 'Wenn du beim Stellen oft in Nachbarzahlen landest, die einen ungeraden Rest lassen, wähle Felder, deren Nachbarn ebenfalls gute Reste lassen – etwa die 16 bei 48 (Nachbarn 8 und 7).',
+        tipp: 'Wenn du beim Stellen oft in Nachbarzahlen landest, die einen ungeraden Rest lassen, wähle Felder, deren Nachbarn ebenfalls gute Reste lassen – etwa die 19 bei 43: Single 19 lässt 24, die Nachbarn 3 und 7 lassen 40 und 36.',
         varianten: { leichter: 'Auch ein Rest von 41 bis 50, der mit zwei Darts checkbar ist, zählt als Erfolg.', schwerer: 'Erfolg nur, wenn genau einer deiner Lieblingsreste (40, 32 oder 16) bleibt.' }
       },
       {
@@ -633,7 +633,7 @@ export const tage = [
 <li>21 Darts entsprechen etwa 71,6.</li>
 <li>18 Darts entsprechen 83,5, 15 Darts gut 100.</li>
 </ul>
-<p>Daran siehst du, wie viel ein einzelner Dart weniger wert ist: Von 27 auf 24 Darts steigt der Average um fast 7 Punkte. Und es zeigt dir, warum Legs in 24 Darts – der Meilenstein dieser Stufe – auf Liganiveau als konkurrenzfähig gelten.</p>
+<p>Daran siehst du, wie viel ein einzelner Dart weniger wert ist: Von 27 auf 24 Darts steigt der Average um fast 7 Punkte. Und es zeigt dir, warum Legs in 24 Darts – der Meilenstein dieser Stufe – nach Erfahrungsberichten aus Kneipen- und Hobbyligen dort als konkurrenzfähig gelten.</p>
 <p>Zwei Feinheiten zur Berechnung: Erstens zählt eine Bust-Aufnahme mit drei Darts, auch wenn du dich mit dem ersten Dart überworfen hast – so rechnen die gängigen Statistik-Programme. Zweitens rechnest du über mehrere Legs immer mit den Summen, nicht mit dem Mittelwert der einzelnen Leg-Averages. Beispiel: Ein Leg in 18 Darts und eines in 30 Darts ergeben zusammen 1002 Punkte in 48 Darts, also einen Average von 62,6 – nicht den Mittelwert aus 83,5 und 50,1 (66,8).</p>
 <p>Auch Turnierstatistiken im Netz sind übrigens teilweise einfache Mittelwerte von Match-Averages und weichen deshalb leicht vom echten Wert ab. Wenn du dich vergleichst, rechne selbst sauber.</p>` },
         { titel: 'First-9 und Scoring bis 100: Scoring und Finish getrennt messen', html: `<p>Der Gesamt-Average vermischt zwei sehr verschiedene Fertigkeiten. Deshalb gibt es Kennzahlen, die sie trennen.</p>
@@ -700,7 +700,7 @@ export const tage = [
       {
         id: 't53-d2', titel: 'Zwei weitere Legs: Darts pro Leg', minuten: 15, prio: 2,
         wie: `<p>Spiele 2 weitere Legs 501 mit derselben Statistik wie im ersten Drill. Rechne danach über alle 5 Legs die durchschnittliche Zahl der Darts pro Leg aus (aufrunden).</p>
-<p>Hast du nur Drill 1 gespielt, nimm die 3 Legs von dort und spiele hier 2 zusätzliche.</p>`,
+<p>Die 5 Legs sind also die 3 Legs aus Drill 1 plus die 2 Legs von hier. Bust-Aufnahmen zählen mit 3 Darts.</p>`,
         eingabe: { typ: 'darts', label: 'Darts pro Leg im Schnitt (5 Legs)' },
         ziel: { leicht: 30, normal: 27, schwer: 24 },
         tipp: 'Zieht ein einzelnes Leg den Schnitt stark nach oben, schau, woran es lag – meist ist es eine lange Serie verfehlter Doppel, kein schlechtes Scoring.',
@@ -748,7 +748,7 @@ export const tage = [
       wie: `<p>Spiele 3 Legs 301 mit Double-Out direkt hintereinander. Zähle die Darts aller drei Legs zusammen (Bust zählt mit 3 Darts).</p>
 <p>Trag die Gesamtzahl der Darts ein – weniger ist besser.</p>`,
       eingabe: { typ: 'darts', label: 'Darts für 3 Legs 301 (gesamt)' },
-      medaillen: { bronze: 54, silber: 46, gold: 40 }
+      medaillen: { bronze: 54, silber: 48, gold: 42 }
     },
     reflexion: 'Welchem der vier Muster entsprichst du – und was ist damit dein größter Hebel für die nächsten Wochen?',
     hausaufgabe: 'Schreib in dein Protokoll: „Mein größter Hebel ist …“ und begründe ihn mit zwei Zahlen von heute.'
@@ -814,7 +814,7 @@ export const tage = [
 <ul>
 <li><b>Neugier-Effekt:</b> Neues Material macht neugierig. Du wirfst konzentrierter und triffst die ersten Minuten oft besser. Das verfliegt.</li>
 <li><b>Umbau-Delle:</b> Umgekehrt fühlt sich jede Änderung anfangs fremd an, und du wirfst erst einmal schlechter. Auch das ist normal und vorübergehend.</li>
-<li><b>Zufall:</b> Zwei Blöcke à 20 Aufnahmen schwanken auch mit identischem Material oft um 50 bis 100 Punkte. Ein einzelner Vergleich ist kein Beweis.</li>
+<li><b>Zufall:</b> Zwei Blöcke à 20 Aufnahmen schwanken auch mit identischem Material oft um 100 bis 200 Punkte. Ein einzelner Vergleich ist kein Beweis.</li>
 </ul>
 <p>Ein fairer Test sieht deshalb so aus:</p>
 <ol>
@@ -852,7 +852,7 @@ export const tage = [
       {
         id: 't54-d2', titel: 'Variante B: eine Änderung', minuten: 18, prio: 2,
         wie: `<p>Ändere genau eine Komponente: zum Beispiel Schaftlänge oder Flight-Form. Wirf 5 Minuten locker zum Eingewöhnen, dann 20 Aufnahmen auf die T20 und zähle die Punkte.</p>
-<p>Trag die Punkte ein und vergleiche mit Variante A. Ein Unterschied unter etwa 100 Punkten ist noch kein klares Signal.</p>`,
+<p>Trag die Punkte ein und vergleiche mit Variante A. Ein Unterschied unter etwa 200 Punkten ist noch kein klares Signal.</p>`,
         eingabe: { typ: 'punkte', max: 3600, label: 'Punkte in 20 Aufnahmen (geänderte Variante)' },
         ziel: { leicht: 1180, normal: 1320, schwer: 1460 },
         tipp: 'Ist die neue Variante sofort deutlich besser oder schlechter, sei skeptisch – kurzfristige Ausschläge sind oft Zufall oder Neugier-Effekt.',
@@ -940,7 +940,7 @@ export const tage = [
 <p>Was du daraus mitnehmen kannst: Ein paar Minuten Mobilisation kosten nichts und schaden nicht. Für Darts reichen zwei bis fünf Minuten: Schulterkreisen vorwärts und rückwärts, lockeres Arm-Pendeln, Handgelenke kreisen, Unterarm sanft dehnen.</p>
 <p>Der zweite, wichtigere Effekt des Einspielens ist <b>motorisch und mental</b>: Du findest deinen Rhythmus, dein Auge stellt sich auf Licht und Board ein, und deine Routine läuft wieder automatisch. Viele Spieler kennen das Gefühl, dass die ersten Aufnahmen „hölzern“ sind. Genau das soll die Routine erledigen, bevor das Match beginnt.</p>
 <p>Und eine Grenze, die immer gilt: <b>Schmerz ist ein Stoppsignal.</b> Kein Match und keine Challenge rechtfertigt es, mit Schmerzen in Ellenbogen oder Schulter weiterzuwerfen. Halten Beschwerden an, gehört das in ärztliche Hände.</p>` },
-        { titel: 'Deine Einwurf-Sequenz bauen', html: `<p>Die Zehn-Minuten-Routine aus der Lektion ist ein Vorschlag. Deine persönliche Sequenz sollte zu dir passen – und dann immer gleich ablaufen. Ein Beispiel, wie Trainer eine solche Sequenz beschreiben: drei Darts aufs Bull, sechs Aufnahmen T20, dann ein Doppel-Rundgang über D20, D16, D10 und D8.</p>
+        { titel: 'Deine Einwurf-Sequenz bauen', html: `<p>Die Zehn-Minuten-Routine aus der Lektion ist ein Vorschlag. Deine persönliche Sequenz sollte zu dir passen – und dann immer gleich ablaufen. Ein Beispiel kennst du schon aus dem Test von Stufe 4: drei Darts aufs Bull, sechs Aufnahmen T20, dann ein Doppel-Rundgang über D20, D16, D10 und D8.</p>
 <p>So baust du deine eigene:</p>
 <ul>
 <li><b>Beginne locker.</b> Die ersten Darts gehen auf große Ziele. Du willst Rhythmus, nicht Präzision.</li>
@@ -1024,7 +1024,7 @@ export const tage = [
         varianten: { leichter: '5 Minuten Einwerfen.', schwerer: 'Nur 2 Minuten Einwerfen, nur Doppel.' }
       },
       {
-        id: 't55-d4', titel: 'Erstes Leg zählt – zweimal', minuten: 15, prio: 2,
+        id: 't55-d4', titel: 'Erstes Leg zählt – zweimal', minuten: 20, prio: 2,
         wie: `<p>Zweimal hintereinander: 3 Minuten Pause weg vom Board, 2 Minuten Kurzroutine, dann genau ein Leg 501 mit Double-Out – ohne Probewürfe dazwischen.</p>
 <p>Trag den Durchschnitt der Darts aus beiden Legs ein (aufrunden).</p>`,
         eingabe: { typ: 'darts', label: 'Darts im ersten Leg (Schnitt aus 2 Starts)' },
@@ -1060,7 +1060,7 @@ export const tage = [
         varianten: { leichter: 'Ohne Metronom, aber mit innerem Zählen „eins – zwei – Wurf“.', schwerer: 'Takt einen Tick schneller als bequem, Ziel trotzdem 60+.' }
       },
       {
-        id: 't55-d8', titel: 'Wiedereinstieg nach der Pause', minuten: 8, prio: 3,
+        id: 't55-d8', titel: 'Wiedereinstieg nach der Pause', minuten: 15, prio: 3,
         wie: `<p>Simuliere die Wartezeit im Turnier: 10 Minuten weg vom Board (sitzen, trinken). Dann 2 Minuten Kurzroutine und sofort ein Leg 301 mit Double-Out.</p>
 <p>Trag die Darts ein.</p>`,
         eingabe: { typ: 'darts', label: 'Darts für 301 nach der Pause' },
@@ -1087,12 +1087,12 @@ export const tage = [
 <p><b>2. Das Licht.</b> Schatten der eigenen Pfeile oder ungewohntes Licht verändern die Wahrnehmung des Ziels. Trainiere zu Hause gelegentlich mit anderem Licht, etwa nur mit einer seitlichen Lampe – aber immer so, dass du das Board gut erkennst und sicher werfen kannst.</p>
 <p><b>3. Die Lautstärke.</b> Musik, Gespräche am Nebentisch, ein jubelnder Gegner – das gehört dazu. Hier hilft dir deine Routine am meisten: Wer auf seinen festen Ablauf fokussiert ist, nimmt den Lärm weniger wahr. Trainiere bewusst mit Geräuschkulisse.</p>
 <p><b>4. Der Gegner.</b> Du kannst nicht beeinflussen, wie dein Gegner spielt, wie schnell er wirft oder wie er sich verhält. Du kannst nur beeinflussen, wie du reagierst. Bleib in deinem Tempo und schau während seiner Aufnahmen nicht gebannt auf jede Zahl – rechne mit, aber konzentriere dich auf dein nächstes Ziel.</p>
-<p>Der wichtigste Gedanke: <b>Du kannst Bedingungen nicht kontrollieren, aber du kannst sie trainieren.</b> Die Forschung stützt das: Wer unter leichtem Druck oder leichter Störung übt, hält seine Leistung später auch unter stärkerem Druck besser. Je öfter du unter ungewohnten Bedingungen wirfst, desto kleiner wird der Unterschied zwischen Heim- und Auswärtsleistung.</p>
+<p>Der wichtigste Gedanke: <b>Du kannst Bedingungen nicht kontrollieren, aber du kannst sie trainieren.</b> Eine Darts-Studie stützt das: Wer unter leichtem Druck übt, hält seine Leistung später auch unter stärkerem Druck besser. Je öfter du unter ungewohnten Bedingungen wirfst, desto kleiner wird der Unterschied zwischen Heim- und Auswärtsleistung.</p>
 <p>Heute wirfst du deshalb fast alle Drills unter erschwerten Bedingungen: mit Lärm, mit anderem Licht, mit Kamera und mit Pausen, wie sie ein Gegner erzeugt. Vergleiche die Werte mit deinen Zahlen der letzten Tage – der Unterschied ist deine „Auswärts-Lücke“.</p>`,
       vertiefung: [
         { titel: 'Wissenschaft: Training unter mildem Druck wirkt', html: `<p>Eine der interessantesten Darts-Studien zum Thema Druck: Oudejans und Pijpers ließen 2010 Darts-Anfänger auf geringer Höhe an einer Kletterwand trainieren – eine Situation mit leichter Angst. Eine Kontrollgruppe trainierte normal am Boden. Im Test unter hoher Angst hielt die Gruppe mit dem „Angsttraining“ ihre Leistung, die Kontrollgruppe fiel ab.</p>
 <p>Daraus folgt ein Grundsatz, den du heute anwendest: <b>Leichte Störung im Training macht dich robuster für starke Störung im Wettkampf.</b> Lärm, ungewohntes Licht oder eine Kamera sind zu Hause die einfachste Form davon.</p>
-<p>Zwei große Auswertungen von Profi-Daten passen dazu. Eine Bielefelder Forschungsgruppe analysierte über 32.000 Checkout-Würfe von 122 PDC-Spielern: Im Schnitt gab es keinen messbaren Leistungsabfall unter Druck – aber auch kein „Über-sich-Hinauswachsen“. Eine weitere Auswertung fand, dass fast alle untersuchten Spieler unter Druck sogar leicht besser warfen.</p>
+<p>Zwei große Auswertungen von Profi-Daten passen dazu. Eine Bielefelder Forschungsgruppe analysierte über 32.000 Checkout-Würfe von 122 PDC-Spielern: Im Schnitt gab es keinen messbaren Leistungsabfall unter Druck – aber auch kein „Über-sich-Hinauswachsen“. Eine weitere, noch nicht begutachtete Auswertung derselben Forschergruppe (Preprint) fand, dass fast alle untersuchten Spieler unter Druck sogar leicht besser warfen.</p>
 <p>Die Botschaft für dich: Wer sehr viel und regelmäßig unter Druck übt – wie Profis –, bricht im Schnitt nicht ein. Druck fühlt sich groß an, messbar ist er bei Geübten oft klein. Das ist kein Talent, sondern Gewöhnung. Und Gewöhnung kannst du trainieren.</p>
 <p>Wie viel Störung ist richtig? Genug, dass du sie spürst, aber nicht so viel, dass deine Technik zerfällt. Wenn deine Werte unter Lärm um mehr als ein Viertel einbrechen, reduziere die Störung zunächst und steigere sie über die nächsten Wochen. Das Prinzip ist dasselbe wie beim Krafttraining: Die Belastung wächst mit dir.</p>` },
         { titel: 'Der Board-Check in 60 Sekunden', html: `<p>Bevor du an einem fremden Board einwirfst, lohnt sich ein kurzer Check. Er dauert eine Minute und verhindert, dass du dich über Dinge wunderst, die nichts mit deinem Wurf zu tun haben.</p>
@@ -1254,7 +1254,7 @@ export const tage = [
 <p>Beim Geist ist es einfach, weil du genau weißt, wann er checkt. In seinen Anwurf-Legs ist deine siebte Aufnahme immer die letzte Chance – egal, welcher Rest dort steht. In deinen Anwurf-Legs ist es die achte.</p>
 <p>Ein Fehler, der viele Legs kostet: in der letzten Chance auf „sicher“ spielen. Wenn der Gegner in der nächsten Aufnahme checkt, ist ein gut gestellter Rest wertlos. Umgekehrt ist es ebenso falsch, bei großem Vorsprung ein riskantes Bull-Finish zu versuchen, statt dir einen Lieblingsrest zu stellen. Die Situation entscheidet – nicht dein Mut und nicht deine Angst.</p>` },
         { titel: 'Mentales: Reset nach verlorenen Legs', html: `<p>Gegen einen starken Gegner wirst du Legs verlieren – auch knapp, auch nach eigenen Fehlern. Die Frage ist nicht, ob das passiert, sondern was danach passiert. Viele Matches kippen nicht durch ein verlorenes Leg, sondern durch das nächste, das man mit dem Ärger des letzten beginnt.</p>
-<p>Ein einfaches Werkzeug ist der <b>3-R-Reset</b>, eine Eigenentwicklung dieser Akademie, die auf verbreitetem Trainerwissen aufbaut:</p>
+<p>Dein Werkzeug dafür kennst du aus Stufe 4: den <b>3-R-Reset</b>, eine Eigenentwicklung dieser Akademie, die auf verbreitetem Trainerwissen aufbaut. Zur Erinnerung:</p>
 <ol>
 <li><b>Registrieren:</b> Wo lag der entscheidende Fehler? Ein Wort genügt: „tief“, „hektisch“, „falscher Weg“.</li>
 <li><b>Rausatmen:</b> einmal lang und ruhig aus.</li>
@@ -1318,7 +1318,7 @@ export const tage = [
       {
         id: 't57-d3', titel: 'Letzte Chance: eine Aufnahme', minuten: 10, prio: 2,
         wie: `<p>Simuliere die Situation „Der Geist checkt in seiner nächsten Aufnahme“: Erzeuge 15 zufällige Reste zwischen 61 und 120. Für jeden Rest hast du genau eine Aufnahme (3 Darts).</p>
-<p>Zähle die Checks. Bei einem Rest ohne Chance zählt es nicht – du wirfst trotzdem mit voller Überzeugung.</p>`,
+<p>Zähle die Checks. Jeder dieser Reste ist mit drei Darts checkbar – wirf also jeden Versuch mit voller Überzeugung, eine zweite Chance gibt es nicht.</p>`,
         eingabe: { typ: 'treffer', von: 15, label: 'Checks in der letzten Chance (von 15)' },
         ziel: { leicht: 2, normal: 4, schwer: 6 },
         tipp: 'Zögerst du in dieser Situation lange über dem ersten Dart, sag den Weg einmal laut an und wirf dann ohne weiteres Nachdenken.',
@@ -1391,7 +1391,7 @@ export const tage = [
 <p><b>Plan A – wenig Zeit (5 × 25 Minuten):</b> Jeden Tag 3 Minuten Aufwärmen, 10 Minuten Hauptblock (wechselnd Scoring, Doppel, Checkout), 10 Minuten Zweitblock, 2 Minuten notieren. Einmal pro Woche ersetzt der Benchmark-Tag die Blöcke.</p>
 <p><b>Plan B – klassisch (3 × 60 Minuten):</b> 8 Minuten Aufwärmen, 15 Minuten Scoring, 15 Minuten Doppel, 10 Minuten Checkout, 10 Minuten Match gegen den Geist. Pause nach etwa 30 Minuten. Am dritten Tag Benchmarks statt Scoring und Doppel.</p>
 <p><b>Plan C – Ligaspieler (2 × 60 Minuten plus Ligaabend):</b> Ein Tag Scoring und Doppel, ein Tag Checkout und Match. Der Ligaabend zählt als Druck-Training. Benchmarks am Wochenende.</p>
-<p>Die Gewichtung innerhalb der Blöcke richtest du nach deinem Hebel aus. Ein Beispiel: Ist das Finish dein Engpass, wird in Plan B aus „15 Minuten Scoring, 15 Doppel, 10 Checkout“ eher „10 Scoring, 20 Doppel, 15 Checkout“.</p>
+<p>Die Gewichtung innerhalb der Blöcke richtest du nach deinem Hebel aus. Ein Beispiel: Ist das Finish dein Engpass, wird in Plan B aus „15 Minuten Scoring, 15 Doppel, 10 Checkout“ eher „10 Scoring, 18 Doppel, 12 Checkout“.</p>
 <p>Halte dich an eine Faustregel aus der Praxis: Pro Einheit etwa 45 bis 60 Minuten mit Pausen, an einem Tag nicht mehr als ein paar Stunden. Und alle vier bis sechs Wochen schaust du deine Benchmarks an und passt die Gewichtung an. Ein Plan ist kein Vertrag, sondern ein Werkzeug.</p>` },
         { titel: 'Ziele setzen: Prozess, Leistung, Ergebnis', html: `<p>Die Zielsetzungsforschung, vor allem verbunden mit Locke und Latham, zeigt: Konkrete, herausfordernde Ziele bringen mehr als „gib dein Bestes“ – vorausgesetzt, du fühlst dich dem Ziel verpflichtet und bekommst Rückmeldung. Bei neuen, komplexen Aufgaben wirken dagegen <b>Lernziele</b> oft besser als harte Leistungsziele.</p>
 <p>Für deinen Plan nach dem Kurs empfehlen sich drei Ebenen:</p>
@@ -1462,8 +1462,8 @@ export const tage = [
 <p>Fällt dein Stand auf 0 oder darunter, ist das Spiel vorbei – trag dann 0 ein. Sonst trag deine Endpunktzahl ein.</p>`,
         eingabe: { typ: 'punkte', max: 1437, label: "Bob's-27-Endstand (0 bei Aus)" },
         ziel: { leicht: 50, normal: 150, schwer: 300 },
-        tipp: 'Scheiterst du fast immer zwischen D5 und D10, liegt es oft an der linken Boardhälfte (D11, D14, D8) oder unten (D3, D19) – notiere, wo du rausfällst.',
-        varianten: { leichter: 'Gleiche Regeln, aber das Spiel endet nach der D20 – das Bull entfällt.', schwerer: 'Rückwärts von D20 nach D1, dann Bull – die schweren kleinen Doppel kommen, wenn der Druck am größten ist.' }
+        tipp: 'Scheiterst du fast immer früh, zwischen D5 und D10, fehlt dir dort der Punktepuffer – notiere, an welchem Doppel genau du rausfällst, und gib ihm einen eigenen Block in deinem Plan.',
+        varianten: { leichter: 'Gleiche Regeln, aber das Spiel endet nach der D20 – das Bull entfällt.', schwerer: 'Rückwärts von D20 nach D1, dann Bull – schon eine Aufnahme ohne Treffer auf die D20 beendet das Spiel (27 − 40).' }
       },
       {
         id: 't58-d4', titel: 'Benchmark Finish: Catch 40, zweite Hälfte', minuten: 22, prio: 3,
@@ -1604,7 +1604,7 @@ export const tage = [
         varianten: { leichter: 'Gegen den 30-Darter (eigener Anwurf bis 30, sonst bis 27 Darts).', schwerer: 'Gegen den 24-Darter.' }
       },
       {
-        id: 't59-d2', titel: 'Runde 2: gegen den 24-Darter', minuten: 25, prio: 2,
+        id: 't59-d2', titel: 'Runde 2: gegen den 24-Darter', minuten: 30, prio: 2,
         wie: `<p>Nach 5–10 Minuten Pause und 2 Minuten Kurzroutine: fünf Legs gegen den starken Geist. Legs 1, 3, 5: eigener Anwurf, Sieg mit höchstens 24 Darts. Legs 2 und 4: Anwurf des Geistes, Sieg mit höchstens 21 Darts.</p>
 <p>Spiele alle fünf Legs aus und trag die gewonnenen ein – drei Siege gewinnen die Runde.</p>`,
         eingabe: { typ: 'treffer', von: 5, label: 'Gewonnene Legs in Runde 2 (von 5)' },
@@ -1613,7 +1613,7 @@ export const tage = [
         varianten: { leichter: 'Gegen den 27-Darter.', schwerer: 'Gegen den 22-Darter (eigener Anwurf bis 22, sonst bis 19 Darts).' }
       },
       {
-        id: 't59-d3', titel: 'Finale: gegen den 21-Darter', minuten: 25, prio: 2,
+        id: 't59-d3', titel: 'Finale: gegen den 21-Darter', minuten: 30, prio: 2,
         wie: `<p>Nach Pause und Kurzroutine: fünf Legs gegen den Geist, der nach 21 Darts checkt. Legs 1, 3, 5: eigener Anwurf, Sieg mit höchstens 21 Darts. Legs 2 und 4: Anwurf des Geistes, Sieg mit höchstens 18 Darts.</p>
 <p>Spiele alle fünf Legs aus und trag die gewonnenen ein. Ein Leg ist hier schon ein Erfolg.</p>`,
         eingabe: { typ: 'treffer', von: 5, label: 'Gewonnene Legs im Finale (von 5)' },
@@ -1631,15 +1631,6 @@ export const tage = [
         varianten: { leichter: 'Nur auf dein Lieblingsdoppel.', schwerer: 'Ohne Kurzroutine direkt auf die Doppel.' }
       },
       {
-        id: 't59-d6', titel: 'Anwurf ausspielen', minuten: 5, prio: 3,
-        wie: `<p>Im Turnier wird der Anwurf oft per Wurf aufs Bull entschieden – ein einziger Dart, ohne Einwerfen. Simuliere das 15-mal: Geh jeweils kurz weg vom Board, komm zurück, wirf genau einen Dart aufs Bull.</p>
-<p>Zähle die Darts, die in der 25 oder im Bullseye stecken.</p>`,
-        eingabe: { typ: 'treffer', von: 15, label: 'Darts in 25 oder Bull (von 15)' },
-        ziel: { leicht: 5, normal: 7, schwer: 9 },
-        tipp: 'Gehen die Einzeldarts oft zu tief, fehlt ohne Einwerfen der Rhythmus – mach vor dem Dart eine Leerbewegung mit voller Routine.',
-        varianten: { leichter: 'Vorher eine Aufnahme aufs Bull zum Einwerfen.', schwerer: 'Nur das Bullseye zählt (Ziel: leicht 1, normal 2, schwer 3).' }
-      },
-      {
         id: 't59-d5', titel: 'Nachbereitung: deine Problemreste', minuten: 10, prio: 3,
         wie: `<p>Nimm die fünf Reste, an denen du heute gescheitert bist (stehen sie nicht mehr fest: 32, 40, 64, 81, 100). Spiele jeden Rest dreimal mit je 3 Darts.</p>
 <p>Zähle die Checks (von 15). So endet der Turniertag mit gezieltem Training statt mit Frust.</p>`,
@@ -1647,6 +1638,15 @@ export const tage = [
         ziel: { leicht: 4, normal: 6, schwer: 8 },
         tipp: 'Scheiterst du am selben Rest immer wieder am ersten Dart, prüfe den Weg – vielleicht passt ein anderer besser zu deinen Doppeln.',
         varianten: { leichter: 'Je 6 Darts pro Versuch.', schwerer: 'Je 2 Darts pro Versuch (nur Reste bis 110, die mit 2 Darts möglich sind).' }
+      },
+      {
+        id: 't59-d6', titel: 'Anwurf ausspielen', minuten: 5, prio: 3,
+        wie: `<p>Im Turnier wird der Anwurf oft per Wurf aufs Bull entschieden – ein einziger Dart, ohne Einwerfen. Simuliere das 15-mal: Geh jeweils kurz weg vom Board, komm zurück, wirf genau einen Dart aufs Bull.</p>
+<p>Zähle die Darts, die in der 25 oder im Bullseye stecken.</p>`,
+        eingabe: { typ: 'treffer', von: 15, label: 'Darts in 25 oder Bull (von 15)' },
+        ziel: { leicht: 5, normal: 7, schwer: 9 },
+        tipp: 'Gehen die Einzeldarts oft zu tief, fehlt ohne Einwerfen der Rhythmus – mach vor dem Dart eine Leerbewegung mit voller Routine.',
+        varianten: { leichter: 'Vorher eine Aufnahme aufs Bull zum Einwerfen.', schwerer: 'Nur das Bullseye zählt (Ziel: leicht 1, normal 2, schwer 3).' }
       }
     ],
     challenge: {
@@ -1679,13 +1679,13 @@ export const tage = [
 <li><b>Ein schlechtes Leg ist kein schlechter Test.</b> Drei Legs reichen für einen guten Schnitt. Nach einem Fehlstart: Reset und weiter.</li>
 <li><b>Ehrlich zählen.</b> Bust-Aufnahmen zählen mit drei Darts. Dein Ergebnis ist nur dann etwas wert, wenn es stimmt.</li>
 </ol>
-<p>Und egal wie das Ergebnis aussieht: Vergleiche es mit deinem Start, nicht mit Profis im Fernsehen. Genau dieser Unterschied ist das, was du dir in 60 Tagen erarbeitet hast. Hast du den Meilenstein heute noch nicht ganz erreicht, ist das kein Scheitern, sondern eine klare Ansage für deine nächsten vier Trainingswochen.</p>`,
+<p>Und egal wie das Ergebnis aussieht: Vergleiche es mit deinem Start, nicht mit Profis im Fernsehen. Genau dieser Unterschied ist das, was du dir in deiner Zeit in der Akademie erarbeitet hast – ob du bei Tag 1 eingestiegen bist oder später. Hast du den Meilenstein heute noch nicht ganz erreicht, ist das kein Scheitern, sondern eine klare Ansage für deine nächsten vier Trainingswochen.</p>`,
       vertiefung: [
         { titel: 'Was der Einstufungstest misst – und was nicht', html: `<p>Der Einstufungstest mit fünf Darts aufs Doppel und fünf auf die T20 ist ein schöner Moment des Vergleichs. Er ist aber statistisch ein sehr grobes Werkzeug – und das solltest du wissen, bevor du sein Ergebnis bewertest.</p>
 <p>Eine einfache Wahrscheinlichkeitsrechnung zeigt das: Ein Spieler, der echt 20 % seiner Darts aufs Doppel trifft, landet bei fünf Darts in etwa einem Drittel der Fälle bei null Treffern und in rund 40 % bei genau einem. Selbst ein Profi mit 40 % geht in etwa jedem zwölften Test leer aus. Ein einzelner Treffer mehr oder weniger sagt also wenig.</p>
-<p>Viel aussagekräftiger ist, <b>wo</b> deine Darts landen: Wie viele stecken im richtigen Segment? Wie eng liegen sie beieinander? Ein Rechenmodell für diese Akademie zeigt: Ein Neueinsteiger bringt nur etwa 40 % seiner Darts ins 20er-Segment, ein Ligaspieler rund 80 %, ein Profi weit über 90 %. Das Segment ist ein deutlich stabileres Signal als der Triple-Treffer.</p>
+<p>Viel aussagekräftiger ist, <b>wo</b> deine Darts landen: Wie viele stecken im richtigen Segment? Wie eng liegen sie beieinander? Ein Rechenmodell für diese Akademie zeigt: Ein Neueinsteiger bringt nur etwa 40 % seiner Darts ins 20er-Segment, ein Liga- oder Kneipenspieler etwa 60 bis 80 %, ein Profi weit über 90 %. Das Segment ist ein deutlich stabileres Signal als der Triple-Treffer.</p>
 <p>Deshalb ist der eigentliche Abschluss dieser Stufe der Meilenstein mit drei Legs und 40 Doppel-Darts. Dort stecken genug Darts drin, damit der Zufall eine kleinere Rolle spielt. Schau beim Einstufungstest also vor allem auf das Bild deiner Pfeile im Vergleich zum ersten Mal – nicht auf die nackte Trefferzahl.</p>` },
-        { titel: 'Dein Weg in Zahlen: Start gegen jetzt', html: `<p>Nach 60 Tagen hast du ein Protokoll, um das dich viele Ligaspieler beneiden würden. Nutze es heute für eine ehrliche Bilanz. Lege dafür drei Zahlenpaare nebeneinander:</p>
+        { titel: 'Dein Weg in Zahlen: Start gegen jetzt', html: `<p>Nach deinen Akademie-Wochen hast du ein Protokoll, um das dich viele Ligaspieler beneiden würden. Nutze es heute für eine ehrliche Bilanz. Lege dafür drei Zahlenpaare nebeneinander:</p>
 <ul>
 <li><b>Scoring:</b> Dein erster Scoring-Block aus deiner Startstufe und dein Benchmark von Tag 58 oder heute.</li>
 <li><b>Doppel:</b> Deine erste gemessene Doppelquote und dein letzter Quoten-Test.</li>
@@ -1701,7 +1701,7 @@ export const tage = [
 <p>Der dritte Satz ist die Brücke zu deinem Trainingsplan. Er sorgt dafür, dass der Kurs nicht mit einem Ergebnis endet, sondern mit einem nächsten Schritt.</p>` },
         { titel: 'Ehrlicher Ausblick: wie weit der Weg nach oben ist', html: `<p>Ein Kurs, der Ehrlichkeit verspricht, muss auch hier ehrlich sein. Ein 3-Dart-Average von 100 gilt als Weltklasse. Die besten 50 Spieler der PDC liegen nach einer Statistikseite etwa zwischen 92 und 101. Gute Spieler auf der Pro Tour werfen laut einem Händler-Ratgeber im Bereich von etwa 89 bis 93.</p>
 <p>Derselbe Ratgeber ordnet grob ein: Superliga- und County-Niveau etwa 56 bis 70, die Challenge Tour etwa 71 bis 85, Tour-Profis etwa 86 bis 99. Das sind Richtwerte ohne veröffentlichte Methodik, aber sie passen gut zu anderen Benchmarks wie dem Bull-Test. Eine offizielle Average-Staffel für deutsche Ligen gibt es nicht.</p>
-<p>Was heißt das? Mit gut 60 Average spielst du in einem Bereich, in dem du in vielen Ligen konkurrenzfähig bist. Zwischen dir und der Weltspitze liegen für die allermeisten Spieler Jahre konsequenten Trainings, viel Wettkampfpraxis und auch Talent. Und auch die Besten verfehlen die T20 und ihre Doppel mit rund 60 % ihrer Darts.</p>
+<p>Was heißt das? Mit gut 60 Average spielst du in einem Bereich, in dem du nach Erfahrungsberichten in vielen Kneipen- und unteren Ligen konkurrenzfähig bist. Zwischen dir und der Weltspitze liegen für die allermeisten Spieler Jahre konsequenten Trainings, viel Wettkampfpraxis und auch Talent. Und auch die Besten verfehlen die T20 und ihre Doppel mit rund 60 % ihrer Darts.</p>
 <p>Das soll dich nicht entmutigen, sondern einordnen. Der Weg von 60 auf 70 ist mit dem, was du jetzt weißt, für viele Spieler erreichbar – mit Plan, Geduld und Spielpraxis. Jeder Schritt danach wird kleiner und härter. Genau deshalb ist dein persönlicher Vergleich wichtiger als jeder Blick nach oben.</p>` },
         { titel: 'Nach der Akademie: deine ersten vier Wochen', html: `<p>Damit der Schwung nicht verpufft, hier ein konkreter Fahrplan für die Zeit direkt nach dem Kurs:</p>
 <ol>
@@ -1711,8 +1711,8 @@ export const tage = [
 <li><b>Woche 4:</b> Erster Vier-Wochen-Vergleich deiner Benchmarks. Passe die Gewichtung deiner Blöcke an.</li>
 </ol>
 <p>Ein Tipp zur Motivation: Persönliche Bestwerte motivieren auf Dauer stärker als Vergleiche mit anderen. Führe in deinem Protokoll eine kleine Bestenliste – höchster Bob's-27-Wert, bester Quoten-Test, kürzestes Leg. Jeder neue Eintrag ist ein kleiner Erfolg, den dir niemand nehmen kann.</p>
-<p>Und wenn du einmal eine Woche aussetzt: Kein Problem. Die Gewohnheitsforschung zeigt, dass einzelne Pausen kaum schaden. Wichtig ist nur, wieder anzufangen – mit dem nächsten geplanten Training, nicht erst „wenn es wieder passt“.</p>` },
-        { titel: 'Mentales: den Test spielen wie ein Finale', html: `<p>Ein Test erzeugt eigenen Druck: Du willst zeigen, dass sich die 60 Tage gelohnt haben. Dieser Druck ist nichts Schlechtes – er ist genau die Art von mildem Druck, mit dem du in den letzten Wochen trainiert hast. Nutze die Werkzeuge, die du kennst:</p>
+<p>Und wenn du einmal ein paar Tage aussetzt: Kein Problem. Die Gewohnheitsforschung zeigt, dass ein einzelner verpasster Tag kaum schadet – erst sehr unregelmäßiges Training verhindert die Gewohnheit. Wichtig ist nur, wieder anzufangen – mit dem nächsten geplanten Training, nicht erst „wenn es wieder passt“.</p>` },
+        { titel: 'Mentales: den Test spielen wie ein Finale', html: `<p>Ein Test erzeugt eigenen Druck: Du willst zeigen, dass sich das Training gelohnt hat. Dieser Druck ist nichts Schlechtes – er ist genau die Art von mildem Druck, mit dem du in den letzten Wochen trainiert hast. Nutze die Werkzeuge, die du kennst:</p>
 <ul>
 <li><b>Vorher:</b> Volle Einspiel-Routine. Einmal den perfekten Ablauf im Kopf durchspielen: Fuß in die Markierung, ausatmen, Zielpunkt, Wurf.</li>
 <li><b>Während:</b> Ein Dart nach dem anderen. Den Zwischenstand der Legs schaust du nur zwischen den Legs an, nicht während.</li>
@@ -1797,7 +1797,7 @@ export const tage = [
       eingabe: { typ: 'treffer', von: 40, label: 'Doppel-Treffer im Meilenstein-Test (von 40)' },
       medaillen: { bronze: 8, silber: 10, gold: 13 }
     },
-    reflexion: 'Was war der wichtigste Moment deiner 60 Tage – und welches Ziel nimmst du dir als Nächstes vor?',
+    reflexion: 'Was war der wichtigste Moment deiner Akademie-Zeit – und welches Ziel nimmst du dir als Nächstes vor?',
     hausaufgabe: 'Schreib deine Akademie-Bilanz: drei Zahlenpaare (Start gegen jetzt) und die drei Sätze aus der Vertiefung „Dein Weg in Zahlen“.'
   }
 ];
