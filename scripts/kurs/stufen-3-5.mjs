@@ -1606,7 +1606,7 @@ const s5 = [
     ],
     challenge: {
       id: 't58-c', titel: "Bob's 27 als Benchmark",
-      wie: `<p>Spiele eine Runde Bob's 27 (Start mit 27 Punkten, D1 bis D20, je 3 Darts; jeder Treffer bringt den Wert des Doppels, ohne Treffer wird der Wert des Doppels abgezogen; unter 0 ist das Spiel vorbei – trag dann 0 ein). Das Ergebnis wird dein Doppel-Benchmark.</p>`,
+      wie: `<p>Spiele eine Runde Bob's 27 nach denselben Regeln wie in Stufe 2 (Start mit 27 Punkten, D1 bis D20 und zum Schluss das Bull, je 3 Darts; jeder Treffer bringt den Wert des Doppels, ohne Treffer wird der Wert des Doppels abgezogen; fällt dein Stand auf 0 oder darunter, ist das Spiel vorbei – trag dann 0 ein). Diesmal zählt die <b>Endpunktzahl</b>. Das Ergebnis wird dein Doppel-Benchmark.</p>`,
       eingabe: { typ: 'punkte', label: "Bob's-27-Ergebnis" },
       medaillen: { bronze: 150, silber: 300, gold: 500 }
     },
