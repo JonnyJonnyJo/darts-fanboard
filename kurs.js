@@ -431,7 +431,7 @@
   function weaknessHtml(tags) {
     const W = K.schwaechen || {};
     if (!tags.length) return '<p class="k-good">Keine klare Schwäche erkennbar – deine Pfeile liegen ausgewogen um das Ziel. Jetzt geht es um Konstanz.</p>';
-    return `<div class="k-weak">${tags.map(tg => { const w = W[tg] || {}; return `<details class="k-acc"><summary><span class="k-tag">${esc(TAG_NAME[tg] || tg)}</span> ${esc(w.titel || '')}</summary><div class="k-prose">${san(w.warum)}${(w.fixes || []).length ? `<p><b>So arbeitest du daran:</b></p><ul>${w.fixes.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${S.hand === 'L' && /links|rechts/.test(tg) ? '<p class="k-small">Linkshänder: Bei Links/Rechts-Tipps gilt jeweils die Gegenseite.</p>' : ''}</div></details>`; }).join('')}</div>`;
+    return `<div class="k-weak">${tags.map(tg => { const w = W[tg] || {}; return `<details class="k-acc"><summary><span class="k-tag">${esc(TAG_NAME[tg] || tg)}</span> ${esc(w.titel || '')}</summary><div class="k-prose">${san(w.warum)}${(w.fixes || []).length ? `<p><b>So arbeitest du daran:</b></p><ul>${w.fixes.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${S.hand === 'L' && /links|rechts/.test(tg) ? '<p class="k-small">Linkshänder: „Links“ und „rechts“ meinen die Lage auf dem Board. Die Körperursachen sind bei dir gespiegelt – die Hinweise dazu stehen im Text.</p>' : ''}</div></details>`; }).join('')}</div>`;
   }
   function resultView(t, ev, opts = {}) {
     const st = stufe(ev.level);
