@@ -62,7 +62,7 @@
     groupsIntro: 'Eigene Tabelle mit Freunden, Familie, Kollegen oder Verein: Runde erstellen, Link per WhatsApp teilen, fertig. Alle tippen ganz normal, Tabelle und Tippübersicht zeigen dann nur eure Runde.',
     gMembers: '{0} Mitspieler', gInvite: 'Einladen', gCopy: 'Link kopieren', gTable: 'Tabelle', gLeave: 'Verlassen',
     gNew: 'Neue Tipprunde gründen', gNewSub: 'Für Dartclub, Büro, Familie oder Stammtisch. Dauert zehn Sekunden.', gNewPh: 'z. B. Dartclub Oelde',
-    gJoin: 'Einladung bekommen?', gJoinPh: 'Code oder Link einfügen', gJoinBtn: 'Beitreten', gJoinHint: 'Den Code oder Link bekommst du von der Person, die dich eingeladen hat.', gCodeBad: 'Das ist kein gültiger Code. Er hat acht Zeichen.',
+    gJoin: 'Einladung bekommen?', gJoinPh: 'Code oder Link', gJoinBtn: 'Beitreten', gJoinHint: 'Den Code oder Link bekommst du von der Person, die dich eingeladen hat.', gCodeBad: 'Das ist kein gültiger Code. Er hat acht Zeichen.',
     gWhy: ['Eigene Tabelle nur für eure Runde', 'Tipps der anderen nach dem Anwurf sehen', 'Gilt für alle Turniere, getippt wird nur einmal'],
     gRank: 'Platz {0} von {1}', gLeader: 'Vorn: {0} mit {1} Punkten', gAlone: 'Noch bist du allein. Lade deine Mitspieler ein.', gActive: 'Aktive Wertung',
     gwTitle: 'Tipprunde gründen', gwSub: 'Gib deiner Runde einen Namen. Den Einladungslink bekommst du im nächsten Schritt.', gwLabel: 'Name der Tipprunde', gwSugg: ['Dartclub', 'Stammtisch', 'Büro-Runde', 'Familie'],
@@ -102,7 +102,7 @@
       '<b>2 Punkte</b> – richtiger Sieger (Tipp 3:0, Ergebnis 3:2)',
       '<b>0 Punkte</b> – falscher Sieger',
       '<b>Bonusfragen</b> – Punkte laut Frage, der Tippschluss steht bei jeder Frage (meist der Turnierstart)',
-      '<b>Tippschluss</b> – bei jedem Spiel der Anwurf. Danach sind alle Tipps in der Tippübersicht sichtbar.',
+      '<b>Tippschluss</b> – zu Beginn der Session, in der das Spiel läuft (die Uhrzeit steht über jedem Block). Danach sind alle Tipps in der Tippübersicht sichtbar.',
       '<b>Gleichstand</b> – mehr exakte Treffer liegen vorne',
       '<b>Spieltagssieger</b> – wer an einem Turniertag die meisten Punkte holt',
       '<b>Turniere</b> – jedes Turnier hat eine eigene Tabelle, die Gesamtwertung zählt alle Turniere zusammen. Deine Tipprunden gelten für alle Turniere.'
@@ -425,8 +425,10 @@
     const dayPts = {};
     overview.forEach(o => { if (o.points == null) return; const m = matches.find(x => x.id === o.match_id); if (!m) return; const d = dayOf(m.starts_at); const x = dayPts[o.display_name] = dayPts[o.display_name] || {}; x[d] = (x[d] || 0) + o.points; });
     const wins = {}, best = {};
-    done.forEach(d => { const b = Math.max(0, ...Object.values(dayPts).map(x => x[d] || 0)); if (b > 0) { best[d] = { p: b, n: [] }; Object.entries(dayPts).forEach(([n, x]) => { if ((x[d] || 0) === b) { wins[n] = (wins[n] || 0) + 1; best[d].n.push(n); } }); } });
-    return { done, dayPts, wins, best, lastD: done[done.length - 1] };
+    // Spieltagssieger erst, wenn alle Spiele des Tages ein Ergebnis haben (vorher „läuft“)
+    const full = done.filter(d => matches.filter(m => dayOf(m.starts_at) === d).every(m => m.sets1 != null));
+    full.forEach(d => { const b = Math.max(0, ...Object.values(dayPts).map(x => x[d] || 0)); if (b > 0) { best[d] = { p: b, n: [] }; Object.entries(dayPts).forEach(([n, x]) => { if ((x[d] || 0) === b) { wins[n] = (wins[n] || 0) + 1; best[d].n.push(n); } }); } });
+    return { done, full, dayPts, wins, best, lastD: done[done.length - 1] };
   }
 
   /* ---------- Start: was steht an? ---------- */
@@ -462,7 +464,7 @@
     if (LIVE && groupsOk) { const g = groups.find(x => x.code === view) || groups[0];
       tasks.push(g ? task(g.members > 1, tasks.length + 1, esc(g.name), g.members > 1 ? f(W.gMembers, g.members) : W.gAlone, W.gInvite, `data-ginvite="${esc(g.code)}"`) : task(false, tasks.length + 1, W.tkLeague, W.tkLeagueText, W.tkLeagueBtn, 'data-newgroup')); }
     const ds = dayStats(), mine = ds.lastD ? (ds.dayPts[myName()] || {})[ds.lastD] : null, bd = ds.lastD ? ds.best[ds.lastD] : null;
-    const lastBox = ds.lastD && (mine != null || bd) ? `<section class="st-card"><header><h3>${dayLabel(ds.lastD, true)}</h3><span>${W.dayDone}</span></header><p class="st-big"><b>${mine != null ? mine : 0}</b> ${W.pointsL}</p>${bd ? `<p class="tp-lock">${f(W.dayWinner, esc(bd.n.slice(0, 2).join(', ')), bd.p)}</p>` : ''}<button class="tbtn" type="button" data-tmode="tag">${W.tmDay}</button></section>` : '';
+    const lastBox = ds.lastD && (mine != null || bd) ? `<section class="st-card"><header><h3>${dayLabel(ds.lastD, true)}</h3><span>${ds.full.includes(ds.lastD) ? W.dayDone : W.live}</span></header><p class="st-big"><b>${mine != null ? mine : 0}</b> ${W.pointsL}</p>${bd ? `<p class="tp-lock">${f(W.dayWinner, esc(bd.n.slice(0, 2).join(', ')), bd.p)}</p>` : ''}<button class="tbtn" type="button" data-tmode="tag">${W.tmDay}</button></section>` : '';
     return head + `<h3 class="kt-h st-h">${W.todo}</h3><ul class="tasks">${tasks.join('')}</ul><div class="st-grid">${miniTable()}${lastBox}</div>`;
   }
 
@@ -586,7 +588,7 @@
     }).filter(r => ms.some(m => (by[r.n] || {})[m.id])).sort((a, b) => b.sum - a.sum || a.n.localeCompare(b.n));
     return tableHead() + dayChips(sd, ovDay, 'data-oday')
       + `<div class="tp-dayhead"><h3 class="kt-h">${dayLabel(ovDay, true)}</h3><div class="tp-prog"><span>${esc(viewName())}${view ? '' : ', ' + W.top50}</span></div></div>`
-      + `<div class="kt-scroll"><table class="kt-ov"><thead><tr><th class="sticky">${W.player}</th>${ms.map(m => `<th title="${esc(m.player1)} – ${esc(m.player2)}">${esc(last(m.player1))}<br>${esc(last(m.player2))}<br><span class="kt-res">${m.sets1 != null ? `${m.sets1}:${m.sets2}` : W.live}</span></th>`).join('')}<th>${W.pts}</th></tr></thead>
+      + `<div class="kt-scroll"><table class="kt-ov"><thead><tr><th class="sticky">${W.player}</th>${ms.map(m => `<th title="${esc(m.player1)} – ${esc(m.player2)}">${esc(last(m.player1))}<br>${esc(last(m.player2))}<br><span class="kt-res">${m.sets1 != null ? `${m.sets1}:${m.sets2}` : (m.live_s1 || 0) + (m.live_s2 || 0) + (m.live_l1 || 0) + (m.live_l2 || 0) > 0 ? W.live : W.locked}</span></th>`).join('')}<th>${W.pts}</th></tr></thead>
       <tbody>${rows.map(r => `<tr${r.n === myName() ? ' class="me"' : ''}><td class="sticky">${esc(r.n)}</td>${r.html}<td class="sum">${r.sum}</td></tr>`).join('') || `<tr><td class="note" colspan="${ms.length + 2}">${W.noTipsDay}</td></tr>`}</tbody></table></div>
       <p class="kt-legend">${[4, 3, 2, 0].map((p, i) => `<span><span class="c p${p}">${p}</span> ${W.legend[i]}</span>`).join('')}<span class="lg-note">${W.ovNote}</span></p>`;
   }
