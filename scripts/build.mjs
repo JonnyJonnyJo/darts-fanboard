@@ -249,8 +249,13 @@ const localize = html => {
 };
 if (fs.existsSync(path.join(OUT, 'admin.html'))) fs.writeFileSync(path.join(OUT, 'admin.html'), localize(fs.readFileSync(path.join(OUT, 'admin.html'), 'utf8')));
 
+// Doppelte Tagesmeldungen (23.12.): kurze „Darts-WM heute: …“/„Darts-WM 2027 Ergebnisse: …“/„… Spielplan …“-Teaser ohne Text
+// erscheinen nicht in den Listen, wenn es für denselben Tag den ausführlichen Tagesartikel darts-wm-heute-TT-MM gibt (Seiten bleiben erreichbar).
+const dailyDates = new Set(data.news.filter(n => /^darts-wm-heute-\d{1,2}-\d{1,2}$/.test(n.slug)).map(n => String(n.date).slice(0, 10)));
+const isDupDaily = n => !n.top && !(n.body && n.body.trim()) && dailyDates.has(String(n.date).slice(0, 10)) && /^Darts-WM (heute\b|2027 Ergebnisse\b|[^:]*Spielplan\b)/.test(n.title || '');
+const listNews = data.news.filter(n => !isDupDaily(n));
 // Startseite: News fest einbauen
-const homeNews = [...data.news].sort((a, b) => (a.tag === 'Hintergrund') - (b.tag === 'Hintergrund'));
+const homeNews = [...listNews].sort((a, b) => (a.tag === 'Hintergrund') - (b.tag === 'Hintergrund'));
 const li = Math.max(0, homeNews.findIndex(n => n.top && n.tag !== 'Hintergrund'));
 const lead = homeNews[li];
 index = index.replace('<!--PRERENDER:oom-->', oom.slice(0, 10).map(oomRow).join('')).replace('<!--PRERENDER:oomstand-->', oomStand);
@@ -267,7 +272,7 @@ write('news/index.html', page(
   { title: 'Darts-News aktuell – WM 2027, Premier League & PDC-Turniere | Darts aktuell', desc: 'Aktuelle Darts-News auf Deutsch: Darts-WM 2027, Auslosung, Ergebnisse, Premier League und alle großen PDC-Turniere – täglich aktualisiert.', url: '/news/',
     ld: crumbs([['Darts aktuell', '/'], ['News', '/news/']]) },
   intro('Darts-News <span>aktuell</span>', 'Alle Meldungen rund um die Darts-WM 2027 und die großen PDC-Turniere, neueste zuerst.', crumbNav([['Startseite', '/'], ['News', '/news/']]))
-  + `<section class="band"><div class="wrap"><div class="newslist">${data.news.map(n => cardHtml(n, 'h2')).join('')}</div></div></section>`
+  + `<section class="band"><div class="wrap"><div class="newslist">${listNews.map(n => cardHtml(n, 'h2')).join('')}</div></div></section>`
 ));
 pages.push({ url: '/news/', pri: '0.9', freq: 'hourly' });
 

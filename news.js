@@ -110,7 +110,7 @@
     ]);
     if (n.error || !n.data || !n.data.length) throw new Error('keine News in der Datenbank');
     return {
-      news: n.data.map(r => ({ slug: r.slug, top: r.is_top, tag: r.tag === 'WM 2026/27' ? 'WM 2027' : r.tag, title: r.title, teaser: r.teaser, url: r.url, source: r.source, date: r.published_at,
+      news: n.data.filter((r, _, all) => r.is_top || (r.body && r.body.trim()) || !/^Darts-WM (heute\b|2027 Ergebnisse\b|[^:]*Spielplan\b)/.test(r.title || '') || !all.some(x => /^darts-wm-heute-\d{1,2}-\d{1,2}$/.test(x.slug || '') && x.published_at === r.published_at)).map(r => ({ slug: r.slug, top: r.is_top, tag: r.tag === 'WM 2026/27' ? 'WM 2027' : r.tag, title: r.title, teaser: r.teaser, url: r.url, source: r.source, date: r.published_at,
         when: r.when_label || new Date(r.published_at + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' }) })),
       events: (e.data || []).map(r => ({ start: r.starts_on, end: r.ends_on, name: r.name, location: r.location, flag: r.flag })),
       winners: w.data || [],
