@@ -1,8 +1,10 @@
 // Ratgeber & Kaufberatung (nur Deutsch, 22.12.2026): Dartscheibe aufhängen/Maße, Dartscheibe kaufen,
 // Dartpfeile für Anfänger, elektronische Dartscheibe, Beleuchtung & Surround, Dartmatte + Übersicht /dart-ausruestung/.
-// Shop-Links nur, wenn in scripts/affiliate.mjs eine Tracking-ID steht (sonst AUS, kein Werbehinweis).
+// Shop-Links nur, wenn in scripts/affiliate.mjs eine Tracking-ID steht bzw. der Awin-Partner an ist (sonst AUS, kein Werbehinweis).
+// Auto-Scoring-Abschnitte (Scolia, Autodarts, Target Omni) kommen aus scripts/aff-boxes.mjs; s-Einträge dürfen eine eigene id haben: [Überschrift, HTML, id].
 // Aufbau je Seite: s = Abschnitte [Überschrift, HTML]; prod = Tabelle mit Produktarten; faq = echte Fragen (auch als FAQPage).
 import { affOn, affLink, affNotice } from './affiliate.mjs';
+import { AS_KEYS, autoScoringLong, autoScoringShort } from './aff-boxes.mjs';
 
 const STAND = 'Dezember 2026';
 const HONEST = 'So sind wir vorgegangen: Wir haben die Produkte nicht im Labor getestet. Die Auswahl beruht auf Bauart, Herstellerangaben, den Regeln von PDC und WDF und dem, was sich in Vereinen und Ligen bewährt hat. Preise sind Richtwerte (Stand ' + STAND + ') und schwanken je nach Händler.';
@@ -55,7 +57,7 @@ ${tbl(['Teil', 'Maß'], [
     links: [['/darts-regeln/', 'Darts-Regeln einfach erklärt'], ['/dartscheibe-kaufen/', 'Dartscheibe kaufen: Kaufberatung'], ['/dartmatte/', 'Dartmatte mit Abwurflinie'], ['/dart-beleuchtung/', 'Dart-Beleuchtung & Surround'], ['/darts-tipps/', 'Darts-Tipps: besser werden']]
   },
   {
-    url: '/dartscheibe-kaufen/', crumb: 'Dartscheibe kaufen', buy: true,
+    url: '/dartscheibe-kaufen/', crumb: 'Dartscheibe kaufen', buy: true, aff: AS_KEYS, mod: '2026-12-23',
     title: 'Dartscheibe kaufen: Sisal, Draht & Preis – worauf es wirklich ankommt | Darts aktuell',
     desc: 'Welche Dartscheibe kaufen? Kaufberatung für Steeldartscheiben: Sisal, dünne Drähte, klammerlose Spinne, Turniermaß 45 cm, Preisklassen von 30 bis 120 € und Pflege – ehrlich erklärt.',
     h1: 'Dartscheibe <span>kaufen</span>', intro: 'Worauf es bei einer Steeldartscheibe ankommt, was du für dein Geld bekommst und welche Bauart zu dir passt – ohne Testsieger-Theater.',
@@ -77,6 +79,7 @@ ${tbl(['Teil', 'Maß'], [
         ['ca. 45–75 €', 'klammerlose Spinne mit dünnen Klingen-Drähten, drehbarer Zahlenring', 'die meisten Hobby- und Vereinsspieler'],
         ['ca. 75–130 €', 'dichtere Fasern (Dual/Triple Core), besonders dünne Drähte, längere Haltbarkeit', 'viel Training, Liga, Vereinsheim']])],
       ['Pflege: so hält die Scheibe länger', '<ul><li>Scheibe regelmäßig <b>drehen</b> (siehe oben).</li><li>Pfeile mit einer leichten Drehbewegung herausziehen, nicht reißen.</li><li>Spitzen glatt halten: Grate an den Metallspitzen mit einem Spitzenschärfer entfernen – zu spitz geschliffene Spitzen schneiden aber die Fasern.</li><li><b>Niemals nass machen</b>: Sisal quillt auf. Auch nicht direkt neben die Heizung hängen.</li><li>Softdarts haben auf einer Sisalscheibe nichts zu suchen – und Steeldarts nichts auf einer E-Dartscheibe.</li></ul>'],
+      ['Automatisch zählen: Auto-Scoring', autoScoringShort('kaufen'), 'auto-scoring'],
       ['Komplettsets und Dartschränke', 'Sets aus Scheibe, Schrank und Pfeilen sind bequem. Die beiliegenden Pfeile sind aber meist einfache Messingdarts. Wenn du ernsthaft spielen willst, lohnt sich eine gute Scheibe plus eigene Pfeile – siehe <a href="/dartpfeile-fuer-anfaenger/">Dartpfeile für Anfänger</a>.']],
     prodH: 'Bauarten und Beispiele',
     prod: [
@@ -133,7 +136,7 @@ ${tbl(['Teil', 'Maß'], [
     links: [['/darts-tipps/', 'Darts-Tipps: Stand, Griff, Wurf'], ['/dartscheibe-kaufen/', 'Dartscheibe kaufen'], ['/checkout-rechner/', 'Checkout-Tabelle 170 bis 2'], ['/dart-ausruestung/', 'Alle Ratgeber zur Ausrüstung']]
   },
   {
-    url: '/elektronische-dartscheibe/', crumb: 'Elektronische Dartscheibe', buy: true,
+    url: '/elektronische-dartscheibe/', crumb: 'Elektronische Dartscheibe', buy: true, aff: AS_KEYS, mod: '2026-12-23',
     title: 'Elektronische Dartscheibe kaufen: Turniergröße, Lautstärke & App | Darts aktuell',
     desc: 'Elektronische Dartscheibe kaufen: 13 oder 15,5 Zoll, Lochabstand, Lautstärke, Spiele, Netzteil und Smartboards mit App für Online-Darts. Preisrahmen, Vor- und Nachteile gegenüber Steeldart.',
     h1: 'Elektronische <span>Dartscheibe</span>', intro: 'E-Dartscheiben zählen selbst und machen Partys einfach. Worauf du achten musst, damit es nicht beim lauten Spielzeug bleibt.',
@@ -145,6 +148,7 @@ ${tbl(['Teil', 'Maß'], [
       ['Lautstärke', 'Jeder Treffer klackt, dazu kommen Töne und Ansagen. Ton abschalten können die meisten Scheiben, das Klacken bleibt. In Mietwohnungen hilft eine weiche Platte zwischen Scheibe und Wand. Einige Hersteller werben mit besonders leisen Segmenten – verlass dich aber nicht auf „flüsterleise“.'],
       ['Spiele, Spieler und Strom', 'Wichtig sind 501 und 301 mit wählbarem Double-In und Double-Out, Cricket und ein paar Partyspiele. Für Familien zählt, wie viele Spieler gleichzeitig angezeigt werden (oft bis 8 oder 16). Ein <b>Netzteil</b> ist auf Dauer bequemer als Batterien; denk an die Steckdose in der Nähe der Scheibe.'],
       ['Smartboards mit App', 'Smartboards wie die verbreitete Granboard-Reihe (Granboard 3s: 15,5 Zoll, Granboard 132: 13,2 Zoll) haben kein eigenes Display, sondern verbinden sich per Bluetooth mit Handy oder Tablet. Die App zählt, speichert Statistiken und vermittelt Online-Spiele gegen Gegner aus aller Welt. Prüfe vor dem Kauf, ob die App kostenlos ist oder ein Abo braucht und ob sie für dein Handy verfügbar ist.'],
+      ['Auto-Scoring für Steeldart: Scolia, Autodarts & Co.', autoScoringLong('edart'), 'auto-scoring'],
       ['Softdarts und Ersatzspitzen', 'Softdarts wiegen meist 16 bis 18 Gramm. Die Kunststoffspitzen brechen ab und zu ab; Ersatzspitzen (meist mit 2BA-Gewinde) kosten wenig – kauf gleich eine Packung mit. Und noch einmal: keine Steeldarts auf eine E-Dartscheibe.'],
       ['Aufhängen', 'Bullseye-Mitte auf <b>1,73 m</b>, Abwurflinie in den meisten E-Dart-Ligen <b>2,44 m</b>. Alle Maße stehen in der Anleitung <a href="/dartscheibe-aufhaengen/">Dartscheibe aufhängen</a>.']],
     prodH: 'Bauarten im Überblick',
@@ -158,6 +162,7 @@ ${tbl(['Teil', 'Maß'], [
       ['Welche elektronische Dartscheibe ist gut?', 'Für regelmäßiges Training eine Scheibe in Turniergröße mit 15,5 Zoll Zielbereich und feinem Lochraster. Für Familie und Partys reicht eine einfache 13-Zoll-Scheibe.'],
       ['Wie laut ist eine elektronische Dartscheibe?', 'Deutlich lauter als eine Steeldartscheibe, weil jeder Treffer im Kunststoffsegment klackt. Den Ton kann man meist abschalten, das Klacken nicht.'],
       ['Welcher Abstand gilt beim E-Dart?', 'In den meisten E-Dart-Ligen 2,44 Meter waagerecht bis zur Abwurflinie, die Bullseye-Mitte hängt auf 1,73 Meter.'],
+      ['Kann man Steeldart automatisch zählen lassen?', 'Ja, mit Auto-Scoring-Systemen wie Scolia Home 2, Autodarts oder Target Omni. Kameras um eine normale Sisalscheibe erkennen jeden Pfeil und schicken die Punkte an eine App. Je nach System kosten sie etwa 300 bis 1.000 Euro, Scheibe und Surround meist extra.'],
       ['Kann man auf einer E-Dartscheibe online spielen?', 'Ja, mit Smartboards, die sich per Bluetooth mit einer App verbinden. Die App vermittelt Spiele gegen andere Spieler und speichert Statistiken.'],
       ['Wie schwer sind Softdarts?', 'Meist 16 bis 18 Gramm. Sie haben Kunststoffspitzen, die man bei Bruch einfach austauscht.']],
     links: [['/dartscheibe-kaufen/', 'Steeldartscheibe kaufen'], ['/dartscheibe-aufhaengen/', 'Dartscheibe aufhängen'], ['/darts-punkte-rechner/', 'Punkte-Rechner für Steeldart'], ['/dart-ausruestung/', 'Alle Ratgeber zur Ausrüstung']]
@@ -225,7 +230,7 @@ ${tbl(['Teil', 'Maß'], [
     links: [['/dartscheibe-aufhaengen/', 'Dartscheibe aufhängen: alle Maße'], ['/dart-beleuchtung/', 'Beleuchtung & Surround'], ['/dartscheibe-kaufen/', 'Dartscheibe kaufen'], ['/dart-ausruestung/', 'Alle Ratgeber zur Ausrüstung']]
   },
   {
-    url: '/dart-ausruestung/', crumb: 'Dart-Ausrüstung', buy: true,
+    url: '/dart-ausruestung/', crumb: 'Dart-Ausrüstung', buy: true, aff: AS_KEYS, mod: '2026-12-23',
     title: 'Dart-Ausrüstung für zuhause: was du brauchst und was es kostet | Darts aktuell',
     desc: 'Darts zuhause spielen: Diese Ausrüstung brauchst du wirklich – Dartscheibe, Pfeile, Surround, Licht und Matte – mit drei Budgets von rund 100 bis 350 € und allen Ratgebern.',
     h1: 'Dart-Ausrüstung <span>für zuhause</span>', intro: 'Was du für die eigene Dartecke wirklich brauchst, was es ungefähr kostet und in welcher Reihenfolge sich Anschaffungen lohnen.',
@@ -239,6 +244,7 @@ ${tbl(['Teil', 'Maß'], [
         ['Dartmatte', 'Abwurflinie abkleben', 'ca. 30–50 €', 'ca. 50–80 €'],
         ['<b>Zusammen</b>', '<b>ca. 75–100 €</b>', '<b>ca. 170–275 €</b>', '<b>ca. 275–430 €</b>']]) + '<p class="note">Richtwerte, Stand ' + STAND + '.</p>'],
       ['Steeldart oder E-Dart?', 'Für das Spiel aus dem Fernsehen: Steeldart. Für Familien, Partys und automatisches Zählen: E-Dart. Beides im Vergleich in der <a href="/dartscheibe-kaufen/">Kaufberatung</a> und im Ratgeber <a href="/elektronische-dartscheibe/">elektronische Dartscheibe</a>.'],
+      ['Extra: automatisch zählen', autoScoringShort('ausruestung'), 'auto-scoring'],
       ['Wenn die Ausrüstung steht', 'Lies die <a href="/darts-regeln/">Darts-Regeln</a>, übe mit unseren <a href="/darts-tipps/">Darts-Tipps</a> und miss dich mit anderen im kostenlosen <a href="/darts-tippspiel/">Darts-Tippspiel</a>.']],
     faq: [
       ['Was braucht man, um zuhause Darts zu spielen?', 'Eine Steeldartscheibe aus Sisal, eigene Steeldarts, eine passende Wandhalterung, einen Surround oder Dartschrank zum Schutz der Wand, Licht ohne Schatten und eine markierte Abwurflinie oder Dartmatte.'],
@@ -252,17 +258,17 @@ export function ratgeberPages({ page, intro, crumbNav, crumbs, write, pages, esc
   for (const c of RG) {
     const items = [['Darts aktuell', '/'], ['Dart-Ausrüstung', '/dart-ausruestung/'], [c.crumb, c.url]].filter((x, i, a) => i < 2 || x[1] !== a[1][1]);
     const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-    const art = { '@context': 'https://schema.org', '@type': 'Article', headline: c.title.split(' | ')[0], inLanguage: 'de', author: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + '/redaktion/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png' } }, mainEntityOfPage: SITE + c.url, datePublished: '2026-12-22', dateModified: '2026-12-22' };
-    const ids = c.s.map((_, i) => 'a' + (i + 1));
+    const art = { '@context': 'https://schema.org', '@type': 'Article', headline: c.title.split(' | ')[0], inLanguage: 'de', author: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + '/redaktion/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png' } }, mainEntityOfPage: SITE + c.url, datePublished: '2026-12-22', dateModified: c.mod || '2026-12-22' };
+    const ids = c.s.map((x, i) => x[2] || 'a' + (i + 1));
     const toc = `<div class="wm-days" role="navigation" aria-label="Inhalt">${c.s.map(([h], i) => `<a href="#${ids[i]}">${esc(h)}</a>`).join('')}${c.prod ? `<a href="#produkte">${esc(c.prodH)}</a>` : ''}<a href="#faq">FAQ</a></div>`;
     const sec = ([h, t], i) => { t = t.trim(); const k = t.search(/<(table|ul|ol|p)\b/); const html = k === 0 ? t : k > 0 ? `<p>${t.slice(0, k).trim()}</p>${t.slice(k)}` : `<p>${t}</p>`; return `<h2 id="${ids[i]}">${esc(h)}</h2>${html}`; };
     const prod = c.prod ? `<h2 id="produkte">${esc(c.prodH)}</h2>${tbl(['Produkt / Bauart', 'Merkmale', 'Für wen', 'Preis (ca.)', ...(on ? ['Shop'] : [])], c.prod.map(([n, k, f, p, q]) => [`<b>${esc(n)}</b>`, esc(k), esc(f), esc(p), ...(on ? [`<a class="aff" href="${affLink(q)}" rel="sponsored nofollow noopener" target="_blank">Bei Amazon ansehen*</a>`] : [])]))}<p class="note">${HONEST}</p>` : '';
     const more = c.url === '/dart-ausruestung/' ? '' : `<p class="co-near rg-more"><a href="/dart-ausruestung/">Alle Ratgeber</a>${c.links.filter(([u]) => u !== '/dart-ausruestung/').map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join('')}</p>`;
-    const body = `<section class="band"><div class="wrap prose rg">${c.buy ? affNotice() : ''}<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a> · Stand: ${STAND} · Quellen: ${c.buy ? 'Herstellerangaben, WDF-Regeln, Händlerpreise' : 'WDF-Spielregeln, PDC, DEDSV (E-Dart)'}</p>${toc}${c.s.map(sec).join('')}${prod}
+    const body = `<section class="band"><div class="wrap prose rg">${c.buy ? affNotice(c.aff || []) : ''}<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a> · Stand: ${STAND} · Quellen: ${c.buy ? 'Herstellerangaben, WDF-Regeln, Händlerpreise' : 'WDF-Spielregeln, PDC, DEDSV (E-Dart)'}</p>${toc}${c.s.map(sec).join('')}${prod}
 <h2 id="faq">Häufige Fragen</h2><div class="faq">${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <h2>Mehr zum Weiterlesen</h2>${more || `<ul>${c.links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>`}</div></section>`;
     write(c.url.slice(1) + 'index.html', page({ title: c.title, desc: c.desc, url: c.url, type: 'article', ld: [crumbs(items), faq, art] },
       intro(c.h1, c.intro, crumbNav(items.map(([n, u], i) => [i ? n : 'Startseite', u])), [c.url, c.title.split(' | ')[0] + ' 🎯']) + body + `<section class="band"><div class="wrap">${tippPromo}</div></section>`, []));
-    pages.push({ url: c.url, pri: '0.8', freq: 'monthly', mod: '2026-12-22' });
+    pages.push({ url: c.url, pri: '0.8', freq: 'monthly', mod: c.mod || '2026-12-22' });
   }
 }

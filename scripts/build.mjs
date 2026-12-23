@@ -1371,6 +1371,9 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
 /* ---------- Nach dem WM-Finale: WM-Seiten auf „Ergebnis & Weltmeister“ umstellen, vorher Ausblick-Box (scripts/runde4.mjs) ---------- */
 wmNachher({ OUT, S: R4.S, esc, slugify });
 
+/* ---------- Affiliate (Awin): Reise-Box „Darts live erleben“ (DERTOUR) – nur wenn der Partner in scripts/affiliate.mjs an ist (scripts/aff-boxes.mjs) ---------- */
+{ const { tripBoxes } = await import('./aff-boxes.mjs'); const { awinOn } = await import('./affiliate.mjs'); const n = tripBoxes({ OUT }); console.log(`Affiliate: DERTOUR ${awinOn('dertour') ? 'AN' : 'aus'} (Reise-Box ${n} Seiten), OTTO ${awinOn('otto') ? 'AN' : 'aus'}, dartworld ${awinOn('dartworld') ? 'AN' : 'aus'}`); }
+
 /* ---------- Hell/Dunkel-Schalter in allen Seiten ---------- */
 {
   const TL = { de: ['Hell/Dunkel umschalten'], en: ['Switch light/dark mode'], nl: ['Licht/donker wisselen'] };

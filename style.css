@@ -2007,3 +2007,10 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 .wr-list .wr-d{flex-basis:100%;font-size:13px;opacity:.7}
 .wr-list .wr-w a{font-weight:700}
 .dh h2 small{font-size:.55em;text-transform:none;font-weight:500;opacity:.75}
+/* Affiliate-Kästen (scripts/aff-boxes.mjs): Reise-Box DERTOUR, Auto-Scoring-Shops */
+.trip .trip-ad{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.trip h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}
+.trip ul{margin:6px 0 10px;padding-left:20px}
+.trip small{color:var(--soft)}
+.trip .trip-fn{font-size:13px;color:var(--soft);margin-top:12px}
+.rg-shops{margin-top:-4px}
