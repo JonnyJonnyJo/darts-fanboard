@@ -73,7 +73,8 @@
     return `<div class="lt-det"><p class="lt-dh">${TX.detH}</p>${tab}${sets}</div>`;
   };
   function render() {
-    if (!matches.length) { box.innerHTML = `<p class="lt-empty">${TX.none}</p><p><a class="btn-y" href="${TX.sched}">${TX.schedT}</a> <a class="btn-r" href="${TX.tipp}">${TX.tippT}</a></p>`; return; }
+    // Startseite hat darunter schon die Knopfreihe (.lh-cta) -> dort keine doppelten Knöpfe (23.12.2026)
+    if (!matches.length) { box.innerHTML = `<p class="lt-empty">${TX.none}</p>` + (document.querySelector('.lh-cta') ? '' : `<p><a class="btn-y" href="${TX.sched}">${TX.schedT}</a> <a class="btn-r" href="${TX.tipp}">${TX.tippT}</a></p>`); return; }
     const days = [...new Set(matches.map(m => dayOf(m.starts_at)))].sort();
     const today = new Date().toLocaleDateString('sv-SE', { timeZone: TX.tz });
     if (!picked || !days.includes(day)) day = days.includes(today) ? today : (days.find(d => d > today) || days[days.length - 1]);

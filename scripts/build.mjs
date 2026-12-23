@@ -442,7 +442,8 @@ if (DRAW) {
   drawHtml = `<div class="wrap draw"><h2>WM-Auslosung: alle 64 Duelle der 1. Runde</h2>
 <p>Ausgelost am Montag, 30. November 2026. Gesetzte Spieler mit Setzplatz in Klammern. Wann welches Spiel läuft, steht im <a href="/darts-wm-spielplan/">WM-Spielplan</a> mit deutscher Uhrzeit. TV: ${TV_DE}.</p>
 <div class="draw-ger"><h3>Die ${gerT.length > 8 ? 'neun' : gerT.length} Duelle mit deutscher Beteiligung</h3><ul class="draw-list">${gerT.map(tie).join('')}</ul></div>
-<div class="draw-grid">${secs.map((s, i) => `<div class="draw-sec"><h3>Viertel ${Math.floor(i / 4) + 1} · Block ${i + 1}</h3><ul class="draw-list">${s.map(tie).join('')}</ul></div>`).join('')}</div>
+${[0, 1, 2, 3].map(q => `<details class="draw-q"><summary><b>${q + 1}. Viertel</b><span>16 Duelle · Blöcke ${q * 4 + 1}–${q * 4 + 4}</span></summary><div class="draw-grid">${secs.slice(q * 4, q * 4 + 4).map((s, j) => `<div class="draw-sec"><h3>Viertel ${q + 1} · Block ${q * 4 + j + 1}</h3><ul class="draw-list">${s.map(tie).join('')}</ul></div>`).join('')}</div></details>`).join('')}
+<script>/* Viertel am Desktop aufgeklappt, am Handy zu (23.12.2026) */ if (matchMedia('(min-width: 900px)').matches) document.querySelectorAll('.draw-q').forEach(d => d.open = true);</script>
 <p class="note">Im Turnierbaum treffen die Sieger der Duelle 1 und 2, 3 und 4 usw. in der 2. Runde aufeinander.</p></div>`;
   if (!staticMatches) staticMatches = drawHtml;
   write('darts-wm-auslosung/index.html', page(

@@ -1525,3 +1525,13 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 .faq details>:not(summary){margin-inline:14px}.faq details>:last-child:not(summary){margin-bottom:12px}
 /* 8) Fußzeile am Handy: Linkzeilen mit mehr Abstand zum sicheren Antippen */
 @media(max-width:700px){footer p:has(a:nth-of-type(3)),footer li{line-height:2}}
+
+/* WM-Auslosung: aufklappbare Viertel (23.12.2026) */
+.draw-q{border:1.5px solid var(--line);border-radius:14px;background:var(--card);margin:12px 0;overflow:hidden}
+.draw-q>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;min-height:48px;cursor:pointer;list-style:none;font-size:17px}
+.draw-q>summary::-webkit-details-marker{display:none}
+.draw-q>summary b{font:400 20px Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.draw-q>summary span{font-size:13.5px;color:var(--soft);margin-left:auto}
+.draw-q>summary::after{content:'▾';font-size:16px;color:var(--green-ink);transition:transform .2s}
+.draw-q[open]>summary::after{transform:rotate(180deg)}
+.draw-q>.draw-grid{padding:0 16px 14px}
