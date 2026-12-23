@@ -168,6 +168,9 @@ export function evergreenPages({ data, page, intro, crumbNav, crumbs, write, pag
   {
     const extra = (data.winners || []).filter(w => /^WM (\d{4})$/.test(w.tournament || '') && +w.tournament.slice(3) > 2026)
       .map(w => { const m = String(w.final || '').match(/^(\d+:\d+) gegen (.+)$/); return [+w.tournament.slice(3), w.winner, m ? m[1] : '', m ? m[2] : '']; });
+    // WM 2027: Sieger direkt aus dem Finale in `matches`, falls `winners` (Claude-Update) noch keinen Eintrag hat (Runde 4)
+    const fin = (data.matches || []).find(m => m.round === 'Finale' && m.sets1 != null && m.sets2 != null && m.sets1 !== m.sets2 && /^WM27|^$/.test(m.ext_key || ''));
+    if (fin && !extra.some(e => e[0] === 2027)) { const w1 = fin.sets1 > fin.sets2; extra.push([2027, w1 ? fin.player1 : fin.player2, `${Math.max(fin.sets1, fin.sets2)}:${Math.min(fin.sets1, fin.sets2)}`, w1 ? fin.player2 : fin.player1]); }
     const all = [...FINALS, ...extra].sort((a, b) => b[0] - a[0]);
     const cur = all[0];
     const cnt = {}; all.forEach(f => { cnt[f[1]] = (cnt[f[1]] || 0) + 1; });
@@ -206,7 +209,7 @@ ${tbl(['WM', 'Weltmeister', 'Finale (Sätze)', 'Finalgegner'], all.map(f => [`<b
     const evs = (data.events || []).filter(e => (e.end || e.start) >= today && !/Auslosung/.test(e.name));
     const ABOUT = {
       'World Masters': 'Major mit Satz-Format im Januar, ausgetragen in Milton Keynes.',
-      'Premier League': 'Die Liga der besten acht Spieler: jeden Donnerstag ein Spieltag in einer anderen Stadt, jeder Abend als K.-o.-Turnier, am Ende Play-offs in London.',
+      'Premier League': 'Die Liga der Topspieler, 2027 erstmals wieder mit zehn statt acht: jeden Donnerstag ein Spieltag in einer anderen Stadt (11. Februar in Berlin), jeder Abend als K.-o.-Turnier, am Ende die Finals Night in London.',
       'UK Open': 'Das „FA Cup of Darts“: offenes Feld mit Amateuren, jede Runde wird neu ausgelost. Austragungsort ist Minehead.',
       'World Cup of Darts': 'Teamturnier der Nationen mit je zwei Spielern – ausgetragen in Frankfurt am Main.',
       'World Matchplay': 'Traditionsturnier in den Winter Gardens von Blackpool, gespielt wird über Legs. Rekordsieger ist Phil Taylor.',
@@ -222,8 +225,8 @@ ${tbl(['WM', 'Weltmeister', 'Finale (Sätze)', 'Finalgegner'], all.map(f => [`<b
     const ws = seasons.length ? (data.winners || []).filter(w => w.season === seasons[0]) : [];
     const body = `${byline('PDC-Turnierkalender, eigene Recherche')}<div class="wm-days" role="navigation" aria-label="Inhalt"><a href="#termine">Termine</a>${de.length ? '<a href="#deutschland">In Deutschland</a>' : ''}${ws.length ? '<a href="#sieger">Sieger</a>' : ''}<a href="#faq">FAQ</a></div>
 <h2 id="termine">Die nächsten großen Darts-Turniere</h2>${evs.length ? tbl(['Termin', 'Turnier', 'Ort', 'Worum es geht'], evs.map(e => [esc(span(e)), `<b>${esc(e.name)}</b>`, esc(e.location || ''), esc(about(e.name))])) : '<p>Die neuen Termine werden gerade eingetragen.</p>'}
-<p class="note">Termine laut PDC, ohne Gewähr. Die Liste aktualisiert sich automatisch, sobald neue Termine feststehen. TV: Die großen PDC-Turniere zeigt in Deutschland DAZN, die WM 2027 läuft zusätzlich bei SPORT1 – tagesaktuell unter <a href="/darts-heute-im-tv/">Darts heute im TV</a>.</p>
-${de.length ? `<h2 id="deutschland">Darts live in Deutschland</h2><ul>${de.map(e => `<li><b>${esc(e.name)}</b> – ${esc(e.location)}, ${esc(span(e))}</li>`).join('')}</ul><p>Dazu kommen mehrere Turniere der European Tour in deutschen Städten; die genauen Termine veröffentlicht die PDC jeweils für die Saison.</p>` : ''}
+<p class="note">Termine laut PDC, ohne Gewähr. Die Liste aktualisiert sich automatisch, sobald neue Termine feststehen. TV: Die großen PDC-Turniere zeigt in Deutschland DAZN, die WM 2027 läuft zusätzlich bei SPORT1; ab 2027 teilen sich SPORT1 und ProSiebenSat.1/Joyn das Free-TV – siehe <a href="/darts-im-tv/">Darts im TV 2027</a>, tagesaktuell unter <a href="/darts-heute-im-tv/">Darts heute im TV</a>.</p>
+${de.length ? `<h2 id="deutschland">Darts live in Deutschland</h2><ul>${de.map(e => `<li><b>${esc(e.name)}</b> – ${esc(e.location)}, ${esc(span(e))}</li>`).join('')}</ul><p>Dazu kommen sechs Turniere der European Tour in Kiel, Riesa, München, Sindelfingen, Göttingen und Leverkusen – alle Termine, Hallen und Tickets unter <a href="/darts-in-deutschland/">Darts in Deutschland 2027</a>. Die Premier League startet am 4. Februar: <a href="/premier-league-darts/">Premier League Darts 2027</a>.</p>` : ''}
 ${ws.length ? `<h2 id="sieger">Die Sieger ${seasons[0]}</h2>${tbl(['Turnier', 'Sieger', 'Finale'], ws.map(w => [esc(w.tournament), plIf(w.winner, KNOWN), esc(w.final || '')]))}` : ''}
 <p class="co-near"><a href="/darts-heute/">Darts heute</a><a href="/darts-weltmeister/">Alle Weltmeister</a><a href="/pdc-weltrangliste/">Weltrangliste</a><a href="/darts-tippspiel/">Tippspiel</a></p>`;
     const next = evs.find(e => e.start > today);

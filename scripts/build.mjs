@@ -998,6 +998,9 @@ ratgeberPages({ page, intro, crumbNav, crumbs, write, pages, esc, SITE, tippProm
 // Evergreen (nur DE): Weltmeister-Liste, Turnierkalender, Darts-Begriffe, Darts-Spiele (ersetzen die aus der Startseite abgeleiteten Seiten in v2.mjs)
 const { evergreenPages } = await import('./evergreen.mjs');
 evergreenPages({ data, page, intro, crumbNav, crumbs, write, pages, esc, slugify, SITE, tippPromo, plSlugs: new Set(players.map(p => p.slug)) });
+// SEO-Runde 4 (nur DE): WM-2027-Archiv, Premier League 2027, Darts im TV, Darts in Deutschland, Preisgeld, Rekorde, Weiterleitungen alter News
+const { runde4Pages, wmNachher } = await import('./runde4.mjs');
+const R4 = runde4Pages({ data, DRAW, GER, oom, esc, slugify, write, page, intro, crumbNav, crumbs, pages, SITE, tippPromo, OUT, plSlugs: new Set(players.map(p => p.slug)), wmId: tpWm ? tpWm.id : null, plTour: tpTours.find(t => /^premier-league/.test(t.slug || '')) || null });
 { const { affPrivacy } = await import('./affiliate.mjs'); const dp = path.join(OUT, 'datenschutz.html'), add = affPrivacy();
   if (add && fs.existsSync(dp)) { const h = fs.readFileSync(dp, 'utf8'); if (h.includes('<h2>6. Deine Rechte</h2>')) fs.writeFileSync(dp, h.replace('<h2>6. Deine Rechte</h2>', add + '\n<h2>6. Deine Rechte</h2>')); else console.warn('Datenschutz: Stelle für den Affiliate-Absatz nicht gefunden'); } }
 wmIntl({ DRAW, data, oom, esc, slugify, write, crumbs, pages, PAGERS, PATHS, PL_BASE, SITE });
@@ -1136,6 +1139,8 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
     const field = new Set(all.flatMap(m => [m.player1, m.player2]).filter(n => !/^(tbd|tba)$/i.test(n)));
     const alive = [...field].filter(n => !out.has(n)).sort((a, b) => a.localeCompare(b));
     const curRound = ROUNDS.find(r => all.some(m => m.round === r)) || '1. Runde';
+    const finM = done.find(m => m.round === 'Finale' && m.sets1 !== m.sets2); // nach dem Finale: Weltmeister statt „aktuell läuft“ (Runde 4)
+    const finTxt = finM ? `${winner(finM)} ist Weltmeister 2027 (${Math.max(finM.sets1, finM.sets2)}:${Math.min(finM.sets1, finM.sets2)} im Finale gegen ${loser(finM)})` : '';
     const stand = new Date().toLocaleString('de-DE', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: TZ });
     const gerDone = done.filter(m => GER.has(m.player1) || GER.has(m.player2)).sort((a, b) => b.starts_at.localeCompare(a.starts_at));
     const gerAlive = alive.filter(n => GER.has(n)), gerOut = [...out.keys()].filter(n => GER.has(n));
@@ -1158,7 +1163,7 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
     const body = `<section class="band"><div class="wrap dh"><p class="note dh-stand">Stand: ${stand} Uhr – ${done.length} von ${all.length} eingetragenen Spielen beendet. Die Seite wird alle 30 Minuten aktualisiert.</p>${toc}
 ${gerDone.length ? `<div class="wm-ger" id="deutsche"><h2>Ergebnisse der Deutschen</h2>${mCards(gerDone, { showDay: true })}<p>${gerAlive.length ? `Noch im Rennen: ${gerAlive.map(pLink).join(', ')}.` : 'Kein deutscher Spieler ist mehr im Turnier.'}${gerOut.length ? ` Ausgeschieden: ${gerOut.map(pLink).join(', ')}.` : ''} Mehr auf der Seite <a href="/darts-wm-deutsche-spieler/">Deutsche bei der WM</a>.</p></div>` : ''}
 ${roundsHtml}
-<h2 id="ausgeschieden">Wer ist bei der Darts-WM 2027 ausgeschieden?</h2><p>${out.size} Spieler sind raus, ${alive.length} sind noch im Rennen (aktuell läuft ${esc(artR(curRound))}).</p>${outList.map(([r, l]) => `<h3>Aus ${esc(inR(r))}</h3><p>${l.map(pLink).join(', ')}</p>`).join('')}
+<h2 id="ausgeschieden">Wer ist bei der Darts-WM 2027 ausgeschieden?</h2><p>${finM ? `Die WM ist beendet: ${esc(finTxt)}. Alle anderen ${out.size} Spieler sind ausgeschieden.` : `${out.size} Spieler sind raus, ${alive.length} sind noch im Rennen (aktuell läuft ${esc(artR(curRound))}).`}</p>${outList.map(([r, l]) => `<h3>Aus ${esc(inR(r))}</h3><p>${l.map(pLink).join(', ')}</p>`).join('')}
 <h3>Noch im Rennen</h3><p>${alive.map(pLink).join(', ')}</p>
 ${statBox}
 <p class="co-near"><a href="/darts-wm-spielplan/">Spielplan mit Uhrzeiten</a><a href="/darts-wm-turnierbaum/">Turnierbaum</a><a href="/darts-heute/">Darts heute</a><a href="/liveticker/">Live-Ticker</a><a href="/darts-wm-preisgeld/">Preisgeld</a></p>
@@ -1168,11 +1173,11 @@ ${tippPromo}</div></section>`;
       ['Wie sind die letzten Ergebnisse der Darts-WM 2027?', lastDone.map(resTxt).join(', ') + '.'],
       ['Wer ist bei der Darts-WM 2027 ausgeschieden?', `Bisher sind ${out.size} Spieler ausgeschieden, zuletzt ${lastDone.map(loser).slice(0, 5).join(', ')}. Noch im Rennen sind ${alive.length} Spieler.`],
       ['Wie haben die Deutschen bei der Darts-WM 2027 gespielt?', gerDone.length ? gerDone.map(resTxt).join(', ') + '.' + (gerAlive.length ? ` Noch dabei: ${gerAlive.join(', ')}.` : ' Kein Deutscher ist mehr dabei.') : 'Die deutschen Spieler haben noch keine Partie beendet.'],
-      ['Wann ist das Finale der Darts-WM 2027?', 'Das Finale steigt am Sonntag, 3. Januar 2027, im Alexandra Palace in London. Der Weltmeister bekommt 1 Million Pfund.']];
+      finM ? ['Wer ist Darts-Weltmeister 2027?', `${finTxt}. Er bekommt 1 Million Pfund Preisgeld.`] : ['Wann ist das Finale der Darts-WM 2027?', 'Das Finale steigt am Sonntag, 3. Januar 2027, im Alexandra Palace in London. Der Weltmeister bekommt 1 Million Pfund.']];
     const evLd = { '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2027', alternateName: 'Darts-WM 2027', sport: 'Darts', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, url: SITE + url };
     write(url.slice(1) + 'index.html', pageFn({ title: 'Darts-WM 2027 Ergebnisse: alle Resultate & wer ausgeschieden ist | Darts aktuell', desc: `Alle Ergebnisse der Darts-WM 2027 (Stand ${stand.split(',')[0]}): ${done.length} Spiele beendet, Resultate der Deutschen, wer ausgeschieden ist und wer noch im Rennen ist – nach Runden, aktualisiert alle 30 Minuten.`, url,
       ld: [crumbs([['Darts aktuell', '/'], ['Darts-WM 2027', '/darts-wm/'], ['Ergebnisse', url]]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, evLd] },
-      intro('Darts-WM 2027 <span>Ergebnisse</span>', `Alle Resultate der PDC-WM im Ally Pally nach Runden – die neuesten zuerst. Aktuell läuft ${esc(artR(curRound))}; ${alive.length} von ${field.size} Spielern sind noch dabei.`, crumbNav([['Startseite', '/'], ['Darts-WM 2027', '/darts-wm/'], ['Ergebnisse', url]]), [url, 'Darts-WM 2027: alle Ergebnisse 🎯']) + body, []));
+      intro('Darts-WM 2027 <span>Ergebnisse</span>', finM ? `Alle Resultate der PDC-WM im Ally Pally nach Runden – die neuesten zuerst. ${esc(finTxt)}.` : `Alle Resultate der PDC-WM im Ally Pally nach Runden – die neuesten zuerst. Aktuell läuft ${esc(artR(curRound))}; ${alive.length} von ${field.size} Spielern sind noch dabei.`, crumbNav([['Startseite', '/'], ['Darts-WM 2027', '/darts-wm/'], ['Ergebnisse', url]]), [url, 'Darts-WM 2027: alle Ergebnisse 🎯']) + body, []));
     pages.push({ url, pri: '0.9', freq: 'hourly' });
   }
 }
@@ -1184,7 +1189,7 @@ ${tippPromo}</div></section>`;
     ['Was kostet ein Tisch im Ally Pally?', 'Bei der Darts-WM 2027 kostet ein Tischplatz im Alexandra Palace ab 75 Pfund in den ersten Runden, zum Finale 110 Pfund. Tribünenplätze gibt es ab 55 Pfund, die Hospitality im „501 Club“ ab 399 Pfund. Die Preise gelten pro Person und Session. Die Tickets wurden 2026 erstmals per Verlosung vergeben; die WM zieht dafür in die größere Great Hall mit über 5.000 Plätzen pro Session. Auf Zweitmarkt-Seiten werden Karten oft für ein Vielfaches angeboten – dort ist Vorsicht geboten.', [['WM-Spielplan mit allen Sessions', '/darts-wm-spielplan/']]],
     ['Warum sind so viele Dartspieler übergewichtig?', 'Darts ist traditionell ein Kneipensport und körperlich wenig anstrengend: Gewonnen wird mit Präzision und Nerven, nicht mit Ausdauer oder Kraft. Dazu kommen lange Reisen, späte Sessions und viel Zeit am Trainingsboard. Inzwischen achten aber immer mehr Profis auf Fitness und Ernährung, weil lange Turniertage und Reisen Kondition verlangen – das Bild vom übergewichtigen Kneipenspieler passt längst nicht mehr auf alle.', []],
     ['Wann ist die Darts-WM 2027?', 'Die PDC Darts-WM 2027 läuft vom 11. Dezember 2026 bis zum 3. Januar 2027 im Alexandra Palace in London. Ausgelost wurde am 30. November 2026, los geht es mit Joe Cullen gegen Tommy Morris.', [['WM-Spielplan', '/darts-wm-spielplan/'], ['Tippspiel', '/darts-tippspiel/']]],
-    ['Wo läuft Darts heute im TV?', 'Die großen PDC-Turniere zeigt in Deutschland DAZN; die Darts-WM 2027 läuft außerdem ein letztes Mal im Free-TV und kostenlosen Stream bei SPORT1. Was heute konkret läuft, steht tagesaktuell auf unserer Seite „Darts heute im TV“.', [['Darts heute im TV', '/darts-heute-im-tv/'], ['Darts heute', '/darts-heute/']]],
+    ['Wo läuft Darts heute im TV?', 'Die großen PDC-Turniere zeigt in Deutschland DAZN; die Darts-WM 2027 läuft außerdem ein letztes Mal im Free-TV und kostenlosen Stream bei SPORT1. Was heute konkret läuft, steht tagesaktuell auf unserer Seite „Darts heute im TV“.', [['Darts heute im TV', '/darts-heute-im-tv/'], ['Darts im TV 2027: alle Sender', '/darts-im-tv/']]],
     ['Was ist Darts aktuell?', 'Darts aktuell (dartsaktuell.com) ist eine inoffizielle Fanseite zur Darts-WM und den großen PDC-Turnieren: News, WM-Spielplan mit deutschen Uhrzeiten, Ergebnisse von heute und gestern, Live-Ticker, ein kostenloses Tippspiel mit eigenen Tipprunden, Checkout-Rechner und Punkte-Rechner mit Statistik.', [['Startseite', '/']]],
   ];
   const url = '/darts-fragen/';
@@ -1317,6 +1322,9 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
   const countries = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8'));
   runV2({ OUT, oom, matches: data.matches, countries, playerNames: players.map(p => p.name), drawNames: DRAW ? DRAW.ties.flatMap(t => [t.p1, t.p2]) : [], slugify });
 }
+
+/* ---------- Nach dem WM-Finale: WM-Seiten auf „Ergebnis & Weltmeister“ umstellen, vorher Ausblick-Box (scripts/runde4.mjs) ---------- */
+wmNachher({ OUT, S: R4.S, esc, slugify });
 
 /* ---------- Hell/Dunkel-Schalter in allen Seiten ---------- */
 {
