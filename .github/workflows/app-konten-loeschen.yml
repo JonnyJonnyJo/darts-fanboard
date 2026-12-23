@@ -1,0 +1,60 @@
+# Konten löschen, die Nutzer in der dartsaktuell-App gelöscht haben (App: Profil → Konto löschen).
+# Die App meldet den Wunsch mit dem Login des Nutzers an den kleinen App-Server (Cloudflare Worker).
+# Dieser Lauf holt die offenen Wünsche (nur Nutzer-IDs) und löscht die Konten in Supabase:
+# auth.users → profiles → Tipps, Tipprunden, Forum (on delete cascade). Der Worker prüft per GitHub-OIDC,
+# dass die Anfrage wirklich aus diesem Repository kommt; den Supabase-Schlüssel sieht er nie.
+# Braucht das Secret SUPABASE_SERVICE_ROLE_KEY (Supabase → Project Settings → API → service_role).
+#
+# Schutz, weil der Lauf mit dem service_role-Schlüssel arbeitet und dem Worker die ID-Liste glaubt:
+#  - jede ID muss eine UUID sein (sonst könnte eine Fantasie-ID die Adresse der Löschanfrage verbiegen)
+#  - Admin-Konten werden nie gelöscht (Warnung, Löschwunsch bleibt offen, Jonas entscheidet von Hand)
+#  - mehr als MAX Wünsche auf einmal: Abbruch ohne Löschen (Fehler im Worker oder Missbrauch)
+name: App-Konten löschen
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: app-konten-loeschen
+  cancel-in-progress: false
+
+jobs:
+  loeschen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Offene Löschwünsche abarbeiten
+        env:
+          KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SB: https://puxtqvnafzrbmynaefza.supabase.co
+          APP: https://dartsaktuell-app.einstellungstest-app.workers.dev
+          MAX: '20'
+        run: |
+          set -euo pipefail
+          if [ -z "$KEY" ]; then echo "::warning::Secret SUPABASE_SERVICE_ROLE_KEY fehlt – nichts gelöscht."; exit 0; fi
+          C=(curl -sS --fail-with-body --max-time 30 --retry 2 --retry-connrefused)
+          TOKEN=$("${C[@]}" -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=dartsaktuell-app" | jq -er .value)
+          IDS=$("${C[@]}" -H "Authorization: Bearer $TOKEN" "$APP/account/deletions" | jq -r '.ids[]?')
+          N=$(printf '%s' "$IDS" | grep -c . || true)
+          if [ "$N" -gt "$MAX" ]; then echo "::error::$N Löschwünsche auf einmal (erlaubt: $MAX) – nichts gelöscht. Bitte prüfen, ob der App-Server in Ordnung ist."; exit 1; fi
+          DONE=()
+          for ID in $IDS; do
+            if ! [[ "$ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+              echo "::warning::Ungültige ID vom App-Server übersprungen."; continue
+            fi
+            ADMIN=$("${C[@]}" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" "$SB/rest/v1/profiles?id=eq.$ID&select=is_admin" | jq -r '.[0].is_admin // false')
+            if [ "$ADMIN" = "true" ]; then echo "::warning::$ID ist ein Admin-Konto – nicht gelöscht, bitte von Hand entscheiden."; continue; fi
+            CODE=$(curl -s --max-time 30 -o /tmp/r.txt -w '%{http_code}' -X DELETE "$SB/auth/v1/admin/users/$ID" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+            if [ "$CODE" = "200" ] || [ "$CODE" = "404" ]; then DONE+=("$ID"); echo "gelöscht: $ID"; else echo "::warning::$ID nicht gelöscht (HTTP $CODE): $(head -c 300 /tmp/r.txt)"; fi
+          done
+          if [ ${#DONE[@]} -gt 0 ]; then
+            BODY=$(printf '%s\n' "${DONE[@]}" | jq -Rn '{ids: [inputs]}')
+            "${C[@]}" -X POST -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' -d "$BODY" "$APP/account/deletions/done" > /dev/null
+          fi
+          echo "${#DONE[@]} Konten gelöscht."

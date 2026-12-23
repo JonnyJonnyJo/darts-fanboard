@@ -1,4 +1,4 @@
--- Kopie der Live-Sync-Funktionen (Schema darts_sync) in Supabase, Stand 21.12.2026.
+-- Kopie der Live-Sync-Funktionen (Schema darts_sync) in Supabase, Stand 23.12.2026 (mit der Live-Datenbank abgeglichen).
 -- Bzzoiro Darts: max. 100 Abfragen/Tag (UTC). Sparsam: eine Live-Liste pro Lauf, Detail nur bei Spielende, Statistik max. 3 Versuche, harte Grenze 95.
 
 CREATE OR REPLACE FUNCTION darts_sync.apply(p_match bigint, m jsonb)
@@ -177,14 +177,14 @@ begin
   end if;
 
   -- 3) Statistik nach Spielende (kommt bei Bzzoiro oft erst einige Minuten nach dem Ende)
-  for r in select mm.match_id, mm.api_id from darts_sync.match_map mm join public.matches mt on mt.id = mm.match_id
+  for r in select mm.match_id, mm.api_id, (mt.starts_at < now() - interval '1 day') as old from darts_sync.match_map mm join public.matches mt on mt.id = mm.match_id
             where mt.sets1 is not null and mt.stats is null and mm.tries < 3
               and (mm.last_req is null or mm.last_req < now() - interval '20 minutes')
               and mt.starts_at > now() - interval '30 days'
             order by (mt.starts_at > now() - interval '1 day') desc, mt.starts_at desc
             limit (case when active then 1 else 2 end) loop
     exit when used >= 90;
-    -- ältere Spiele (> 1 Tag) NUR an den spielfreien Tagen 24.–26.12. nachladen (Jonas 21.12.)
+    -- ältere Spiele (> 1 Tag) NUR an den spielfreien Tagen 24.–26.12. nachladen (Jonas 21.12.); an Spieltagen nur neue Spiele
     continue when r.old and (now() at time zone 'Europe/Berlin')::date not between date '2026-12-24' and date '2026-12-26';
     insert into darts_sync.requests(id, kind, match_id)
     values (net.http_get(url := base || 'matches/' || r.api_id || '/', headers := hdr), 'detail', r.match_id);

@@ -1,7 +1,18 @@
 -- =====================================================================
 --  Darts-WM 2026/27 – Tippspiel
---  Einmal komplett im Supabase SQL Editor ausführen (Projekt > SQL Editor > New query).
+--  NUR FÜR EIN NEUES, LEERES PROJEKT: Grundgerüst vom Start im November 2026.
+--  Nicht in der laufenden Datenbank ausführen! Dort sind seitdem u. a. Turniere, Tipprunden, Forum,
+--  Newsletter, Statistik und neue Punkteregeln dazugekommen, die hier fehlen.
+--  Aktueller Stand: supabase db dump (siehe ANLEITUNG.md, Abschnitt 2).
 -- =====================================================================
+
+-- Schutz: bricht in der laufenden Datenbank ab, bevor etwas geändert wird
+begin;
+do $$ begin
+  if to_regclass('public.tournaments') is not null then
+    raise exception 'Abbruch: Diese Datenbank ist schon eingerichtet und neuer als schema.sql. Es wurde nichts geändert.';
+  end if;
+end $$;
 
 -- ---------- Tabellen ----------
 create table if not exists public.profiles (
@@ -202,3 +213,5 @@ select * from (values
   (5, 'Wie viele 9-Darter fallen im ganzen Turnier?', 5, 'number', null, '2026-12-11 20:00+01')
 ) v
 where not exists (select 1 from public.bonus_questions);
+
+commit;

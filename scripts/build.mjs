@@ -30,11 +30,27 @@ const write = (rel, content) => { const p = path.join(OUT, rel); fs.mkdirSync(pa
 const cfg = rd('config.js');
 const URL_ = (cfg.match(/supabaseUrl:\s*'([^']+)'/) || [])[1];
 const KEY = (cfg.match(/supabaseAnonKey:\s*'([^']+)'/) || [])[1];
+// Kurze Aussetzer überbrücken: beim Veröffentlichen (CI) bis zu 4 Versuche; Fehler in der Abfrage selbst (4xx) nicht wiederholen
+const REST_WAIT = process.env.CI ? [2000, 5000, 15000] : [];
 async function rest(q) {
-  const r = await fetch(`${URL_}/rest/v1/${q}`, { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` } });
-  if (!r.ok) throw new Error(`${q}: HTTP ${r.status}`);
-  return r.json();
+  for (let i = 0; ; i++) {
+    let error, retry = true;
+    try {
+      const r = await fetch(`${URL_}/rest/v1/${q}`, { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` }, signal: AbortSignal.timeout(20000) });
+      if (r.ok) return await r.json();
+      error = new Error(`${q}: HTTP ${r.status}`);
+      retry = r.status >= 500 || r.status === 429 || r.status === 408;
+    } catch (e) { error = e; }
+    if (!retry || i >= REST_WAIT.length) throw error;
+    console.warn(`Supabase, Versuch ${i + 1} fehlgeschlagen (${error.message}) – neuer Versuch in ${REST_WAIT[i] / 1000} s`);
+    await new Promise(ok => setTimeout(ok, REST_WAIT[i]));
+  }
 }
+// Ohne diese Daten würden Hunderte Seiten fehlen (404 bei Google): beim Veröffentlichen lieber abbrechen, die alte Version bleibt online.
+// Lokal (ohne CI) geht es mit den Reserve-Dateien weiter.
+const needInCI = (what, err) => {
+  if (process.env.CI) { console.error(`${what} nicht geladen – Abbruch, die alte Version bleibt online:`, err.message); process.exit(1); }
+};
 const whenOf = d => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: TZ });
 let data;
 try {
@@ -45,6 +61,7 @@ try {
     rest('matches?select=*&order=starts_at')
   ]);
   if (!n.length) throw new Error('keine News');
+  if (!m.length) throw new Error('keine Spiele');
   data = {
     news: n.map(r => ({ id: r.id, slug0: r.slug, body: r.body, top: r.is_top, tag: r.tag, title: r.title, teaser: r.teaser, url: r.url, source: r.source, date: r.published_at, when: r.when_label || whenOf(r.published_at) })),
     events: e.map(r => ({ start: r.starts_on, end: r.ends_on, name: r.name, location: r.location })),
@@ -52,6 +69,7 @@ try {
   };
   console.log(`Supabase: ${data.news.length} News, ${data.events.length} Termine, ${data.matches.length} Spiele`);
 } catch (err) {
+  needInCI('News, Termine und Spiele', err);
   console.warn('Supabase nicht erreichbar, nehme data/*.json:', err.message);
   const n = JSON.parse(rd('data/news.json')), e = JSON.parse(rd('data/events.json')), m = JSON.parse(rd('data/matches.json'));
   data = { news: n.items || [], events: e.upcoming || [], winners: e.winners || [], matches: (m.matches || []).map(x => ({ ...x, round: x.round, best_of: x.best_of })) };
@@ -67,6 +85,7 @@ try {
   oom = o; oomMeta = m[0] || null;
   if (!oom.length) throw new Error('leer');
 } catch (err) {
+  needInCI('Weltrangliste', err);
   console.warn('Weltrangliste aus data/oom.csv:', err.message);
   const DE = ['Martin Schindler','Niko Springer','Ricardo Pietreczko','Gabriel Clemens','Max Hopp','Lukas Wenig','Kai Gotthardt','Dominik Gruellich','Arno Merk','Maximilian Czerwinski'];
   oom = rd('data/oom.csv').trim().split('\n').map(l => { const [r, n, p] = l.split(','); return { rank: +r, player: n, prize_k: +p, prev_rank: null, country: DE.includes(n) ? 'de' : null }; });
@@ -659,8 +678,8 @@ pages.push({ url: '/pdc-weltrangliste/', pri: '0.9', freq: 'daily' });
 
 /* ---------- Internationale Version: /en/ und /nl/ ---------- */
 let intlNews = [];
-try { intlNews = await rest('news_intl?select=*&order=published_at.desc,id.desc&limit=300'); console.log(`Supabase: ${intlNews.length} internationale News`); }
-catch (err) { console.warn('Internationale News nicht geladen:', err.message); }
+try { intlNews = await rest('news_intl?select=*&order=published_at.desc,id.desc&limit=300'); if (!intlNews.length) throw new Error('keine internationalen News'); console.log(`Supabase: ${intlNews.length} internationale News`); }
+catch (err) { needInCI('Internationale News', err); console.warn('Internationale News nicht geladen:', err.message); }
 for (const L of Object.values(LANGS)) {
   const C = L.code, T = L.t, P = T.pages, MAP = PATHS[C];
   const loc = (d, o) => new Date(d + 'T12:00:00Z').toLocaleDateString(L.locale, { timeZone: L.tz, ...o });
