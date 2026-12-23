@@ -64,10 +64,10 @@ nav .links a:hover{color:var(--nink);background:var(--night2)}
 .players{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .pl{background:var(--night2);border:2px solid var(--edge);border-radius:16px;padding:14px 16px;position:relative}
 .pl.on{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,213,74,.2)}
-.pl input{width:100%;background:transparent;border:0;color:var(--nink);font-weight:700;padding:4px 0;border-bottom:1px dashed #4f9a6d}
+.pl input{width:100%;background:transparent;border:0;color:var(--nink);font-weight:700;padding:4px 0;min-height:40px;border-bottom:1px dashed #4f9a6d}
 .pl .rest{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(56px,8vw,88px);line-height:1;margin:8px 0 4px;font-variant-numeric:tabular-nums}
 .pl .legs{position:absolute;top:14px;right:16px;background:var(--red);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:4px;font-size:13px;color:var(--nsoft)}
+.stats{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;align-items:end;gap:4px 6px;font-size:13px;color:var(--nsoft)}
 .stats b{display:block;color:var(--nink);font-size:16px;font-variant-numeric:tabular-nums}
 .visit{background:var(--night2);border:1px solid var(--edge);border-radius:16px;padding:14px 16px;display:grid;gap:10px}
 .darts{display:flex;gap:8px}
@@ -615,7 +615,7 @@ nav .links a.navlive::before{content:"";display:inline-block;width:8px;height:8p
 @media(min-width:1200px){nav .links a{padding:10px 8px;font-size:15px}nav .wrap{gap:12px}nav .links a[href$="#geschichte"],nav .links a[href$="#turniere"]{display:none}}
 
 /* Spieler-Profile & Statistik im Punkte-Rechner */
-.pprof{display:block;width:100%;margin:6px 0 2px;font-size:13px;font-weight:600;padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);color:inherit}
+.pprof{display:block;width:100%;margin:6px 0 2px;font-size:16px;font-weight:600;padding:5px 8px;min-height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.2);color:inherit}
 .pprof option{color:#111}
 .pstats{margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.2)}
 .pstats h3{font-family:Oswald,sans-serif;font-size:18px;margin:22px 0 10px;text-transform:uppercase}

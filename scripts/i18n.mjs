@@ -688,7 +688,7 @@ const EN = {
     ["<label class=\"nl-l\" for=\"nlF\">E-Mail-Adresse</label>", "<label class=\"nl-l\" for=\"nlF\">Email address</label>"],
     ["placeholder=\"deine@email.de\"><input class=\"nl-hp\" name=\"hp\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\"><button class=\"btn-r\" type=\"submit\">Anmelden</button>", "placeholder=\"your@email.com\"><input class=\"nl-hp\" name=\"hp\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\"><button class=\"btn-r\" type=\"submit\">Sign up</button>"],
     ["Du bekommst zuerst eine Mail zum Bestätigen. Infos in der <a href=\"/datenschutz.html#newsletter\">Datenschutzerklärung</a>.", "We'll send you an email to confirm first. Details in our <a href=\"/datenschutz.html#newsletter\">privacy policy (German)</a>."],
-    ['>Alexandra Palace – Termine</a>', '>Alexandra Palace – dates</a>'], ['>darts-wm.org – Spielplan nach Sessions</a>', '>darts-wm.org – schedule by session</a>'], ['>Sky Sports – Termine und Great Hall</a>', '>Sky Sports – dates and Great Hall</a>'], ['>Sky Sports – WM-Finale 2026</a>', '>Sky Sports – 2026 final</a>']
+    ['<b>Quellen zur WM 2027:</b>', '<b>Sources for the 2027 Worlds:</b>'], ['>Alexandra Palace – Termine</a>', '>Alexandra Palace – dates</a>'], ['>darts-wm.org – Spielplan nach Sessions</a>', '>darts-wm.org – schedule by session</a>'], ['>Sky Sports – Termine und Great Hall</a>', '>Sky Sports – dates and Great Hall</a>'], ['>Sky Sports – WM-Finale 2026</a>', '>Sky Sports – 2026 final</a>']
   ],
   js: {
     'app.js': [
@@ -885,7 +885,7 @@ const NL = {
     ["<label class=\"nl-l\" for=\"nlF\">E-Mail-Adresse</label>", "<label class=\"nl-l\" for=\"nlF\">E-mailadres</label>"],
     ["placeholder=\"deine@email.de\"><input class=\"nl-hp\" name=\"hp\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\"><button class=\"btn-r\" type=\"submit\">Anmelden</button>", "placeholder=\"jouw@email.nl\"><input class=\"nl-hp\" name=\"hp\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\"><button class=\"btn-r\" type=\"submit\">Aanmelden</button>"],
     ["Du bekommst zuerst eine Mail zum Bestätigen. Infos in der <a href=\"/datenschutz.html#newsletter\">Datenschutzerklärung</a>.", "Je krijgt eerst een mail om te bevestigen. Meer in onze <a href=\"/datenschutz.html#newsletter\">privacyverklaring (Duits)</a>."],
-    ['>Alexandra Palace – Termine</a>', '>Alexandra Palace – data</a>'], ['>darts-wm.org – Spielplan nach Sessions</a>', '>darts-wm.org – speelschema per sessie</a>'], ['>Sky Sports – Termine und Great Hall</a>', '>Sky Sports – data en Great Hall</a>'], ['>Sky Sports – WM-Finale 2026</a>', '>Sky Sports – WK-finale 2026</a>']
+    ['<b>Quellen zur WM 2027:</b>', '<b>Bronnen WK 2027:</b>'], ['>Alexandra Palace – Termine</a>', '>Alexandra Palace – data</a>'], ['>darts-wm.org – Spielplan nach Sessions</a>', '>darts-wm.org – speelschema per sessie</a>'], ['>Sky Sports – Termine und Great Hall</a>', '>Sky Sports – data en Great Hall</a>'], ['>Sky Sports – WM-Finale 2026</a>', '>Sky Sports – WK-finale 2026</a>']
   ],
   js: {}
 };
