@@ -538,7 +538,7 @@ body.has-savebar{padding-bottom:84px}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0}
 .share-l{font-weight:700;margin-right:2px;opacity:.85}
 .sh{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;font:600 14px Barlow,system-ui,sans-serif;text-decoration:none;color:#fff;border:0;cursor:pointer}
-.sh-wa{background:#1fa855}.sh-x{background:#111}.sh-fb{background:#1877f2}.sh-tg{background:#229ed9}.sh-more{background:rgba(255,255,255,.16);color:inherit;border:1px solid currentColor}
+.sh-wa{background:#117a3d}.sh-x{background:#111}.sh-fb{background:#166fe0}.sh-tg{background:#1a75a8}.sh-more{background:rgba(255,255,255,.16);color:inherit;border:1px solid currentColor}
 .band:not(.hero) .sh-more{color:var(--ink)}
 .promo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:light-dark(#fff4cf,#332b10);border:2px solid var(--gold);border-radius:16px;padding:16px 20px;margin:22px 0 0}
 .promo,.promo b{color:light-dark(#1b2b22,#edf1ef)}
@@ -1075,7 +1075,7 @@ body.home{background:var(--night)}
 .tile{position:relative;display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 44px 20px 20px;text-decoration:none;transition:border-color .15s,transform .15s}
 .tile:hover{border-color:var(--gold);transform:translateY(-2px)}
 .tile b{display:block;font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin-bottom:4px}.tile span{color:var(--soft)}
-.tile i{position:absolute;right:18px;top:20px;font-style:normal;color:var(--gold);font-size:20px}
+.tile i{position:absolute;right:18px;top:20px;font-style:normal;color:light-dark(#9a6b00,var(--gold));font-size:20px}
 .tcard{background:linear-gradient(135deg,rgba(255,200,61,.10),rgba(255,255,255,.03));border:1px solid rgba(255,200,61,.55);border-radius:18px;padding:18px 20px;margin-bottom:14px;color:#fff}
 .tcard p{margin:0}.tc-k{font:700 13px/1.2 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--nsoft)}
 .tc-t{display:flex;align-items:center;gap:8px;margin-top:6px!important;font-weight:700;color:var(--gold)}
@@ -1141,7 +1141,7 @@ a.pl:hover{color:var(--gold)}
 .pl-grid a{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none}
 .pl-grid a:hover{border-color:var(--gold)}.pg-r{min-width:38px;font:700 14px Oswald,sans-serif;color:var(--soft)}
 /* Bereichs-Kacheln */
-.tiles.areas .tile{padding-top:56px}.tiles.areas em{position:absolute;left:20px;top:16px;font-style:normal;font-size:26px}
+.tiles.areas .tile{padding-top:56px}.tiles.areas .tile b{hyphens:auto;overflow-wrap:break-word}.tiles.areas em{position:absolute;left:20px;top:16px;font-style:normal;font-size:26px}
 a.pl{background:none!important;border:0!important;border-bottom:1px dotted currentColor!important;padding:0!important;border-radius:0!important;box-shadow:none!important;display:inline!important;min-height:0!important;font:inherit!important;color:inherit!important;text-transform:none!important}
 .tiles.areas{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:820px){.tiles.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.areas .tile{padding:52px 14px 16px}.tiles.areas .tile span{font-size:14px}.tiles.areas .tile b{font-size:18px}}

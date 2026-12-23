@@ -747,7 +747,7 @@ for (const L of Object.values(LANGS)) {
       author: { '@type': 'Person', name: 'Jonas Rembrink', url: SITE + '/ueber-uns/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + home, logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png', width: 512, height: 512 } }, image: [SITE + '/img/og.png'] }, crumbs([['Darts aktuell', home], ['News', MAP['/news/']], [n.title, n.path]])];
     out(`${n.path.slice(4)}index.html`, tPage({ title: `${n.title} | Darts aktuell`, desc: String(n.teaser || n.title).slice(0, 158), url: n.path, type: 'article', ld },
       `<section class="hero band"><div class="wrap">${tCrumbNav([[T.home, home], ['News', MAP['/news/']], [n.title, n.path]])}
-<article class="lead article">${tMeta(n)}<h1>${esc(n.title)}</h1><p class="date">${T.published} <time datetime="${esc(n.date)}">${dLong(n.date)}</time></p><p>${esc(n.teaser)}</p>${n.body ? `<div class="body">${bodyHtml(n.body)}</div>` : ''}${u ? `<p>${T.moreAt} <a href="${esc(u)}" rel="noopener" target="_blank">${esc(n.source || u)}</a></p>` : ''}
+<article class="lead article">${tMeta(n)}<h1>${esc(n.title)}</h1><p class="date">${T.published} <time datetime="${esc(n.date)}">${dLong(n.date)}</time></p><p>${esc(n.teaser)}</p>${n.body ? `<div class="body">${newsBodyHtml(n.body)}</div>` : ''}${u ? `<p>${T.moreAt} <a href="${esc(u)}" rel="noopener" target="_blank">${esc(n.source || u)}</a></p>` : ''}
 ${tShare(n.path, n.title + ' – Darts aktuell')}<div class="row"><a class="btn-y" href="${MAP['/darts-wm-spielplan/']}">${T.toSchedule}</a><a class="btn-y" href="${MAP['/darts-tippspiel/']}">${T.toPredictor}</a></div></article>
 ${tPromo}
 </div></section>
