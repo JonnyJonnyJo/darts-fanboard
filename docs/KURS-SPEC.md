@@ -112,3 +112,51 @@ Für Rechtshänder formuliert, mit Hinweis für Linkshänder, wo Links/Rechts si
 - Speicherung: `localStorage` (`darts_kurs_v1`); wenn mit Tippspiel-Konto angemeldet (gleicher Supabase-Client wie tippspiel.js),
   Sync in Tabelle `public.kurs_progress (user_id uuid pk default auth.uid(), state jsonb, updated_at)` – RLS: nur eigene Zeile.
 - Ohne JavaScript: Seite zeigt den kompletten Lehrplan (alle 60 Tagestitel, Stufenbeschreibungen) statisch – gut für Google.
+
+
+---
+# Version 2 (23.12.2026) – „10× ausführlicher“ + Tageszeit wie bei Duolingo (ersetzt bei Konflikten alles oben)
+
+Der Nutzer wählt ein **Tagesziel: 15, 30, 45, 60 oder 90 Minuten** (jederzeit änderbar, auch nur für heute).
+Die App stellt daraus den Tagesplan zusammen. Deshalb hat **jeder Tag einen Pool von 6–9 Drills mit Dauer und Priorität**.
+
+## Day (v2) – Änderungen gegenüber v1
+```js
+{
+  tag, stufe, titel, fokus, test,
+  minuten: 45,                 // Richtwert „Standard-Tag“ (wird angezeigt, Plan richtet sich nach dem Tagesziel)
+  lektion: {
+    html: '<p>…</p>',          // Kern-Lektion 300–500 Wörter (das Wichtigste, immer sichtbar)
+    vertiefung: [              // 3–6 aufklappbare Vertiefungen, je 150–450 Wörter, zusammen 900–2000 Wörter
+      { titel: 'Biomechanik: warum der Ellenbogen der Drehpunkt ist', html: '<p>…</p>' }
+    ],
+    fehler: [                  // 3–6 typische Fehlerbilder
+      { bild: 'Pfeil landet immer tief links', ursache: '…', korrektur: '…' }
+    ],
+    merke: ['…', '…', '…']    // 2–4
+  },
+  aufwaermen: { text: 'Konkretes Aufwärmen', minuten: 5 },
+  drills: [                    // 6–9 Drills
+    { id: 't1-d1', titel, wie: '<p>…</p>', minuten: 10, prio: 1,   // prio 1 = Kern (immer), 2 = empfohlen, 3 = Zusatz
+      eingabe, ziel, tipp,
+      varianten: { leichter: 'Ein Satz, wie man es leichter macht', schwerer: 'Ein Satz, wie man es schwerer macht' } }
+  ],
+  challenge: { id, titel, wie, eingabe, medaillen, minuten: 8 },
+  reflexion: '…',
+  hausaufgabe: 'Optional: kleine Aufgabe ohne Board für zwischendurch (Mentales, Video-Analyse, Griff-Gefühl …)'
+}
+```
+**Zeit-Regeln (vom Prüfskript erzwungen):**
+- jeder Drill `minuten` 5–30; `challenge.minuten` 5–15; `aufwaermen.minuten` 3–10
+- prio-1-Drills zusammen 7–15 Min. ⇒ der 15-Minuten-Tag = Aufwärmen (gekürzt auf 3) + prio-1 + Challenge ≈ 15–25 Min.
+- **jede Aufgabe ist echtes Board-Training** mit klarer Darts-Anzahl, Wiederholungen oder Zeitangabe, die zur Dauer passt (Faustregel: 1 Aufnahme à 3 Darts inkl. Holen ≈ 30–40 Sek. ⇒ 10 Min. ≈ 15–20 Aufnahmen ≈ 45–60 Darts)
+- alle Drills zusammen + Aufwärmen + Challenge ≥ 90 Min. (damit auch der 90-Min-Tag voll wird)
+- Drills innerhalb eines Tages unterschiedlich (nicht 6× dasselbe), aber alle zum Fokus des Tages bzw. zur Wiederholung passend
+- ids: `t<tag>-d<n>` mit n = 1…9
+
+## Schwächen-Module (v2)
+`drill` bekommt zusätzlich `minuten` (8–15) und `varianten`; `warum` 250–500 Wörter; `fixes` 4–6.
+
+## Research
+Recherche-Ergebnisse (mit Quellen) liegen in `docs/kurs-research/*.md` – Autoren nutzen sie, schreiben aber in eigenen Worten
+(nichts wörtlich übernehmen), keine Fakten über reale Profis, die nicht in den Quellen belegt sind; im Zweifel weglassen.
