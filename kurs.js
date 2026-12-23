@@ -431,7 +431,7 @@
   function weaknessHtml(tags) {
     const W = K.schwaechen || {};
     if (!tags.length) return '<p class="k-good">Keine klare Schwäche erkennbar – deine Pfeile liegen ausgewogen um das Ziel. Jetzt geht es um Konstanz.</p>';
-    return `<div class="k-weak">${tags.map(tg => { const w = W[tg] || {}; return `<details class="k-acc"><summary><span class="k-tag">${esc(TAG_NAME[tg] || tg)}</span> ${esc(w.titel || '')}</summary><div class="k-prose">${san(w.warum)}${(w.fixes || []).length ? `<p><b>So arbeitest du daran:</b></p><ul>${w.fixes.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${S.hand === 'L' && /links|rechts/.test(tg) ? '<p class="k-small">Linkshänder: „Links“ und „rechts“ meinen die Lage auf dem Board. Die Körperursachen sind bei dir gespiegelt – die Hinweise dazu stehen im Text.</p>' : ''}</div></details>`; }).join('')}</div>`;
+    return `<div class="k-weak">${tags.map(tg => { const w = W[tg] || {}; return `<details class="k-acc"><summary><span class="k-tag">${esc(TAG_NAME[tg] || tg)}</span><span class="k-acc-t">${esc(w.titel || '')}</span></summary><div class="k-prose">${san(w.warum)}${(w.fixes || []).length ? `<p><b>So arbeitest du daran:</b></p><ul>${w.fixes.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${S.hand === 'L' && /links|rechts/.test(tg) ? '<p class="k-small">Linkshänder: „Links“ und „rechts“ meinen die Lage auf dem Board. Die Körperursachen sind bei dir gespiegelt – die Hinweise dazu stehen im Text.</p>' : ''}</div></details>`; }).join('')}</div>`;
   }
   function resultView(t, ev, opts = {}) {
     const st = stufe(ev.level);
@@ -890,7 +890,7 @@
     dlg.addEventListener('close', () => { me.remove(); if (dlg === me) dlg = null; if (onClose) onClose(); });
     dlg.addEventListener('click', e => { if (e.target === dlg) closeDialog(); });
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    const f = dlg.querySelector('[autofocus],button,input,a'); if (f) f.focus();
+    const f = dlg.querySelector('[autofocus]') || dlg.querySelector('button,input,a'); if (f) f.focus(); // [autofocus] zuerst (z. B. „Abbrechen“ beim Zurücksetzen)
     return dlg;
   }
   const closeDialog = () => { const d = dlg; if (!d) return; dlg = null; try { d.close(); } catch (e) { /* egal */ } d.remove(); };
@@ -943,7 +943,7 @@
     const bw = (W - P.l - P.r) / wk.length, Y = v => P.t + (1 - v / top) * (H - P.t - P.b);
     let g = '';
     for (let i = 0; i <= 3; i++) { const v = top * i / 3; g += `<line class="k-grid" x1="${P.l}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="k-ax" x="${P.l - 8}" y="${Y(v)}" text-anchor="end" dominant-baseline="central">${Math.round(v)}</text>`; }
-    const lab = (w, i) => i === wk.length - 1 ? 'diese Woche' : fmtShort(w.a);
+    const lab = (w, i) => i === wk.length - 1 ? 'aktuell' : fmtShort(w.a);
     const bars = wk.map((w, i) => { const x = P.l + i * bw + bw * .2, h = Y(0) - Y(w.m), tip = `Woche ab ${fmtShort(w.a)}: ${w.m} Min., Tagesziel an ${w.met} ${w.met === 1 ? 'Tag' : 'Tagen'} erreicht`;
       return `<g class="k-wb${i === wk.length - 1 ? ' cur' : ''}" tabindex="0" data-tip="${esc(tip)}"><title>${esc(tip)}</title><rect class="k-wb-hit" x="${P.l + i * bw}" y="${P.t}" width="${bw}" height="${H - P.t - P.b}"/>${w.m ? `<path d="M${x} ${Y(0)}V${(Y(0) - h + Math.min(4, h)).toFixed(1)}q0 -${Math.min(4, h)} ${Math.min(4, h)} -${Math.min(4, h)}H${(x + bw * .6 - Math.min(4, h)).toFixed(1)}q${Math.min(4, h)} 0 ${Math.min(4, h)} ${Math.min(4, h)}V${Y(0)}Z"/>` : ''}<text class="k-ax" x="${x + bw * .3}" y="${H - 10}" text-anchor="middle">${esc(lab(w, i))}</text></g>`; }).join('');
     const table = `<details class="k-tbl"><summary>Als Tabelle</summary><div class="k-tablewrap"><table><thead><tr><th>Woche ab</th><th>Minuten</th><th>Tagesziel erreicht</th></tr></thead><tbody>${wk.map(w => `<tr><th scope="row">${fmtShort(w.a)}</th><td>${w.m}</td><td>${w.met} von 7 Tagen</td></tr>`).join('')}</tbody></table></div></details>`;
@@ -961,7 +961,7 @@
     }
     return `<h3 class="k-h3">Tagesziel-Kalender</h3><p class="k-small">Tagesziel aktuell ${goalFor()} Min. · in den letzten 5 Wochen an <b>${met}</b> ${met === 1 ? 'Tag' : 'Tagen'} erreicht.</p>
       <div class="k-cal"><ol class="k-cal-h" aria-hidden="true">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(x => `<li>${x}</li>`).join('')}</ol><ol class="k-cal-g">${cells.join('')}</ol></div>
-      <p class="k-legend k-cal-l"><span class="k-cal-k met">${ICON.flame}</span>Tagesziel erreicht <span class="k-cal-k part"></span>trainiert, unter dem Ziel</p>`;
+      <p class="k-legend k-cal-l"><span class="k-lgi"><span class="k-cal-k met">${ICON.flame}</span>Tagesziel erreicht</span> <span class="k-lgi"><span class="k-cal-k part"></span>trainiert, unter dem Ziel</span></p>`;
   }
   const bestMedal = n => { let m = 0; for (const l of S.log) if (l.d === n && l.ch && l.ch.medal > m) m = l.ch.medal; return m; };
   function planHtml() {
@@ -975,7 +975,7 @@
           return `<li><a class="k-tile ${cls}" href="#tag-${n}" aria-label="Tag ${n}: ${esc(t.titel)}${dn ? ', abgeschlossen' : sk || pre ? ', übersprungen' : n === nx ? ', heute dran' : ''}${m ? ', ' + MEDAL[m] : ''}"><b>${n}</b>${t.test ? ICON.flag : dn ? ICON.check : ''}</a></li>`; }).join('')}</ol>
         ${st.meilenstein ? `<p class="k-small"><b>Meilenstein:</b> ${esc(st.meilenstein)}</p>` : ''}
         ${S.stufeDone[sn] ? `<button type="button" class="k-btn k-ghost k-sm" data-act="cert" data-v="${sn}">Urkunde Stufe ${sn}</button>` : ''}</section>`;
-    }).join('')}<p class="k-legend"><span class="k-tile done"></span>abgeschlossen <span class="k-tile now"></span>dran <span class="k-tile skip"></span>übersprungen <span class="k-tile test">${ICON.flag}</span>Stufentest</p></div>`;
+    }).join('')}<p class="k-legend"><span class="k-lgi"><span class="k-tile done"></span>abgeschlossen</span> <span class="k-lgi"><span class="k-tile now"></span>dran</span> <span class="k-lgi"><span class="k-tile skip"></span>übersprungen</span> <span class="k-lgi"><span class="k-tile test">${ICON.flag}</span>Stufentest</span></p></div>`;
   }
   // Liniendiagramm (SVG): eine y-Achse, direkte Beschriftung am Linienende, Tooltip, Tabellenansicht
   function lineChart({ id, series, yUnit, lowerBetter, ref, title }) {
@@ -984,11 +984,14 @@
     if (all.length < 1) return '<p class="k-small">Noch keine Daten.</p>';
     const xs = [...new Set(all.map(p => p.x))].sort((a, b) => a - b);
     let y0 = Math.min(...all.map(p => p.y), ref ?? Infinity), y1 = Math.max(...all.map(p => p.y), ref ?? -Infinity);
-    const pad = Math.max(5, (y1 - y0) * .15); y0 = Math.max(0, Math.floor((y0 - pad) / 5) * 5); y1 = Math.ceil((y1 + pad) / 5) * 5;
+    const pad = Math.max(5, (y1 - y0) * .15); y0 = Math.max(0, y0 - pad); y1 = y1 + pad;
+    // runde Achsenwerte (10, 20, 25, 50 …) statt krummer Viertel
+    const raw = (y1 - y0) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), stepV = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw) || 10 * mag;
+    y0 = Math.max(0, Math.floor(y0 / stepV) * stepV); y1 = Math.ceil(y1 / stepV) * stepV;
     const X = x => xs.length === 1 ? (P.l + W - P.r) / 2 : P.l + (xs.indexOf(x) / (xs.length - 1)) * (W - P.l - P.r);
     const Y = y => P.t + (1 - (y - y0) / (y1 - y0 || 1)) * (H - P.t - P.b);
-    const ticks = 4; let g = '';
-    for (let i = 0; i <= ticks; i++) { const v = y0 + (y1 - y0) * i / ticks; g += `<line class="k-grid" x1="${P.l}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="k-ax" x="${P.l - 8}" y="${Y(v)}" text-anchor="end" dominant-baseline="central">${Math.round(v)}</text>`; }
+    const ticks = Math.round((y1 - y0) / stepV); let g = '';
+    for (let i = 0; i <= ticks; i++) { const v = y0 + stepV * i; g += `<line class="k-grid" x1="${P.l}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="k-ax" x="${P.l - 8}" y="${Y(v)}" text-anchor="end" dominant-baseline="central">${(Math.round(v * 10) / 10).toLocaleString('de-DE')}</text>`; }
     const lbl = series[0].pts.length ? series : series;
     const step = Math.ceil(xs.length / 8);
     xs.forEach((x, i) => { if (i % step === 0 || i === xs.length - 1) { const p = all.find(q => q.x === x); g += `<text class="k-ax" x="${X(x)}" y="${H - 10}" text-anchor="middle">${esc(p.xl)}</text>`; } });
@@ -1045,7 +1048,7 @@
   function showCert(n) {
     certN = n;
     openDialog(`<h2 class="k-h">Urkunde Stufe ${n}</h2><label class="k-field">Name auf der Urkunde<input type="text" data-name value="${esc(S.name)}" maxlength="60" autocomplete="name"></label><div id="certPrev">${certHtml(n)}</div>
-      <div class="k-row"><button type="button" class="k-btn" data-act="print" data-v="${n}">Drucken / als PDF speichern</button><button type="button" class="k-btn k-ghost" data-act="closeDlg">Schließen</button></div>`, 'k-dlg-cert');
+      <div class="k-row"><button type="button" class="k-btn" data-act="print" data-v="${n}" autofocus>Drucken / als PDF speichern</button><button type="button" class="k-btn k-ghost" data-act="closeDlg">Schließen</button></div>`, 'k-dlg-cert');
   }
   function printCert(n) {
     let p = document.getElementById('k-print'); if (!p) { p = document.createElement('div'); p.id = 'k-print'; document.body.appendChild(p); }
@@ -1127,7 +1130,7 @@
     root.innerHTML = html;
     root.classList.add('k-on');
     paintSync();
-    if (T && T.phase !== 'pick') { bindBoard(); if (boardFocus) { const sv = $('.kb-svg'); sv.focus({ preventScroll: true }); T.kb = true; paintBoard(); } }
+    if (T && T.phase !== 'pick') { bindBoard(); if (boardFocus) { const sv = $('.kb-svg'); sv.focus({ preventScroll: true }); paintBoard(); } } // Fadenkreuz nur, wenn zuletzt per Tastatur gesetzt (T.kb bleibt, wie es war)
     bindCharts();
     tmPaint();
     if (key !== lastView) {
@@ -1212,7 +1215,7 @@
       }
       case 'pickStage': S._pick = +v; render(); break;
       case 'redoPlacement': S.tests.pop(); S._pick = null; startTest('start'); render(); break;
-      case 'startCourse': { const lv = S.tests.length ? evalTest(S.tests[S.tests.length - 1]).level : (S.rec || 1); const p = S._pick && S._pick <= lv ? S._pick : lv; S.startStufe = p; S.cur = (p - 1) * 12 + 1; S.onboarded = true; delete S._pick; save(); location.hash = 'heute'; render(); toast(`Los geht's: Stufe ${p}, Tag ${S.cur}.`); break; }
+      case 'startCourse': { const lv = S.tests.length ? evalTest(S.tests[S.tests.length - 1]).level : (S.rec || 1); const p = S._pick && S._pick <= lv ? S._pick : lv; S.rec = lv; S.startStufe = p; S.cur = (p - 1) * 12 + 1; S.onboarded = true; delete S._pick; save(); location.hash = 'heute'; render(); toast(`Los geht's: Stufe ${p}, Tag ${S.cur}.`); break; }
       case 'read': case 'warm': { if (!n) return; const r = rec(n); r[a] = !r[a]; save(); el.classList.toggle('on', r[a]); el.setAttribute('aria-pressed', r[a]); el.querySelector('span').textContent = a === 'read' ? (r[a] ? 'Gelesen' : 'Lektion gelesen') : (r[a] ? 'Aufgewärmt' : 'Aufwärmen erledigt'); updateDay(n); break; }
       case 'toggle': { const id = el.dataset.id, r = rec(n); if (id === '__c') r.c = r.c ? null : 1; else if (r.r[id]) delete r.r[id]; else r.r[id] = 1; save(); const on = id === '__c' ? !!r.c : !!r.r[id]; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); el.querySelector('span').textContent = on ? 'Erledigt' : ((id === '__c' ? day(n).challenge.eingabe : drillsFor(n).find(d => d.id === id).eingabe).label || 'Als erledigt markieren'); updateDay(n, id); break; }
       case 'step': { const id = el.dataset.id, dn = id === '__bonus' ? bonusDay : n, inEl = (el.closest('.k-num') || root).querySelector('input'); if (!dn || !inEl) return; const cur = inEl.value === '' ? null : +inEl.value; const nv = cur == null ? (+el.dataset.d > 0 ? 1 : 0) : cur + +el.dataset.d; const vv = setVal(id, String(nv), dn); inEl.value = vv ?? ''; if (id !== '__bonus') updateDay(dn, id); else bonusFb(); break; }
@@ -1283,6 +1286,8 @@
     K = { stufen: j.stufen || [], tage: (j.tage || []).map(normDay).sort((a, b) => a.tag - b.tag), schwaechen: j.schwaechen || {} };
     if (!K.tage.length) throw new Error('leer');
     if (S.draft && S.draft.phase) T = S.draft;
+    // Empfehlung immer nach der aktuellen Einstufungsregel (alte Stände hatten z. B. Stufe 4 statt 2 gespeichert)
+    { const st = [...S.tests].reverse().find(x => x && x.ctx === 'start'); if (st) try { S.rec = evalTest(st).level; } catch (e) { /* alter Test unvollständig */ } }
     if (S.cur > 60 && !S.queue.length) S.cur = 61;
     render();
     Sync.init();
