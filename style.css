@@ -1984,3 +1984,6 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 }
 @media(prefers-reduced-motion:reduce){.k-ring-fg,.k-tm-bar{transition:none}}
 /* === KURS END === */
+/* Desktop: Menüleiste mittig zwischen Logo und rechten Knöpfen (23.12.) */
+@media(min-width:1200px){nav ul.nv-l{margin:0 auto;flex:1 1 auto;justify-content:center}}
+@media(min-width:1520px){nav .wrap{position:relative}nav .logo{margin-right:auto}nav ul.nv-l{position:absolute;left:50%;transform:translateX(-50%);flex:none;margin:0}}
