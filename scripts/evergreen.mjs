@@ -92,7 +92,7 @@ export function bioLd(slug, name, url, SITE) {
 }
 
 /* ---------- Weltmeister ---------- */
-const FINALS = [
+export const FINALS = [
   [1994, 'Dennis Priestley', '6:1', 'Phil Taylor'], [1995, 'Phil Taylor', '6:2', 'Rod Harrington'], [1996, 'Phil Taylor', '6:4', 'Dennis Priestley'], [1997, 'Phil Taylor', '6:3', 'Dennis Priestley'],
   [1998, 'Phil Taylor', '6:0', 'Dennis Priestley'], [1999, 'Phil Taylor', '6:2', 'Peter Manley'], [2000, 'Phil Taylor', '7:3', 'Dennis Priestley'], [2001, 'Phil Taylor', '7:0', 'John Part'],
   [2002, 'Phil Taylor', '7:0', 'Peter Manley'], [2003, 'John Part', '7:6', 'Phil Taylor'], [2004, 'Phil Taylor', '7:6', 'Kevin Painter'], [2005, 'Phil Taylor', '7:4', 'Mark Dudbridge'],
@@ -178,7 +178,7 @@ export function evergreenPages({ data, page, intro, crumbNav, crumbs, write, pag
     const years = n => all.filter(f => f[1] === n).map(f => f[0]).sort().join(', ');
     const body = `${byline('Wikipedia (Liste der WM-Finals), PDC')}<div class="wm-days" role="navigation" aria-label="Inhalt"><a href="#liste">Alle Weltmeister</a><a href="#rekord">Rekordweltmeister</a><a href="#rekorde">Rekorde</a><a href="#deutsche">Deutsche bei der WM</a><a href="#faq">FAQ</a></div>
 <h2 id="liste">Alle PDC-Weltmeister seit 1994</h2><p>Die WM-Saison wird nach dem Jahr des Finales benannt: Die WM 2026 wurde vom Dezember 2025 bis Januar 2026 gespielt. Austragungsort war bis 2007 der Circus Tavern in Purfleet, seit 2008 ist es der Alexandra Palace („Ally Pally“) in London.</p>
-${tbl(['WM', 'Weltmeister', 'Finale (Sätze)', 'Finalgegner'], all.map(f => [`<b>${f[0]}</b>`, plIf(f[1], KNOWN), esc(f[2]), plIf(f[3], KNOWN)]))}
+${tbl(['WM', 'Weltmeister', 'Finale (Sätze)', 'Finalgegner'], all.map(f => [f[0] <= 2027 ? `<b><a href="/darts-wm-${f[0]}/">${f[0]}</a></b>` : `<b>${f[0]}</b>`, plIf(f[1], KNOWN), esc(f[2]), plIf(f[3], KNOWN)]))}
 <h2 id="rekord">Rekordweltmeister: WM-Titel pro Spieler</h2>${tbl(['Spieler', 'Titel', 'Jahre'], rank.map(([n, c]) => [plIf(n, KNOWN), `<b>${c}</b>`, years(n)]))}
 <p>Phil Taylor gewann außerdem zwei WM-Titel beim früheren Verband BDO (1990 und 1992) und kommt damit auf insgesamt 16 WM-Titel.</p>
 <h2 id="rekorde">WM-Rekorde</h2><ul>
@@ -225,7 +225,7 @@ ${tbl(['WM', 'Weltmeister', 'Finale (Sätze)', 'Finalgegner'], all.map(f => [`<b
     const ws = seasons.length ? (data.winners || []).filter(w => w.season === seasons[0]) : [];
     const body = `${byline('PDC-Turnierkalender, eigene Recherche')}<div class="wm-days" role="navigation" aria-label="Inhalt"><a href="#termine">Termine</a>${de.length ? '<a href="#deutschland">In Deutschland</a>' : ''}${ws.length ? '<a href="#sieger">Sieger</a>' : ''}<a href="#faq">FAQ</a></div>
 <h2 id="termine">Die nächsten großen Darts-Turniere</h2>${evs.length ? tbl(['Termin', 'Turnier', 'Ort', 'Worum es geht'], evs.map(e => [esc(span(e)), `<b>${esc(e.name)}</b>`, esc(e.location || ''), esc(about(e.name))])) : '<p>Die neuen Termine werden gerade eingetragen.</p>'}
-<p class="note">Termine laut PDC, ohne Gewähr. Die Liste aktualisiert sich automatisch, sobald neue Termine feststehen. TV: Die großen PDC-Turniere zeigt in Deutschland DAZN, die WM 2027 läuft zusätzlich bei SPORT1; ab 2027 teilen sich SPORT1 und ProSiebenSat.1/Joyn das Free-TV – siehe <a href="/darts-im-tv/">Darts im TV 2027</a>, tagesaktuell unter <a href="/darts-heute-im-tv/">Darts heute im TV</a>.</p>
+<p class="note">Zum Eintragen und Abonnieren: <a href="/darts-kalender/">Darts-Kalender (.ics)</a>. Termine laut PDC, ohne Gewähr. Die Liste aktualisiert sich automatisch, sobald neue Termine feststehen. TV: Die großen PDC-Turniere zeigt in Deutschland DAZN, die WM 2027 läuft zusätzlich bei SPORT1; ab 2027 teilen sich SPORT1 und ProSiebenSat.1/Joyn das Free-TV – siehe <a href="/darts-im-tv/">Darts im TV 2027</a>, tagesaktuell unter <a href="/darts-heute-im-tv/">Darts heute im TV</a>.</p>
 ${de.length ? `<h2 id="deutschland">Darts live in Deutschland</h2><ul>${de.map(e => `<li><b>${esc(e.name)}</b> – ${esc(e.location)}, ${esc(span(e))}</li>`).join('')}</ul><p>Dazu kommen sechs Turniere der European Tour in Kiel, Riesa, München, Sindelfingen, Göttingen und Leverkusen – alle Termine, Hallen und Tickets unter <a href="/darts-in-deutschland/">Darts in Deutschland 2027</a>. Die Premier League startet am 4. Februar: <a href="/premier-league-darts/">Premier League Darts 2027</a>.</p>` : ''}
 ${ws.length ? `<h2 id="sieger">Die Sieger ${seasons[0]}</h2>${tbl(['Turnier', 'Sieger', 'Finale'], ws.map(w => [esc(w.tournament), plIf(w.winner, KNOWN), esc(w.final || '')]))}` : ''}
 <p class="co-near"><a href="/darts-heute/">Darts heute</a><a href="/darts-weltmeister/">Alle Weltmeister</a><a href="/pdc-weltrangliste/">Weltrangliste</a><a href="/darts-tippspiel/">Tippspiel</a></p>`;

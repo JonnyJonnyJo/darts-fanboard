@@ -501,7 +501,7 @@ write('darts-wm-spielplan/index.html', page(
         location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, image: SITE + '/img/og.png', subEvent: wmSubEvents() }] },
   intro('Darts-WM 2027 <span>Spielplan</span>', 'Alle Runden, Sessions und Uhrzeiten (deutsche Zeit) der Weltmeisterschaft im Alexandra Palace – mit Paarungen und Ergebnissen, sobald sie feststehen.', crumbNav([['Startseite', '/'], ['Darts-WM Spielplan', '/darts-wm-spielplan/']]), ['/darts-wm-spielplan/', 'Darts-WM 2027: kompletter Spielplan mit deutschen Uhrzeiten und Ergebnissen 🎯'])
   + tippCta('/darts-tippspiel/', '🎯 Jetzt mittippen – die WM läuft!', 'Kostenlos und ohne Abo: Tipp die Spiele aus dem Spielplan und kletter ins Live-Ranking. Jeden Tag neue Spiele bis zum Finale am 3. Januar.', 'Jetzt mittippen')
-  + (staticMatches ? `<section class="band" id="sessions">${staticMatches}</section>` : '') + wmFirst(section('spielplan')) + (gerStatic ? `<section class="band">${gerStatic}</section>` : '') + `<section class="band"><div class="wrap">${tippPromo}</div></section>` + section('turniere'),
+  + `<section class="band"><div class="wrap"><p class="co-near"><a href="/darts-kalender/">📅 Spielplan in den Kalender eintragen (.ics)</a><a href="/darts-wm-statistik/">WM-Statistik</a><a href="/liveticker/">Liveticker</a></p></div></section>` + (staticMatches ? `<section class="band" id="sessions">${staticMatches}</section>` : '') + wmFirst(section('spielplan')) + (gerStatic ? `<section class="band">${gerStatic}</section>` : '') + `<section class="band"><div class="wrap">${tippPromo}</div></section>` + section('turniere'),
   ['app', 'db', 'news']
 ));
 pages.push({ url: '/darts-wm-spielplan/', pri: '0.9', freq: 'hourly' });
@@ -597,7 +597,7 @@ pages.push({ url: '/darts-tippspiel/', pri: '0.9', freq: 'daily' });
 // Foren (22.12.2026): Tipprunden-Forum (Button bei der Oche-Liga) und Verbesserungsvorschläge (Über uns)
 const forumPage = (url, title, desc, h1, text, crumbsL, board) => {
   write(url.slice(1) + 'index.html', page({ title, desc, url },
-    intro(h1, text, crumbNav(crumbsL)) + `<section class="band"><div class="wrap"><div id="forum" class="forum" data-board="${board}"><noscript>Für das Forum wird JavaScript benötigt.</noscript></div></div></section>`,
+    intro(h1, text, crumbNav(crumbsL)) + `<section class="band"><div class="wrap"><div id="forum" class="forum" data-board="${board}"><noscript>Für das Forum wird JavaScript benötigt.</noscript></div><p class="note">Bitte fair bleiben. Unpassende Beiträge kannst du mit „Melden“ unter dem Beitrag oder per Mail an <a href="mailto:info@dartsaktuell.com">info@dartsaktuell.com</a> melden; wir prüfen das zeitnah und löschen, was nicht passt. Mehr im <a href="/impressum.html">Impressum</a>.</p></div></section>`,
     ['db', 'forum']));
   pages.push({ url, pri: '0.5', freq: 'daily' });
 };
@@ -924,6 +924,11 @@ for (const m of data.matches) for (const n of [m.player1, m.player2]) if (n && !
 if (DRAW) for (const t of DRAW.ties) for (const n of [t.p1, t.p2]) if (!plMap.has(n)) plMap.set(n, { name: n, r: null });
 const players = [...plMap.values()].map(p => ({ ...p, slug: slugify(p.name) })).filter(p => p.slug);
 const { bioBlock, bioLd } = await import('./evergreen.mjs'); // Steckbriefe (nur DE)
+// Runde 5 (nur DE): Kalender-Dateien (.ics) und WM-Bilanz je Spieler
+const R5m = await import('./runde5.mjs');
+const R5S = (await import('./runde4.mjs')).wmStand(data, tpWm ? tpWm.id : null);
+const R5CAL = R5m.calendarFiles({ data, wmId: tpWm ? tpWm.id : null, write, slugify, GER, TZ, TV: TV_DE });
+console.log(`Kalender: ${R5CAL.counts.sessions} Sessions, ${R5CAL.counts.deutsche} Spiele der Deutschen, ${R5CAL.counts.players} Spieler, ${R5CAL.counts.turniere} Turniere`);
 for (const p of players) ALT[`${PL_BASE.de}${p.slug}/`] = { de: `${PL_BASE.de}${p.slug}/`, en: `${PL_BASE.en}${p.slug}/`, nl: `${PL_BASE.nl}${p.slug}/` };
 ALT['/erinnerung-abmelden/'] = { de: '/erinnerung-abmelden/', en: '/en/unsubscribe/', nl: '/nl/afmelden/' };
 ALT['/liveticker/'] = ALT['/liveticker/'] || { de: '/liveticker/', en: PATHS.en['/liveticker/'], nl: PATHS.nl['/liveticker/'] };
@@ -975,6 +980,7 @@ for (const C of ['de', 'en', 'nl']) {
     const body = `<section class="band"><div class="wrap pl-page">
 <h2>${X.wm}</h2>${ms.length ? `${nextM ? `<p class="pl-next"><b>${X.next}:</b> ${dOf(nextM.starts_at)}, ${tOf(nextM.starts_at)} – ${X.vs} ${esc(nextM.player1 === p.name ? nextM.player2 : nextM.player1)} (${esc(rt[nextM.round] || nextM.round)})${C === 'de' ? ` · ${SESS_L[sessOf(nextM.starts_at)]} · TV: ${TV_DE}` : ''}</p>` : ''}${lost ? `<p class="pl-out">${X.out(rt[lost.round] || lost.round)}</p>` : ''}
 <table class="stack"><thead><tr>${X.th.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : (drawOpp(p.name) ? `<p class="pl-next"><b>${{ de: '1. Runde', en: 'First round', nl: 'Eerste ronde' }[C]}:</b> ${X.vs} <a href="${plBase}${slugify(drawOpp(p.name))}/">${esc(drawOpp(p.name))}</a> – ${{ de: 'Termin folgt', en: 'date to be confirmed', nl: 'datum volgt' }[C]}${(() => { const t = DRAW.ties.find(t => t.p1 === p.name || t.p2 === p.name); return ` · <a href="${WM_MATCH_BASE[C]}${slugify(t.p1)}-vs-${slugify(t.p2)}/">${{ de: 'Vorschau zum Spiel', en: 'Match preview', nl: 'Voorbeschouwing' }[C]}</a> · <a href="${C === 'de' ? '/darts-wm-turnierbaum/' : PATHS[C]['/darts-wm-turnierbaum/']}">${{ de: 'Turnierbaum', en: 'Bracket', nl: 'Toernooischema' }[C]}</a>`; })()}</p>` : `<p>${X.wmNone}</p>`)}
+${C === 'de' ? R5m.playerWm(R5S, p.name, { esc, cal: R5CAL }) : ''}
 ${C === 'de' ? bioBlock(p.slug, esc) : ''}
 ${storyUrl ? `<p><a class="btn-y" href="${storyUrl}">${X.story} ${esc(p.name)}</a></p>` : ''}
 ${neigh.length ? `<h2>${X.neigh}</h2><p class="co-near">${neigh.map(x => `<a href="${plBase}${x.slug}/">${x.r.rank}. ${esc(x.name)}</a>`).join(' ')}</p>` : ''}
@@ -1020,6 +1026,7 @@ evergreenPages({ data, page, intro, crumbNav, crumbs, write, pages, esc, slugify
 // SEO-Runde 4 (nur DE): WM-2027-Archiv, Premier League 2027, Darts im TV, Darts in Deutschland, Preisgeld, Rekorde, Weiterleitungen alter News
 const { runde4Pages, wmNachher } = await import('./runde4.mjs');
 const R4 = runde4Pages({ data, DRAW, GER, oom, esc, slugify, write, page, intro, crumbNav, crumbs, pages, SITE, tippPromo, OUT, plSlugs: new Set(players.map(p => p.slug)), wmId: tpWm ? tpWm.id : null, plTour: tpTours.find(t => /^premier-league/.test(t.slug || '')) || null });
+R5m.runde5Pages({ data, GER, esc, slugify, write, page, intro, crumbNav, crumbs, pages, SITE, tippPromo, plSlugs: new Set(players.map(p => p.slug)), wmId: tpWm ? tpWm.id : null, cal: R5CAL });
 { const { affPrivacy } = await import('./affiliate.mjs'); const dp = path.join(OUT, 'datenschutz.html'), add = affPrivacy();
   if (add && fs.existsSync(dp)) { const h = fs.readFileSync(dp, 'utf8'); if (h.includes('<h2>6. Deine Rechte</h2>')) fs.writeFileSync(dp, h.replace('<h2>6. Deine Rechte</h2>', add + '\n<h2>6. Deine Rechte</h2>')); else console.warn('Datenschutz: Stelle für den Affiliate-Absatz nicht gefunden'); } }
 wmIntl({ DRAW, data, oom, esc, slugify, write, crumbs, pages, PAGERS, PATHS, PL_BASE, SITE });

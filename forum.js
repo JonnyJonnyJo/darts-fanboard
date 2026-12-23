@@ -61,7 +61,7 @@
     const th = t.data;
     let voted = false; if (FB && user) { const v = await sb.from('forum_votes').select('thread_id').eq('thread_id', id).eq('user_id', user.id).maybeSingle(); voted = !!v.data; }
     const own = r => user && (r.user_id === user.id);
-    const tools = (r, kind) => `${own(r) || admin ? `<button type="button" class="fo-x" data-del="${kind}:${r.id}">${T.del}</button>` : ''}${admin ? `<button type="button" class="fo-x" data-hide="${kind}:${r.id}:${r.hidden ? 0 : 1}">${r.hidden ? T.show : T.hide}</button>` : ''}${user && !own(r) ? `<a class="fo-x" href="mailto:info@dartsaktuell.com?subject=${encodeURIComponent('Forum melden: ' + kind + ' ' + r.id)}">${T.report}</a>` : ''}`;
+    const tools = (r, kind) => `${own(r) || admin ? `<button type="button" class="fo-x" data-del="${kind}:${r.id}">${T.del}</button>` : ''}${admin ? `<button type="button" class="fo-x" data-hide="${kind}:${r.id}:${r.hidden ? 0 : 1}">${r.hidden ? T.show : T.hide}</button>` : ''}${!own(r) ? `<a class="fo-x" href="mailto:info@dartsaktuell.com?subject=${encodeURIComponent('Forum melden: ' + kind + ' ' + r.id)}">${T.report}</a>` : ''}`;
     document.title = th.title + ' – Forum | Darts aktuell';
     root.innerHTML = `<p><a href="#" class="fo-back">${T.back}</a></p>
       <article class="fo-th${th.hidden ? ' hid' : ''}"><h2>${esc(th.title)}</h2>

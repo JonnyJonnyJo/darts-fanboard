@@ -159,7 +159,7 @@ export function runde4Pages(c) {
 <h3>Meiste 180er in einem Spiel</h3>${tbl(['Spieler', '180er', 'Spiel', 'Runde'], top180.map(e => [pl(e[0]), `<b>${e[2]['180s']}</b>`, `gegen ${pl(e[1])}`, esc(e[3].round)]))}
 ${comb180.length ? `<p>Die meisten 180er zusammen: ${comb180.map(([m, n]) => `${pl(m.player1)} gegen ${pl(m.player2)} mit <b>${n}</b> (${esc(m.round)})`).join('; ')}. Insgesamt fielen in den erfassten Spielen ${sum180.toLocaleString('de-DE')} Maximum-Würfe.</p>` : ''}
 <h3>Höchste Finishes</h3>${tbl(['Spieler', 'Finish', 'Spiel', 'Runde'], topCo.map(e => [pl(e[0]), `<b>${e[2].highest_checkout}</b>`, `gegen ${pl(e[1])}`, esc(e[3].round)]))}
-<p>Zum Vergleich: die Rekorde aller WMs stehen unter <a href="/darts-rekorde/">Darts-Rekorde</a>.</p>` : '';
+<p>Alle Spieler im Vergleich: <a href="/darts-wm-statistik/">WM-Statistik</a>. Zum Vergleich: die Rekorde aller WMs stehen unter <a href="/darts-rekorde/">Darts-Rekorde</a>.</p>` : '';
     // Weg des Weltmeisters / Finale
     const statLine = (m, p) => { if (!m.stats || !m.stats.p1) return ''; const s = m.player1 === p ? m.stats.p1 : m.stats.p2; return s && s.average ? `${num(s.average)}` : ''; };
     const pathOf = p => D.filter(m => m.player1 === p || m.player2 === p).sort((x, y) => ri(x.round) - ri(y.round));
