@@ -1519,3 +1519,9 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 .btn-wa{color:#05210f!important}
 :root[data-theme=light] .home .band:not(.hero):not(.tphero) .eyebrow{color:#8a5f00}
 @media(prefers-color-scheme:light){:root:not([data-theme]) .home .band:not(.hero):not(.tphero) .eyebrow{color:#8a5f00}}
+/* 7) FAQ-Fragen: ganze Zeile antippbar (vorher nur 25 px hoch) */
+.faq details{padding:0}
+.faq summary{padding:11px 14px;min-height:44px;box-sizing:border-box}
+.faq details>:not(summary){margin-inline:14px}.faq details>:last-child:not(summary){margin-bottom:12px}
+/* 8) Fußzeile am Handy: Linkzeilen mit mehr Abstand zum sicheren Antippen */
+@media(max-width:700px){footer p:has(a:nth-of-type(3)),footer li{line-height:2}}
