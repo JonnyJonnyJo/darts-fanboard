@@ -14,12 +14,12 @@ const RT = {
     'Abend 1': 'Night 1', 'Abend 2': 'Night 2', 'Abend 3': 'Night 3', 'Abend 4': 'Night 4', 'Abend 5': 'Night 5', 'Abend 6': 'Night 6', 'Abend 7': 'Night 7', 'Abend 8': 'Night 8', 'Abend 9': 'Night 9', 'Abend 10': 'Night 10', 'Abend 11': 'Night 11', 'Abend 12': 'Night 12', 'Abend 13': 'Night 13', 'Abend 14': 'Night 14', 'Abend 15': 'Night 15', 'Abend 16': 'Night 16', 'Abend 17': 'Night 17', 'Play-offs': 'Play-offs', 'Gruppenphase': 'Group stage',
     'Wer wird Weltmeister?': 'Who will be world champion?', 'Wer gewinnt das Bahrain Darts Masters?': 'Who will win the Bahrain Darts Masters?', 'Wer gewinnt das Dubai Darts Masters?': 'Who will win the Dubai Darts Masters?', 'Wer gewinnt die World Masters 2027?': 'Who will win the 2027 World Masters?', 'Wer gewinnt die Premier League 2027?': 'Who will win the 2027 Premier League?', 'Wer ist nach der Ligaphase Tabellenerster?': 'Who will top the table after the league phase?',
     'Wer wird Vize-Weltmeister?': 'Who will be the runner-up?', 'Wie weit kommt Titelverteidiger Luke Littler?': 'How far will defending champion Luke Littler go?', 'Wie weit kommt der beste deutsche Spieler?': 'How far will the best German player go?', 'Wie viele 9-Darter fallen im ganzen Turnier?': 'How many nine-darters will be thrown in the whole tournament?',
-    'WM-Auslosung': 'World Championship draw', '17:30 Uhr': '4:30pm UK time', 'Darts-WM 2027': 'World Darts Championship 2027', 'Europameisterschaft': 'European Championship', 'Start in Glasgow, Finale in London': 'Opens in Glasgow, final in London', 'Darts-WM': 'World Championship' },
+    'WM-Auslosung': 'World Championship draw', '17:30 Uhr': '4:30pm UK time', 'Darts-WM 2027': 'World Darts Championship 2027', 'Europameisterschaft': 'European Championship', 'Start in Glasgow, Finale in London': 'Opens in Glasgow, final in London', 'Darts-WM': 'World Championship', 'WM 2026': 'World Championship 2026', 'WM 2027': 'World Championship 2027' },
   nl: { '1. Runde': '1e ronde', '2. Runde': '2e ronde', '3. Runde': '3e ronde', 'Achtelfinale': 'Achtste finale', 'Viertelfinale': 'Kwartfinale', 'Halbfinale': 'Halve finale', 'Finale': 'Finale', 'Weltmeister': 'Wereldkampioen',
     'Abend 1': 'Speelavond 1', 'Abend 2': 'Speelavond 2', 'Abend 3': 'Speelavond 3', 'Abend 4': 'Speelavond 4', 'Abend 5': 'Speelavond 5', 'Abend 6': 'Speelavond 6', 'Abend 7': 'Speelavond 7', 'Abend 8': 'Speelavond 8', 'Abend 9': 'Speelavond 9', 'Abend 10': 'Speelavond 10', 'Abend 11': 'Speelavond 11', 'Abend 12': 'Speelavond 12', 'Abend 13': 'Speelavond 13', 'Abend 14': 'Speelavond 14', 'Abend 15': 'Speelavond 15', 'Abend 16': 'Speelavond 16', 'Abend 17': 'Speelavond 17', 'Play-offs': 'Play-offs', 'Gruppenphase': 'Groepsfase',
     'Wer wird Weltmeister?': 'Wie wordt wereldkampioen?', 'Wer gewinnt das Bahrain Darts Masters?': 'Wie wint de Bahrain Darts Masters?', 'Wer gewinnt das Dubai Darts Masters?': 'Wie wint de Dubai Darts Masters?', 'Wer gewinnt die World Masters 2027?': 'Wie wint de World Masters 2027?', 'Wer gewinnt die Premier League 2027?': 'Wie wint de Premier League 2027?', 'Wer ist nach der Ligaphase Tabellenerster?': 'Wie staat bovenaan na de competitiefase?',
     'Wer wird Vize-Weltmeister?': 'Wie wordt tweede?', 'Wie weit kommt Titelverteidiger Luke Littler?': 'Hoe ver komt titelverdediger Luke Littler?', 'Wie weit kommt der beste deutsche Spieler?': 'Hoe ver komt de beste Duitse speler?', 'Wie viele 9-Darter fallen im ganzen Turnier?': 'Hoeveel negendarters worden er in het hele toernooi gegooid?',
-    'WM-Auslosung': 'Loting WK', '17:30 Uhr': '17:30 uur', 'Darts-WM 2027': 'WK darts 2027', 'Europameisterschaft': 'EK darts', 'Start in Glasgow, Finale in London': 'Start in Glasgow, finale in Londen', 'Darts-WM': 'WK darts' }
+    'WM-Auslosung': 'Loting WK', '17:30 Uhr': '17:30 uur', 'Darts-WM 2027': 'WK darts 2027', 'Europameisterschaft': 'EK darts', 'Start in Glasgow, Finale in London': 'Start in Glasgow, finale in Londen', 'Darts-WM': 'WK darts', 'WM 2026': 'WK 2026', 'WM 2027': 'WK 2027' }
 };
 
 // Texte der Oche-Liga in tippspiel.js (ersetzen den Block /*W*/…/*W*/ als Ganzes)
@@ -632,6 +632,10 @@ const EN = {
     ['Alles rund um die Darts-WM im Ally Pally und die großen PDC-Turniere.', 'Everything about the World Darts Championship at Ally Pally and the big PDC events.'],
     ['aria-label="WM kompakt"', 'aria-label="World Championship at a glance"'], ['<h2>WM kompakt</h2>', '<h2>At a glance</h2>'],
     ['<p id="countLabel">Die WM läuft! Finale am Sonntag, 3. Januar, im Alexandra Palace.</p>', '<p id="countLabel">The World Championship is on! Final on Sunday 3 January at Alexandra Palace.</p>'],
+    // Live-Kopf der Startseite (während der WM sichtbar) – war auf EN/NL noch deutsch
+    ['<p class="eyebrow">Darts-WM 2027 · Alexandra Palace</p><h2>Live-Ergebnisse <span>&amp; Partien</span></h2>', '<p class="eyebrow">World Darts Championship 2027 · Alexandra Palace</p><h2>Live scores <span>&amp; matches</span></h2>'],
+    ['Alle Spiele des Tages mit Zwischenstand in Sätzen und Legs – aktualisiert sich alle 30 Sekunden von selbst.', 'All of today’s matches with live scores in sets and legs – updates itself every 30 seconds.'],
+    ['>Zum Liveticker</a>', '>Live scores</a>'], ['>Kompletter Spielplan</a> <a class="btn-ghost"', '>Full schedule</a> <a class="btn-ghost"'],
     ['<small>Tage</small>', '<small>Days</small>'], ['<small>Std</small>', '<small>Hrs</small>'], ['<small>Sek</small>', '<small>Sec</small>'],
     ['<li><b>Teilnehmer</b><span>128 Spieler</span></li>', '<li><b>Field</b><span>128 players</span></li>'],
     ['<li><b>Eröffnung</b><span>Fr 11.12., 20:00</span></li>', '<li><b>Opening night</b><span>Fri 11 Dec, 7pm</span></li>'],
@@ -744,6 +748,8 @@ const EN = {
       ["showAll ? 'Weniger anzeigen' : `Alle ${upcoming.length} Termine`", "showAll ? 'Show fewer' : `All ${upcoming.length} dates`"],
       ["season ? `Sieger ${season}` : 'Sieger'", "season ? `Winners ${season}` : 'Winners'"],
       ['<td>${esc(w.tournament)}</td>', '<td>${esc(tr(w.tournament))}</td>'],
+      // Finale-Spalte kommt deutsch aus `winners` (z. B. „7:1 gegen Gian van Veen“)
+      ["<td>${esc(w.final || '')}</td>", "<td>${esc(String(w.final || '').replace(/Finale gegen/g, 'Final v').replace(/gegen die Niederlande/g, 'v the Netherlands').replace(/\\bgegen\\b/g, 'v'))}</td>"],
       ["toLocaleDateString('de-DE', { weekday: 'short' })", "toLocaleDateString('en-GB', { weekday: 'short' })"],
       ["toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: TZ })", "toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: TZ })"],
       ['`<li class="sess">${time} Uhr · ${esc(m.round)} · Best of ${m.best_of}</li>`', '`<li class="sess">${time} · ${esc(tr(m.round))} · best of ${m.best_of}</li>`'],
@@ -822,6 +828,10 @@ const NL = {
     ['Alles rund um die Darts-WM im Ally Pally und die großen PDC-Turniere.', 'Alles over het WK darts in Ally Pally en de grote PDC-toernooien.'],
     ['aria-label="WM kompakt"', 'aria-label="WK in het kort"'], ['<h2>WM kompakt</h2>', '<h2>WK in het kort</h2>'],
     ['<p id="countLabel">Die WM läuft! Finale am Sonntag, 3. Januar, im Alexandra Palace.</p>', '<p id="countLabel">Het WK is begonnen! Finale op zondag 3 januari in Alexandra Palace.</p>'],
+    // Live-Kopf der Startseite (während der WM sichtbar) – war auf EN/NL noch deutsch
+    ['<p class="eyebrow">Darts-WM 2027 · Alexandra Palace</p><h2>Live-Ergebnisse <span>&amp; Partien</span></h2>', '<p class="eyebrow">WK darts 2027 · Alexandra Palace</p><h2>Live-uitslagen <span>&amp; wedstrijden</span></h2>'],
+    ['Alle Spiele des Tages mit Zwischenstand in Sätzen und Legs – aktualisiert sich alle 30 Sekunden von selbst.', 'Alle wedstrijden van vandaag met tussenstand in sets en legs – ververst elke 30 seconden vanzelf.'],
+    ['>Zum Liveticker</a>', '>Naar de liveticker</a>'], ['>Kompletter Spielplan</a> <a class="btn-ghost"', '>Volledig speelschema</a> <a class="btn-ghost"'],
     ['<small>Tage</small>', '<small>Dagen</small>'], ['<small>Std</small>', '<small>Uur</small>'], ['<small>Sek</small>', '<small>Sec</small>'],
     ['<li><b>Teilnehmer</b><span>128 Spieler</span></li>', '<li><b>Deelnemers</b><span>128 spelers</span></li>'],
     ['<li><b>Eröffnung</b><span>Fr 11.12., 20:00</span></li>', '<li><b>Openingsavond</b><span>vr 11 dec, 20:00</span></li>'],
@@ -935,6 +945,8 @@ const nlJs = {
     ["showAll ? 'Weniger anzeigen' : `Alle ${upcoming.length} Termine`", "showAll ? 'Minder tonen' : `Alle ${upcoming.length} data`"],
     ["season ? `Sieger ${season}` : 'Sieger'", "season ? `Winnaars ${season}` : 'Winnaars'"],
     ['<td>${esc(w.tournament)}</td>', '<td>${esc(tr(w.tournament))}</td>'],
+    // Finale-Spalte kommt deutsch aus `winners` (z. B. „7:1 gegen Gian van Veen“)
+    ["<td>${esc(w.final || '')}</td>", "<td>${esc(String(w.final || '').replace(/Finale gegen/g, 'Finale tegen').replace(/gegen die Niederlande/g, 'tegen Nederland').replace(/\\bgegen\\b/g, 'tegen'))}</td>"],
     ["toLocaleDateString('de-DE', { weekday: 'short' })", "toLocaleDateString('nl-NL', { weekday: 'short' })"],
     ["toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: TZ })", "toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit', timeZone: TZ })"],
     ['`<li class="sess">${time} Uhr · ${esc(m.round)} · Best of ${m.best_of}</li>`', '`<li class="sess">${time} uur · ${esc(tr(m.round))} · best of ${m.best_of}</li>`'],
