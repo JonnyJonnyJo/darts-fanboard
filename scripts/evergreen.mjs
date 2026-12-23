@@ -105,9 +105,8 @@ const FINALS = [
 
 const BEGRIFFE = [
   ['180 (Maximum)', 'Die höchste Punktzahl einer Aufnahme: dreimal Triple 20.'],
-  ['Average', 'Durchschnittliche Punktzahl pro Aufnahme mit drei Pfeilen. Weltklasse-Spieler liegen bei 100 und mehr.'],
-  ['First-9-Average', 'Average der ersten neun Pfeile eines Legs – zeigt, wie stark jemand punktet, bevor es ans Auschecken geht.'],
   ['Aufnahme (Visit)', 'Die drei Pfeile, die ein Spieler hintereinander wirft.'],
+  ['Average', 'Durchschnittliche Punktzahl pro Aufnahme mit drei Pfeilen. Weltklasse-Spieler liegen bei 100 und mehr.'],
   ['Barrel', 'Das Griffstück des Pfeils; bestimmt Gewicht und Gefühl.'],
   ['Bed', 'Englisch für ein Feld der Scheibe, etwa das Triple-20-Bed.'],
   ['Big Fish', 'Das höchste mögliche Finish: 170 (T20, T20, Bull).'],
@@ -118,8 +117,9 @@ const BEGRIFFE = [
   ['Bust (Überworfen)', 'Wer mehr Punkte wirft, als er noch hat, auf 1 landet oder ohne Doppel auf 0 kommt, hat sich überworfen. Die Aufnahme zählt nicht.'],
   ['Caller', 'Der Schiedsrichter auf der Bühne, der die Punkte ansagt.'],
   ['Checkout', 'Das Auschecken eines Legs mit dem letzten Pfeil auf ein Doppel. Die Checkout-Quote gibt an, wie viele Würfe auf ein Doppel treffen.'],
-  ['Double In / Double Out', 'Beim Double Out muss das Leg mit einem Doppel beendet werden. Beim Double In (z. B. beim World Grand Prix) zählt ein Spieler erst ab dem ersten Doppel-Treffer.'],
   ['Doppel / Triple', 'Der äußere schmale Ring zählt doppelt, der innere Ring dreifach.'],
+  ['Double In / Double Out', 'Beim Double Out muss das Leg mit einem Doppel beendet werden. Beim Double In (z. B. beim World Grand Prix) zählt ein Spieler erst ab dem ersten Doppel-Treffer.'],
+  ['First-9-Average', 'Average der ersten neun Pfeile eines Legs – zeigt, wie stark jemand punktet, bevor es ans Auschecken geht.'],
   ['Flight', 'Die „Flügel“ am Ende des Pfeils, die den Flug stabilisieren.'],
   ['Hold', 'Ein Leg mit eigenem Anwurf gewinnen.'],
   ['Leg', 'Ein Spiel von 501 auf 0.'],

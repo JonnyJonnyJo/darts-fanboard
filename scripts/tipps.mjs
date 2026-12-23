@@ -31,7 +31,7 @@ const C = {
       ['Wie atmet man beim Darts richtig?', 'Vor der Aufnahme ruhig ein- und ausatmen und in der natürlichen Atempause werfen, wenn sich der Brustkorb nicht bewegt.'],
       ['Wie trainiert man Doppel im Darts?', 'Mit Übungen wie Bob’s 27 oder Around the Clock nur auf Doppel – und mit einem Lieblingsdoppel wie D16 oder D20, das du besonders oft übst.'],
       ['Wie lange sollte man Darts trainieren?', 'Drei- bis viermal pro Woche 45 bis 60 Minuten bringen mehr als seltene, sehr lange Einheiten.']],
-    more: 'Mehr zum Weiterlesen', links: [['/darts-regeln/', 'Darts-Regeln einfach erklärt'], ['/checkout-rechner/', 'Checkout-Tabelle 170 bis 2'], ['/darts-punkte-rechner/', 'Punkte-Rechner fürs eigene Board'], ['/darts-tippspiel/', 'Kostenloses WM-Tippspiel']]
+    more: 'Mehr zum Weiterlesen', links: [['/darts-kurs/', 'Darts-Kurs: 60 Tage Training mit täglichen Aufgaben'], ['/darts-regeln/', 'Darts-Regeln einfach erklärt'], ['/checkout-rechner/', 'Checkout-Tabelle 170 bis 2'], ['/darts-punkte-rechner/', 'Punkte-Rechner fürs eigene Board'], ['/darts-tippspiel/', 'Kostenloses WM-Tippspiel']]
   },
   en: {
     url: '/en/darts-tips/', crumb: 'Darts tips', home: 'Home',
