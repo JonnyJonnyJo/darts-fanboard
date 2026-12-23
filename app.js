@@ -47,7 +47,7 @@ for(let n=1;n<=20;n++){
 }
 TH.push({v:25,l:'25',k:'s',c:4});
 TH.push({v:50,l:'Bull',k:'d',c:5,fin:true});
-const RANK={D20:0,D16:.5,D18:1,D8:1.5,D12:1.5,D10:1.5,D4:2.5,D14:3,D6:4,D1:6,Bull:3.5};
+const RANK={D20:0,D16:.5,D18:1,D8:1.5,D12:1.5,D10:1.5,D19:2,D4:2.5,D14:3,D17:3,D15:3.5,D6:4,D13:4.5,D9:5,D11:5.5,D7:5.5,D5:5.5,D2:5.5,D3:6,D1:6,Bull:3.5};
 const FIN=TH.filter(t=>t.fin).map(t=>({...t,r:RANK[t.l]??4.5}));
 const B1={},B2={},B3={},pair={};
 for(const f of FIN)if(!B1[f.v]||f.r<B1[f.v].cost)B1[f.v]={cost:f.r,d:[f]};
@@ -74,6 +74,7 @@ const coShow=v=>{
   $('conote').textContent=r?`${r.length} ${r.length===1?'Dart':'Darts'} bis zum Leg-Gewinn.`:'Diese Zahl lässt sich mit drei Darts nicht auf einem Doppel beenden – klassische „Bogey-Number“. Stell dir lieber ein gutes Finish für die nächste Aufnahme.';
 };
 $('coin').addEventListener('input',e=>{if(e.target.value)coShow(e.target.value)});
+$('coin').addEventListener('change',e=>{coShow(e.target.value);e.target.value=$('conum').textContent});
 $('corange').addEventListener('input',e=>{$('coin').value=e.target.value;coShow(e.target.value)});
 $('presets').innerHTML=[170,167,141,121,100,81,40,32].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
 $('presets').addEventListener('click',e=>{const n=e.target.dataset.n;if(n){$('coin').value=n;coShow(n)}});
