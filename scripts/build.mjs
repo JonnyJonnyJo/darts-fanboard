@@ -777,15 +777,16 @@ for (const L of Object.values(LANGS)) {
   const wkL = BX(C).wkLinks;
   const wkLinks = cur => C === 'nl' ? nlWkLinks(cur) : !wkL ? '' : `<section class="band"><div class="wrap"><h2>${wkL.h}</h2><div class="row">${wkL.items.filter(([, , o]) => o !== 'res' || data.matches.some(m => m.sets1 != null && m.sets2 != null)).map(([l, u]) => [l, MAP[u] || u]).filter(([, u]) => u !== cur).map(([l, u]) => `<a class="btn-y" href="${u}">${l}</a>`).join('')}</div></div></section>`;
   // News
-  out(`${MAP['/news/'].slice(4)}index.html`, tPage({ title: P.news.title, desc: P.news.desc, url: MAP['/news/'], de: '/news/', ld: crumbs([['Darts aktuell', home], ['News', MAP['/news/']]]) },
-    tIntro(P.news.h1, P.news.intro, tCrumbNav([[T.home, home], ['News', MAP['/news/']]])) + `<section class="band"><div class="wrap"><div class="newslist">${news.map(n => tCard(n, 'h2')).join('')}</div></div></section>` + wkLinks(MAP['/news/'])));
+  const NEWSL = { en: 'News', nl: 'Nieuws', es: 'Noticias', fr: 'Actualités' }[C] || 'News';
+  out(`${MAP['/news/'].slice(4)}index.html`, tPage({ title: P.news.title, desc: P.news.desc, url: MAP['/news/'], de: '/news/', ld: crumbs([['Darts aktuell', home], [NEWSL, MAP['/news/']]]) },
+    tIntro(P.news.h1, P.news.intro, tCrumbNav([[T.home, home], [NEWSL, MAP['/news/']]])) + `<section class="band"><div class="wrap"><div class="newslist">${news.map(n => tCard(n, 'h2')).join('')}</div></div></section>` + wkLinks(MAP['/news/'])));
   pages.push({ url: MAP['/news/'], pri: '0.7', freq: 'hourly' });
   for (const n of news) {
     const u = safeUrl(n.url), more = news.filter(x => x !== n).slice(0, 3);
     const ld = [{ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title, description: n.teaser, datePublished: n.date, dateModified: n.date, inLanguage: L.locale, mainEntityOfPage: SITE + n.path,
-      author: { '@type': 'Person', name: 'Jonas Rembrink', url: SITE + '/ueber-uns/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + home, logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png', width: 512, height: 512 } }, image: [SITE + '/img/og.png'] }, crumbs([['Darts aktuell', home], ['News', MAP['/news/']], [n.title, n.path]])];
+      author: { '@type': 'Person', name: 'Jonas Rembrink', url: SITE + '/ueber-uns/' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', url: SITE + home, logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png', width: 512, height: 512 } }, image: [SITE + '/img/og.png'] }, crumbs([['Darts aktuell', home], [NEWSL, MAP['/news/']], [n.title, n.path]])];
     out(`${n.path.slice(4)}index.html`, tPage({ title: `${n.title} | Darts aktuell`, desc: String(n.teaser || n.title).slice(0, 158), url: n.path, type: 'article', ld },
-      `<section class="hero band"><div class="wrap">${tCrumbNav([[T.home, home], ['News', MAP['/news/']], [n.title, n.path]])}
+      `<section class="hero band"><div class="wrap">${tCrumbNav([[T.home, home], [NEWSL, MAP['/news/']], [n.title, n.path]])}
 <article class="lead article">${tMeta(n)}<h1>${esc(n.title)}</h1><p class="date">${T.published} <time datetime="${esc(n.date)}">${dLong(n.date)}</time></p><p>${esc(n.teaser)}</p>${n.body ? `<div class="body">${newsBodyHtml(n.body)}</div>` : ''}${u ? `<p>${T.moreAt} <a href="${esc(u)}" rel="noopener" target="_blank">${esc(n.source || u)}</a></p>` : ''}
 ${tShare(n.path, n.title + ' – Darts aktuell')}<div class="row"><a class="btn-y" href="${MAP['/darts-wm-spielplan/']}">${T.toSchedule}</a><a class="btn-y" href="${MAP['/darts-tippspiel/']}">${T.toPredictor}</a></div></article>
 ${tPromo}
