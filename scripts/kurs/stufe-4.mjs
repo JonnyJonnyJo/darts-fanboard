@@ -1,16 +1,18 @@
-// Stufe 4 – Matchpraxis (Tage 37–48), Darts-Akademie v2 (siehe docs/KURS-SPEC.md „Version 2“)
+// Stufe 4 – Matchpraxis (Tage 61–80), Darts-Akademie v3 (siehe docs/KURS-SPEC.md „Version 3“)
 // Zielwerte: Kurs-Richtwerte, kalibriert mit dem Streumodell aus docs/kurs-research/03 (σ ≈ 13–17 mm).
-export const stufen = [{
- "n": 4,
- "name": "Matchpraxis",
- "ziel": "Du spielst 501 mit Plan: Du kennst Checkout-Wege bis 170 samt Plan B nach einem Fehlwurf, hältst unter Druck an deiner Routine fest und wirfst deine Doppel auch dann sauber, wenn es zählt.",
- "fuer": "Für Spieler mit einem 3-Dart-Average von etwa 50–58, die Checkouts bis 100 kennen und jetzt Legs und Matches gewinnen wollen.",
- "meilenstein": "Drei Legs 501 (Double-Out) im Schnitt in höchstens 27 Darts (entspricht einem 3-Dart-Average von gut 55) und eine Doppelquote von mindestens 20 % über fünf Test-Legs."
-}];
+export const stufen = [
+ {
+  "n": 4,
+  "name": "Matchpraxis",
+  "ziel": "Du spielst 501 mit Plan: Du kennst Checkout-Wege bis 170 samt Plan B nach einem Fehlwurf, hältst unter Druck an deiner Routine fest und wirfst deine Doppel auch dann sauber, wenn es zählt.",
+  "fuer": "Für Spieler mit einem 3-Dart-Average von etwa 50–58, die Checkouts bis 100 kennen und jetzt Legs und Matches gewinnen wollen.",
+  "meilenstein": "Drei Legs 501 (Double-Out) im Schnitt in höchstens 27 Darts (entspricht einem 3-Dart-Average von gut 55) und eine Doppelquote von mindestens 20 % über fünf Test-Legs."
+ }
+];
 
 export const tage = [
  {
-  "tag": 37,
+  "tag": 61,
   "stufe": 4,
   "titel": "Checkouts mit Plan B",
   "fokus": "checkout",
@@ -74,7 +76,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t37-d1",
+    "id": "t61-d1",
     "titel": "Plan-B-Karten",
     "wie": "<p>Schreib die Reste 80, 81, 84, 87, 92, 94, 96, 97, 98 und 100 auf zehn Zettel. Zieh einen Zettel, sag Plan A und Plan B laut. Dann wirfst du den ersten Dart <b>bewusst in die Single</b> der Triple-Zahl deines Wegs (bei 100 also auf das große Single-Feld der 20). Mit den zwei restlichen Darts spielst du den tatsächlichen Rest.</p>\n<p>Landet der erste Dart woanders, spielst du ehrlich mit dem echten Rest weiter. Zwei Durchgänge = 20 Karten. Punkte: Check = 3 Punkte, nach der Aufnahme steht ein direkt checkbares Doppel (gerader Rest bis 40 oder 50) = 1 Punkt.</p>",
     "minuten": 12,
@@ -96,7 +98,7 @@ export const tage = [
     }
    },
    {
-    "id": "t37-d2",
+    "id": "t61-d2",
     "titel": "Finish-Leiter 61–100 nach Liste",
     "wie": "<p>Arbeite diese 20 Reste der Reihe nach ab: 61, 98, 74, 87, 66, 93, 70, 81, 95, 62, 84, 77, 90, 68, 99, 72, 86, 64, 79, 100. Pro Rest genau eine Aufnahme (3 Darts). Vor jedem Rest sagst du Plan A und Plan B an.</p>\n<p>Zähle die gecheckten Reste. Notiere zusätzlich, bei welchem Rest du nach dem ersten Dart zögern musstest.</p>",
     "minuten": 15,
@@ -118,7 +120,7 @@ export const tage = [
     }
    },
    {
-    "id": "t37-d3",
+    "id": "t61-d3",
     "titel": "Ansage nach dem ersten Dart",
     "wie": "<p>Nimm 15 Reste zwischen 80 und 100 (zum Beispiel 80 bis 94). Wirf den ersten Dart auf das Triple deines Wegs. Sobald er steckt, sagst du innerhalb von drei Sekunden laut den neuen Rest und den Weg dafür. Danach wirfst du die zwei restlichen Darts.</p>\n<p>Gezählt wird nicht der Check, sondern die richtige und rechtzeitige Ansage. Kontrolliere die Rechnung nach der Aufnahme.</p>",
     "minuten": 12,
@@ -140,7 +142,7 @@ export const tage = [
     }
    },
    {
-    "id": "t37-d4",
+    "id": "t61-d4",
     "titel": "Catch 20: die Reste 61–80",
     "wie": "<p>Die erste Hälfte von Catch 40, dem Checkout-Spiel nach John Part: Du spielst die Reste von 61 bis 80 der Reihe nach, jeden mit höchstens 6 Darts (zwei Aufnahmen), Double-Out. Punkte: Check mit 2 Darts = 3, mit 3 Darts = 2, mit 4 bis 6 Darts = 1, nicht geschafft = 0.</p>\n<p>Vor jedem Rest Plan A und B festlegen. Maximal sind 60 Punkte möglich.</p>",
     "minuten": 15,
@@ -162,7 +164,7 @@ export const tage = [
     }
    },
    {
-    "id": "t37-d5",
+    "id": "t61-d5",
     "titel": "Halbierer: 40 und 32",
     "wie": "<p>Spiele abwechselnd zehnmal Rest 40 und zehnmal Rest 32, je eine Aufnahme (3 Darts). Landet ein Dart innen in der Single, spielst du die Halbierung weiter: 40 → Single 20 → 20 = D10; 32 → Single 16 → 16 = D8.</p>\n<p>Zähle die Checks aus 20 Aufnahmen.</p>",
     "minuten": 10,
@@ -184,7 +186,7 @@ export const tage = [
     }
    },
    {
-    "id": "t37-d6",
+    "id": "t61-d6",
     "titel": "Plan-B-Leg 301",
     "wie": "<p>Spiele zwei Legs 301 mit Double-Out. Sobald du auf einem Finish stehst, sagst du vor dem ersten Dart Plan A und Plan B an, auch in der Bust-Gefahr unter 40.</p>\n<p>Trage die Darts des besseren Legs ein.</p>",
     "minuten": 12,
@@ -206,7 +208,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t37-c",
+   "id": "t61-c",
    "titel": "Catch 20: die Reste 81–100",
    "wie": "<p>Die zweite Hälfte von Catch 40: Reste von 81 bis 100 der Reihe nach, je höchstens 6 Darts, Double-Out. Punkte: Check mit 2 Darts = 3, mit 3 Darts = 2, mit 4 bis 6 Darts = 1. Ausnahme: 99 ist nicht mit zwei Darts machbar, ein Check mit 3 Darts bringt dort 3 Punkte.</p>\n<p>Vor jedem Rest Plan A und Plan B ansagen. Dieses Ergebnis vergleichst du im Stufentest.</p>",
    "eingabe": {
@@ -225,7 +227,7 @@ export const tage = [
   "hausaufgabe": "Schreib dein Plan-B-Heft für die Reste 81 bis 100: Plan A, Rest nach der Single, Plan B. Lies es morgen vor dem Training einmal laut."
  },
  {
-  "tag": 38,
+  "tag": 62,
   "stufe": 4,
   "titel": "Checkouts 101–120: das T20-Muster",
   "fokus": "checkout",
@@ -290,7 +292,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t38-d1",
+    "id": "t62-d1",
     "titel": "T20-Muster am Board",
     "wie": "<p>Spiele diese 15 Reste der Reihe nach, je eine Aufnahme (3 Darts): 116, 103, 112, 108, 120, 105, 114, 101, 118, 110, 107, 113, 102, 117, 111. Der erste Dart geht immer auf die T20. Danach spielst du den tatsächlichen Rest weiter: als Check, wenn möglich, sonst als Stellung.</p>\n<p>Punkte: Check = 3, nach der Aufnahme steht ein direkt checkbarer Rest (gerade bis 40 oder 50) = 1.</p>",
     "minuten": 12,
@@ -312,7 +314,7 @@ export const tage = [
     }
    },
    {
-    "id": "t38-d2",
+    "id": "t62-d2",
     "titel": "Der mittlere Dart: Single-Präzision",
     "wie": "<p>15 Aufnahmen nach Liste: Du tust so, als hätte der erste Dart die T20 getroffen. Dart 1 wirfst du auf die T20, Dart 2 auf die Single, die der Weg verlangt, Dart 3 auf das Doppel. Singles nach Liste: 16, 11, 12, 16, 20, 13, 14, 9, 18, 10, 15, 13, 10, 17, 11 (das sind die Singles für die Reste aus dem ersten Drill).</p>\n<p>Gezählt wird nur Dart 2: Landet er im richtigen Segment (Single, Doppel oder Triple der Zahl)?</p>",
     "minuten": 10,
@@ -334,7 +336,7 @@ export const tage = [
     }
    },
    {
-    "id": "t38-d3",
+    "id": "t62-d3",
     "titel": "Bull-Test: 30 Darts",
     "wie": "<p>Wirf 30 Darts auf das Bull, mit voller Routine vor jedem Dart. Gezählt wird nur das Bullseye (50). Diese Staffel ist ein verbreiteter Richtwert aus einem Händler-Ratgeber: 1 Treffer Anfänger, 2 Kneipenspieler, 3 Superliga, 5 County, 8 Profi.</p>",
     "minuten": 6,
@@ -356,7 +358,7 @@ export const tage = [
     }
    },
    {
-    "id": "t38-d4",
+    "id": "t62-d4",
     "titel": "121 mit Banker (9 Darts)",
     "wie": "<p>Das Checkout-Spiel nach Paul Nicholson: Starte bei 121. Du hast 9 Darts (drei Aufnahmen), um mit Double-Out zu checken. Gelingt es, geht es eine Zahl höher (122, 123 …). Gelingt es nicht, geht es zurück auf deinen <b>Banker</b>: die letzte Zahl, die du mit den ersten 3 Darts gecheckt hast, sonst 121.</p>\n<p>Spiele 15 Minuten. Trage die höchste Zahl ein, die du gecheckt hast.</p>",
     "minuten": 15,
@@ -377,7 +379,7 @@ export const tage = [
     }
    },
    {
-    "id": "t38-d5",
+    "id": "t62-d5",
     "titel": "Rest-Ansage nach dem T20-Dart",
     "wie": "<p>Alle 19 Reste von 101 bis 120 außer 119, in beliebiger Reihenfolge. Erster Dart auf die T20. Sobald er steckt, sagst du in höchstens drei Sekunden laut den neuen Rest und den Weg. Dann wirfst du die zwei anderen Darts.</p>\n<p>Zähle die richtigen Ansagen; kontrolliere nach jeder Aufnahme.</p>",
     "minuten": 12,
@@ -399,7 +401,7 @@ export const tage = [
     }
    },
    {
-    "id": "t38-d6",
+    "id": "t62-d6",
     "titel": "Nach dem T20: Reste 41–60 mit zwei Darts",
     "wie": "<p>Simuliere die Lage nach einem T20-Treffer: Spiele 20 Reste zwischen 41 und 60 (zum Beispiel 41 bis 60 der Reihe nach) mit nur <b>zwei Darts</b>: Single, dann Doppel.</p>\n<p>Zähle die Checks.</p>",
     "minuten": 12,
@@ -421,7 +423,7 @@ export const tage = [
     }
    },
    {
-    "id": "t38-d7",
+    "id": "t62-d7",
     "titel": "Die Muster-Doppel: D20 und D16",
     "wie": "<p>30 Darts, abwechselnd auf D20 und D16 (Dart für Dart wechseln). Das sind die beiden Doppel, auf denen das T20-Muster endet. Zähle die Treffer.</p>",
     "minuten": 10,
@@ -444,7 +446,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t38-c",
+   "id": "t62-c",
    "titel": "Zwei Aufnahmen für 101–120",
    "wie": "<p>Spiele diese zehn Reste: 101, 104, 106, 109, 111, 113, 115, 117, 118, 120. Für jeden Rest hast du zwei Aufnahmen (6 Darts). Erste Aufnahme nach dem T20-Muster, nach einem Fehlwurf gezielt stellen. Zähle die Checks.</p>",
    "eingabe": {
@@ -463,7 +465,223 @@ export const tage = [
   "hausaufgabe": "Nimm zehnmal am Tag eine zufällige Zahl zwischen 101 und 120 (Uhrzeit, Hausnummer, Kassenbon) und sag den Weg in zwei Schritten: minus 100 oder minus 92."
  },
  {
-  "tag": 39,
+  "tag": 63,
+  "stufe": 4,
+  "titel": "Zufalls-Checkouts: 61 bis 120 gemischt",
+  "fokus": "checkout",
+  "minuten": 45,
+  "test": false,
+  "lektion": {
+   "html": "<p>An den ersten beiden Tagen dieser Stufe hast du Plan B und das T20-Muster gelernt. Du hast dabei mit Listen gearbeitet: 61, 98, 74, 87 und so weiter, Rest für Rest in fester Reihenfolge. Das ist der richtige Einstieg, denn neues Wissen braucht Ordnung. Im Match kommt aber kein Rest in einer Reihenfolge. Nach einer 140 stehst du auf 81, nach einer schwachen Aufnahme auf 113, nach einem Fehlwurf auf 79. Heute trainierst du deshalb das, was im Match wirklich verlangt wird: <b>Abrufen statt Ablesen</b>.</p>\n<p>Der Unterschied ist größer, als er klingt. Wer eine Liste abarbeitet, weiß schon vor dem Rest ungefähr, welcher Weg als Nächstes kommt. Bei einer Zufallszahl muss der Kopf den Weg selbst finden, und zwar schnell. Genau diese Arbeit macht dein Wissen matchfest.</p>\n<p><b>So erzeugst du Zufallsreste:</b></p>\n<ul><li>Mit einer Zufallszahlen-App auf dem Handy (Bereich einstellen, zum Beispiel 61 bis 120).</li>\n<li>Mit einem Zettel-Stapel: Schreib die Reste auf kleine Zettel, misch sie und zieh verdeckt.</li>\n<li>Mit Würfeln für die Plan-B-Übung: Der Würfel entscheidet, wo dein erster Dart „gelandet“ ist.</li></ul>\n<p>Für jeden gezogenen Rest gilt derselbe Ablauf wie an den letzten Tagen, nur ohne Vorbereitung: Rest lesen, Plan A und Plan B laut ansagen, dann werfen. Beispiel 113: Plan A ist T20 13 D20. Fällt nur die Single 20, bleiben 93 = T19 D18. Beispiel 74: T14 D16, nach Single 14 bleiben 60 = 20 D20.</p>\n<p>Erwarte heute nicht, dass sich das leichter anfühlt als die Listen. Im Gegenteil: Gemischtes Üben fühlt sich meistens schwerer an und die Trefferzahlen sind oft etwas niedriger. Das ist kein Rückschritt. Du übst jetzt die schwierigere und wichtigere Fähigkeit, den richtigen Weg im richtigen Moment zu finden.</p>\n<p>Zwei Regeln für heute: Erstens, <b>kein Spickzettel am Board</b>. Wenn du einen Weg nicht weißt, sagst du deinen besten Vorschlag und prüfst ihn erst nach der Aufnahme. Zweitens, <b>jeder Fehler wird notiert</b>. Die Reste, bei denen du gezögert oder falsch gerechnet hast, kommen heute Abend in dein Plan-B-Heft. Morgen geht es mit den großen Finishes bis 170 weiter, und die bauen auf genau diesen Resten auf: Nach dem ersten T20 stehst du fast immer irgendwo zwischen 61 und 110.</p>",
+   "vertiefung": [
+    {
+     "titel": "Wissenschaft: Warum gemischtes Üben sich schlechter anfühlt",
+     "html": "<p>In der Bewegungsforschung heißt das Phänomen <b>Kontextinterferenz</b>. Bekannt wurde es durch Versuche von Shea und Morgan (1979). Grob gesagt: Wer immer dieselbe Aufgabe wiederholt (geblockt), macht im Training schnellere Fortschritte. Wer die Aufgaben mischt, wirkt im Training schwächer, behält das Gelernte aber oft besser und kann es leichter auf neue Situationen übertragen.</p>\n<p>Ganz so eindeutig ist die Lage allerdings nicht. Im Sport sind die Befunde gemischt, und speziell für Wurfaufgaben gibt es Hinweise, dass eine zu große Abwechslung nicht hilft. In einer Studie mit Ballwürfen auf ein Wandziel (Caballero und Kollegen, 2024) zeigte eine Gruppe mit nur leichter Variation die größte Verbesserung, die Unterschiede zwischen den Gruppen waren aber nicht signifikant.</p>\n<p>Für dich heißt das: Die Mischung soll sinnvoll begrenzt sein. Du mischst heute nicht das ganze Board durcheinander, sondern Reste aus einem Bereich, den du bereits kennst, nämlich 61 bis 120. Die Bewegungen bleiben dieselben (T20, T19, große Singles, deine Doppel), nur die Reihenfolge wird unberechenbar. Das ist eine moderate Form der Variation und passt zu dem, was die Forschung für Wurfbewegungen nahelegt.</p>\n<p>Und wenn sich der Tag zäh anfühlt? Dann bist du genau dort, wo Lernen stattfindet. Bewerte dich heute nicht nach der Medaille allein, sondern danach, wie viele Reste du ohne Zögern richtig angesagt hast.</p>"
+    },
+    {
+     "titel": "Die Klammer-Wertung: warum ein großer Rest mehr zählt",
+     "html": "<p>Für die Hauptübung des Tages nutzt du die Punktwertung einer bekannten Darts-App für zufällige Checkouts. Dort ist jeder Rest einer <b>Klammer</b> zugeordnet, und schwerere Klammern bringen mehr Punkte:</p>\n<ul><li>41–60: 2 Punkte</li><li>61–80: 3 Punkte</li><li>81–90: 4 Punkte</li><li>91–100: 5 Punkte</li><li>101–130: 8 Punkte</li></ul>\n<p>Das Prinzip der Leiter: Gelingt der Check, rückst du eine Klammer höher. Gelingt er nicht, rutschst du eine Klammer tiefer. So landest du von selbst in dem Bereich, der zu deinem aktuellen Können passt. Die Übung stellt sich also automatisch auf dich ein, ähnlich wie die Schwierigkeitsstufen der Akademie.</p>\n<p>Warum lohnt sich das? Weil die Wertung ehrlich abbildet, was ein Rest im Match wert ist. Ein Check von 113 ist seltener und wertvoller als ein Check von 52. Wer nur einfache Reste übt, sammelt zwar viele Erfolgserlebnisse, kommt im Match aber selten in diese Lage. Wer die Leiter spielt, verbringt seine Zeit dort, wo er gerade an der Grenze ist.</p>\n<p>Ein Hinweis zur Fairness: Einzelne Durchgänge schwanken stark. Ein paar Treffer mehr oder weniger am Doppel machen schnell zehn Punkte Unterschied. Vergleiche dich deshalb über mehrere Tage, nicht über einen einzelnen Lauf.</p>"
+    },
+    {
+     "titel": "Das Hubbe-Prinzip: auch ein verfehlter Check kann gut sein",
+     "html": "<p>Eine weitere Übung des Tages folgt dem Prinzip eines Trainingsspiels, das auf einer Trainingsplattform unter dem Namen „Hubbe“ beschrieben wird. Im Original geht es um die Reste 101 bis 130 mit je drei Darts. Die Wertung ist das Besondere:</p>\n<ul><li><b>5 Punkte:</b> Rest gecheckt.</li><li><b>3 Punkte:</b> Du hattest einen Dart auf ein Finish-Doppel, hast es aber verfehlt.</li><li><b>1 Punkt:</b> Nach drei Darts bleibt ein Rest, den du mit einem Dart checken kannst (gerade bis 40 oder 50).</li></ul>\n<p>Heute spielst du die Reste 101 bis 120, die du vom T20-Muster kennst, in zufälliger Reihenfolge. Die Wertung belohnt genau das Denken, das du für Reste über 100 brauchst: Auch wenn der Check nicht fällt, ist eine Aufnahme gut, die dich an ein Doppel bringt oder ein Doppel stehen lässt. Beispiel 116: Erster Dart T20, zweiter Dart Single 16, dritter Dart knapp neben der D20. Kein Check, aber 3 Punkte, denn du hattest deine Chance. Fällt der erste Dart nur in die Single 20, spielst du auf 96 = T20 D18 weiter. Bleiben danach 36 stehen, gibt es immerhin 1 Punkt.</p>\n<p>Diese Sichtweise ist für dein Matchspiel wichtig. Viele Spieler bewerten eine Aufnahme nur nach „gecheckt oder nicht“. Die Hubbe-Wertung zeigt dir, dass es dazwischen gute und schlechte Aufnahmen gibt, und dass du die guten bewusst herbeiführen kannst.</p>"
+    },
+    {
+     "titel": "Selbstanalyse: dein Zögern-Protokoll",
+     "html": "<p>Am Ende dieses Tages solltest du wissen, welche Reste zwischen 61 und 120 dir noch nicht sicher im Kopf sitzen. Dafür brauchst du kein Board, nur einen Stift. Führe während aller Übungen eine einfache Strichliste mit drei Spalten:</p>\n<ol><li><b>Sofort gewusst:</b> Plan A und Plan B kamen ohne Nachdenken.</li><li><b>Gezögert:</b> Du wusstest den Weg, musstest aber kurz rechnen.</li><li><b>Falsch oder unsicher:</b> Der Weg war falsch, oder du hättest ihn ohne Prüfung nicht gewusst.</li></ol>\n<p>Schreib bei Spalte 2 und 3 den Rest dazu. Nach dem Training überträgst du diese Reste in dein Plan-B-Heft und markierst sie. Am nächsten Tag liest du zuerst die markierten Reste laut.</p>\n<p>Warum ist Zögern so wichtig? Im Match kostet jedes Rechnen an der Linie Aufmerksamkeit, die dem Wurf fehlt. Außerdem verrät dich Zögern oft schon vor dem Fehler: Wer unsicher ist, wird langsamer oder hektischer. Eine leere Spalte 3 ist deshalb ein echtes Trainingsziel, auch wenn sie in keiner Statistik auftaucht.</p>\n<p>Typisch auf deinem Niveau sind Lücken bei Resten, die nicht über die T20 laufen: 79 (T13 D20 oder T19 D11), 71 (T13 D16), 63 (T13 D12) oder 75 (T17 D12). Wenn diese Reste in deiner Spalte 3 auftauchen, bist du in guter Gesellschaft. Wichtig ist nur, dass sie dort nicht bleiben.</p>"
+    },
+    {
+     "titel": "Die T13-Familie und andere Wege abseits der 20",
+     "html": "<p>Im Zufallsmodus fallen vor allem die Reste auf, die nicht über die T20 oder T19 laufen. Sie kommen in Listen seltener dran und sitzen deshalb weniger fest. Am besten lernst du sie als kleine Familien.</p>\n<p><b>Die T13-Familie:</b> 79 = T13 D20, 71 = T13 D16, 63 = T13 D12. Das Triple ist immer 39, nur das Doppel wechselt. Auch Plan B folgt einem Muster: Fällt nur die Single 13, bleibt 79 minus 13 = 66 = T10 D18, aus 71 werden 58 = 18 D20, aus 63 werden 50 = 18 D16 oder das Bull.</p>\n<p><b>Die T17-Wege:</b> 75 = T17 D12, 67 = T17 D8. Nach Single 17 bleiben 58 bzw. 50, beides Single-plus-Doppel-Reste, die du kennst.</p>\n<p><b>Über das Single-Bull:</b> 65 = 25 D20 und 61 = 25 D18. Wer das Bull nicht mag, spielt 61 als T15 D8 und 65 als T19 D4.</p>\n<p><b>Zwei Wege für eine Zahl:</b> 69 geht als T19 D6 oder als T15 D12. Wer die D12 lieber mag, nimmt die 15.</p>\n<p>Wenn du diese Familien einmal laut durchgehst, merkst du: Es sind gar nicht so viele Ausnahmen. Mit dem T20-Muster für 101 bis 120, den T20- und T19-Wegen für die meisten Reste zwischen 80 und 100 und diesen wenigen Familien hast du den ganzen Bereich von 61 bis 120 abgedeckt. Genau diese Reste trägst du heute in dein Plan-B-Heft ein, wenn sie in deinem Zögern-Protokoll auftauchen.</p>"
+    }
+   ],
+   "fehler": [
+    {
+     "bild": "Du ziehst einen Rest und stehst mehrere Sekunden rechnend an der Linie",
+     "ursache": "Die Wege sind als Liste gespeichert, aber noch nicht einzeln abrufbar.",
+     "korrektur": "Sag deinen besten Vorschlag sofort laut, wirf und prüf erst danach. Unsichere Reste kommen ins Plan-B-Heft."
+    },
+    {
+     "bild": "Nach einem Fehlwurf wirfst du automatisch weiter auf den ursprünglichen Weg",
+     "ursache": "Im Zufallsmodus fehlt die Routine aus den Listen, der Kopf bleibt bei Plan A hängen.",
+     "korrektur": "Nach jedem Dart einmal kurz den neuen Rest nennen. Erst dann entscheidest du über das nächste Ziel."
+    },
+    {
+     "bild": "Bei Resten wie 79, 71 oder 63 wählst du einen umständlichen Weg",
+     "ursache": "Diese Reste laufen nicht über T20 oder T19 und kommen in Listen seltener dran.",
+     "korrektur": "Lerne die T13-Wege als kleine Familie: 79 = T13 D20, 71 = T13 D16, 63 = T13 D12."
+    },
+    {
+     "bild": "Die Ergebnisse sind schlechter als bei den Listen und du wirst ungeduldig",
+     "ursache": "Gemischtes Üben fühlt sich schwerer an, das ist normal.",
+     "korrektur": "Bewerte heute auch dein Zögern-Protokoll. Weniger Zögern ist ein echter Fortschritt, auch ohne Medaille."
+    }
+   ],
+   "merke": [
+    "Im Match kommt kein Rest nach Liste: Abrufen statt Ablesen.",
+    "Erst ansagen, dann werfen, dann prüfen – kein Spickzettel am Board.",
+    "Gemischtes Üben fühlt sich schwerer an und macht dein Wissen matchfest."
+   ]
+  },
+  "aufwaermen": {
+   "text": "2 Minuten Mobilisation, 6 Aufnahmen locker auf die T20, dann je 5 Darts auf D20, D16 und D12; zum Schluss liest du die markierten Reste aus deinem Plan-B-Heft einmal laut.",
+   "minuten": 8
+  },
+  "drills": [
+   {
+    "id": "t63-d1",
+    "titel": "Klammer-Leiter bis 130",
+    "wie": "<p>Du spielst 10 zufällige Checkouts mit je höchstens 6 Darts (zwei Aufnahmen), Double-Out. Die Klammern: 41–60 = 2 Punkte, 61–80 = 3, 81–90 = 4, 91–100 = 5, 101–130 = 8. Du startest in der Klammer 61–80. Ziehe per App oder Zettel einen Rest aus deiner aktuellen Klammer, sag Plan A und Plan B an und spiele ihn.</p>\n<p>Gecheckt: Du bekommst die Punkte der Klammer und rückst eine Klammer höher (höchstens bis 101–130). Nicht gecheckt: eine Klammer tiefer (nie unter 41–60). Trage die Gesamtpunkte nach 10 Checkouts ein.</p>",
+    "minuten": 12,
+    "prio": 1,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 80,
+     "label": "Klammer-Punkte aus 10 Checkouts"
+    },
+    "ziel": {
+     "leicht": 9,
+     "normal": 14,
+     "schwer": 20
+    },
+    "tipp": "Wenn du in der Klammer 101–130 jedes Mal scheiterst, prüfe die erste Aufnahme: Sie soll einen Zwei-Dart-Rest stellen, nicht alles riskieren.",
+    "varianten": {
+     "leichter": "Starte in der Klammer 41–60 und erlaube 9 Darts pro Checkout.",
+     "schwerer": "Nur 3 Darts pro Checkout und Start in der Klammer 81–90."
+    }
+   },
+   {
+    "id": "t63-d2",
+    "titel": "Zettel-Stapel 61–120",
+    "wie": "<p>Ziehe 20 zufällige Reste zwischen 61 und 120 (App oder Zettel-Stapel). Pro Rest genau eine Aufnahme mit 3 Darts. Vor dem ersten Dart sagst du Plan A und Plan B laut, ohne Spickzettel.</p>\n<p>Punkte: Check = 3. Kein Check, aber nach der Aufnahme steht ein Rest, den du mit einem Dart checken kannst (gerade bis 40 oder 50) = 1. Führe nebenbei dein Zögern-Protokoll.</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 60,
+     "label": "Stapel-Punkte aus 20 Resten"
+    },
+    "ziel": {
+     "leicht": 12,
+     "normal": 15,
+     "schwer": 19
+    },
+    "tipp": "Wenn du viele Reste über 100 ziehst und kaum Punkte holst, spielst du den zweiten Dart zu riskant – nach einer Single 20 ist ein gerader Rest bis 40 schon ein Gewinn.",
+    "varianten": {
+     "leichter": "Nur Reste von 61 bis 100 und zwei Aufnahmen pro Rest.",
+     "schwerer": "Gib dir für die Ansage höchstens zwei Sekunden; eine zu späte Ansage kostet den Punkt."
+    }
+   },
+   {
+    "id": "t63-d3",
+    "titel": "Plan-B-Würfel",
+    "wie": "<p>Ziehe einen zufälligen Rest zwischen 61 und 98 und sag deinen Weg an. Den ersten Dart wirfst du nicht, sondern würfelst ihn: 1–2 = das Triple deines Wegs, 3–4 = die Single derselben Zahl, 5 = die linke Nachbarzahl, 6 = die rechte Nachbarzahl (bei T20 also 5 und 1). Rechne den neuen Rest aus und spiele ihn mit den zwei restlichen Darts.</p>\n<p>Beispiel 84 = T20 D12: Würfel 5, die Single 5 bleibt stehen, Rest 79 = T13 D20. Würfel 6, die Single 1, Rest 83 = T17 D16. Beginnt dein Weg mit dem Single-Bull (61, 65) oder dem Bullseye (82), gilt: 1–4 = Single-Bull, 5–6 = daneben. 15 Versuche. Punkte: Check = 3, direkt checkbarer Rest (gerade bis 40 oder 50) = 1.</p>",
+    "minuten": 10,
+    "prio": 2,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 45,
+     "label": "Würfel-Punkte aus 15 Versuchen"
+    },
+    "ziel": {
+     "leicht": 12,
+     "normal": 15,
+     "schwer": 19
+    },
+    "tipp": "Wenn du nach dem Würfeln lange rechnest, lerne die Nachbarn deiner Finish-Triples: T20 hat 5 und 1, T19 hat 7 und 3, T17 hat 3 und 2.",
+    "varianten": {
+     "leichter": "Nur Reste von 80 bis 98, bei denen fast immer die T20 oder T19 beginnt.",
+     "schwerer": "Die Ansage des neuen Wegs muss innerhalb von zwei Sekunden nach dem Würfeln kommen."
+    }
+   },
+   {
+    "id": "t63-d4",
+    "titel": "Hubbe-Prinzip 101–120",
+    "wie": "<p>Spiele alle 20 Reste von 101 bis 120 in zufälliger Reihenfolge, je eine Aufnahme mit 3 Darts. Wertung nach dem Hubbe-Prinzip aus der Vertiefung: Check = 5 Punkte. Mindestens ein Dart auf ein Finish-Doppel, aber kein Check = 3 Punkte. Nach der Aufnahme steht ein direkt checkbarer Rest (gerade bis 40 oder 50) = 1 Punkt.</p>\n<p>Nutze das T20-Muster: Single = Rest minus 60 minus Doppel. Bei 119 gilt die Ausnahme T19 T12 D13.</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 100,
+     "label": "Hubbe-Punkte aus 20 Resten"
+    },
+    "ziel": {
+     "leicht": 11,
+     "normal": 16,
+     "schwer": 22
+    },
+    "tipp": "Wenn du kaum 3er-Wertungen hast, sitzt der mittlere Dart nicht – ziel für die Single auf die Mitte des großen äußeren Feldes.",
+    "varianten": {
+     "leichter": "Nur die Reste 110 bis 120, dafür jeden zweimal.",
+     "schwerer": "Erweitere auf 101 bis 130 wie im Original und spiele jeden Rest einmal."
+    }
+   },
+   {
+    "id": "t63-d5",
+    "titel": "Zufalls-Doppel",
+    "wie": "<p>60 Darts auf Doppel, aber das Ziel wechselt zufällig: Vor jedem Dart bestimmst du per Würfel das Doppel (1 = D20, 2 = D16, 3 = D10, 4 = D8, 5 = D18, 6 = D12). Kurzform der Routine vor jedem Dart, neuer Blick auf das neue Ziel.</p>\n<p>Zähle die Treffer im jeweils gewürfelten Doppel.</p>",
+    "minuten": 12,
+    "prio": 3,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 60,
+     "label": "Doppel-Treffer (von 60 Darts)"
+    },
+    "ziel": {
+     "leicht": 8,
+     "normal": 11,
+     "schwer": 14
+    },
+    "tipp": "Wenn die Treffer nach Zielwechseln einbrechen, nimmst du den Blick vom alten Doppel mit – schau vor jedem Dart bewusst zuerst auf das neue Feld.",
+    "varianten": {
+     "leichter": "Nur zwei Doppel im Wechsel (D20 und D16), Würfel gerade oder ungerade.",
+     "schwerer": "Nimm alle Doppel von D1 bis D20, zum Beispiel mit einer Zufallszahlen-App."
+    }
+   },
+   {
+    "id": "t63-d6",
+    "titel": "Five Checkouts (Expert-Stufe)",
+    "wie": "<p>Ein Spiel aus einer Fan-Regelsammlung, die mehrere Schwierigkeitsstufen beschreibt. Du spielst die Expert-Stufe: Ziehe einen zufälligen Rest zwischen 41 und 99 und spiele ihn mit einer Aufnahme (3 Darts). Gelingt der Check, ziehst du den nächsten Rest. Gelingt er nicht, verlierst du ein Leben und ziehst ebenfalls neu. Du hast drei Leben, mit fünf Checks hast du gewonnen.</p>\n<p>Spiele 12 Minuten lang Spiel um Spiel und trag die meisten Checks ein, die dir in einem Spiel gelungen sind (0 bis 5).</p>",
+    "minuten": 12,
+    "prio": 3,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 5,
+     "label": "Meiste Checks in einem Spiel (0–5)"
+    },
+    "ziel": {
+     "leicht": 1,
+     "normal": 2,
+     "schwer": 3
+    },
+    "tipp": "Wenn du bei Resten über 60 fast immer ein Leben verlierst, denk an die Lage im Match: Mit drei Darts ist dort ein Check eine echte Chance, aber keine Pflicht – Routine statt Hektik.",
+    "varianten": {
+     "leichter": "Intermediate-Stufe: Reste von 2 bis 99, drei Leben.",
+     "schwerer": "Profi-Stufe: Reste von 41 bis 99 ohne Leben, der erste Fehlversuch beendet das Spiel."
+    }
+   }
+  ],
+  "challenge": {
+   "id": "t63-c",
+   "titel": "Zufalls-Zehn",
+   "wie": "<p>Ziehe 10 zufällige Reste zwischen 61 und 120. Für jeden Rest hast du zwei Aufnahmen (6 Darts), Double-Out. Plan A und Plan B vor dem ersten Dart, nach einem Fehlwurf gezielt stellen.</p>\n<p>Punkte pro Check nach Klammer: 61–80 = 3, 81–100 = 5, 101–120 = 8. Trage die Summe ein.</p>",
+   "eingabe": {
+    "typ": "punkte",
+    "max": 80,
+    "label": "Zufalls-Punkte aus 10 Resten"
+   },
+   "medaillen": {
+    "bronze": 12,
+    "silber": 18,
+    "gold": 26
+   },
+   "minuten": 12
+  },
+  "reflexion": "Bei welchen Resten hast du heute gezögert – und liegt das an fehlendem Wissen oder daran, dass sie in deinen Listen selten vorkamen?",
+  "hausaufgabe": "Übertrage alle Reste aus Spalte 2 und 3 deines Zögern-Protokolls ins Plan-B-Heft und lass dir morgen früh fünf davon zufällig nennen (oder zieh sie als Zettel)."
+ },
+ {
+  "tag": 64,
   "stufe": 4,
   "titel": "Die großen Finishes bis 170",
   "fokus": "checkout",
@@ -528,7 +746,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t39-d1",
+    "id": "t64-d1",
     "titel": "Zwei Aufnahmen für 121–150",
     "wie": "<p>Spiele diese zehn Reste: 121, 124, 127, 130, 132, 136, 140, 141, 144, 150. Für jeden Rest hast du zwei Aufnahmen (6 Darts). Vor dem ersten Dart sagst du den Weg an, nach einem Fehlwurf entscheidest du laut: weiter checken oder stellen?</p>\n<p>Zähle die Checks.</p>",
     "minuten": 12,
@@ -550,7 +768,7 @@ export const tage = [
     }
    },
    {
-    "id": "t39-d2",
+    "id": "t64-d2",
     "titel": "T20 – T19 – Bull",
     "wie": "<p>15 Aufnahmen mit fester Reihenfolge: Dart 1 auf die T20, Dart 2 auf die T19, Dart 3 auf das Bull. Das ist der Weg der 167 und trainiert die Zielwechsel der großen Finishes. Zähle alle Treffer: T20, T19 sowie Single-Bull oder Bullseye.</p>",
     "minuten": 10,
@@ -572,7 +790,7 @@ export const tage = [
     }
    },
    {
-    "id": "t39-d3",
+    "id": "t64-d3",
     "titel": "Drei Aufnahmen für 151–170",
     "wie": "<p>Spiele diese zehn Reste: 170, 167, 164, 161, 160, 158, 157, 156, 154, 152. Für jeden Rest hast du drei Aufnahmen (9 Darts). Wie im Match: Erst den großen Weg versuchen, nach einem Fehlwurf stellen, dann checken.</p>\n<p>Zähle die Checks.</p>",
     "minuten": 15,
@@ -594,7 +812,7 @@ export const tage = [
     }
    },
    {
-    "id": "t39-d4",
+    "id": "t64-d4",
     "titel": "Stell-Aufnahme aus 171–200",
     "wie": "<p>Spiele die ungeraden Reste von 171 bis 199 (171, 173 … 199, das sind 15). Je eine Aufnahme. Ziel ist nicht der Check, sondern ein guter Rest: Nach der Aufnahme sollst du auf 170 oder weniger stehen und <b>nicht</b> auf einem Bogey (159, 162, 163, 165, 166, 168, 169).</p>\n<p>Vor dem dritten Dart rechnest du kurz: Wohin bringt mich ein Triple-Treffer? Zähle die gelungenen Aufnahmen.</p>",
     "minuten": 12,
@@ -616,7 +834,7 @@ export const tage = [
     }
    },
    {
-    "id": "t39-d5",
+    "id": "t64-d5",
     "titel": "Wechselfelder T20 – T19 – T18",
     "wie": "<p>20 Aufnahmen: Dart 1 auf die T20, Dart 2 auf die T19, Dart 3 auf die T18. Das sind die Triples, mit denen fast alle großen Finishes beginnen. Zähle alle Triple-Treffer.</p>",
     "minuten": 12,
@@ -638,7 +856,7 @@ export const tage = [
     }
    },
    {
-    "id": "t39-d6",
+    "id": "t64-d6",
     "titel": "501 mit Finish-Plan",
     "wie": "<p>Spiele zwei Legs 501 mit Double-Out. Vor jeder Aufnahme mit einem Rest über 100 sagst du einen gedachten Gegnerstand an (zum Beispiel „Gegner 80“) und entscheidest nach der Taktik-Matrix: gehen oder stellen. Trage die Darts des besseren Legs ein.</p>",
     "minuten": 12,
@@ -659,7 +877,7 @@ export const tage = [
     }
    },
    {
-    "id": "t39-d7",
+    "id": "t64-d7",
     "titel": "Die Doppel der großen Finishes",
     "wie": "<p>30 Darts im Kreis auf D20, D18, D16, D12, D10 und D8, Dart für Dart wechseln. Das sind die Doppel der T20-T20-Familie. Zähle die Treffer.</p>",
     "minuten": 10,
@@ -682,7 +900,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t39-c",
+   "id": "t64-c",
    "titel": "Big-Fish-Versuche",
    "wie": "<p>15 Versuche auf die 170, im Darts-Jargon der „Big Fish“: T20, T20, Bull. Spiele immer alle drei Darts, auch wenn der erste verfehlt. Punkte: jedes T20 = 1, Single-Bull = 1, Bullseye = 2. Ein kompletter 170er-Check bringt 5 Bonuspunkte.</p>",
    "eingabe": {
@@ -700,7 +918,7 @@ export const tage = [
   "hausaufgabe": "Lerne die drei Familien (minus 120, minus 117, minus 114) und sag dir morgen früh fünf zufällige Reste zwischen 136 und 160 mit Weg auf."
  },
  {
-  "tag": 40,
+  "tag": 65,
   "stufe": 4,
   "titel": "Deine Wurfroutine – matchfest",
   "fokus": "mental",
@@ -764,7 +982,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t40-d1",
+    "id": "t65-d1",
     "titel": "Routine aufschreiben und einschleifen",
     "wie": "<p>Schreib deine Routine in drei bis fünf Schritten auf einen Zettel und leg ihn ans Board. Wirf 20 Aufnahmen auf die T20: vor jeder Aufnahme die volle Routine, vor Dart zwei und drei die Kurzform. Lies die Schritte in den ersten Aufnahmen halblaut mit.</p>\n<p>Zähle die Aufnahmen mit 60 oder mehr Punkten.</p>",
     "minuten": 12,
@@ -786,7 +1004,7 @@ export const tage = [
     }
    },
    {
-    "id": "t40-d2",
+    "id": "t65-d2",
     "titel": "Routine-Stoppuhr",
     "wie": "<p>Stell das Handy seitlich auf und filme 15 Aufnahmen auf die T20. Lege vorher deine Sollzeit für die volle Routine fest (zum Beispiel 6 Sekunden). Miss danach im Video für jede Aufnahme die Zeit vom Setzen des Fußes bis zum Loslassen des ersten Darts.</p>\n<p>Zähle die Aufnahmen, die höchstens eine Sekunde von deiner Sollzeit abweichen.</p>",
     "minuten": 10,
@@ -808,7 +1026,7 @@ export const tage = [
     }
    },
    {
-    "id": "t40-d3",
+    "id": "t65-d3",
     "titel": "Routine unter Zeitdruck",
     "wie": "<p>15 Aufnahmen auf dein Lieblingsdoppel. Eine Stoppuhr läuft: Jede Aufnahme muss innerhalb von 30 Sekunden geworfen sein, die Routine bleibt vollständig. Zähle die Treffer.</p>",
     "minuten": 10,
@@ -830,7 +1048,7 @@ export const tage = [
     }
    },
    {
-    "id": "t40-d4",
+    "id": "t65-d4",
     "titel": "Cue-Vergleich: innen gegen außen",
     "wie": "<p>60 Darts auf die T20 in vier Blöcken zu 15 Darts. Block 1 und 3 mit innerem Cue (zum Beispiel „lockerer Arm“), Block 2 und 4 mit äußerem Cue (zum Beispiel „Dart fliegt in den Punkt“). Notiere je Block die Darts im 20er-Segment.</p>\n<p>Trage die Summe aller vier Blöcke ein und vergleiche die Blöcke im Notizfeld.</p>",
     "minuten": 12,
@@ -852,7 +1070,7 @@ export const tage = [
     }
    },
    {
-    "id": "t40-d5",
+    "id": "t65-d5",
     "titel": "Dritter Dart wie der erste",
     "wie": "<p>20 Aufnahmen auf die T20 mit voller Routine. Gezählt wird nur der <b>dritte</b> Dart: Steckt er im 20er-Segment? Halte die freie Hand bei allen drei Darts in derselben Position.</p>",
     "minuten": 12,
@@ -874,7 +1092,7 @@ export const tage = [
     }
    },
    {
-    "id": "t40-d6",
+    "id": "t65-d6",
     "titel": "Routine-Leg 501",
     "wie": "<p>Spiele zwei Legs 501 mit Double-Out und voller Routine bei jedem Dart, auch beim Pfeileziehen-Rhythmus: gleiches Tempo, gleicher Weg zurück zur Linie. Trage die Darts des besseren Legs ein.</p>",
     "minuten": 15,
@@ -895,7 +1113,7 @@ export const tage = [
     }
    },
    {
-    "id": "t40-d7",
+    "id": "t65-d7",
     "titel": "Bull mit Routine",
     "wie": "<p>30 Darts auf das Bull, jeder mit der Kurzform der Routine und bewusster Ausatmung. Zähle Single-Bull und Bullseye.</p>",
     "minuten": 10,
@@ -918,7 +1136,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t40-c",
+   "id": "t65-c",
    "titel": "Gleich bleiben über 15 Aufnahmen",
    "wie": "<p>15 Aufnahmen auf die T20 mit voller Routine. Zähle die Aufnahmen mit 60 oder mehr Punkten. Achte besonders darauf, dass Aufnahme 13, 14 und 15 genauso sauber ablaufen wie die erste.</p>",
    "eingabe": {
@@ -937,7 +1155,244 @@ export const tage = [
   "hausaufgabe": "Spiele deine Routine dreimal am Tag ohne Board im Kopf durch: Fuß, Atem, Punkt, Blick, Wurf. Dauer stoppen und mit deiner Sollzeit vergleichen."
  },
  {
-  "tag": 41,
+  "tag": 66,
+  "stufe": 4,
+  "titel": "Matchrhythmus: Tempo halten, im Fluss entscheiden",
+  "fokus": "rhythmus",
+  "minuten": 45,
+  "test": false,
+  "lektion": {
+   "html": "<p>Gestern hast du deine Wurfroutine matchfest gemacht: gleiche Schritte, gleiche Dauer, vor jedem Dart. Heute weitest du den Blick aus. Eine Aufnahme besteht nicht nur aus drei Würfen, sondern aus einem ganzen Kreislauf: werfen, zum Board gehen, Darts ziehen, zurückgehen, an der Linie ankommen, Routine, wieder werfen. Dieser Kreislauf ist dein <b>Matchrhythmus</b>. Läuft er gleichmäßig, wirfst du wie im Training. Gerät er durcheinander, fühlt sich plötzlich jede Aufnahme fremd an.</p>\n<p>Die häufigste Störung im Match ist das <b>Rechnen an der Linie</b>. Wer erst an der Oche überlegt, welcher Rest bleibt und welcher Weg passt, unterbricht seine Routine. Matchspieler erledigen das auf dem Rückweg. Wenn sie an der Linie ankommen, ist die Entscheidung gefallen, und es bleibt nur noch der Wurf. Das trainierst du heute mit einem Leg im Matchtempo.</p>\n<p>Die zweite Störung ist ein verändertes Tempo. Manche Spieler werden im Match schneller, um den Moment hinter sich zu bringen, andere langsamer, weil sie „diesmal sicher“ treffen wollen. Für beides gibt es Gegenmittel:</p>\n<ul><li><b>Den eigenen Takt kennen:</b> Wie schnell wirfst du, wenn alles locker läuft? Diesen Takt kannst du mit Musik oder einem Zählrhythmus im Kopf festhalten.</li>\n<li><b>Nicht am Ziel hängen:</b> Wenn der Blick eingerastet ist, fliegt der Dart. Langes Zielen macht den Wurf selten genauer, aber oft verkrampfter.</li>\n<li><b>Zurückfinden:</b> Wer merkt, dass er schneller geworden ist, setzt kurz ab, atmet einmal aus und startet die Routine neu.</li></ul>\n<p>Wichtig ist eine Unterscheidung: <b>Matchtempo heißt nicht schneller werfen.</b> Es heißt, dass die Zeit zwischen den Aufnahmen für das Denken genutzt wird, damit an der Linie nur noch geworfen wird. Dein Wurf selbst bleibt so schnell oder langsam, wie er für dich natürlich ist.</p>\n<p>Heute spielst du dafür ein Leg mit Zeitvorgabe, übst Scoring im Takt mit und ohne Musik, wirfst Doppel ohne Zögern und vergleichst dein eigenes Tempo mit einem absichtlich hektischen. Achte dabei auf dich selbst: Wann wirst du schneller? Wann bleibst du hängen? Morgen setzt du deinen Rhythmus zum ersten Mal unter echten Druck, und dann ist es Gold wert, wenn du weißt, wie sich dein normaler Takt anfühlt.</p>",
+   "vertiefung": [
+    {
+     "titel": "Was die Forschung über Tempo und Genauigkeit weiß",
+     "html": "<p>Zum Thema Wurftempo gibt es einige kleine, aber interessante Studien, auch direkt aus dem Darts.</p>\n<ul><li><b>Genauigkeit gegen Tempo:</b> In einer Untersuchung mit zwölf Sportstudierenden (van den Tillaar und Aune, 2019) wurden die Darts langsamer, je stärker Genauigkeit betont wurde. Verbessert hat sich dabei vor allem die Konstanz, also die Streuung, weniger der mittlere Abstand zum Ziel. Ein bewusst vorsichtiger, „geschobener“ Wurf ist also keine Garantie für mehr Treffer.</li>\n<li><b>Timing ist nicht der Engpass:</b> Eine Studie mit dem Titel „Timing is not the limiting factor“ (Smeets, Frens und Brenner, 2002) fand, dass Werfer ihre Bewegung eher so gestalten, dass Fehler in der Geschwindigkeit wenig schaden. Gleichmäßiges Tempo ist demnach wichtiger als der perfekte Loslass-Moment.</li>\n<li><b>Fokus und Vorbereitungszeit:</b> In einer Darts-Studie (Lohse, Sherwood und Healy, 2010) verkürzte ein Fokus auf das Ziel statt auf den Körper die Vorbereitungszeit zwischen den Würfen und verbesserte die Genauigkeit. Neuere Auswertungen bezweifeln allerdings, dass dieser Effekt so allgemein gilt; er hängt vermutlich von Bedingungen ab, die man noch nicht genau kennt.</li></ul>\n<p>Was heißt das für dich? Keine dieser Studien sagt dir, wie schnell du werfen sollst. Sie sprechen aber gemeinsam gegen zwei typische Matchfehler: das zögerliche Zielen ohne Ende und das hektische Durchwerfen. Dein Ziel ist ein gleichmäßiges, eigenes Tempo, das unter Druck so bleibt, wie es im Training ist.</p>"
+    },
+    {
+     "titel": "Der Aufnahme-Kreislauf: Rechnen auf dem Rückweg",
+     "html": "<p>Zerlege eine Aufnahme im Match einmal in ihre Schritte, und du siehst, wie viel Zeit es außerhalb des Wurfs gibt:</p>\n<ol><li>Drei Darts werfen, Routine vor jedem Dart.</li><li>Zum Board gehen und dabei die Punkte zusammenzählen.</li><li>Darts ziehen, ruhig und immer gleich, mit leichter Drehung.</li><li>Zurückgehen und dabei den neuen Rest und den Weg festlegen.</li><li>An der Linie ankommen: Fuß in die Marke, Routine.</li></ol>\n<p>Die Schritte 2 und 4 sind deine Denkzeit. Wer sie nutzt, kommt mit einer fertigen Entscheidung an die Linie. Ein Beispiel: Du stehst auf 245 und wirfst 60, 20, 5. Auf dem Weg zum Board zählst du 85, beim Ziehen weißt du: Rest 160 = T20 T20 D20. Auf dem Rückweg sagst du dir den Weg einmal vor. An der Linie ist nichts mehr zu klären.</p>\n<p>Ein Tipp aus der Praxis: Rechne in zwei Schritten. Erst die Summe der Aufnahme, dann die Subtraktion. Wer beides auf einmal versucht, verrechnet sich unter Druck schneller. Und wenn du dir einmal unsicher bist, rechnest du lieber an der Linie nach, als mit einem falschen Weg zu werfen. Das kostet einen Moment, aber keinen Bust.</p>\n<p>Im Training schleichen sich oft Gewohnheiten ein, die im Match fehlen: das Board anstarren und rechnen, den Zettel lesen, kurz aufs Handy schauen. Heute trainierst du bewusst den Matchablauf, damit er selbstverständlich wird.</p>"
+    },
+    {
+     "titel": "Musik und Takt im Kopf",
+     "html": "<p>Aus den ersten Stufen kennst du die Idee, mit Musik zu trainieren. Ein Coaching-Artikel empfiehlt, Musik zu wählen, deren Tempo zum eigenen Wurftempo passt, und den Takt im Match im Kopf abzuspielen, um Rhythmus und Ruhe zu halten. Langsame Werfer nehmen ruhige Titel, zügige Werfer schnellere.</p>\n<p>In Stufe 4 geht es um den zweiten Teil dieser Idee: die <b>Übertragung</b>. Im Match läuft keine Musik, und auch die Stoppuhr ist nicht dabei. Was du mitnimmst, ist das Gefühl für deinen Takt. Deshalb wirfst du heute zuerst mit Musik und dann ohne, mit dem Takt nur noch im Kopf. Gelingt der zweite Block genauso gleichmäßig wie der erste, hast du ein Werkzeug, das überall funktioniert.</p>\n<p>Wer keine Musik mag, nimmt einen inneren Zählrhythmus, zum Beispiel „und eins – und zwei – Wurf“. Wichtig ist nicht, welchen Takt du wählst, sondern dass du ihn immer gleich verwendest.</p>\n<p>Ein ehrlicher Hinweis: Für die Wirkung von Musik auf die Wurfgenauigkeit im Darts gibt es keine Studien, die wir dir nennen könnten. Es ist Trainerwissen. Es kostet nichts, es auszuprobieren, und viele Spieler finden damit leichter in einen gleichmäßigen Ablauf. Probier es heute ehrlich aus und entscheide danach, ob es zu dir passt.</p>"
+    },
+    {
+     "titel": "Matchtempo ist kein Schnellwerfen",
+     "html": "<p>Die heutige Hauptübung gibt dir ein Zeitlimit pro Aufnahme. Das ist ein Kurs-Vorschlag für Entscheidungstraining, keine Aufforderung, schneller zu werfen. Der Profi Stephen Bunting rät in einem Bericht über seine Regeln fürs Finishen unter Druck, ruhig zu atmen und sein <b>eigenes Tempo</b> zu halten. Genau darum geht es: Das Limit zwingt dich, Rechnen und Entscheiden vor die Linie zu verlegen, damit an der Linie dein normaler Rhythmus Platz hat.</p>\n<p>Das Zeitlimit von 20 Sekunden gilt ab dem Moment, in dem du nach dem Pfeileziehen wieder an der Linie stehst. Für drei Darts mit Routine reicht das locker, wenn der Weg schon feststeht. Knapp wird es nur, wenn du an der Linie noch rechnest oder zögerst. Dann zeigt dir die Uhr genau die Stelle, an der dein Kreislauf hakt.</p>\n<p>Zwei Dinge solltest du vermeiden. Erstens: die Routine kürzen, um Zeit zu sparen. Wenn die Zeit nicht reicht, liegt das Problem vor der Linie, nicht in der Routine. Zweitens: sich vom Tempo eines Gegners anstecken lassen. Im echten Match spielen manche Gegner sehr zügig, andere sehr langsam. Dein Rhythmus gehört dir. Wenn du merkst, dass du dich angepasst hast, setz kurz ab und finde in deinen Takt zurück, so wie du es heute in der Übung „Zurück in den eigenen Takt“ trainierst.</p>"
+    },
+    {
+     "titel": "Selbstcheck: deine Tempo-Signatur",
+     "html": "<p>Jeder Spieler hat eine typische Art, aus dem Rhythmus zu fallen. Die einen werden nach einem guten Wurf übermütig schnell, die anderen bleiben nach einem Fehlwurf lange über dem nächsten Dart hängen. Diese Muster zu kennen, ist der erste Schritt, sie zu steuern.</p>\n<p>Beobachte dich heute bei allen Übungen und beantworte am Ende drei Fragen:</p>\n<ul><li>Wann wurde ich schneller? (Nach Treffern, nach Fehlern, gegen Ende einer Übung?)</li><li>Wann bin ich hängen geblieben? (Bei Doppeln, beim dritten Dart, bei ungewohnten Zielen?)</li><li>Was hat mich zurück in den Takt gebracht? (Ausatmen, Absetzen, der Takt im Kopf?)</li></ul>\n<p>Schreib die Antworten in einem Satz auf, zum Beispiel: „Nach einem Fehlwurf werde ich schneller; Absetzen und Ausatmen bringen mich zurück.“ Dieser Satz ist deine <b>Tempo-Signatur</b>.</p>\n<p>Sie ist zugleich eine gute Vorbereitung auf morgen. Dann geht es um Muss-Treffer mit Folgen, und du wirst beobachten, wie dein ganzer Körper auf Druck reagiert. Das Tempo ist dabei meist das erste Signal, weil man es von außen sehen und selbst gut messen kann. Wer seine Tempo-Signatur kennt, erkennt Druck früher und kann gegensteuern, bevor der Wurf darunter leidet.</p>"
+    }
+   ],
+   "fehler": [
+    {
+     "bild": "Du kommst an die Linie und musst erst noch rechnen",
+     "ursache": "Die Denkzeit auf dem Rückweg wird nicht genutzt.",
+     "korrektur": "Summe beim Gang zum Board, neuer Rest und Weg beim Ziehen und auf dem Rückweg. An der Linie wird nur noch geworfen."
+    },
+    {
+     "bild": "Unter Zeitdruck kürzt du die Routine",
+     "ursache": "Die Zeit wird an der falschen Stelle gespart.",
+     "korrektur": "Routine bleibt vollständig. Wenn die Zeit knapp ist, verlege das Rechnen konsequent vor die Linie."
+    },
+    {
+     "bild": "Beim Doppel bleibst du lange über dem Ziel hängen",
+     "ursache": "Der Wunsch, „diesmal sicher“ zu treffen, verlängert das Zielen und spannt den Arm an.",
+     "korrektur": "Blick einrasten, dann werfen. Wenn du merkst, dass du hängst, setz ab und starte die Routine neu."
+    },
+    {
+     "bild": "Nach zwei guten Aufnahmen wirst du immer schneller",
+     "ursache": "Übermut: Der Rhythmus wird vom Ergebnis getrieben, nicht von der Routine.",
+     "korrektur": "Nach jeder Aufnahme den Takt im Kopf neu starten, egal wie sie war."
+    }
+   ],
+   "merke": [
+    "Rechnen auf dem Rückweg, werfen an der Linie.",
+    "Matchtempo heißt nicht schneller werfen, sondern früher entscheiden.",
+    "Kenne deinen eigenen Takt – und finde nach jeder Störung in ihn zurück."
+   ]
+  },
+  "aufwaermen": {
+   "text": "2 Minuten Mobilisation, dann 8 Aufnahmen locker auf die T20 in deinem natürlichen Tempo; achte darauf, wie lange eine Aufnahme vom Ankommen an der Linie bis zum dritten Dart dauert.",
+   "minuten": 8
+  },
+  "drills": [
+   {
+    "id": "t66-d1",
+    "titel": "Matchtempo-Leg 501",
+    "wie": "<p>Spiele zwei Legs 501 mit Double-Out. Regel: Ab dem Moment, in dem du nach dem Pfeileziehen wieder an der Linie stehst, hast du 20 Sekunden für die ganze Aufnahme (Handy-Stoppuhr oder langsam mitzählen). Rest und Weg legst du auf dem Rückweg fest. Die Routine bleibt vollständig.</p>\n<p>Überschreitest du die 20 Sekunden, notierst du einen Strich. Trage die Darts des besseren Legs ein und schau auf deine Striche: Sie zeigen, wo du an der Linie noch rechnest.</p>",
+    "minuten": 12,
+    "prio": 1,
+    "eingabe": {
+     "typ": "darts",
+     "label": "Darts im besseren Leg 501"
+    },
+    "ziel": {
+     "leicht": 30,
+     "normal": 27,
+     "schwer": 23
+    },
+    "tipp": "Wenn die Striche sich im Finish-Bereich häufen, rechne unter 170 schon beim Gang zum Board den Weg für beide möglichen Fälle: Treffer und Single.",
+    "varianten": {
+     "leichter": "Spiele 301 statt 501 und erlaube dir 25 Sekunden pro Aufnahme.",
+     "schwerer": "15 Sekunden pro Aufnahme, und jeder Strich kostet dich drei Darts zusätzlich auf deinem Zettel."
+    }
+   },
+   {
+    "id": "t66-d2",
+    "titel": "Kopf-Takt: erst mit Musik, dann ohne",
+    "wie": "<p>Wähle einen Titel, dessen Tempo zu deinem Wurf passt. Wirf 10 Aufnahmen auf die T20 mit Musik und lass dich vom Takt tragen. Dann schaltest du die Musik aus und wirfst 10 weitere Aufnahmen, den Takt nur noch im Kopf.</p>\n<p>Trage die Gesamtpunkte der 10 Aufnahmen <b>ohne Musik</b> ein. Notiere zum Vergleich auch die Punkte mit Musik.</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 1800,
+     "label": "Punkte aus 10 Aufnahmen ohne Musik"
+    },
+    "ziel": {
+     "leicht": 540,
+     "normal": 620,
+     "schwer": 700
+    },
+    "tipp": "Wenn der zweite Block deutlich unruhiger läuft, zähl den Takt halblaut mit, bis er auch innerlich trägt.",
+    "varianten": {
+     "leichter": "Nimm statt Musik einen einfachen Zählrhythmus und wirf auf die große 20.",
+     "schwerer": "Wechsle im zweiten Block nach jeder Aufnahme zwischen T20 und T19, der Takt bleibt gleich."
+    }
+   },
+   {
+    "id": "t66-d3",
+    "titel": "Drei-Sekunden-Regel auf der D16",
+    "wie": "<p>45 Darts auf die D16. Regel: Sobald dein Blick auf dem Zielpunkt eingerastet ist, verlässt der Dart innerhalb von etwa drei Sekunden die Hand (innerlich „einundzwanzig, zweiundzwanzig“). Merkst du, dass du hängen bleibst, setzt du ab und beginnst die Routine neu. Dieser Dart zählt nicht als geworfen.</p>\n<p>Zähle die Treffer und notiere, wie oft du absetzen musstest.</p>",
+    "minuten": 10,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 45,
+     "label": "D16-Treffer (von 45 Darts)"
+    },
+    "ziel": {
+     "leicht": 6,
+     "normal": 8,
+     "schwer": 10
+    },
+    "tipp": "Wenn du sehr oft absetzen musst, ist dein Zielpunkt zu unklar – wähle einen festen Punkt in der Mitte des Doppelfeldes, bevor du den Dart hebst.",
+    "varianten": {
+     "leichter": "Vier Sekunden Zeit und abwechselnd D16 und D8.",
+     "schwerer": "Zwei Sekunden, und jedes Absetzen zählt als Fehlwurf."
+    }
+   },
+   {
+    "id": "t66-d4",
+    "titel": "Zurück in den eigenen Takt",
+    "wie": "<p>Drei Blöcke mit je 5 Aufnahmen auf die T20. Block A in deinem eigenen Tempo. Block B absichtlich hektisch, wie im Match, wenn du den Moment schnell hinter dich bringen willst. Block C wieder im eigenen Tempo: Setz vorher kurz ab, atme einmal lang aus und starte deinen Takt neu.</p>\n<p>Zähle die Darts im 20er-Segment in Block A und C zusammen (30 Darts). Notiere Block B getrennt.</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 30,
+     "label": "Darts im 20er-Segment, Block A und C (von 30)"
+    },
+    "ziel": {
+     "leicht": 18,
+     "normal": 21,
+     "schwer": 24
+    },
+    "tipp": "Wenn Block C schlechter ist als Block A, hat die Hektik nachgewirkt – nimm dir vor Block C mehr Zeit für das Ausatmen und den ersten Dart.",
+    "varianten": {
+     "leichter": "Nur zwei Blöcke: hektisch, dann eigenes Tempo, und gezählt wird der zweite Block.",
+     "schwerer": "Wiederhole den Wechsel hektisch–eigenes Tempo dreimal und zähle alle Blöcke im eigenen Tempo."
+    }
+   },
+   {
+    "id": "t66-d5",
+    "titel": "Priestley-Trebles im Fluss",
+    "wie": "<p>Eine Triple-Übung, die eine Trainingsplattform Dennis Priestley zuschreibt. Die genaue Originalwertung ist nicht öffentlich, deshalb spielst du die Kurs-Fassung: je 3 Darts auf die Triples von 10 bis 20 der Reihe nach (33 Darts), dann ein zweiter Durchgang (66 Darts insgesamt).</p>\n<p>Halte bei jedem Zielwechsel denselben Takt. Zähle die Triple-Treffer.</p>",
+    "minuten": 12,
+    "prio": 3,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 66,
+     "label": "Triple-Treffer (von 66 Darts)"
+    },
+    "ziel": {
+     "leicht": 7,
+     "normal": 9,
+     "schwer": 12
+    },
+    "tipp": "Wenn die kleinen Triples deutlich schlechter laufen als T19 und T20, nimmst du dir beim Zielwechsel keinen neuen Blick – erst schauen, dann den Dart heben.",
+    "varianten": {
+     "leichter": "Nur ein Durchgang, dafür je 6 Darts pro Triple.",
+     "schwerer": "Ein Triple-Treffer erlaubt den nächsten Dart schon auf das nächste Triple; zähle, wie viele Darts du für zwei komplette Durchgänge brauchst."
+    }
+   },
+   {
+    "id": "t66-d6",
+    "titel": "Takt-Doppel D20 und D10",
+    "wie": "<p>30 Darts, abwechselnd auf D20 und D10 (Dart für Dart wechseln). Wirf die Doppel im selben Takt wie deine Scoring-Darts, ohne extra lange zu zielen. Die D10 ist der Halbierungsrest der D20.</p>\n<p>Zähle die Treffer.</p>",
+    "minuten": 10,
+    "prio": 3,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 30,
+     "label": "Doppel-Treffer (von 30 Darts)"
+    },
+    "ziel": {
+     "leicht": 4,
+     "normal": 6,
+     "schwer": 8
+    },
+    "tipp": "Wenn die D10 rechts am Board deutlich schlechter läuft, ist der Blickwechsel zu schnell – der Takt gilt für den Wurf, nicht für das Umschauen.",
+    "varianten": {
+     "leichter": "Je 15 Darts am Stück, erst D20, dann D10.",
+     "schwerer": "Dreierwechsel D20, D10, D5: nach jedem Treffer innen in die Single spielst du sofort das halbierte Doppel."
+    }
+   },
+   {
+    "id": "t66-d7",
+    "titel": "Freie Hand, gleicher Takt",
+    "wie": "<p>15 Aufnahmen auf die T19. Halte die freie Hand bei allen drei Darts in derselben Position. Ein bekannter Trick aus einem Fehlerkatalog für Darts: Behalte einen vierten Dart in der freien Hand, damit sie beim dritten Wurf nicht leer ist und sich die Haltung nicht verändert.</p>\n<p>Zähle die Darts im 19er-Segment.</p>",
+    "minuten": 8,
+    "prio": 3,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 45,
+     "label": "Darts im 19er-Segment (von 45)"
+    },
+    "ziel": {
+     "leicht": 27,
+     "normal": 31,
+     "schwer": 35
+    },
+    "tipp": "Wenn vor allem der dritte Dart ausbricht, schau auf deine freie Hand: Sie sinkt oft nach unten, sobald sie leer ist.",
+    "varianten": {
+     "leichter": "Auf die große 19 statt auf die T19 zielen.",
+     "schwerer": "Zähle nur Aufnahmen, in denen alle drei Darts im 19er-Segment stecken."
+    }
+   }
+  ],
+  "challenge": {
+   "id": "t66-c",
+   "titel": "Scoring-Duell 70+",
+   "wie": "<p>Du spielst bis 10 gegen einen gedachten Gegner. Jede Aufnahme auf die T20 mit <b>70 oder mehr</b> Punkten bringt dir einen Punkt, jede Aufnahme darunter bringt ihn dem Gegner. Das Spiel endet, sobald einer 10 Punkte hat (höchstens 19 Aufnahmen).</p>\n<p>Die Spielform stammt aus einem englischsprachigen Trainingsratgeber, der empfiehlt, die Schwelle so zu wählen, dass man etwa 60 Prozent der Spiele gewinnt. Aus Stufe 3 kennst du sie mit der Schwelle 60, jetzt steigt sie. Halte in jeder Aufnahme deinen Takt. Trage deine Punkte bei Spielende ein (10 = gewonnen).</p>",
+   "eingabe": {
+    "typ": "punkte",
+    "max": 10,
+    "label": "Deine Punkte bei Spielende (10 = gewonnen)"
+   },
+   "medaillen": {
+    "bronze": 4,
+    "silber": 6,
+    "gold": 9
+   },
+   "minuten": 10
+  },
+  "reflexion": "Wie lautet deine Tempo-Signatur – wann wirst du schneller, wann bleibst du hängen, und was bringt dich zurück in den Takt?",
+  "hausaufgabe": "Spiele zweimal am Tag im Kopf eine Aufnahme mit allem Drum und Dran durch: werfen, zählen, ziehen, auf dem Rückweg den Weg festlegen, an der Linie nur noch werfen."
+ },
+ {
+  "tag": 67,
   "stufe": 4,
   "titel": "Druck-Training: Muss-Treffer",
   "fokus": "doppel",
@@ -1001,7 +1456,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t41-d1",
+    "id": "t67-d1",
     "titel": "Drei in Folge",
     "wie": "<p>Wähle dein Lieblingsdoppel. Du musst es in <b>drei aufeinanderfolgenden Aufnahmen</b> jeweils mindestens einmal treffen. Sobald du in einer Aufnahme triffst, ist sie beendet (die restlichen Darts bleiben in der Hand). Verfehlst du mit allen drei Darts, beginnt die Serie von vorn und du machst 10 Kniebeugen oder eine andere kleine Strafe.</p>\n<p>Zähle alle geworfenen Darts, bis die Serie steht. Nach 75 Darts brichst du ab und trägst 75 ein.</p>",
     "minuten": 13,
@@ -1022,7 +1477,7 @@ export const tage = [
     }
    },
    {
-    "id": "t41-d2",
+    "id": "t67-d2",
     "titel": "Drei Leben",
     "wie": "<p>Du spielst die Doppel in dieser Reihenfolge: D20, D16, D10, D8, D12, D18, D4, D2, dann wieder von vorn. Pro Aufnahme ein Doppel, drei Darts. Triffst du mindestens einmal, geht es zum nächsten Doppel. Verfehlst du mit allen drei Darts, verlierst du ein Leben und versuchst dasselbe Doppel erneut.</p>\n<p>Nach drei verlorenen Leben ist der Durchgang vorbei. Spiele zwei Durchgänge und trage die meisten geschafften Doppel ein.</p>",
     "minuten": 12,
@@ -1043,7 +1498,7 @@ export const tage = [
     }
    },
    {
-    "id": "t41-d3",
+    "id": "t67-d3",
     "titel": "Bob’s 27",
     "wie": "<p>Spiele Bob’s 27 nach den Regeln aus der Vertiefung: Start 27 Punkte, D1 bis D20 und Bull, je drei Darts, Treffer addieren den Doppelwert, drei Fehlwürfe ziehen ihn ab, Ende bei 0 oder darunter.</p>\n<p>Spiele bis zu zwei Durchgänge. Trage für den besseren Durchgang die Runde ein, in der das Spiel endete (D1 = 1 bis Bull = 21, alles überstanden = 22). Wenn du durchkommst, notiere die Punkte als persönlichen Bestwert.</p>",
     "minuten": 15,
@@ -1065,7 +1520,7 @@ export const tage = [
     }
    },
    {
-    "id": "t41-d4",
+    "id": "t67-d4",
     "titel": "Doppel vor der Kamera",
     "wie": "<p>Stell das Handy so auf, dass es dich und das Board filmt, und nimm dir vor, das Video jemandem zu zeigen. Wirf 15 Aufnahmen auf dein Lieblingsdoppel mit voller Routine. Zähle die Treffer.</p>",
     "minuten": 10,
@@ -1087,7 +1542,7 @@ export const tage = [
     }
    },
    {
-    "id": "t41-d5",
+    "id": "t67-d5",
     "titel": "Thriller 60",
     "wie": "<p>Eine verkürzte Fassung des Druckspiels Thriller: 20 Aufnahmen (60 Darts) auf die 20. Du addierst die Punkte, die in der 20 landen (Single 20, Doppel 40, Triple 60). Eine Aufnahme ganz ohne Treffer in der 20 setzt deinen Stand auf <b>0</b>. Trage den Stand nach 20 Aufnahmen ein.</p>",
     "minuten": 12,
@@ -1108,7 +1563,7 @@ export const tage = [
     }
    },
    {
-    "id": "t41-d6",
+    "id": "t67-d6",
     "titel": "Letzter Dart zählt",
     "wie": "<p>Wirf Aufnahmen auf die D16. Die Übung endet erst, wenn du die D16 mit dem <b>ersten</b> Dart einer Aufnahme triffst. Treffer mit Dart zwei oder drei zählen nicht. Zähle alle geworfenen Darts (höchstens 60, dann trägst du 60 ein).</p>",
     "minuten": 10,
@@ -1130,7 +1585,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t41-c",
+   "id": "t67-c",
    "titel": "Muss-Treffer-Leiter",
    "wie": "<p>Spiele die Doppel D1 bis D20 der Reihe nach, pro Doppel nur <b>eine</b> Aufnahme (3 Darts). Triffst du, geht es zum nächsten Doppel. Verfehlst du, ist die Leiter zu Ende. Du hast fünf Versuche, der beste zählt. Trage die Anzahl der getroffenen Doppel in Folge ein.</p>",
    "eingabe": {
@@ -1149,7 +1604,222 @@ export const tage = [
   "hausaufgabe": "Schreib deine Druck-Signatur in einem Satz auf (zum Beispiel „Ich werde schneller und halte die Luft an“) und lege den Zettel für morgen ans Board."
  },
  {
-  "tag": 42,
+  "tag": 68,
+  "stufe": 4,
+  "titel": "Frustration: erst scoren, dann das Doppel verdienen",
+  "fokus": "doppel",
+  "minuten": 45,
+  "test": false,
+  "lektion": {
+   "html": "<p>Gestern hast du erlebt, wie sich Muss-Treffer anfühlen, und deine Druck-Signatur aufgeschrieben. Heute kommt eine Form von Druck dazu, die im Match ständig vorkommt, im Training aber oft fehlt: <b>Die Chance auf das Doppel muss man sich erst erarbeiten.</b></p>\n<p>Im Training wirfst du dein Doppel so oft du willst. Im Match bekommst du die Gelegenheit erst, wenn das Scoring vorher gepasst hat, und sie kommt selten. Nach mehreren Aufnahmen auf die T20 wechselst du plötzlich auf ein ganz anderes Ziel, mit einem anderen Winkel und einer anderen Bedeutung. Genau dieser Wechsel ist eine eigene Fähigkeit, und genau ihn trainiert das Spiel <b>Frustration</b>.</p>\n<p>Die Grundidee stammt vom Profi Raymond Smith: Du arbeitest dich durch die Doppel. Mit dem dritten Dart einer Aufnahme darfst du nur dann auf das Doppel werfen, wenn die ersten beiden Darts genug gepunktet haben. Verfehlst du die Punkteschwelle, ist die Aufnahme ohne Doppelversuch vorbei. Jede Doppelchance wird dadurch kostbar, so wie im Match. Im Original liegt die Schwelle bei 60 Punkten mit zwei Darts. Für diese Stufe nutzt der Kurs eine eigene Fassung mit <b>40 Punkten</b>, damit du genug Doppelversuche bekommst. Die Originalschwelle ist dein Ziel für später.</p>\n<p>Drei Dinge machen den Wechsel von der T20 aufs Doppel schwierig:</p>\n<ul><li><b>Neuer Zielpunkt:</b> Der Arm ist auf die Höhe der T20 eingestellt. Ohne bewussten neuen Blick landet der Doppel-Dart oft zu hoch oder zu tief.</li>\n<li><b>Neue Bedeutung:</b> Zwei Scoring-Darts sind Routine, der dritte plötzlich ein Muss-Treffer. Hier zeigt sich deine Druck-Signatur.</li>\n<li><b>Ärger über das Scoring:</b> Wer die Schwelle knapp verpasst hat, wirft die nächste Aufnahme oft hektisch.</li></ul>\n<p>Leg deshalb heute den Zettel mit deiner Druck-Signatur ans Board. Überlege dir vor dem Training ein <b>Gegenmittel</b> für dein Muster: Wenn du unter Druck schneller wirst, ist es vielleicht das Wort „ruhig“. Wenn du die Luft anhältst, ein bewusstes Ausatmen. Wenn dein Blick flattert, ein fester Punkt auf dem Doppel. Dieses Gegenmittel setzt du bei jedem verdienten Doppelversuch ein.</p>\n<p>Zusätzlich spielst du heute <b>Doubles Lock</b>, ein Doppelspiel mit Rückfallgefahr, und den <b>420-Countdown</b> über alle Doppel. Beide verlangen, dass du Doppel für Doppel konzentriert bleibst, auch wenn der letzte Versuch danebenging. Morgen folgt mit Halve-It ein Spiel, in dem Scoring und Doppel ebenfalls in einer Runde zusammenkommen.</p>",
+   "vertiefung": [
+    {
+     "titel": "Frustration: Herkunft und Fassungen",
+     "html": "<p>Das Spiel beschreibt der Profi Raymond Smith in einem Artikel über Trainingsroutinen. Der Kern: Doppel der Reihe nach, und nur wer mit Dart 1 und 2 mindestens 60 Punkte erzielt, darf mit Dart 3 aufs Doppel. Smith beschreibt außerdem acht Ränge, die die Regeln verschärfen, zum Beispiel ab Rang 3: Wer die Schwelle verfehlt, muss ein Doppel zurück. Er empfiehlt die Ränge 1 bis 3, das Spiel mindestens einmal pro Woche und vor Turnieren zwei Wochen lang täglich.</p>\n<p>Wie bei vielen Trainingsspielen gibt es mehrere Fassungen. Eine Fan-Regelsammlung nennt eine Schwelle von 80 Punkten (60 für Fortgeschrittene) und spielt alle Doppel von D1 bis D20 plus Bull. Eine Trainingsplattform lässt die Schwelle frei wählen und spielt von der D20 abwärts.</p>\n<p>Der Kurs legt sich für heute fest: <b>D20 abwärts, Schwelle 40 Punkte mit Dart 1 und 2, beide auf die T20.</b> Mit zwei Singles 20 hast du die Schwelle genau erreicht. Ein Dart in die 1 oder 5 kostet dich die Chance, außer der andere trifft das Triple oder Doppel der 20. Die Schwelle ist damit erreichbar, aber nicht geschenkt.</p>\n<p>Warum D20 abwärts? Die hohen Doppel D20, D16 und D10 kennst du am besten. So beginnt jeder Durchgang auf vertrautem Terrain, und die ungewohnten Doppel kommen erst, wenn du schon im Spiel bist. Das entspricht dem Match: Die meisten Doppelchancen liegen auf deinen Lieblingsfeldern, aber nicht alle.</p>"
+    },
+    {
+     "titel": "Technik: der Wechsel von der T20 aufs Doppel",
+     "html": "<p>Nach zwei Darts auf die T20 ist dein Körper auf deren Höhe und Richtung eingestellt. Für das Doppel musst du drei Dinge neu setzen, auch wenn es eilig wirkt.</p>\n<ol><li><b>Neuer Blick:</b> Nimm den Blick ganz vom Triple-Feld weg und suche dir auf dem Doppel einen konkreten Punkt, etwa die Mitte des Feldes. Bei D16 oder D8 sitzt das Ziel unten links bzw. links am Board, also in einer ganz anderen Richtung.</li>\n<li><b>Kurzform der Routine:</b> Punkt, Blick, Wurf. Nicht weniger, auch wenn die Aufnahme schon „läuft“.</li>\n<li><b>Gleicher Wurf:</b> Du wirfst das Doppel mit derselben Bewegung wie die T20. Viele Spieler werden beim Doppel vorsichtiger und „schieben“ den Dart. Das fühlt sich sicherer an, macht den Wurf aber eher unruhiger.</li></ol>\n<p>Hilfreich ist ein kleines Absetzen nach dem zweiten Dart: Arm kurz sinken lassen, einmal ausatmen, dann neu ansetzen. Das dauert eine Sekunde und trennt die Scoring-Bewegung sauber von der Doppel-Bewegung.</p>\n<p>Ob das Doppel sitzt, kannst du nicht erzwingen. Was du steuern kannst, ist dieser Ablauf. Werte deine Doppelversuche heute deshalb auch danach, ob du den Wechsel sauber gemacht hast. Eine Strichliste mit „Wechsel sauber ja/nein“ zeigt dir nach der Einheit mehr als die Trefferzahl allein.</p>"
+    },
+    {
+     "titel": "Warum knappe Chancen Druck erzeugen",
+     "html": "<p>Frustration trägt seinen Namen zu Recht. Wer zweimal die Schwelle verpasst und beim dritten Mal das Doppel verfehlt, spürt, wie sich Ärger aufbaut. Genau das ist gewollt.</p>\n<p>In einer Studie mit Darts-Anfängern (Oudejans und Pijpers, 2010) trainierte eine Gruppe unter milder Anspannung, weil sie auf niedriger Höhe an einer Kletterwand warf. Diese Gruppe hielt ihre Leistung später auch unter hoher Anspannung, die Vergleichsgruppe fiel dagegen ab. Die Studie zeigt, dass ein wenig Druck im Training hilft, mit großem Druck im Ernstfall umzugehen.</p>\n<p>Frustration erzeugt solchen milden Druck ganz ohne Strafen. Der Mechanismus ist die <b>Knappheit</b>: Weil du nicht jede Aufnahme aufs Doppel werfen darfst, zählt jeder Versuch mehr. Genau so fühlt sich das Doppel im Match an, wenn du dir den Rest mühsam erarbeitet hast.</p>\n<p>Auch der Blick auf die Profis beruhigt: Eine Auswertung von über 32.000 Checkout-Würfen aus der PDC (Ötting und Kollegen, 2020) fand im Mittel keinen Leistungsabfall unter Druck. Wer viel und regelmäßig unter Druck wirft, bricht im Schnitt nicht ein. Das ist kein Versprechen für jeden einzelnen Wurf, aber ein gutes Argument, Druck nicht zu meiden, sondern zu trainieren.</p>\n<p>Ein Wort zur Dosierung: Frustration ist anstrengend. Spiele es lieber einmal konzentriert als dreimal hintereinander. Wenn du merkst, dass nur noch Ärger übrig ist und die Routine zerfällt, beende die Übung und wirf zum Abschluss ein paar lockere Aufnahmen.</p>"
+    },
+    {
+     "titel": "Druck-Signatur und Gegenmittel",
+     "html": "<p>Deine Druck-Signatur von gestern beschreibt, wie dein Körper auf Muss-Treffer reagiert. Heute machst du daraus einen Plan. Ein paar typische Muster und mögliche Gegenmittel:</p>\n<ul><li><b>„Ich werde schneller.“</b> Gegenmittel: das Wort „ruhig“ und ein kurzes Absetzen vor dem Doppel-Dart.</li>\n<li><b>„Ich halte die Luft an.“</b> Gegenmittel: bewusst ausatmen, bevor der Blick einrastet.</li>\n<li><b>„Mein Arm wird fest.“</b> Gegenmittel: das Wort „locker“ und ein leichter Griff, wie bei der Druckskala aus Stufe 1.</li>\n<li><b>„Mein Blick springt.“</b> Gegenmittel: ein konkreter Punkt auf dem Doppel, zum Beispiel die Mitte des Feldes.</li></ul>\n<p>Warum ein einzelnes Wort? Eine Meta-Analyse über 32 Studien (Hatzigeorgiadis und Kollegen, 2011) fand, dass Selbstgespräch die sportliche Leistung verbessert. Kurze, anweisende Hinweise wirkten besonders bei feinmotorischen Aufgaben, und Darts ist eine solche Aufgabe. Wirksamer war das Selbstgespräch, wenn es vorher im Training geübt wurde.</p>\n<p>Genau das tust du heute. Dein Gegenmittel ist nur dann im Match verfügbar, wenn es im Training zur Gewohnheit geworden ist. Setze es deshalb bei jedem verdienten Doppelversuch ein, auch wenn du dich gerade gar nicht unter Druck fühlst. In ein paar Tagen ergänzt du es um die Atmung und den Reset nach Fehlern.</p>"
+    },
+    {
+     "titel": "Doubles Lock und 420: zwei Spiele, zwei Arten Druck",
+     "html": "<p><b>Doubles Lock</b> wird auf einer Trainingsplattform und in einer Fan-Regelsammlung beschrieben, in leicht unterschiedlichen Lesarten. Der Kurs spielt diese Fassung: Du startest auf der D20 und arbeitest dich abwärts. Mit mindestens einem Treffer in einer Aufnahme geht es zum nächsten Doppel. Triffst du ein Doppel in einer Aufnahme zweimal oder öfter, ist es <b>gesperrt</b>, also gesichert. Verfehlst du mit allen drei Darts, fällst du zurück: an den Anfang (D20) oder, wenn du schon ein Doppel gesperrt hast, auf das Doppel direkt nach dem zuletzt gesperrten.</p>\n<p>Der Druck entsteht hier durch die Fallhöhe. Je weiter du kommst, desto mehr kann ein einziger schwacher Versuch kosten. Das ist die Lage im Match, wenn du lange auf ein Leg hingearbeitet hast und jetzt der entscheidende Wurf kommt.</p>\n<p>Der <b>420-Countdown</b> stammt von derselben Trainingsplattform: Du startest bei 420, das ist die Summe aller Doppel von D1 bis D20. Mit je drei Darts auf D1, D2 bis D20 ziehst du jeden Treffer von deinem Stand ab. Hier gibt es keinen Rückfall, aber jede Zahl zählt einzeln, und die großen Doppel am Ende sind am meisten wert. Wer bei D17 bis D20 nachlässt, verschenkt die meisten Punkte. Das trainiert Konzentration bis zum letzten Dart.</p>\n<p>Im Kurs trägst du beim 420-Countdown die abgezogenen Punkte ein, also 420 minus deinen Endstand. So bedeutet eine höhere Zahl wie überall in der Akademie ein besseres Ergebnis.</p>"
+    }
+   ],
+   "fehler": [
+    {
+     "bild": "Der Doppel-Dart nach zwei T20-Darts landet zu hoch im Single oder darüber",
+     "ursache": "Der Arm behält die Höhe der T20, der Zielpunkt wurde nicht neu gesetzt.",
+     "korrektur": "Nach Dart 2 kurz absetzen, ausatmen und den Blick bewusst auf einen Punkt im Doppelfeld legen."
+    },
+    {
+     "bild": "Nach einer verpassten Schwelle wird die nächste Aufnahme hektisch",
+     "ursache": "Ärger über das Scoring überträgt sich auf den nächsten Wurf.",
+     "korrektur": "Nach jeder Aufnahme ohne Doppelversuch einmal lang ausatmen. Die neue Aufnahme beginnt bei null."
+    },
+    {
+     "bild": "Du wirfst das verdiente Doppel vorsichtig und „geschoben“",
+     "ursache": "Die Bedeutung des Wurfs macht den Arm fest und den Wurf kürzer.",
+     "korrektur": "Gleicher Wurf wie auf die T20, mit vollem Durchschwingen. Setz dein Gegenmittel aus der Druck-Signatur ein."
+    },
+    {
+     "bild": "Bei Doubles Lock spielst du nach einem Rückfall frustriert weiter",
+     "ursache": "Die verlorene Strecke beschäftigt dich noch beim nächsten Dart.",
+     "korrektur": "Ein Wort für den Fehler, einmal ausatmen, dann voller Fokus auf das aktuelle Doppel. Nur dieses zählt."
+    }
+   ],
+   "merke": [
+    "Im Match musst du dir die Doppelchance verdienen – trainiere den Wechsel von der T20 aufs Doppel.",
+    "Nach zwei Scoring-Darts: absetzen, neuer Blick, gleicher Wurf.",
+    "Dein Gegenmittel aus der Druck-Signatur gehört zu jedem verdienten Doppelversuch."
+   ]
+  },
+  "aufwaermen": {
+   "text": "Lies deinen Zettel mit der Druck-Signatur und leg dein Gegenmittel fest. Dann 2 Minuten Mobilisation, 6 Aufnahmen locker auf die T20 und je 6 Darts auf D20, D16 und D10.",
+   "minuten": 8
+  },
+  "drills": [
+   {
+    "id": "t68-d1",
+    "titel": "Scoring, dann Doppel",
+    "wie": "<p>15 Aufnahmen. Dart 1 und 2 gehen auf die T20, Dart 3 immer auf ein Doppel, das reihum wechselt: D20, D16, D10, D8, D12, dann wieder von vorn. Vor dem dritten Dart setzt du kurz ab, atmest aus und legst den Blick neu.</p>\n<p>Zähle die Treffer mit dem dritten Dart. Notiere zusätzlich, wie oft der Wechsel sauber war.</p>",
+    "minuten": 12,
+    "prio": 1,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 15,
+     "label": "Doppel-Treffer mit Dart 3 (von 15)"
+    },
+    "ziel": {
+     "leicht": 1,
+     "normal": 2,
+     "schwer": 4
+    },
+    "tipp": "Wenn die dritten Darts fast immer in der Höhe der T20 landen, ist dein Absetzen zu kurz – lass den Arm wirklich einmal sinken.",
+    "varianten": {
+     "leichter": "Dart 3 geht immer auf dein Lieblingsdoppel.",
+     "schwerer": "Dart 3 auf ein zufällig gewürfeltes Doppel aus D1 bis D20."
+    }
+   },
+   {
+    "id": "t68-d2",
+    "titel": "Frustration (Kurs-Fassung 40+)",
+    "wie": "<p>Du arbeitest dich von der D20 abwärts. In jeder Aufnahme wirfst du Dart 1 und 2 auf die T20. Nur wenn diese beiden zusammen mindestens 40 Punkte bringen, darfst du mit Dart 3 auf das aktuelle Doppel werfen. Treffer: nächstes Doppel (D19, D18 …). Sonst bleibst du auf demselben Doppel.</p>\n<p>Spiele 25 Aufnahmen und trag ein, wie viele Doppel du geschafft hast.</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 20,
+     "label": "Geschaffte Doppel in 25 Aufnahmen"
+    },
+    "ziel": {
+     "leicht": 1,
+     "normal": 2,
+     "schwer": 4
+    },
+    "tipp": "Wenn du die Schwelle oft knapp verfehlst, wirfst du die Scoring-Darts zu vorsichtig – auf die T20 voll werfen, die große 20 kommt von allein.",
+    "varianten": {
+     "leichter": "Schwelle 26 Punkte, du darfst also schon mit Single 20 und Single 5 aufs Doppel.",
+     "schwerer": "Rang-3-Regel nach Raymond Smith: Verfehlst du die Schwelle, geht es ein Doppel zurück."
+    }
+   },
+   {
+    "id": "t68-d3",
+    "titel": "Doubles Lock",
+    "wie": "<p>Start auf der D20, dann abwärts. Pro Aufnahme 3 Darts auf das aktuelle Doppel. Mindestens ein Treffer: nächstes Doppel. Zwei oder drei Treffer: Das Doppel ist zusätzlich <b>gesperrt</b>. Kein Treffer: Du fällst zurück auf die D20 oder, wenn du schon etwas gesperrt hast, auf das Doppel direkt nach dem zuletzt gesperrten.</p>\n<p>Spiele 20 Aufnahmen. Trag ein, wie viele Doppel du auf deinem weitesten Weg geschafft hattest (D20 geschafft = 1, D19 geschafft = 2 …).</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 20,
+     "label": "Weitester Stand: geschaffte Doppel"
+    },
+    "ziel": {
+     "leicht": 2,
+     "normal": 3,
+     "schwer": 5
+    },
+    "tipp": "Wenn du nach einem Rückfall gleich wieder auf der D20 scheiterst, nimm dir vor dem ersten Dart des Neustarts bewusst die volle Routine.",
+    "varianten": {
+     "leichter": "Bei einem Fehlversuch fällst du nur ein Doppel zurück.",
+     "schwerer": "Gesperrt wird ein Doppel erst mit drei Treffern in einer Aufnahme."
+    }
+   },
+   {
+    "id": "t68-d4",
+    "titel": "Gegenmittel-Doppel",
+    "wie": "<p>15 Aufnahmen auf dein Lieblingsdoppel. Vor jeder Aufnahme sagst du dein Gegenmittel aus der Druck-Signatur halblaut (zum Beispiel „ruhig“ oder „ausatmen“) und setzt es um. Verfehlst du mit allen drei Darts, machst du 5 Kniebeugen, sofern das für dich körperlich unbedenklich ist.</p>\n<p>Zähle die Treffer.</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 45,
+     "label": "Treffer auf dem Lieblingsdoppel (von 45 Darts)"
+    },
+    "ziel": {
+     "leicht": 6,
+     "normal": 8,
+     "schwer": 10
+    },
+    "tipp": "Wenn das Gegenmittel sich wie ein Pflichtprogramm anfühlt, ist es noch zu lang – kürze es auf ein Wort oder eine Handlung.",
+    "varianten": {
+     "leichter": "Ohne Kniebeugen, nur mit Gegenmittel.",
+     "schwerer": "Jede Aufnahme ohne Treffer kostet zusätzlich eine Aufnahme: Die Übung läuft, bis du 15 Aufnahmen mit Treffer hast oder 25 geworfen sind; gezählt werden die Treffer."
+    }
+   },
+   {
+    "id": "t68-d5",
+    "titel": "420-Countdown",
+    "wie": "<p>Start bei 420, der Summe aller Doppel. Wirf je 3 Darts auf D1, D2 und so weiter bis D20. Jeder Treffer wird abgezogen (D7 = 14, D20 = 40). Ziel im Spiel ist es, auf 0 oder darunter zu kommen.</p>\n<p>Trage die abgezogenen Punkte ein, also 420 minus deinen Endstand (unter 0 zählt als 420).</p>",
+    "minuten": 12,
+    "prio": 3,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 420,
+     "label": "Abgezogene Punkte (420 minus Endstand)"
+    },
+    "ziel": {
+     "leicht": 180,
+     "normal": 240,
+     "schwer": 300
+    },
+    "tipp": "Wenn du bei den hohen Doppeln am Ende nachlässt, erinnere dich: D17 bis D20 sind zusammen mehr als ein Drittel der 420 wert.",
+    "varianten": {
+     "leichter": "Nur die geraden Doppel D2 bis D20, Start bei 220.",
+     "schwerer": "Rückwärts von D20 bis D1 und Bull am Ende (Bullseye = 50); Start bei 470."
+    }
+   },
+   {
+    "id": "t68-d6",
+    "titel": "301 mit Doppelquote",
+    "wie": "<p>Spiele zwei Legs 301 mit Double-Out. Zähle jeden Dart, mit dem du das Leg hättest beenden können (bei Rest 32 jeder Dart auf die D16, bei Rest 50 jeder Dart aufs Bullseye), und die Treffer darunter. Setup-Darts auf Singles zählen nicht.</p>\n<p>Berechne deine Doppelquote über beide Legs: Treffer geteilt durch Doppel-Darts, mal 100.</p>",
+    "minuten": 12,
+    "prio": 3,
+    "eingabe": {
+     "typ": "prozent",
+     "label": "Doppelquote über 2 Legs 301 (%)"
+    },
+    "ziel": {
+     "leicht": 10,
+     "normal": 18,
+     "schwer": 28
+    },
+    "tipp": "Wenn die Quote stark schwankt, liegt das an der kleinen Zahl der Doppel-Darts – vergleiche deine Werte über mehrere Tage.",
+    "varianten": {
+     "leichter": "Spiele 201 und zähle über drei Legs.",
+     "schwerer": "Vor jedem Doppel-Dart muss die Aufnahme davor mindestens 40 Punkte gebracht haben, sonst wirfst du in dieser Aufnahme nur Setup-Darts."
+    }
+   }
+  ],
+  "challenge": {
+   "id": "t68-c",
+   "titel": "Frustration-Punkte",
+   "wie": "<p>20 Aufnahmen. Dart 1 und 2 auf die T20. Bringen sie zusammen mindestens 40 Punkte, bekommst du 1 Punkt und darfst mit Dart 3 auf dein Lieblingsdoppel werfen. Ein Treffer dort bringt 3 weitere Punkte.</p>\n<p>Setz vor jedem verdienten Doppel-Dart dein Gegenmittel ein. Trage die Gesamtpunkte ein.</p>",
+   "eingabe": {
+    "typ": "punkte",
+    "max": 80,
+    "label": "Frustration-Punkte aus 20 Aufnahmen"
+   },
+   "medaillen": {
+    "bronze": 12,
+    "silber": 16,
+    "gold": 21
+   },
+   "minuten": 10
+  },
+  "reflexion": "Hat dein Gegenmittel bei den verdienten Doppelversuchen geholfen – und woran hast du gemerkt, dass der Druck stieg?",
+  "hausaufgabe": "Ergänze deinen Zettel mit der Druck-Signatur um dein Gegenmittel und einen Satz dazu, wann du es heute gebraucht hast. Der Zettel bleibt am Board."
+ },
+ {
+  "tag": 69,
   "stufe": 4,
   "titel": "Halve-It: jede Runde zählt",
   "fokus": "scoring",
@@ -1213,7 +1883,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t42-d1",
+    "id": "t69-d1",
     "titel": "Sicher treffen auf wechselnde Zahlen",
     "wie": "<p>12 Runden mit je 5 Darts: ein Dart auf die 20, einer auf die 19, einer auf die 18, einer auf die 17, einer auf das Bull. Bei den Zahlen zielst du auf das große Single-Feld. Zähle jeden Dart im richtigen Segment bzw. im Bull (25 oder 50).</p>",
     "minuten": 12,
@@ -1235,7 +1905,7 @@ export const tage = [
     }
    },
    {
-    "id": "t42-d2",
+    "id": "t69-d2",
     "titel": "Triangle: drei im selben Segment",
     "wie": "<p>Eine Aufgabe aus der Halve-It-Fassung von Paul Nicholson: 20 Aufnahmen auf die T20. Gezählt werden Aufnahmen, bei denen <b>alle drei Darts</b> im 20er-Segment stecken.</p>",
     "minuten": 12,
@@ -1257,7 +1927,7 @@ export const tage = [
     }
    },
    {
-    "id": "t42-d3",
+    "id": "t69-d3",
     "titel": "Doppel-Runde mit freier Wahl",
     "wie": "<p>15 Aufnahmen. Vor jeder Aufnahme sagst du laut ein Doppel an (frei wählbar, gern immer dasselbe). Gezählt werden Aufnahmen, in denen mindestens ein Dart das angesagte Doppel trifft, so wie die Doppel-Runde im Halve-It.</p>",
     "minuten": 10,
@@ -1279,7 +1949,7 @@ export const tage = [
     }
    },
    {
-    "id": "t42-d4",
+    "id": "t69-d4",
     "titel": "Triple-Runde mit freier Wahl",
     "wie": "<p>15 Aufnahmen auf ein angesagtes Triple (T20, T19 oder T18). Gezählt werden Aufnahmen mit mindestens einem Treffer im angesagten Triple.</p>",
     "minuten": 10,
@@ -1301,7 +1971,7 @@ export const tage = [
     }
    },
    {
-    "id": "t42-d5",
+    "id": "t69-d5",
     "titel": "Bull-Punkte",
     "wie": "<p>30 Darts auf das Bull mit voller Kurzroutine. Addiere die Punkte: Single-Bull 25, Bullseye 50, alles andere 0. Trage die Summe ein.</p>",
     "minuten": 12,
@@ -1323,7 +1993,7 @@ export const tage = [
     }
    },
    {
-    "id": "t42-d6",
+    "id": "t69-d6",
     "titel": "Zahlenrotation 20–19–18–17",
     "wie": "<p>16 Aufnahmen. Die Zahl wechselt mit jeder Aufnahme: 20, 19, 18, 17, dann wieder 20 und so weiter. Ziel ist das Triple. Du zählst nur Punkte in der Zahl der jeweiligen Aufnahme (Single, Doppel, Triple). Trage die Summe ein.</p>",
     "minuten": 12,
@@ -1344,7 +2014,7 @@ export const tage = [
     }
    },
    {
-    "id": "t42-d7",
+    "id": "t69-d7",
     "titel": "65+-Aufgabe",
     "wie": "<p>Noch eine Aufgabe aus der Nicholson-Fassung: 15 Aufnahmen auf die T20. Gezählt werden Aufnahmen mit <b>65 oder mehr</b> Punkten. Ein T20 allein reicht also nicht, ein zweiter Dart muss mindestens in der 5 oder einem besseren Feld landen.</p>",
     "minuten": 10,
@@ -1367,7 +2037,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t42-c",
+   "id": "t69-c",
    "titel": "Halve-It",
    "wie": "<p>Spiele zwei komplette Durchgänge Halve-It nach den Regeln der Lektion: Start 40 Punkte, Reihenfolge 20, 19, beliebiges Doppel, 18, beliebiges Triple, 17, Bull. Nullrunde = Stand halbieren (aufrunden). Trage dein besseres Ergebnis ein.</p>",
    "eingabe": {
@@ -1385,14 +2055,14 @@ export const tage = [
   "hausaufgabe": "Rechne die Beispielrunde aus der Vertiefung einmal ohne Vorlage nach und erfinde eine eigene Halve-It-Aufgabe, die zu deiner Schwäche passt."
  },
  {
-  "tag": 43,
+  "tag": 70,
   "stufe": 4,
   "titel": "Atmung und Puls unter Kontrolle",
   "fokus": "atmung",
   "minuten": 45,
   "test": false,
   "lektion": {
-   "html": "<p>Wenn es eng wird, beschleunigt sich der Puls, die Atmung wird flach und schnell, die Schultern gehen hoch. Das ist eine völlig normale Stressreaktion. Für eine Präzisionssportart wie Darts ist sie aber ungünstig: Muskelspannung und leichtes Zittern machen den Wurf unruhiger, und der Kopf wird hektischer. Vielleicht hast du genau das gestern im Druck-Training an dir beobachtet.</p>\n<p>Die Atmung ist der einfachste Hebel, um gegenzusteuern, denn anders als den Puls kannst du sie direkt beeinflussen. Drei Techniken haben sich in der Praxis bewährt:</p>\n<ul><li><b>Ausatmen vor dem Wurf:</b> Atme ruhig ein und lass die Luft langsam ausströmen. Viele Spieler werfen am Ende der Ausatmung oder in der kurzen natürlichen Pause danach. Wichtig ist, beim langen Zielen nicht die Luft anzuhalten.</li>\n<li><b>Lange Ausatmung zwischen den Aufnahmen:</b> Auf dem Weg zum Board oder beim Pfeileziehen etwa vier Sekunden ein und sechs Sekunden aus. Eine verlängerte Ausatmung wird allgemein als beruhigend empfunden.</li>\n<li><b>Box-Atmung in Pausen:</b> vier Sekunden ein, vier halten, vier aus, vier halten, zwei bis drei Durchgänge. Gut vor einem Match oder zwischen zwei Legs.</li></ul>\n<p>Heute trainierst du zusätzlich mit <b>erhöhtem Puls</b>. Das ist ein einfacher Trick, um die körperliche Seite von Matchdruck nachzustellen: Mit ein paar Kniebeugen oder Hampelmännern bringst du den Puls nach oben und wirfst dann sofort auf Doppel. Du wirst merken, wie viel schwerer das ist, und wie sehr dir zwei bewusste Ausatmungen helfen, wieder ruhig zu werden. Mach die Übungen nur in einem Umfang, der für dich körperlich unbedenklich ist.</p>\n<p>Ehrlich gesagt: Atmung ist kein Zaubertrick, der jeden Wurf rettet, und für Darts gibt es dazu kaum eigene Studien. Aber sie ist ein Anker, den du überallhin mitnimmst, in die Liga, ins Turnier, zum entscheidenden Matchdart. Am Ende des Tages baust du sie als festen Schritt in deine Routine ein, sodass du nicht mehr daran denken musst.</p>",
+   "html": "<p>Wenn es eng wird, beschleunigt sich der Puls, die Atmung wird flach und schnell, die Schultern gehen hoch. Das ist eine völlig normale Stressreaktion. Für eine Präzisionssportart wie Darts ist sie aber ungünstig: Muskelspannung und leichtes Zittern machen den Wurf unruhiger, und der Kopf wird hektischer. Vielleicht hast du genau das vor ein paar Tagen im Druck-Training an dir beobachtet.</p>\n<p>Die Atmung ist der einfachste Hebel, um gegenzusteuern, denn anders als den Puls kannst du sie direkt beeinflussen. Drei Techniken haben sich in der Praxis bewährt:</p>\n<ul><li><b>Ausatmen vor dem Wurf:</b> Atme ruhig ein und lass die Luft langsam ausströmen. Viele Spieler werfen am Ende der Ausatmung oder in der kurzen natürlichen Pause danach. Wichtig ist, beim langen Zielen nicht die Luft anzuhalten.</li>\n<li><b>Lange Ausatmung zwischen den Aufnahmen:</b> Auf dem Weg zum Board oder beim Pfeileziehen etwa vier Sekunden ein und sechs Sekunden aus. Eine verlängerte Ausatmung wird allgemein als beruhigend empfunden.</li>\n<li><b>Box-Atmung in Pausen:</b> vier Sekunden ein, vier halten, vier aus, vier halten, zwei bis drei Durchgänge. Gut vor einem Match oder zwischen zwei Legs.</li></ul>\n<p>Heute trainierst du zusätzlich mit <b>erhöhtem Puls</b>. Das ist ein einfacher Trick, um die körperliche Seite von Matchdruck nachzustellen: Mit ein paar Kniebeugen oder Hampelmännern bringst du den Puls nach oben und wirfst dann sofort auf Doppel. Du wirst merken, wie viel schwerer das ist, und wie sehr dir zwei bewusste Ausatmungen helfen, wieder ruhig zu werden. Mach die Übungen nur in einem Umfang, der für dich körperlich unbedenklich ist.</p>\n<p>Ehrlich gesagt: Atmung ist kein Zaubertrick, der jeden Wurf rettet, und für Darts gibt es dazu kaum eigene Studien. Aber sie ist ein Anker, den du überallhin mitnimmst, in die Liga, ins Turnier, zum entscheidenden Matchdart. Am Ende des Tages baust du sie als festen Schritt in deine Routine ein, sodass du nicht mehr daran denken musst.</p>",
    "vertiefung": [
     {
      "titel": "Was man über Atmung und Präzision weiß – und was nicht",
@@ -1449,7 +2119,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t43-d1",
+    "id": "t70-d1",
     "titel": "Doppel im Ruhepuls",
     "wie": "<p>10 Aufnahmen auf dein Lieblingsdoppel mit voller Routine und bewusster Ausatmung vor jedem Dart. Zähle die Treffer. Das ist dein Vergleichswert für den nächsten Drill.</p>",
     "minuten": 6,
@@ -1471,7 +2141,7 @@ export const tage = [
     }
    },
    {
-    "id": "t43-d2",
+    "id": "t70-d2",
     "titel": "Doppel mit erhöhtem Puls",
     "wie": "<p>Vor jeder Aufnahme 10 Kniebeugen oder 15 Hampelmänner, dann direkt an die Linie, zwei lange Ausatmungen, dann drei Darts auf dein Lieblingsdoppel. 10 Aufnahmen. Zähle die Treffer und vergleiche mit dem Ruhewert.</p>",
     "minuten": 9,
@@ -1493,7 +2163,7 @@ export const tage = [
     }
    },
    {
-    "id": "t43-d3",
+    "id": "t70-d3",
     "titel": "Atem-Anker-Checkouts 41–60",
     "wie": "<p>15 Reste zwischen 41 und 60 (zum Beispiel alle Reste von 41 bis 55). Je eine Aufnahme (3 Darts). Vor jedem einzelnen Dart atmest du bewusst aus. Zähle die Checks.</p>",
     "minuten": 12,
@@ -1515,7 +2185,7 @@ export const tage = [
     }
    },
    {
-    "id": "t43-d4",
+    "id": "t70-d4",
     "titel": "Box-Atmung zwischen den Legs",
     "wie": "<p>Spiele zwei Legs 301 mit Double-Out. Vor jedem Leg und zwischen den Legs machst du drei Runden Box-Atmung. Trage die Darts des besseren Legs ein.</p>",
     "minuten": 12,
@@ -1536,7 +2206,7 @@ export const tage = [
     }
    },
    {
-    "id": "t43-d5",
+    "id": "t70-d5",
     "titel": "Puls-Scoring",
     "wie": "<p>Fünf Blöcke: 15 Hampelmänner, dann zwei lange Ausatmungen, dann drei Aufnahmen auf die T20. Insgesamt 15 Aufnahmen. Addiere alle Punkte.</p>",
     "minuten": 12,
@@ -1558,7 +2228,7 @@ export const tage = [
     }
    },
    {
-    "id": "t43-d6",
+    "id": "t70-d6",
     "titel": "Ausatmen aufs Bull",
     "wie": "<p>30 Darts auf das Bull, vor jedem Dart eine bewusste Ausatmung. Zähle Single-Bull und Bullseye.</p>",
     "minuten": 10,
@@ -1580,7 +2250,7 @@ export const tage = [
     }
    },
    {
-    "id": "t43-d7",
+    "id": "t70-d7",
     "titel": "121 mit Atem-Anker",
     "wie": "<p>Das 121-Spiel mit 9 Darts und Banker: Start 121, Check in höchstens 9 Darts bringt dich eine Zahl höher, ein Fehlschlag zurück auf deinen Banker (die letzte Zahl, die du mit den ersten 3 Darts gecheckt hast, sonst 121). Zwischen jeder Aufnahme ein Atem-Anker: vier Sekunden ein, sechs aus.</p>\n<p>15 Minuten. Trage die höchste gecheckte Zahl ein.</p>",
     "minuten": 15,
@@ -1602,7 +2272,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t43-c",
+   "id": "t70-c",
    "titel": "Puls-Leg",
    "wie": "<p>Spiele zwei Legs 301 mit Double-Out. Vor jeder Aufnahme, in der du ein Doppel werfen kannst (Rest 2–40 gerade oder 50, oder ein Finish mit dieser Aufnahme), machst du 10 Kniebeugen und zwei lange Ausatmungen. Trage die Darts des besseren Legs ein.</p>",
    "eingabe": {
@@ -1620,7 +2290,238 @@ export const tage = [
   "hausaufgabe": "Übe zweimal täglich für eine Minute den Atem-Anker (4 Sekunden ein, 6 aus) im Alltag, zum Beispiel an einer roten Ampel oder vor dem Einschlafen."
  },
  {
-  "tag": 44,
+  "tag": 71,
+  "stufe": 4,
+  "titel": "Halbzeit-Benchmark: Wo stehst du?",
+  "fokus": "match",
+  "minuten": 60,
+  "test": false,
+  "lektion": {
+   "html": "<p>Du hast die erste Hälfte von Stufe 4 hinter dir. Plan B, das T20-Muster, Zufalls-Checkouts, die großen Finishes, deine matchfeste Routine, dein Matchrhythmus, Druck-Training, Frustration, Halve-It und die Atmung: In zehn Trainingstagen ist viel zusammengekommen. Heute hältst du an und misst, was davon schon wirkt.</p>\n<p>Dafür wiederholst du vier Tests aus den letzten Tagen, und zwar <b>genau so wie beim ersten Mal</b>: Catch 20 mit den Resten 61 bis 80 vom ersten Tag dieser Stufe, den Bull-Test mit 30 Darts, die 15 Aufnahmen mit 60 oder mehr Punkten vom Routine-Tag und die Muss-Treffer-Leiter aus dem Druck-Training. Dazu kommen zwei Legs 501 als Zwischenstand auf dem Weg zum Meilenstein und als Challenge ein Klassiker, den du aus früheren Stufen kennst: 100 Darts auf die 20.</p>\n<p>Warum ein Benchmark-Tag mitten in der Stufe? Weil gutes Training einem einfachen Kreislauf folgt: <b>testen, gezielt üben, wieder testen.</b> Ohne Messung weißt du nicht, ob deine Übungen wirken oder ob du an der falschen Stelle arbeitest. Und ohne Vergleichswert fühlt sich Fortschritt oft kleiner an, als er ist.</p>\n<p>Damit der Vergleich ehrlich ist, gelten drei Regeln:</p>\n<ul><li><b>Gleiche Bedingungen:</b> gleiche Übung, gleiche Zählweise, gleiches Aufwärmen wie beim ersten Mal.</li>\n<li><b>Kein Wiederholen:</b> Jeder Test wird einmal gespielt. Ein schlechter Durchgang gehört genauso zu deinem Bild wie ein guter.</li>\n<li><b>Alles notieren:</b> Schreib die alten Werte neben die neuen, bevor du anfängst. Dann siehst du die Entwicklung sofort.</li></ul>\n<p>Erwarte keine Sprünge in allen Disziplinen. Nach zehn Tagen ist es normal, dass sich zwei Werte verbessern, einer gleich bleibt und einer sogar leicht schlechter ist. Einzelne Durchgänge schwanken stark, besonders bei Doppeln und beim Bull. Wichtiger als jede einzelne Zahl ist das Muster: Wo hast du dich bewegt, wo nicht?</p>\n<p>Genau dieses Muster nutzt du am Ende des Tages. In der Übung „Gezielte Nacharbeit“ suchst du dir die Disziplin aus, die am wenigsten Fortschritt zeigt, und gibst ihr eine eigene Einheit. Diese Schwäche nimmst du in die zweite Hälfte der Stufe mit, in der es um das ganze Board, Fehler, Matchdarts und schließlich echte Matches gegen den Geist geht. Wer jetzt weiß, wo er steht, kann diese Tage gezielt nutzen.</p>",
+   "vertiefung": [
+    {
+     "titel": "Testen, üben, wieder testen: das Prinzip dahinter",
+     "html": "<p>Der Kreislauf aus Test, gezieltem Training und erneutem Test ist im Darts keine Erfindung dieses Kurses. Ein Trainingsplan nach Anton Pein, den ein deutscher Darts-Händler veröffentlicht hat, ist genau so aufgebaut: Am ersten Tag ein Leistungstest, danach mehrere Tage gezieltes Training der schwachen Felder, am Ende der gleiche Test noch einmal. Der Test bestimmt also, was trainiert wird.</p>\n<p>Auch die Forschung zum gezielten Üben stützt diese Idee. Eine Untersuchung mit Profi- und Amateur-Dartspielern (Duffy, Baluch und Ericsson, 2004) fand, dass die Stunden gezielten Alleintrainings deutlich mit dem Average zusammenhingen, die Stunden im Wettkampf dagegen nicht. Zu den Merkmalen guten Übens zählen ein klares Ziel, sofortige Rückmeldung und Aufgaben, die an der Leistungsgrenze liegen. Ein Benchmark liefert genau die Rückmeldung, die dir sagt, wo diese Grenze gerade verläuft.</p>\n<p>Die Akademie arbeitet im Großen nach demselben Prinzip: Einstufungstest, Training, Stufentest. Heute wendest du es im Kleinen an, mitten in der Stufe. Der Vorteil: Du musst nicht bis zum Stufentest warten, um zu erfahren, ob du an der richtigen Stelle arbeitest. Und du hast noch neun Trainingstage Zeit, um gezielt nachzulegen.</p>"
+    },
+    {
+     "titel": "Wie viel Schwankung ist normal?",
+     "html": "<p>Bevor du deine neuen Werte bewertest, ein ehrlicher Blick auf die Statistik. Kleine Stichproben schwanken stark, und viele Darts-Tests sind kleine Stichproben.</p>\n<p>Ein Beispiel aus unserer Recherche: Wer mit einer echten Doppelquote von 20 Prozent auf fünf Darts wirft, trifft in einem Drittel der Fälle gar nicht, in vier von zehn Fällen einmal und in einem von fünf Fällen zweimal. Dasselbe Können führt also zu ganz unterschiedlichen Ergebnissen. Mit 30 Darts wird das Bild deutlich stabiler, aber auch dann liegen zwischen einem guten und einem schwachen Durchgang schnell drei oder vier Treffer.</p>\n<p>Für deinen Benchmark heißt das:</p>\n<ul><li>Eine Verbesserung um einen Treffer beim Bull-Test ist erfreulich, aber noch kein Beweis.</li>\n<li>Ein Rückgang um einen Treffer ist kein Rückschritt, sondern wahrscheinlich normale Schwankung.</li>\n<li>Aussagekräftig sind <b>deutliche</b> Unterschiede oder Entwicklungen, die du über mehrere Tests hinweg siehst.</li></ul>\n<p>Deshalb vergleichst du nicht nur mit dem ersten Wert, sondern auch mit dem, was du an den Tagen dazwischen in ähnlichen Übungen erreicht hast. Ein Bild aus vielen Zahlen ist ehrlicher als eine einzelne Zahl. Am Stufentest kommt dann der dritte Messpunkt dazu, etwa bei Catch 20, und die Entwicklung wird noch klarer.</p>"
+    },
+    {
+     "titel": "Deine Benchmark-Tabelle",
+     "html": "<p>Lege dir für heute eine einfache Tabelle an, auf Papier oder im Handy. Pro Test eine Zeile, vier Spalten:</p>\n<ol><li><b>Test:</b> zum Beispiel „Catch 20 (61–80)“.</li><li><b>Erster Wert:</b> dein Ergebnis vom ersten Durchgang in dieser Stufe.</li><li><b>Heute:</b> dein neues Ergebnis.</li><li><b>Tendenz:</b> ein Pfeil nach oben, unten oder zur Seite.</li></ol>\n<p>Für die 100 Darts auf die 20 nimmst du als ersten Wert dein Ergebnis aus der letzten Stufe, in der du sie gespielt hast. Bist du erst in dieser Stufe eingestiegen, ist heute dein erster Wert. Für die zwei Legs 501 gibt es noch keinen direkten Vergleich in dieser Stufe. Nimm deine besten Legs aus den Übungen der letzten Tage als groben Anhaltspunkt und notiere den heutigen Schnitt als Startwert für die Matches gegen den Geist und den Stufentest.</p>\n<p>Fülle die Spalte „Tendenz“ erst aus, wenn alle Tests gespielt sind. So beeinflusst ein schwacher Test nicht deine Stimmung für den nächsten. Danach schaust du auf das Gesamtbild und beantwortest eine Frage: Welche Disziplin hat sich am wenigsten bewegt?</p>\n<p>Ein Tipp für die Zeit nach dem Kurs: Drei Zahlen sind genug, um die Entwicklung über Wochen zu verfolgen, nämlich Doppelquote, Punkte auf 100 Darts und Darts pro Leg. Mit deiner heutigen Tabelle hast du alle drei, und du kannst sie in den nächsten Wochen einfach fortschreiben.</p>"
+    },
+    {
+     "titel": "Prozessziele statt Ergebnisdruck",
+     "html": "<p>Ein Benchmark-Tag hat eine Tücke: Er verführt dazu, jede Zahl als Prüfung zu sehen. Wer mit dem Gedanken „heute muss ich besser sein“ an die Linie geht, wirft oft verkrampfter als im normalen Training.</p>\n<p>Der Ex-Profi Paul Nicholson hat dazu in einer Kolumne über den Average einen interessanten Gedanken formuliert. Sinngemäß: Der Average sei für Fans und Analysen nützlich, für das eigene Training aber oft eher schädlich. Spieler sollten auf gewonnene Legs und Matches schauen, der Average steige mit Training und Siegen von allein. Er beschreibt außerdem, dass Spieler in der Nähe eines Meilensteins, etwa beim ersten 90er-Schnitt, verkrampfen.</p>\n<p>Übertragen auf heute heißt das: Die Zahlen sind ein Messinstrument, kein Urteil. Dein Ziel für jeden Test ist ein <b>Prozessziel</b>: volle Routine bei jedem Dart, Atem-Anker vor den Doppeln, Plan A und Plan B vor jedem Finish. Das kannst du immer erreichen, egal wie die Darts fallen.</p>\n<p>Wenn du am Ende des Tages sagen kannst, dass du jeden Test mit deiner Routine gespielt hast, ist der Benchmark gelungen, auch wenn eine Zahl schlechter ist als beim ersten Mal. Du hast dann ehrliche Daten und weißt, woran du arbeiten wirst. Mehr kann ein Benchmark nicht leisten.</p>"
+    },
+    {
+     "titel": "Selbstanalyse: welche Schwäche zuerst?",
+     "html": "<p>Nach dem Benchmark musst du dich entscheiden, wo du in den nächsten Tagen zusätzlich ansetzt. Eine einfache Zuordnung hilft:</p>\n<ul><li><b>Catch 20 schwach, aber Doppel und Bull okay:</b> Dir fehlen eher Wege und Triples für die Finishes. Nacharbeit: Zufalls-Reste ansagen und spielen, Plan-B-Heft wiederholen.</li>\n<li><b>Muss-Treffer-Leiter und Bull schwach:</b> Präzision unter Druck auf kleinen Zielen. Nacharbeit: Doppel mit Konsequenz, Atem-Anker vor jedem Doppel.</li>\n<li><b>60+-Aufnahmen und 100 Darts schwach:</b> Scoring-Konstanz. Nacharbeit: Aufnahmen auf die T20 mit voller Routine und Gruppen-Blick.</li>\n<li><b>Legs langsam, Einzeltests aber gut:</b> Die Teile sind da, die Verbindung fehlt. Nacharbeit: Stellen und Rechnen im Leg, Bogeys vermeiden.</li></ul>\n<p>Wähle <b>eine</b> Schwäche, nicht drei. Wer an allem gleichzeitig arbeitet, arbeitet an nichts richtig. Für die gewählte Schwäche reservierst du in den nächsten Tagen zusätzlich zum Tagesplan einen kleinen Block, zum Beispiel zehn Minuten zu Beginn oder am Ende jeder Einheit.</p>\n<p>Die Akademie berücksichtigt deine Ergebnisse ebenfalls: Wenn du Zielwerte mehrfach verfehlst, schlägt sie dir Wiederholungen oder Schwächen-Module vor. Deine eigene Entscheidung ist trotzdem wertvoll, denn du kennst Details, die in keiner Zahl stehen: etwa, dass du beim Bull-Test müde warst oder bei der Leiter an einem bestimmten Doppel immer hängen bleibst.</p>"
+    }
+   ],
+   "fehler": [
+    {
+     "bild": "Du spielst einen schwachen Test gleich noch einmal, bis die Zahl passt",
+     "ursache": "Der Wunsch nach einer guten Zahl ist stärker als der nach einer ehrlichen.",
+     "korrektur": "Jeder Test einmal, ohne Wiederholung. Ein schlechter Durchgang ist Information, keine Niederlage."
+    },
+    {
+     "bild": "Nach einem schlechten Test spielst du alle weiteren verkrampft",
+     "ursache": "Du bewertest während des Benchmarks statt danach.",
+     "korrektur": "Werte erst eintragen, Tendenz erst am Ende ausfüllen. Zwischen den Tests einmal lang ausatmen."
+    },
+    {
+     "bild": "Die Bedingungen sind anders als beim ersten Mal",
+     "ursache": "Anderes Aufwärmen, andere Reihenfolge oder andere Zählweise.",
+     "korrektur": "Lies vor jedem Test kurz die Regeln vom ersten Mal nach und halte sie exakt ein."
+    },
+    {
+     "bild": "Du willst nach dem Benchmark alle Schwächen gleichzeitig angehen",
+     "ursache": "Jede schwache Zahl wirkt dringend.",
+     "korrektur": "Wähle eine Schwäche für die nächsten Tage. Die anderen kommen später an die Reihe."
+    }
+   ],
+   "merke": [
+    "Testen, gezielt üben, wieder testen.",
+    "Gleiche Bedingungen, kein Wiederholen, alles notieren.",
+    "Eine Schwäche auswählen und gezielt nacharbeiten."
+   ]
+  },
+  "aufwaermen": {
+   "text": "Dasselbe Aufwärmen wie am ersten Tag dieser Stufe: 2 Minuten Schultern und Handgelenke lockern, 6 Aufnahmen locker auf die T20, dann je 6 Darts auf D20, D16, D10 und D8 mit voller Routine.",
+   "minuten": 8
+  },
+  "drills": [
+   {
+    "id": "t71-d1",
+    "titel": "Benchmark: Catch 20 (61–80)",
+    "wie": "<p>Genau wie am ersten Tag dieser Stufe: die Reste von 61 bis 80 der Reihe nach, jeden mit höchstens 6 Darts (zwei Aufnahmen), Double-Out. Punkte: Check mit 2 Darts = 3, mit 3 Darts = 2, mit 4 bis 6 Darts = 1, nicht geschafft = 0. Vor jedem Rest Plan A und Plan B.</p>\n<p>Trage die Punkte ein und schreib deinen ersten Wert daneben.</p>",
+    "minuten": 15,
+    "prio": 1,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 60,
+     "label": "Catch-Punkte 61–80"
+    },
+    "ziel": {
+     "leicht": 10,
+     "normal": 13,
+     "schwer": 17
+    },
+    "tipp": "Wenn du viele Reste erst mit der zweiten Aufnahme checkst, liegt die Reserve im ersten Dart – nimm dir für das Triple die volle Routine.",
+    "varianten": {
+     "leichter": "Erlaube dir 9 Darts pro Rest und zähle nur Checks.",
+     "schwerer": "Nur 3 Darts pro Rest; Check mit 2 Darts = 3, mit 3 Darts = 2 Punkte."
+    }
+   },
+   {
+    "id": "t71-d2",
+    "titel": "Benchmark: Bull-Test (30 Darts)",
+    "wie": "<p>Wie im Bull-Test vom zweiten Tag dieser Stufe: 30 Darts auf das Bull, volle Routine vor jedem Dart. Gezählt wird nur das Bullseye (50).</p>\n<p>Zur Einordnung die verbreitete Staffel aus einem Händler-Ratgeber: 1 Treffer Anfänger, 2 Kneipenspieler, 3 Superliga, 5 County, 8 Profi.</p>",
+    "minuten": 6,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 30,
+     "label": "Bullseye-Treffer (von 30 Darts)"
+    },
+    "ziel": {
+     "leicht": 1,
+     "normal": 2,
+     "schwer": 4
+    },
+    "tipp": "Wenn die Darts über dem Bull landen, nimmst du die Höhe der T20 mit – fixiere vor jedem Dart bewusst den Mittelpunkt.",
+    "varianten": {
+     "leichter": "Zähle Single-Bull und Bullseye zusammen; Ziel dann 10 / 12 / 15.",
+     "schwerer": "Werte 45 Darts und vergleiche die erste mit der zweiten Hälfte."
+    }
+   },
+   {
+    "id": "t71-d3",
+    "titel": "Benchmark: 15 Aufnahmen 60+",
+    "wie": "<p>Wie die Challenge vom Routine-Tag: 15 Aufnahmen auf die T20 mit voller Routine. Zähle die Aufnahmen mit 60 oder mehr Punkten. Achte besonders darauf, dass die letzten drei Aufnahmen genauso sauber ablaufen wie die erste.</p>",
+    "minuten": 10,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 15,
+     "label": "Aufnahmen mit 60+ (von 15)"
+    },
+    "ziel": {
+     "leicht": 5,
+     "normal": 7,
+     "schwer": 9
+    },
+    "tipp": "Wenn die 60er vor allem am Anfang fallen und später nachlassen, prüfe deine Routine-Dauer: Sie wird gegen Ende oft kürzer.",
+    "varianten": {
+     "leichter": "Zähle Aufnahmen mit 41 oder mehr Punkten.",
+     "schwerer": "Zähle Aufnahmen mit 80 oder mehr Punkten."
+    }
+   },
+   {
+    "id": "t71-d4",
+    "titel": "Benchmark: Muss-Treffer-Leiter",
+    "wie": "<p>Wie die Challenge aus dem Druck-Training: die Doppel D1 bis D20 der Reihe nach, pro Doppel nur eine Aufnahme (3 Darts). Triffst du, geht es zum nächsten Doppel, verfehlst du, ist die Leiter zu Ende. Fünf Versuche, der beste zählt.</p>\n<p>Trage die Anzahl der getroffenen Doppel in Folge ein.</p>",
+    "minuten": 10,
+    "prio": 2,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 20,
+     "label": "Doppel in Folge (bester von 5 Versuchen)"
+    },
+    "ziel": {
+     "leicht": 2,
+     "normal": 3,
+     "schwer": 5
+    },
+    "tipp": "Wenn die Leiter fast immer an D1 oder D3 scheitert, sind das keine Zufälle – genau diese kleinen Doppel gehören in deine Nacharbeit.",
+    "varianten": {
+     "leichter": "Zwei Aufnahmen pro Doppel.",
+     "schwerer": "Nur zwei Darts pro Doppel."
+    }
+   },
+   {
+    "id": "t71-d5",
+    "titel": "Zwischenstand: zwei Legs 501",
+    "wie": "<p>Spiele zwei Legs 501 mit Double-Out am Stück, mit voller Routine. Notiere pro Leg die geworfenen Darts (bei einem Bust zählen alle drei Darts der Aufnahme). Bilde den Durchschnitt und runde auf.</p>\n<p>Das ist dein Zwischenstand auf dem Weg zum Meilenstein: drei Legs im Schnitt in höchstens 27 Darts.</p>",
+    "minuten": 15,
+    "prio": 2,
+    "eingabe": {
+     "typ": "darts",
+     "label": "Darts pro Leg im Schnitt (2 Legs, aufgerundet)"
+    },
+    "ziel": {
+     "leicht": 33,
+     "normal": 30,
+     "schwer": 27
+    },
+    "tipp": "Wenn ein Leg völlig misslingt, spiel es trotzdem zu Ende und notiere es ehrlich – der Zwischenstand soll dein echtes Bild zeigen.",
+    "varianten": {
+     "leichter": "Zwei Legs 301; Ziel dann 21 / 19 / 17.",
+     "schwerer": "Drei Legs am Stück wie im Stufentest."
+    }
+   },
+   {
+    "id": "t71-d6",
+    "titel": "Gezielte Nacharbeit",
+    "wie": "<p>Wähle anhand deiner Benchmark-Tabelle die Disziplin mit dem geringsten Fortschritt und wirf dafür 60 Darts. Vorschläge: für Catch 20 zwanzig Zufallsreste zwischen 61 und 80 mit je einer Aufnahme; für Bull und Leiter 60 Darts abwechselnd auf Bull und dein schwächstes Doppel; für die 60er 20 Aufnahmen auf die T20 mit Gruppen-Blick; für die Legs fünfmal von 170 bis zum Check.</p>\n<p>Hake die Übung ab und notiere, was dir aufgefallen ist.</p>",
+    "minuten": 12,
+    "prio": 3,
+    "eingabe": {
+     "typ": "erledigt",
+     "label": "60 Darts Nacharbeit erledigt"
+    },
+    "tipp": "Wenn du dich nicht entscheiden kannst, nimm die Disziplin, bei der du am stärksten gezögert hast – nicht die mit der schlechtesten Zahl.",
+    "varianten": {
+     "leichter": "30 Darts statt 60.",
+     "schwerer": "90 Darts, aufgeteilt auf drei Blöcke mit kurzer Pause."
+    }
+   },
+   {
+    "id": "t71-d7",
+    "titel": "Benchmark: Plan-B-Karten",
+    "wie": "<p>Wie am ersten Tag dieser Stufe: die Reste 80, 81, 84, 87, 92, 94, 96, 97, 98 und 100 auf zehn Zettel. Zieh einen Zettel, sag Plan A und Plan B laut, wirf den ersten Dart bewusst in die Single der Triple-Zahl deines Wegs und spiel mit den zwei restlichen Darts den tatsächlichen Rest. Zwei Durchgänge = 20 Karten.</p>\n<p>Punkte: Check = 3, direkt checkbarer Rest (gerade bis 40 oder 50) = 1.</p>",
+    "minuten": 12,
+    "prio": 3,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 60,
+     "label": "Plan-B-Punkte aus 20 Karten"
+    },
+    "ziel": {
+     "leicht": 6,
+     "normal": 9,
+     "schwer": 12
+    },
+    "tipp": "Wenn die Ansage inzwischen ohne Nachdenken kommt, hat sich dein Plan-B-Heft schon gelohnt – auch wenn die Punkte noch schwanken.",
+    "varianten": {
+     "leichter": "Ein Durchgang mit 10 Karten, Ziel halbieren.",
+     "schwerer": "Verdeckte Karten und höchstens zwei Sekunden für die Ansage."
+    }
+   }
+  ],
+  "challenge": {
+   "id": "t71-c",
+   "titel": "100 Darts auf die 20",
+   "wie": "<p>Ein Klassiker, den du aus früheren Stufen kennst: 100 Darts auf die 20, gezielt auf die T20. Wertung: Single 20 = 1, Doppel 20 = 2, Triple 20 = 3 Punkte, alles andere 0.</p>\n<p>Zur Orientierung nennen deutschsprachige Ratgeber 70 bis 80 Punkte als realistisches Startziel für Anfänger, 100 als anspruchsvoll und 120 als hohe Hürde für langjährige Freizeitspieler. Vergleiche mit deinem Wert aus der letzten Stufe, falls du einen hast.</p>",
+   "eingabe": {
+    "typ": "punkte",
+    "max": 300,
+    "label": "Punkte aus 100 Darts (1-2-3-Wertung)"
+   },
+   "medaillen": {
+    "bronze": 90,
+    "silber": 100,
+    "gold": 115
+   },
+   "minuten": 15
+  },
+  "reflexion": "Welche Disziplin hat sich in der ersten Hälfte dieser Stufe am meisten bewegt – und welche Schwäche nimmst du dir für die zweite Hälfte vor?",
+  "hausaufgabe": "Häng deine Benchmark-Tabelle neben das Board und schreib die gewählte Schwäche groß darunter. Plane für die nächsten Tage je zehn Minuten Nacharbeit ein."
+ },
+ {
+  "tag": 72,
   "stufe": 4,
   "titel": "Shanghai: Präzision über das ganze Board",
   "fokus": "zielen",
@@ -1684,7 +2585,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t44-d1",
+    "id": "t72-d1",
     "titel": "Triple-Rundgang",
     "wie": "<p>60 Darts: je ein Dart auf die Triples von 1 bis 20, dann von 20 zurück bis 1, dann noch einmal von 1 bis 20. Zähle alle Darts im richtigen Segment (Single, Doppel oder Triple der Zahl).</p>",
     "minuten": 12,
@@ -1706,7 +2607,7 @@ export const tage = [
     }
    },
    {
-    "id": "t44-d2",
+    "id": "t72-d2",
     "titel": "JDC Challenge",
     "wie": "<p>Spiele die JDC Challenge nach den Regeln aus der Vertiefung: Shanghai 10–15 (je 3 Darts, Shanghai +100), dann je ein Dart auf D1 bis D20 und Bull (Doppel = 50, Bullseye = 100), dann Shanghai 15–20. Trage die Gesamtpunkte ein und schau, welchem Farbgrad sie entsprechen.</p>",
     "minuten": 12,
@@ -1727,7 +2628,7 @@ export const tage = [
     }
    },
    {
-    "id": "t44-d3",
+    "id": "t72-d3",
     "titel": "Shanghai 1–7: Triple gegen Single",
     "wie": "<p>Spiele dreimal Shanghai 1–7 (je 21 Darts): einmal komplett auf die Singles, einmal komplett auf die Triples, einmal nach deiner Wahl. Shanghai = 100 Bonus. Trage das beste Ergebnis ein und notiere, welche Strategie gewonnen hat.</p>",
     "minuten": 10,
@@ -1748,7 +2649,7 @@ export const tage = [
     }
    },
    {
-    "id": "t44-d4",
+    "id": "t72-d4",
     "titel": "Clutch Trebles T10–T16",
     "wie": "<p>Je 9 Darts auf T16, T15, T14, T13, T12, T11 und T10 (63 Darts). Diese Triples brauchst du für Finishes zwischen 62 und 88. Zähle die Triple-Treffer.</p>",
     "minuten": 12,
@@ -1770,7 +2671,7 @@ export const tage = [
     }
    },
    {
-    "id": "t44-d5",
+    "id": "t72-d5",
     "titel": "Doppel-Rundgang mit einem Dart",
     "wie": "<p>Zweimal je ein Dart auf D1, D2 … D20 und dann ein Dart aufs Bull (42 Darts). Das ist Teil 2 der JDC Challenge als eigener Test. Zähle die Treffer (beim Bull nur das Bullseye).</p>",
     "minuten": 10,
@@ -1792,7 +2693,7 @@ export const tage = [
     }
    },
    {
-    "id": "t44-d6",
+    "id": "t72-d6",
     "titel": "Schwächen-Nachschlag",
     "wie": "<p>Nimm die drei Zahlen, die dir heute im Shanghai oder im Triple-Rundgang am schwersten fielen. Wirf je 15 Darts auf ihr Triple (45 Darts). Zähle die Darts im richtigen Segment.</p>",
     "minuten": 10,
@@ -1814,7 +2715,7 @@ export const tage = [
     }
    },
    {
-    "id": "t44-d7",
+    "id": "t72-d7",
     "titel": "Finishes mit ungewohnten Triples",
     "wie": "<p>Spiele diese zehn Reste mit je einer Aufnahme (3 Darts): 62, 66, 71, 74, 75, 79, 67, 63, 69, 73. Vor dem ersten Dart sagst du den Weg an (zum Beispiel 74 = T14 D16). Zähle die Checks.</p>",
     "minuten": 10,
@@ -1837,7 +2738,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t44-c",
+   "id": "t72-c",
    "titel": "Shanghai 1–20",
    "wie": "<p>Spiele eine komplette Runde Shanghai von 1 bis 20 nach den Regeln der Lektion: je eine Aufnahme pro Zahl, Single/Doppel/Triple zählen einfach/doppelt/dreifach, Shanghai = 100 Bonuspunkte. Trage deine Gesamtpunkte ein und notiere deine drei schwächsten Zahlen.</p>",
    "eingabe": {
@@ -1855,7 +2756,244 @@ export const tage = [
   "hausaufgabe": "Schau deine Plan-B-Liste durch: Bei welchen Resten brauchst du eine deiner schwachen Zahlen? Notiere für jeden einen alternativen Weg."
  },
  {
-  "tag": 45,
+  "tag": 73,
+  "stufe": 4,
+  "titel": "Ungeliebte Doppel: einmal rund um den Ring",
+  "fokus": "doppel",
+  "minuten": 45,
+  "test": false,
+  "lektion": {
+   "html": "<p>Gestern hast du im Shanghai das ganze Board mit Triples und Singles abgeklappert und deine drei schwächsten Zahlen gefunden. Heute machst du dasselbe mit dem Doppelring. Denn im Match suchst du dir dein Doppel nicht immer aus. Ein Fehlwurf, ein Split oder ein ungerader Rest, und plötzlich stehst du auf der D7, der D13 oder der D1.</p>\n<p>Fast jeder Spieler hat Lieblingsdoppel und ungeliebte Doppel. Die Lieblinge trainiert man gern, die anderen meidet man. Das ist menschlich, aber im Match teuer. Wie groß die Unterschiede selbst bei Profis sind, zeigen zwei Zahlen aus unserer Recherche: Laut einer Statistikanalyse checken PDC-Spieler auf der D1 nur in 35,7 Prozent der Fälle, und noch schlechter sieht es dort beim Bull, der D3, der D5 und der D19 aus. Und in einer wissenschaftlichen Auswertung lagen die Quoten der Top-Spieler auf der D20 je nach Spieler zwischen etwa 27 und 47 Prozent.</p>\n<p>Was du daraus lernst: <b>Ungeliebte Doppel sind normal, aber trainierbar.</b> Und jeder Spieler hat sein eigenes Profil. Deshalb arbeitest du heute einmal rund um den Ring und findest heraus, wo deines liegt.</p>\n<p>Drei Werkzeuge helfen dir dabei:</p>\n<ul><li><b>Farbsätze:</b> Die Doppel sind abwechselnd rot und grün. Mit einem kompletten Farbsatz erwischst du Doppel aus allen Board-Bereichen, oben, unten und an den Seiten.</li>\n<li><b>Leichte und schwere Doppel:</b> Eine Trainingsplattform teilt die Doppel in einen leichten und einen schweren Satz ein. Der schwere Satz enthält fast alle ungeraden Doppel und das Bull, also genau die Felder, die man ungern trainiert.</li>\n<li><b>Halbierungsketten:</b> Landet ein Dart innen in der Single, bleibt bei geraden Doppeln ein neues Doppel übrig (D20 wird zur D10, D10 zur D5). Diese Ketten trainierst du heute im schnellen Wechsel.</li></ul>\n<p>Zusätzlich holst du die Schwächen von gestern nach: Die Doppel deiner drei schwächsten Shanghai-Zahlen bekommen eine eigene Übung. Und für die Seiten-Doppel D6 und D11 probierst du einen kleinen Standversatz aus.</p>\n<p>Morgen geht es um den Umgang mit Fehlern. Ungeliebte Doppel sind dafür ein gutes Übungsfeld: Hier gehen mehr Darts daneben als auf der D16, und du kannst schon heute üben, einen Fehlwurf sachlich abzuhaken, statt dich darüber zu ärgern.</p>",
+   "vertiefung": [
+    {
+     "titel": "Profi-Zahlen: auch die Besten haben Lieblingsfelder",
+     "html": "<p>Die Recherche zu diesem Kurs hat mehrere Quellen zu Doppelquoten von Profis zusammengetragen. Sie zeichnen ein klares Bild: Kein Profi trifft alle Doppel gleich gut.</p>\n<ul><li>Eine wissenschaftliche Auswertung von PDC-Daten (Top 16, Saison 2019) kam auf eine mittlere Doppelquote von rund 40 Prozent pro Dart. Auf der D20 reichte die Spanne je nach Spieler von etwa 27 bis 47 Prozent.</li>\n<li>Eine Statistikanalyse zur D1 fand seit 2017 eine Checkout-Quote von 35,7 Prozent (1.463 von 4.094 Versuchen). Laut derselben Quelle liegen Bull, D3, D5 und D19 noch darunter.</li>\n<li>Eine Analyse der Imperial College Business School beschreibt, dass der eine Spieler die D8 besser trifft, der andere die D9.</li></ul>\n<p>Für dich heißt das zweierlei. Erstens: Wenn du auf der D1 oder D3 deutlich schlechter triffst als auf der D16, bist du in bester Gesellschaft. Zweitens: Es lohnt sich, dein persönliches Profil zu kennen. Wer weiß, dass er die D10 besser trifft als die D20, kann manche Wege bewusst darauf ausrichten. 80 kannst du zum Beispiel als T20 D10 oder als T16 D16 spielen, 60 als 20 D20 oder als T10 D15.</p>\n<p>Daraus folgt eine einfache Idee: Wege nach den eigenen Stärken wählen statt stur nach einer Standardtabelle. Die Grundlage dafür ist ehrliches Messen, und genau das tust du heute.</p>"
+    },
+    {
+     "titel": "Rot, grün, leicht, schwer: die Doppelsätze",
+     "html": "<p>Ein Händler-Ratgeber beschreibt das Spiel <b>Red/Green Doubles</b>: Entweder wirfst du auf alle roten Doppel (2, 3, 7, 8, 10, 12, 13, 14, 18, 20) oder auf alle grünen (1, 4, 5, 6, 9, 11, 15, 16, 17, 19), je drei Darts. Die Trefferzahl geteilt durch 30 ist eine schnelle Doppelquote über das ganze Board.</p>\n<p>Ein wichtiger Hinweis: Welche Doppel rot und welche grün sind, hängt von der Bauart des Boards ab. Auf Standard-Boards ist die D20 rot. Prüfe es kurz an deinem eigenen Board. Heute spielst du die Gruppe, zu der die D16 gehört, auf Standard-Boards also die grünen Doppel. In dieser Gruppe stecken viele Felder, die man selten bewusst trainiert: D1, D9, D11, D17, D19.</p>\n<p>Die Trainingsplattform GoDartsPro nutzt eine andere Einteilung, das Spiel <b>NDR</b>. Der leichte Satz: D2, D4, D5, D8, D10, D12, D16, D18, D20. Der schwere Satz: D1, D3, D6, D7, D9, D11, D13, D14, D15, D17, D19 und Bull. Gemessen werden die Darts, die du brauchst, um jedes Doppel eines Satzes einmal zu treffen.</p>\n<p>Warum zwei Einteilungen? Die Farbsätze mischen leichte und schwere Doppel und geben dir eine ehrliche Gesamtquote. Der schwere NDR-Satz konzentriert sich auf die Problemfelder. Zusammen zeigen sie dir, ob deine Doppelquote vor allem an wenigen ungeliebten Feldern hängt oder ob du überall gleichmäßig triffst.</p>"
+    },
+    {
+     "titel": "Halbierungsketten und ungerade Reste",
+     "html": "<p>Landet ein Dart innen am Doppel in der Single, entscheidet die Zahl, wie es weitergeht. Bei geraden Doppeln bleibt wieder ein Doppel: 40 wird nach Single 20 zur 20 (D10), 32 nach Single 16 zur 16 (D8). Eine Trainingsplattform beschreibt dazu die Übung <b>Switching Doubles</b> mit festen Ketten: 16-8-4, 20-10-5, 12-6-3 und 8-4-2. Du wirfst je einen Dart auf jedes Doppel einer Kette und trainierst so genau die Doppel, die nach einem Single-Fehlwurf übrig bleiben.</p>\n<p>Bei ungeraden Doppeln ist nach dem Single-Fehlwurf Schluss mit Halbieren. Dann bleibt ein ungerader Rest, für den du erst einen Setup-Dart brauchst:</p>\n<ul><li>38 (D19), Single 19: Rest 19 = 3 D8</li><li>34 (D17), Single 17: Rest 17 = 1 D8</li><li>30 (D15), Single 15: Rest 15 = 7 D4</li><li>26 (D13), Single 13: Rest 13 = 5 D4</li><li>22 (D11), Single 11: Rest 11 = 3 D4</li><li>18 (D9), Single 9: Rest 9 = 1 D4</li><li>14 (D7), Single 7: Rest 7 = 3 D2</li><li>6 (D3), Single 3: Rest 3 = 1 D1</li></ul>\n<p>Eine Ausnahme verdient besondere Aufmerksamkeit: Bei Rest 2 bedeutet die Single 1 einen <b>Bust</b>, denn Rest 1 ist nicht checkbar. Deshalb wirfst du die D1 mit besonders klarem Zielpunkt eher auf die Mitte des Doppelfeldes.</p>\n<p>Diese Wege kennst du teilweise schon aus Stufe 3. Heute spielst du sie gemischt und als Teil einer Doppel-Einheit, damit sie dir im Match ohne Nachdenken einfallen.</p>"
+    },
+    {
+     "titel": "Seiten-Doppel: Stand und Winkel anpassen",
+     "html": "<p>Die Doppel an den Seiten des Boards, vor allem D6 rechts und D11 links, verlangen etwas anderes als die D20 oben oder die D3 unten. Gestern im Shanghai hast du es bei den Zahlen gemerkt: An den Seiten verlaufen Doppel- und Triplefeld fast senkrecht. Ob du im Doppel landest oder knapp innen bzw. außen, entscheidet dort die seitliche Genauigkeit. Die Höhe entscheidet, ob du im richtigen Segment bist.</p>\n<p>Für Problem-Doppel gibt der Profi Raymond Smith in einem Artikel über Trainingsroutinen einen praktischen Hinweis: Wenn ein Doppel nicht laufen will, die Standlinie oder den Körperwinkel leicht verändern. Konkret heißt das: ein paar Zentimeter auf der Abwurflinie nach links oder rechts rücken oder den Oberkörper minimal anders ausrichten, sodass der Arm natürlicher auf das Ziel zeigt.</p>\n<p>Wichtig ist dabei die Dosierung. Du baust nicht deine ganze Technik um, sondern probierst eine kleine Anpassung für bestimmte Ziele. Aus der Technik-Recherche gilt die Regel: nur eine Änderung zur Zeit, und erst nach einer ausreichenden Zahl von Würfen urteilen.</p>\n<p>Heute vergleichst du deshalb zwei Blöcke direkt: einmal mit deinem normalen Stand, einmal mit einem kleinen Versatz. Notiere, welcher Block auf welcher Seite besser lief. Ein einzelner Vergleich ist noch kein Beweis, aber ein guter Anfang. Wiederhole ihn an einem der nächsten Tage, bevor du etwas dauerhaft änderst. Linkshänder lesen die Seiten gespiegelt: Für sie verhält sich die D11 oft so wie für Rechtshänder die D6.</p>"
+    },
+    {
+     "titel": "Mentales: ungeliebte Doppel ohne Vorurteil",
+     "html": "<p>Bei ungeliebten Doppeln entscheidet oft schon der Gedanke vor dem Wurf mit. Wer auf der D7 steht und denkt „nicht schon wieder die D7“, hat den Fehlwurf im Kopf, bevor der Dart die Hand verlässt.</p>\n<p>Die verbreitete Trainerannahme lautet, dass Verbotsformulierungen wie „nicht daneben“ die Aufmerksamkeit auf genau das lenken, was man vermeiden will. Es gibt Forschung zu negativen Anweisungen beim Zielen, die wir aber nur aus einer Kurzfassung kennen. Belegt ist dagegen der allgemeine Befund, dass kurze, anweisende Selbstgespräche bei feinmotorischen Aufgaben helfen können.</p>\n<p>Für heute heißt das: Ersetze jeden negativen Gedanken über ein Doppel durch eine kurze Anweisung. Aus „Die D7 kann ich nicht“ wird „Mitte D7“. Aus „Bloß nicht innen“ bei der D1 wird „Punkt außen“. Das Wort beschreibt, wohin der Dart soll, nicht, wohin er nicht soll.</p>\n<p>Und noch etwas hilft: das ungeliebte Doppel bewusst ohne Ergebnisdruck zu werfen. Ein paar Darts nur auf saubere Routine und einen ruhigen Blick, ohne zu zählen. Erst wenn sich der Ablauf normal anfühlt, beginnst du die Zählung. So nimmst du dem Doppel die Bedeutung, die es in deinem Kopf bekommen hat.</p>\n<p>Morgen geht es genau darum: wie du nach Fehlern weiterwirfst, ohne dass der letzte Dart den nächsten beeinflusst.</p>"
+    }
+   ],
+   "fehler": [
+    {
+     "bild": "Auf ungeliebten Doppeln wirfst du vorsichtiger und kürzer",
+     "ursache": "Die Erwartung, ohnehin zu verfehlen, macht den Wurf zögerlich.",
+     "korrektur": "Gleicher Wurf wie auf die D16: konkreter Punkt, volle Kurzroutine, durchschwingen."
+    },
+    {
+     "bild": "Nach einem Split auf einem ungeraden Doppel weißt du den Weg nicht",
+     "ursache": "Die Setup-Wege für ungerade Reste unter 20 sind nicht gespeichert.",
+     "korrektur": "Lerne die Liste aus der Vertiefung: 19 = 3 D8, 17 = 1 D8, 15 = 7 D4, 13 = 5 D4, 11 = 3 D4, 9 = 1 D4, 7 = 3 D2."
+    },
+    {
+     "bild": "Bei Rest 2 überwirfst du dich mit der Single 1",
+     "ursache": "Der Zielpunkt liegt zu weit innen am Doppelfeld.",
+     "korrektur": "Auf der D1 bewusst auf die Mitte des Doppelfeldes zielen. Außen vorbei kostet nichts, innen vorbei ist Bust."
+    },
+    {
+     "bild": "Seiten-Doppel landen immer knapp innen oder außen",
+     "ursache": "An den Seiten entscheidet die seitliche Genauigkeit über das Feld, die Armlinie passt nicht ganz.",
+     "korrektur": "Teste einen kleinen Standversatz auf der Abwurflinie und vergleiche zwei Blöcke direkt."
+    }
+   ],
+   "merke": [
+    "Ungeliebte Doppel sind normal – und trainierbar.",
+    "Ungerade Doppel lassen nach einem Single einen ungeraden Rest: Setup-Wege kennen.",
+    "Rest 2: Single 1 ist Bust – auf die Mitte der D1 zielen."
+   ]
+  },
+  "aufwaermen": {
+   "text": "2 Minuten Mobilisation, dann einmal je ein Dart auf jedes Doppel von D1 bis D20 im Uhrzeigersinn ab der D20, locker und ohne zu zählen; zum Schluss 6 Darts auf dein Lieblingsdoppel.",
+   "minuten": 8
+  },
+  "drills": [
+   {
+    "id": "t73-d1",
+    "titel": "Die Farbe der D16",
+    "wie": "<p>Red/Green Doubles mit der Farbgruppe der D16, auf Standard-Boards die grünen Doppel: D1, D4, D5, D6, D9, D11, D15, D16, D17, D19. Je 3 Darts pro Doppel, es geht immer weiter, auch ohne Treffer (30 Darts).</p>\n<p>Prüfe vorher an deinem Board, welche Doppel dieselbe Farbe wie die D16 haben. Zähle die Treffer und notiere die Doppel ohne Treffer.</p>",
+    "minuten": 10,
+    "prio": 1,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 30,
+     "label": "Doppel-Treffer (von 30 Darts)"
+    },
+    "ziel": {
+     "leicht": 4,
+     "normal": 6,
+     "schwer": 8
+    },
+    "tipp": "Wenn die Doppel unten am Board (D17, D19) deutlich schlechter laufen, ist dein Zielpunkt oft zu tief – ziel dort bewusst auf die Mitte des Feldes.",
+    "varianten": {
+     "leichter": "Spiele nur die fünf Doppel der Farbgruppe mit je 6 Darts, die du am meisten magst.",
+     "schwerer": "Spiele beide Farbgruppen hintereinander (60 Darts) und vergleiche die Quoten."
+    }
+   },
+   {
+    "id": "t73-d2",
+    "titel": "NDR: der schwere Satz",
+    "wie": "<p>Der schwere Doppelsatz nach dem Spiel NDR einer Trainingsplattform: D1, D3, D6, D7, D9, D11, D13, D14, D15, D17, D19 und zum Schluss das Bull (nur Bullseye). Du bleibst auf jedem Ziel, bis du es getroffen hast, dann geht es zum nächsten. Zähle alle Darts.</p>\n<p>Nach 100 Darts brichst du ab und trägst 100 ein.</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "darts",
+     "label": "Darts für den schweren Satz (max. 100)"
+    },
+    "ziel": {
+     "leicht": 90,
+     "normal": 72,
+     "schwer": 58
+    },
+    "tipp": "Wenn ein einzelnes Doppel sehr viele Darts frisst, ist das kein Zufall – schreib es auf, es gehört in deine Nacharbeit der nächsten Tage.",
+    "varianten": {
+     "leichter": "Spiele den leichten Satz: D2, D4, D5, D8, D10, D12, D16, D18, D20.",
+     "schwerer": "Zwei Treffer pro Doppel, bevor es weitergeht; Abbruch bei 150 Darts."
+    }
+   },
+   {
+    "id": "t73-d3",
+    "titel": "Switching Doubles",
+    "wie": "<p>Die Halbierungsketten aus der Vertiefung: 16-8-4, 20-10-5, 12-6-3, 8-4-2. Pro Aufnahme spielst du eine Kette, je ein Dart auf jedes ihrer drei Doppel. Danach kommt die nächste Kette dran. 20 Aufnahmen, also jede Kette fünfmal (60 Darts).</p>\n<p>Zähle alle Treffer. Triffst du alle drei Doppel einer Kette, notiere das als Bonus.</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 60,
+     "label": "Doppel-Treffer (von 60 Darts)"
+    },
+    "ziel": {
+     "leicht": 8,
+     "normal": 10,
+     "schwer": 13
+    },
+    "tipp": "Wenn die kleinen Doppel D3, D4 und D5 kaum fallen, nimm dir dort mehr Zeit für den Blickwechsel – sie liegen in ganz anderen Richtungen als D20 und D16.",
+    "varianten": {
+     "leichter": "Nur die Ketten 16-8-4 und 20-10-5.",
+     "schwerer": "Ein Treffer mit dem ersten Dart ist Pflicht, sonst zählt die ganze Aufnahme nicht."
+    }
+   },
+   {
+    "id": "t73-d4",
+    "titel": "Die gefürchtete D1",
+    "wie": "<p>30 Darts auf die D1. Ziel ist die Mitte des Doppelfeldes, denn bei Rest 2 bedeutet die Single 1 einen Bust. Volle Kurzroutine vor jedem Dart.</p>\n<p>Zähle die Treffer und zusätzlich die Darts in der Single 1 innen.</p>",
+    "minuten": 8,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 30,
+     "label": "D1-Treffer (von 30 Darts)"
+    },
+    "ziel": {
+     "leicht": 3,
+     "normal": 5,
+     "schwer": 7
+    },
+    "tipp": "Wenn viele Darts innen in der Single 1 landen, verschiebe deinen Zielpunkt ein kleines Stück nach außen – außen vorbei kostet im Match nichts.",
+    "varianten": {
+     "leichter": "Abwechselnd D1 und D2.",
+     "schwerer": "Abwechselnd D1, D3 und D5, die drei Doppel, die laut der Profi-Statistik besonders schwer fallen."
+    }
+   },
+   {
+    "id": "t73-d5",
+    "titel": "Ungerade Reste: D19 bis D1",
+    "wie": "<p>Spiele diese neun Reste je zweimal mit einer Aufnahme (3 Darts): 38, 34, 30, 26, 22, 18, 14, 6, 2. Landet ein Dart innen in der Single, spielst du den Setup-Weg aus der Vertiefung weiter (zum Beispiel 38, Single 19, Rest 19 = 3 D8).</p>\n<p>Zähle die Checks aus 18 Aufnahmen.</p>",
+    "minuten": 12,
+    "prio": 3,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 18,
+     "label": "Checks (von 18 Aufnahmen)"
+    },
+    "ziel": {
+     "leicht": 4,
+     "normal": 6,
+     "schwer": 8
+    },
+    "tipp": "Wenn du nach dem Split zögerst, sag den Setup-Weg schon vor dem ersten Dart als Plan B an.",
+    "varianten": {
+     "leichter": "Zwei Aufnahmen pro Rest, dafür jeder Rest nur einmal.",
+     "schwerer": "Zufällige Reihenfolge per Zettel, und ein Bust bei Rest 2 kostet zwei Checks."
+    }
+   },
+   {
+    "id": "t73-d6",
+    "titel": "Die Doppel deiner Schwachzahlen",
+    "wie": "<p>Nimm die drei Zahlen, die dir gestern im Shanghai am schwersten fielen, und wirf je 15 Darts auf ihr Doppel (45 Darts). Wer seine Liste nicht mehr hat, nimmt die drei Doppel mit den wenigsten Treffern aus der ersten Übung.</p>\n<p>Zähle die Treffer.</p>",
+    "minuten": 10,
+    "prio": 3,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 45,
+     "label": "Treffer auf den drei Doppeln (von 45 Darts)"
+    },
+    "ziel": {
+     "leicht": 5,
+     "normal": 7,
+     "schwer": 9
+    },
+    "tipp": "Wenn eine Zahl als Triple und als Doppel schwach ist, liegt es meist an der Richtung, nicht an der Höhe – prüfe Stand und Armlinie für dieses Segment.",
+    "varianten": {
+     "leichter": "Nur zwei Schwachzahlen, dafür je 20 Darts.",
+     "schwerer": "Wechsle nach jedem Dart zwischen den drei Doppeln."
+    }
+   },
+   {
+    "id": "t73-d7",
+    "titel": "Seiten-Doppel mit Standversatz",
+    "wie": "<p>30 Darts auf die Seiten-Doppel: Block 1 mit deinem normalen Stand, je 8 Darts abwechselnd auf D6 und D11 (insgesamt 16). Block 2 mit einem kleinen Versatz auf der Abwurflinie (ein paar Zentimeter, Richtung nach Gefühl), wieder abwechselnd D6 und D11 (14 Darts).</p>\n<p>Zähle alle Treffer und notiere die beiden Blöcke getrennt.</p>",
+    "minuten": 8,
+    "prio": 3,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 30,
+     "label": "Treffer auf D6 und D11 (von 30 Darts)"
+    },
+    "ziel": {
+     "leicht": 3,
+     "normal": 5,
+     "schwer": 7
+    },
+    "tipp": "Wenn der Versatz sich fremd anfühlt, ist er zu groß – schon zwei, drei Zentimeter verändern die Armlinie spürbar.",
+    "varianten": {
+     "leichter": "Nur ein Seiten-Doppel, das du lieber magst, 30 Darts in zwei Blöcken.",
+     "schwerer": "Drei Blöcke: normaler Stand, Versatz links, Versatz rechts, je 10 Darts."
+    }
+   }
+  ],
+  "challenge": {
+   "id": "t73-c",
+   "titel": "Doppel-Rennen solo",
+   "wie": "<p>Eine Solo-Fassung des Partnerspiels „One Dart Double Race“: Die Ziele sind D1 bis D20 und das Bull. Pro Aufnahme wirfst du je einen Dart auf die nächsten drei offenen Doppel der Reihe. Getroffene Doppel streichst du. Triffst du alle drei, darfst du eine Zusatzaufnahme werfen, die nicht mitgezählt wird.</p>\n<p>Spiele 20 Aufnahmen. Trage ein, wie viele der 21 Ziele du gestrichen hast.</p>",
+   "eingabe": {
+    "typ": "punkte",
+    "max": 21,
+    "label": "Gestrichene Ziele (von 21)"
+   },
+   "medaillen": {
+    "bronze": 8,
+    "silber": 10,
+    "gold": 13
+   },
+   "minuten": 12
+  },
+  "reflexion": "Welches Doppel war heute dein größtes Sorgenkind – und gibt es einen Weg, bei dem du es im Match vermeiden oder bewusst ansteuern kannst?",
+  "hausaufgabe": "Schreib dein Doppel-Profil auf: deine drei besten und deine drei schwächsten Doppel. Prüfe in deinem Plan-B-Heft, ob es Wege gibt, die du auf ein besseres Doppel umstellen kannst."
+ },
+ {
+  "tag": 74,
   "stufe": 4,
   "titel": "Umgang mit Fehlern: die Reset-Routine",
   "fokus": "mental",
@@ -1924,7 +3062,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t45-d1",
+    "id": "t74-d1",
     "titel": "Reset-Routine einschleifen",
     "wie": "<p>20 Aufnahmen auf die T20. Nach jeder Aufnahme unter 41 Punkten führst du den 3-R-Reset komplett durch: ein Wort, lange Ausatmung mit Geste, Routine von vorn. Zähle die Aufnahmen mit 41 oder mehr Punkten.</p>",
     "minuten": 12,
@@ -1946,7 +3084,7 @@ export const tage = [
     }
    },
    {
-    "id": "t45-d2",
+    "id": "t74-d2",
     "titel": "Kein Korrektur-Chaos",
     "wie": "<p>45 Darts auf die T20 mit einer Regel: Du darfst deinen Zielpunkt nur nach einer kompletten Aufnahme ändern, nie nach einem einzelnen Dart. Am besten änderst du ihn gar nicht. Zähle die Darts im 20er-Segment.</p>",
     "minuten": 12,
@@ -1968,7 +3106,7 @@ export const tage = [
     }
    },
    {
-    "id": "t45-d3",
+    "id": "t74-d3",
     "titel": "Fehler-Provokation",
     "wie": "<p>15 Aufnahmen. Den ersten Dart wirfst du absichtlich in die Single 1, als hättest du die T20 verfehlt. Dann folgt der komplette 3-R-Reset, danach gehen Dart zwei und drei auf die T20. Addiere nur die Punkte von Dart zwei und drei.</p>",
     "minuten": 12,
@@ -1990,7 +3128,7 @@ export const tage = [
     }
    },
    {
-    "id": "t45-d4",
+    "id": "t74-d4",
     "titel": "Doppel nach Fehlwurf",
     "wie": "<p>45 Darts auf die D16. Nach jedem Fehlwurf ein Mini-Reset: ein Wort, eine Ausatmung. Erst dann der nächste Dart. Zähle die Treffer.</p>",
     "minuten": 12,
@@ -2012,7 +3150,7 @@ export const tage = [
     }
    },
    {
-    "id": "t45-d5",
+    "id": "t74-d5",
     "titel": "Zwei Legs mit Reset-Protokoll",
     "wie": "<p>Spiele zwei Legs 501 mit Double-Out. Mach nach jeder Aufnahme einen Strich, wenn du einen Reset gebraucht und auch wirklich durchgeführt hast. Trage die Darts des besseren Legs ein und notiere die Zahl der Resets.</p>",
     "minuten": 15,
@@ -2033,7 +3171,7 @@ export const tage = [
     }
    },
    {
-    "id": "t45-d6",
+    "id": "t74-d6",
     "titel": "Cue-Wort-Training",
     "wie": "<p>Wähle ein festes, positives Schlüsselwort (zum Beispiel „Punkt“). 30 Darts auf die T19, vor jedem Dart sagst du das Wort innerlich. Zähle die Darts im 19er-Segment.</p>",
     "minuten": 10,
@@ -2056,7 +3194,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t45-c",
+   "id": "t74-c",
    "titel": "Fehlstart-Leg",
    "wie": "<p>Spiele ein Leg 501, bei dem deine erste Aufnahme nicht zählt, als hättest du einen Totalausfall gehabt: Du stehst in Aufnahme zwei noch auf 501. Die drei Darts der ersten Aufnahme zählen trotzdem zur Darts-Zahl. Nach der Fehlstart-Aufnahme machst du einen vollständigen Reset. Spiele zwei Legs und trage das bessere ein (inklusive der drei Fehlstart-Darts).</p>",
    "eingabe": {
@@ -2074,7 +3212,7 @@ export const tage = [
   "hausaufgabe": "Schreib drei negative Sätze auf, die du dir am Board manchmal sagst, und formuliere jeden in ein kurzes, positives Schlüsselwort um."
  },
  {
-  "tag": 46,
+  "tag": 75,
   "stufe": 4,
   "titel": "501-Matchsimulation gegen den Geist",
   "fokus": "match",
@@ -2138,7 +3276,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t46-d1",
+    "id": "t75-d1",
     "titel": "Zwei Legs gegen den Geist",
     "wie": "<p>Spiele zwei Legs 501 (Double-Out) gegen den Geist nach den Regeln der Lektion: Du gewinnst ein Leg, wenn du spätestens in deiner neunten Aufnahme checkst. Notiere pro Leg die Darts und ob du gewonnen hast. Trage die Summe der Darts aus beiden Legs ein.</p>",
     "minuten": 12,
@@ -2159,7 +3297,7 @@ export const tage = [
     }
    },
    {
-    "id": "t46-d2",
+    "id": "t75-d2",
     "titel": "Best of 5 gegen den Geist",
     "wie": "<p>Ein komplettes Match: fünf Legs 501 gegen den Geist (Check spätestens in der neunten Aufnahme). Führe die Statistik aus der Vertiefung: Darts pro Leg, Darts bis zum ersten Doppel-Wurf, Darts auf checkende Doppel. Zwischen den Legs zwei Runden Box-Atmung. Trage die Zahl deiner gewonnenen Legs ein und berechne danach deinen Match-Average und deine Doppelquote.</p>",
     "minuten": 30,
@@ -2181,7 +3319,7 @@ export const tage = [
     }
    },
    {
-    "id": "t46-d3",
+    "id": "t75-d3",
     "titel": "First-9-Check",
     "wie": "<p>Fünfmal die ersten drei Aufnahmen eines Legs: Jeweils von 501 aus drei Aufnahmen auf die T20 werfen, dann neu beginnen (insgesamt 15 Aufnahmen). Berechne den Schnitt pro Aufnahme über alle 15 Aufnahmen (Gesamtpunkte geteilt durch 15) und trage ihn gerundet ein.</p>",
     "minuten": 12,
@@ -2202,7 +3340,7 @@ export const tage = [
     }
    },
    {
-    "id": "t46-d4",
+    "id": "t75-d4",
     "titel": "Finish-Phase ab 100",
     "wie": "<p>Fünfmal von Rest 100 aus bis zum Check, mit Double-Out und Bust-Regel. Das trainiert genau die Phase, in der Legs gegen den Geist entschieden werden. Zähle alle Darts aus den fünf Finishes zusammen.</p>",
     "minuten": 12,
@@ -2223,7 +3361,7 @@ export const tage = [
     }
    },
    {
-    "id": "t46-d5",
+    "id": "t75-d5",
     "titel": "Geist am Doppel: zwei Aufnahmen",
     "wie": "<p>Der Geist steht auf seinem Doppel, du hast noch genau zwei Aufnahmen. Spiele diese zehn Reste mit je 6 Darts: 64, 98, 71, 85, 76, 92, 67, 81, 96, 60. Zähle die Checks.</p>",
     "minuten": 12,
@@ -2245,7 +3383,7 @@ export const tage = [
     }
    },
    {
-    "id": "t46-d6",
+    "id": "t75-d6",
     "titel": "Rest-Rechnen in Echtzeit",
     "wie": "<p>Spiele zwei Legs 301. Nach jeder Aufnahme sagst du, noch bevor du die Darts ziehst, laut den neuen Rest und – sobald er checkbar ist – den Weg. Falsch gerechnet? Dann zählt die nächste Aufnahme nicht (null Punkte). Trage die Darts des besseren Legs ein.</p>",
     "minuten": 10,
@@ -2267,7 +3405,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t46-c",
+   "id": "t75-c",
    "titel": "Das Entscheidungsleg",
    "wie": "<p>Stell dir vor, es steht 2:2 gegen den Geist. Ein Leg entscheidet. Spiele 501 mit Double-Out, voller Routine und Reset. Du hast zwei Anläufe, der bessere zählt. Trage die Darts ein. Gewonnen hast du, wenn du in 27 Darts oder weniger checkst.</p>",
    "eingabe": {
@@ -2285,7 +3423,232 @@ export const tage = [
   "hausaufgabe": "Werte deine Statistik aus: Wie viele Darts brauchst du im Schnitt bis zum ersten Doppel-Wurf, wie viele danach? Schreib auf, welche Phase dein nächster Trainingsschwerpunkt ist."
  },
  {
-  "tag": 47,
+  "tag": 76,
+  "stufe": 4,
+  "titel": "Leichter Tag: Trefferbild lesen, Kräfte sammeln",
+  "fokus": "gruppierung",
+  "minuten": 30,
+  "test": false,
+  "lektion": {
+   "html": "<p>Gestern hast du dein erstes Match gegen den Geist gespielt, mit Statistik, Taktik und einem Entscheidungsleg. Das war der längste und anstrengendste Tag dieser Stufe. Heute ist bewusst ein <b>leichter Tag</b>. Das heißt nicht, dass du nichts tust. Es heißt, dass du weniger wirfst, ruhiger wirfst und den Kopf für etwas anderes nutzt: Auswerten, Hinschauen, Pflegen.</p>\n<p>Warum ein leichter Tag nach einem harten? Aus der Lernforschung ist gut bekannt, dass verteiltes Üben mit Pausen dem langen Block am Stück überlegen ist, besonders für das Behalten. Dazu kommt die Ermüdung: In einer kleinen Pilotstudie mit Profis zeigte ausgerechnet der Daumenmuskel, der beim Loslassen arbeitet, Ermüdungszeichen, und der Score hing damit zusammen. Wer müde weiterwirft, trainiert die Fehler mit. Ein ruhiger Tag gibt Arm und Kopf Zeit, das Gelernte zu setzen.</p>\n<p>Heute stehen drei Dinge auf dem Plan:</p>\n<ul><li><b>Trefferbild lesen:</b> Mit einer Diagnose-Session an zwei Zielen schaust du, ob deine Darts systematisch in eine Richtung wandern oder einfach breit streuen. Das sind zwei verschiedene Fehler mit verschiedenen Lösungen.</li>\n<li><b>Match auswerten:</b> Deine Statistik von gestern verrät dir, in welcher Phase du Legs verloren hast. Die teuersten Reste spielst du heute in Ruhe nach.</li>\n<li><b>Material pflegen:</b> Board drehen, Spitzen prüfen, Flights kontrollieren. Ausgeleierte Segmente und stumpfe Spitzen führen zu Abprallern und verfälschen deine Statistik.</li></ul>\n<p>Dein Kern für heute ist bewusst klein: ein lockeres Einspielen ohne Zählen. Wenn du dein Tagesziel kurz hältst, ist das völlig in Ordnung. Wer mehr Zeit hat, nimmt die Diagnose und die Match-Nachlese dazu, denn sie bringen dir mehr als jede weitere Wiederholung.</p>\n<p>Zum Abschluss wartet ein Spiel, das einfach Spaß macht: Mickey Mouse, ein Schließ-Spiel über die Zahlen 20 bis 12 und das Bull. Kein Doppelstress, kein Checkout-Rechnen, nur Treffen. Auch das gehört zu gutem Training, denn wer Freude am Board hat, bleibt dran. Morgen geht es mit Matchdarts weiter, und dafür sollst du frisch sein.</p>",
+   "vertiefung": [
+    {
+     "titel": "Diagnose: verschobene Gruppe oder breite Streuung?",
+     "html": "<p>Wenn Darts das Ziel verfehlen, kann das zwei sehr unterschiedliche Ursachen haben. Die Technik-Recherche zu diesem Kurs empfiehlt deshalb eine einfache Unterscheidung:</p>\n<ul><li><b>Systematische Verschiebung:</b> Die Darts liegen eng beieinander, aber nicht dort, wo du hinwolltest, zum Beispiel immer etwas links. Das deutet eher auf Ausrichtung, Stand oder Zielpunkt hin und ist oft leicht zu korrigieren.</li>\n<li><b>Breite Streuung:</b> Die Darts liegen rund um das Ziel verteilt, mal hier, mal dort. Das deutet eher auf Release, Griff oder Tempo hin und braucht Wiederholung, keine schnelle Korrektur.</li></ul>\n<p>Diese Unterscheidung entspricht der Art, wie auch Studien Treffgenauigkeit messen: Sie trennen den mittleren Fehler (wo liegt die Gruppe im Schnitt?) von der Konstanz (wie eng ist sie?). In einer Darts-Studie verbesserte sich bei mehr Betonung der Genauigkeit vor allem die Konstanz, weniger der mittlere Fehler.</p>\n<p>So gehst du heute vor: Nach jeder Aufnahme notierst du grob, wo die drei Darts im Verhältnis zum Ziel lagen: oben, unten, links, rechts oder mittig. Nach 30 Darts pro Ziel schaust du auf das Muster. Liegt der Schwerpunkt verschoben, prüfst du an einem der nächsten Tage Stand und Zielpunkt. Ist die Gruppe nur breit, bleibst du bei deiner Technik und setzt auf Routine und Wiederholung.</p>\n<p>Wichtig: Nur eine Korrektur zur Zeit, und nach jeder Änderung erst einmal 50 bis 100 Darts beobachten, bevor du urteilst.</p>"
+    },
+    {
+     "titel": "Match-Nachlese: wo die Legs verloren gingen",
+     "html": "<p>Gestern hast du für jedes Leg notiert, nach wie vielen Darts du zum ersten Mal auf ein Doppel werfen konntest und wie viele Darts du danach noch gebraucht hast. Das ist die vereinfachte Fassung einer Kennzahl, die der Ex-Profi Paul Nicholson vorgeschlagen hat. Heute nutzt du sie.</p>\n<p>Schau dir deine Zettel in Ruhe an und beantworte drei Fragen:</p>\n<ol><li><b>Vorne oder hinten?</b> Lagen die verlorenen Legs eher am langsamen Scoring (spät am ersten Doppel) oder an vielen Darts danach?</li>\n<li><b>Welche Reste waren teuer?</b> Bei welchen Resten hast du die meisten Darts gebraucht oder eine Aufnahme ohne Doppelchance verschenkt, etwa auf einem Bogey oder einem ungeraden Rest?</li>\n<li><b>Wo hat die Routine gewackelt?</b> Gab es Aufnahmen, in denen du gerechnet, gezögert oder gehetzt hast?</li></ol>\n<p>Aus Frage 2 machst du die heutige Übung „Match-Nachlese“: Die fünf teuersten Reste spielst du je dreimal in Ruhe nach. Wenn du gestern keine Statistik geführt hast, nimm fünf Reste, bei denen du im Match erfahrungsgemäß ins Stocken gerätst.</p>\n<p>Die Antwort auf Frage 1 entscheidet über deinen Schwerpunkt für die letzten Tage vor dem Stufentest. Liegt das Problem vorn, gehören Scoring und Stellen in deine Nacharbeit. Liegt es hinten, die Doppel und die Wege. Notiere die Entscheidung neben deiner Benchmark-Tabelle.</p>"
+    },
+    {
+     "titel": "Board und Darts pflegen",
+     "html": "<p>Nach vielen Wochen Training auf die gleichen Felder zeigt dein Material Spuren. Die Recherche fasst die Empfehlungen von Herstellern und Händlern so zusammen:</p>\n<ul><li><b>Board drehen:</b> Nummernring abnehmen, das Board um ein Segment versetzen, Ring wieder aufsetzen. So leiern die stark beanspruchten Felder wie die 20 und die 19 nicht aus. Als Faustwert nennt ein Händler bei ein bis zwei Stunden Training pro Woche etwa einmal im Monat, bei ein bis zwei Stunden täglich etwa einmal pro Woche.</li>\n<li><b>Sisal trocken halten:</b> kein Wasser, keine feuchten Räume, keine direkte Sonne.</li>\n<li><b>Darts mit leichter Drehung ziehen</b>, nicht reißen. Lose Fasern mit einer Fusselrolle aufnehmen, abstehende Fäden abschneiden.</li>\n<li><b>Spitzen prüfen:</b> leicht angeraut, nicht nadelspitz. Zu spitze Spitzen bohren sich ins Sisal, glatt polierte rutschen an den Drähten ab.</li>\n<li><b>Flights und Schäfte prüfen:</b> Ein verbogener Flight oder ein lockerer Schaft kann einen einzelnen Ausreißer pro Aufnahme erklären.</li></ul>\n<p>Warum gehört das in einen Trainingstag? Weil Abpraller und kaputte Flights deine Statistik verfälschen. Wer sich über einen Bounce-out ärgert, sucht den Fehler oft in der Technik, obwohl er im Material liegt. Nach der Pflege wirfst du heute 45 Darts auf die T19 und achtest bewusst darauf, ob die Abpraller weniger werden.</p>"
+    },
+    {
+     "titel": "Kopfkino: was Visualisierung kann und was nicht",
+     "html": "<p>Eine Übung des Tages verbindet Würfe mit kurzem Kopfkino: Vor jeder Aufnahme stellst du dir einige Sekunden lang vor, wie der Dart fliegt und im Ziel landet. Was ist davon zu halten?</p>\n<p>Eine große Meta-Analyse über 86 Studien mit zusammen rund 3.600 Sportlerinnen und Sportlern (Liu und Kollegen, 2025) fand, dass mentales Vorstellen die Leistung im Mittel verbessert, mit einem mittleren Effekt. Am besten wirkte es in Kombination mit anderen mentalen Techniken, etwa Selbstgespräch. Die günstigste Dosis lag in der Analyse bei etwa zehn Minuten pro Einheit, dreimal pro Woche.</p>\n<p>Zwei Einschränkungen gehören dazu. Die Autoren bewerten die Qualität der Belege selbst als niedrig, unter anderem wegen möglicher Verzerrungen bei der Veröffentlichung. Und Darts war in der Auswertung nicht vertreten. Visualisierung ist also ein vielversprechendes Werkzeug, aber kein garantierter Treffer-Turbo.</p>\n<p>Für einen leichten Tag passt sie trotzdem gut: Sie kostet keine Kraft, verbindet Kopf und Wurf und bereitet dich auf die nächsten Tage vor, in denen du vor wichtigen Würfen bewusst abrufen willst, was du kannst. Mach es konkret: Stand, Griff, Atem, die Flugbahn und der Dart im Triple, so detailliert wie möglich. Und kombiniere das Bild mit deinem Schlüsselwort.</p>"
+    },
+    {
+     "titel": "Ermüdung erkennen und Pausen setzen",
+     "html": "<p>Ein leichter Tag ist eine gute Gelegenheit, ein Gefühl für deine eigene Ermüdung zu entwickeln. Die Technik-Recherche zu diesem Kurs nennt einige Zeichen, auf die du achten kannst:</p>\n<ul><li>Die Gruppe wird gegen Ende einer Einheit deutlich breiter, obwohl du dich nicht anders fühlst.</li><li>Die Darts fallen ab und landen öfter tief.</li><li>Der Griff wird fester, weil die feinen Muskeln müde werden und andere einspringen.</li><li>Die Routine wird kürzer, du willst „nur noch schnell fertig werden“.</li></ul>\n<p>Trainerwissen empfiehlt in solchen Fällen: Qualität vor Menge. Müde Wiederholungen trainieren den Fehler mit. Kurze Pausen von ein bis zwei Minuten alle 10 bis 15 Minuten helfen, und ein lockerer Griff spart genau die Kraft, die beim Loslassen gebraucht wird.</p>\n<p>Ein Grundsatz gilt immer, nicht nur heute: Schmerz ist ein Stoppsignal. Keine Challenge und kein Zielwert rechtfertigt Training mit Schmerzen im Wurfarm. Wer anhaltende Beschwerden hat, macht Pause und lässt sie im Zweifel ärztlich abklären.</p>\n<p>Mit dem Ermüdungs-Check des Tages bekommst du eine einfache Messung dafür. Wenn du ihn ab und zu am Ende einer langen Einheit wiederholst, lernst du, wie lange du konzentriert werfen kannst. Diese Grenze ist sehr persönlich, und sie verschiebt sich mit regelmäßigem Training.</p>"
+    }
+   ],
+   "fehler": [
+    {
+     "bild": "Du nutzt den leichten Tag für ein besonders langes Training",
+     "ursache": "Das Gefühl, nach dem Match etwas wiedergutmachen zu müssen.",
+     "korrektur": "Halte dich an ein kurzes Tagesziel. Erholung ist Teil des Trainings, kein verlorener Tag."
+    },
+    {
+     "bild": "Nach der Diagnose änderst du gleich mehrere Dinge an deiner Technik",
+     "ursache": "Jedes auffällige Muster wirkt dringend.",
+     "korrektur": "Nur eine Korrektur zur Zeit und erst nach 50 bis 100 Darts urteilen. Breite Streuung braucht Wiederholung, keine Umbauten."
+    },
+    {
+     "bild": "Ein Abpraller oder Ausreißer bringt dich aus der Ruhe",
+     "ursache": "Der Fehler wird in der Technik gesucht, obwohl er im Material liegen kann.",
+     "korrektur": "Board drehen, Spitzen und Flights prüfen. Erst wenn das Material in Ordnung ist, lohnt der Blick auf die Technik."
+    },
+    {
+     "bild": "Die Match-Nachlese wird zur Grübelei über verlorene Legs",
+     "ursache": "Die Statistik wird als Urteil gelesen, nicht als Information.",
+     "korrektur": "Beantworte nur die drei Fragen aus der Vertiefung und mach daraus eine konkrete Übung. Dann ist das Thema für heute erledigt."
+    }
+   ],
+   "merke": [
+    "Ein leichter Tag ist Training: weniger werfen, mehr hinschauen.",
+    "Verschobene Gruppe heißt Ausrichtung prüfen, breite Streuung heißt Wiederholung.",
+    "Erst das Material prüfen, dann die Technik."
+   ]
+  },
+  "aufwaermen": {
+   "text": "3 Minuten ruhige Mobilisation für Schultern, Handgelenke und Finger, dann 6 Aufnahmen ganz locker auf die große 20, ohne zu zählen.",
+   "minuten": 7
+  },
+  "drills": [
+   {
+    "id": "t76-d1",
+    "titel": "Lockeres Einspielen nach Wahl",
+    "wie": "<p>15 Aufnahmen (45 Darts) mit deinem Lieblingsspiel oder auf dein Lieblingsziel, ganz ohne Zählen und ohne Zielwert. Ob Around the Clock, die T20 oder dein Lieblingsdoppel: Hauptsache, die Bewegung ist locker und deine Routine läuft wie von selbst.</p>\n<p>Hake die Übung ab, wenn du fertig bist.</p>",
+    "minuten": 8,
+    "prio": 1,
+    "eingabe": {
+     "typ": "erledigt",
+     "label": "15 lockere Aufnahmen erledigt"
+    },
+    "tipp": "Wenn du merkst, dass du doch wieder mitzählst, wechsle das Ziel bei jeder Aufnahme – dann wird es von selbst zum Spiel.",
+    "varianten": {
+     "leichter": "10 Aufnahmen, und du darfst zwischendurch sitzen.",
+     "schwerer": "15 Aufnahmen mit geschlossenem Kopfkino vor jeder Aufnahme."
+    }
+   },
+   {
+    "id": "t76-d2",
+    "titel": "Diagnose an zwei Zielen",
+    "wie": "<p>30 Darts auf die T20, dann 30 Darts auf die D16. Nach jeder Aufnahme notierst du grob die Lage der drei Darts zum Ziel: oben, unten, links, rechts oder mittig. Am Ende schaust du für jedes Ziel: verschobene Gruppe oder breite Streuung?</p>\n<p>Gezählt werden die Darts im richtigen Segment (20 bzw. 16, jedes Feld der Zahl).</p>",
+    "minuten": 15,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 60,
+     "label": "Darts im richtigen Segment (von 60)"
+    },
+    "ziel": {
+     "leicht": 32,
+     "normal": 36,
+     "schwer": 40
+    },
+    "tipp": "Wenn T20 und D16 in dieselbe Richtung verschoben sind, liegt es wahrscheinlich an Stand oder Ausrichtung, nicht am Ziel.",
+    "varianten": {
+     "leichter": "Nur ein Ziel, die T20, mit 45 Darts.",
+     "schwerer": "Ein drittes Ziel dazu: 30 Darts auf das Bull, mit derselben Notiz pro Aufnahme."
+    }
+   },
+   {
+    "id": "t76-d3",
+    "titel": "Match-Nachlese: die teuersten Reste",
+    "wie": "<p>Nimm aus deiner Statistik von gestern die fünf Reste, die dich die meisten Darts gekostet haben. Spiele jeden dreimal mit einer Aufnahme (3 Darts), in Ruhe und mit Plan A und Plan B.</p>\n<p>Zähle die Checks aus 15 Aufnahmen und notiere, welcher Rest dir jetzt leichter fällt.</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 15,
+     "label": "Checks (von 15 Aufnahmen)"
+    },
+    "ziel": {
+     "leicht": 2,
+     "normal": 3,
+     "schwer": 5
+    },
+    "tipp": "Wenn unter deinen teuersten Resten viele ungerade Zahlen unter 40 sind, lag das Problem im Stellen davor, nicht am Doppel.",
+    "varianten": {
+     "leichter": "Zwei Aufnahmen pro Versuch.",
+     "schwerer": "Nimm die fünf Reste in zufälliger Reihenfolge und spiele jeden fünfmal."
+    }
+   },
+   {
+    "id": "t76-d4",
+    "titel": "Board-Service und Abpraller-Probe",
+    "wie": "<p>Erst die Pflege (etwa 3 Minuten): Board um ein Segment drehen, falls es fällig ist, lose Fasern entfernen, Spitzen, Flights und Schäfte prüfen. Danach 45 Darts auf die T19.</p>\n<p>Zähle die Darts im 19er-Segment und notiere die Abpraller.</p>",
+    "minuten": 10,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 45,
+     "label": "Darts im 19er-Segment (von 45)"
+    },
+    "ziel": {
+     "leicht": 27,
+     "normal": 31,
+     "schwer": 35
+    },
+    "tipp": "Wenn trotz Pflege viele Darts abprallen, prüfe den Steckwinkel deiner Darts – stark nach oben gekippte Darts deuten oft auf wenig Tempo hin.",
+    "varianten": {
+     "leichter": "Auf die große 19 statt auf die T19.",
+     "schwerer": "Zähle nur Darts im Triple oder im großen äußeren Feld der 19."
+    }
+   },
+   {
+    "id": "t76-d5",
+    "titel": "Kopfkino-Aufnahmen",
+    "wie": "<p>15 Aufnahmen auf die T20. Vor jeder Aufnahme schließt du für einige Sekunden die Augen und stellst dir die Aufnahme genau vor: Stand, Griff, Ausatmen, Flugbahn, drei Darts im Triple. Dann öffnest du die Augen und wirfst mit voller Routine.</p>\n<p>Addiere die Punkte aller 15 Aufnahmen.</p>",
+    "minuten": 10,
+    "prio": 3,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 2700,
+     "label": "Punkte aus 15 Aufnahmen"
+    },
+    "ziel": {
+     "leicht": 720,
+     "normal": 840,
+     "schwer": 960
+    },
+    "tipp": "Wenn das Bild im Kopf verschwimmt, mach es kleiner: nur der eine Dart, der im Triple landet.",
+    "varianten": {
+     "leichter": "Kopfkino nur vor jeder zweiten Aufnahme.",
+     "schwerer": "Kombiniere das Bild mit deinem Schlüsselwort und wechsle nach jeder Aufnahme zwischen T20 und T19."
+    }
+   },
+   {
+    "id": "t76-d6",
+    "titel": "Ermüdungs-Check",
+    "wie": "<p>Wirf 3 Aufnahmen auf die T20 und notiere die Punkte. Danach 30 Darts in ruhigem Tempo abwechselnd auf D20 und D10. Zum Schluss noch einmal 3 Aufnahmen auf die T20.</p>\n<p>Vergleiche die beiden Werte. Machst du diese Übung am Ende deiner Einheit, siehst du, wie viel Kraft du heute noch hast. Fällt der zweite Wert deutlich ab, plane die nächsten Einheiten mit kurzen Pausen.</p>",
+    "minuten": 10,
+    "prio": 3,
+    "eingabe": {
+     "typ": "erledigt",
+     "label": "Ermüdungs-Check erledigt"
+    },
+    "tipp": "Wenn die Gruppe am Ende sichtbar breiter wird, ist das kein Versagen, sondern ein Signal: Pause ist dann wertvoller als weiterwerfen.",
+    "varianten": {
+     "leichter": "Nur je 2 Aufnahmen am Anfang und am Ende.",
+     "schwerer": "Mach den Check am Ende einer Einheit von mindestens 45 Minuten."
+    }
+   },
+   {
+    "id": "t76-d7",
+    "titel": "Stell-Singles in Ruhe",
+    "wie": "<p>Die Singles, die du beim Stellen am häufigsten brauchst: 16, 18, 10, 12, 8, 15, 7, 3, 19, 17. Je ein Dart auf das große äußere Feld jeder Zahl, drei Runden (30 Darts), ohne Hektik.</p>\n<p>Zähle die Darts im richtigen Segment.</p>",
+    "minuten": 10,
+    "prio": 3,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 30,
+     "label": "Darts im richtigen Segment (von 30)"
+    },
+    "ziel": {
+     "leicht": 21,
+     "normal": 24,
+     "schwer": 26
+    },
+    "tipp": "Wenn die unteren Zahlen 3, 17 und 19 häufiger danebengehen, nimm dir dort einen neuen Blick – die Flugbahn nach unten fühlt sich anders an.",
+    "varianten": {
+     "leichter": "Nur die ersten fünf Zahlen der Liste, sechs Runden.",
+     "schwerer": "Zufällige Reihenfolge per Würfel oder App."
+    }
+   }
+  ],
+  "challenge": {
+   "id": "t76-c",
+   "titel": "Mickey Mouse solo",
+   "wie": "<p>Ein Schließ-Spiel aus einer Spielesammlung eines Händlers: Du „schließt“ die Zahlen 20, 19, 18 bis 12 und zum Schluss das Bull, jede dreimal, in dieser Reihenfolge. Single = 1 Treffer, Doppel = 2, Triple = 3. Beim Bull zählt das Single-Bull 1 und das Bullseye 2. Erst wenn eine Zahl geschlossen ist, geht es zur nächsten.</p>\n<p>Zähle alle Darts, bis das Bull geschlossen ist.</p>",
+   "eingabe": {
+    "typ": "darts",
+    "label": "Darts bis alles geschlossen ist"
+   },
+   "medaillen": {
+    "bronze": 44,
+    "silber": 38,
+    "gold": 32
+   },
+   "minuten": 8
+  },
+  "reflexion": "Was hat dir die Diagnose über dein Trefferbild verraten – verschobene Gruppe oder breite Streuung, und wo?",
+  "hausaufgabe": "Schreib in einem Satz auf, in welcher Phase du gestern Legs verloren hast, und setz ihn als Schwerpunkt neben deine Benchmark-Tabelle."
+ },
+ {
+  "tag": 77,
   "stufe": 4,
   "titel": "Doppel unter Druck: Matchdarts",
   "fokus": "doppel",
@@ -2350,7 +3713,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t47-d1",
+    "id": "t77-d1",
     "titel": "Ein Dart – ein Match",
     "wie": "<p>Wirf 20 einzelne „Matchdarts“. Vor jedem Dart nennst du laut ein Doppel (im Wechsel D20, D16, D10, D8 und dein Lieblingsdoppel), gehst einen Schritt von der Linie weg, kommst zurück und spielst deine komplette Routine. Pro Doppel nur ein Dart. Zähle die Treffer.</p>",
     "minuten": 12,
@@ -2372,7 +3735,7 @@ export const tage = [
     }
    },
    {
-    "id": "t47-d2",
+    "id": "t77-d2",
     "titel": "Bob’s 27",
     "wie": "<p>Bob’s 27 nach den Kursregeln: Start 27 Punkte, D1 bis D20 und Bull mit je drei Darts, jeder Treffer addiert den Doppelwert, drei Fehlwürfe ziehen ihn ab, Ende bei 0 oder darunter. Bis zu zwei Durchgänge. Trage für den besseren Durchgang die Runde ein, in der das Spiel endete (D1 = 1 bis Bull = 21, alles überstanden = 22), und vergleiche mit deinem Wert aus dem Druck-Training.</p>",
     "minuten": 15,
@@ -2394,7 +3757,7 @@ export const tage = [
     }
    },
    {
-    "id": "t47-d3",
+    "id": "t77-d3",
     "titel": "Halbierungs-Ketten ab 32",
     "wie": "<p>Fünfmal von Rest 32 bis zum Check, mit Double-Out und Bust-Regel. Fällt ein Dart innen in die Single, spielst du die Halbierung weiter (32 → 16 → 8 → 4 → 2). Zähle alle Darts aus den fünf Ketten zusammen.</p>",
     "minuten": 12,
@@ -2415,7 +3778,7 @@ export const tage = [
     }
    },
    {
-    "id": "t47-d4",
+    "id": "t77-d4",
     "titel": "Matchdart-Wechsel",
     "wie": "<p>Zehn Reste, je eine Aufnahme (3 Darts) mit vollem Matchdart-Ritual: 40, 32, 36, 24, 16, 38, 20, 8, 28, 12. Zähle die Checks.</p>",
     "minuten": 12,
@@ -2437,7 +3800,7 @@ export const tage = [
     }
    },
    {
-    "id": "t47-d5",
+    "id": "t77-d5",
     "titel": "Bullseye als Matchdart",
     "wie": "<p>Rest 50, ein Dart. Wirf 20 einzelne Darts aufs Bullseye, jeden mit vollem Matchdart-Ritual (Schritt weg, Ansage, Routine). Zähle die Bullseye-Treffer.</p>",
     "minuten": 10,
@@ -2459,7 +3822,7 @@ export const tage = [
     }
    },
    {
-    "id": "t47-d6",
+    "id": "t77-d6",
     "titel": "Zielpunkt-Vergleich: Mitte oder innen",
     "wie": "<p>60 Darts auf die D16 in vier Blöcken: Block 1 und 3 zielst du auf die Mitte des Doppelfeldes, Block 2 und 4 auf einen Punkt leicht innen. Notiere je Block Treffer und Darts in der Single 16. Trage die Summe aller Treffer ein.</p>",
     "minuten": 12,
@@ -2482,7 +3845,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t47-c",
+   "id": "t77-c",
    "titel": "Doppel-Parcours",
    "wie": "<p>Triff diese fünf Doppel in genau dieser Reihenfolge: D20, D16, D10, D8, D12. Zum nächsten Doppel darfst du erst, wenn du das aktuelle getroffen hast. Nach jedem Fehlwurf, der nicht einmal im richtigen Segment landet, machst du 5 Kniebeugen. Zähle die Darts für alle fünf Doppel.</p>",
    "eingabe": {
@@ -2500,14 +3863,460 @@ export const tage = [
   "hausaufgabe": "Schreib dein Matchdart-Ritual in einem Satz auf und spiele es morgen vor dem Training zehnmal als Trockenlauf durch."
  },
  {
-  "tag": 48,
+  "tag": 78,
+  "stufe": 4,
+  "titel": "Spieltag: 201, Double-In und die Revanche",
+  "fokus": "match",
+  "minuten": 60,
+  "test": false,
+  "lektion": {
+   "html": "<p>Gestern hast du Matchdarts trainiert, mit Ritual und Zielpunkt. Heute ist <b>Spieltag</b>: Du spielst kurze Formate, in denen jeder Versuch ein kleines Match ist, und am Ende eine Revanche gegen den Geist. Alles, was du in dieser Stufe gelernt hast, kommt dabei zum Einsatz. Der Stufentest ist nur noch zwei Tage entfernt, und heute findest du heraus, wie gut die Teile schon zusammenpassen.</p>\n<p><b>Advanced 201:</b> Der Ex-Profi Paul Nicholson beschreibt ein Spiel, in dem du von 201 aus mit nur sechs Darts checken musst. Gelingt es, gewinnst du das Leg, sonst verlierst du es, gespielt als Best of 11 gegen dich selbst. Profis schaffen das laut Nicholson etwa in sechs von zehn Versuchen. Für dein Niveau nutzt du die leichtere Fassung, die er selbst nennt: <b>201 mit neun Darts</b>. Der ideale Start ist 177 (T20 T20 T19), dann bleiben 24 für die D12. Realistischer ist das Ziel, nach drei Darts unter 101 zu stehen, also auf einem Rest, den du mit zwei Aufnahmen gut kennst.</p>\n<p><b>Die 201-Leiter:</b> Eine Trainingsplattform beschreibt eine Leiterform: Start bei 201, zwölf Darts zum Checken. Gelingt es, geht es um zehn Punkte höher, sonst um einen herunter. Hier verbindest du Scoring, Stellen und Finish in jedem Versuch.</p>\n<p><b>Double-In:</b> Das Format ist aus dem World Grand Prix bekannt. Ein Leg beginnt erst mit einem Doppel-Treffer, die Punkte zählen ab diesem Dart. Das stellt alles auf den Kopf: Dein erster Wurf im Leg ist ein Doppel, unter Druck und ohne Einwerfen. Wer das Doppel schnell trifft, hat einen echten Vorsprung.</p>\n<p>Dazu kommen die <b>Druck-Leiter</b>, bei der jeder Fehlversuch die Serie auf null setzt, und <b>Cricket</b> als taktisches Spiel über die Zahlen 20 bis 15 und das Bull.</p>\n<p>Ein Spieltag ist anstrengend. Plane Pausen ein und spiele die Formate in der Reihenfolge, die dir dein Tagesziel erlaubt. Bewerte dich nicht nur nach Siegen und Medaillen, sondern nach deinen Prozesszielen: Routine bei jedem Dart, Plan A und Plan B vor jedem Finish, Reset nach jedem Fehler. Wenn du das heute durchhältst, bist du für den Stufentest bereit.</p>",
+   "vertiefung": [
+    {
+     "titel": "Advanced 201: Nicholsons Hinweise",
+     "html": "<p>Paul Nicholson hat Advanced 201 in einer Trainingskolumne beschrieben. Die Regeln sind einfach: Start bei 201, sechs Darts, Double-Out. Geschafft heißt Leg gewonnen. Du spielst Best of 11 gegen dich selbst, brauchst also sechs Siege, bevor du sechs Niederlagen sammelst. Als leichtere Fassungen nennt er neun Darts von 201 oder sechs Darts von 101.</p>\n<p>Zwei Hinweise aus der Kolumne helfen dir beim Spielen:</p>\n<ul><li><b>Der ideale Start:</b> 177 mit den ersten drei Darts, denn dann bleiben 24 übrig, also die D12. Gelingt das nicht, soll der Rest nach drei Darts wenigstens unter 101 liegen.</li>\n<li><b>Andere Wege suchen:</b> Wer immer wieder dieselben Reste hat, sollte über die 17 oder das Single-Bull (25) andere Wege ausprobieren.</li></ul>\n<p>Die Zahl zur Einordnung: Profis schaffen 201 in sechs Darts laut Nicholson etwa in sechs von zehn Versuchen. Mit neun Darts sind auf deinem Niveau zwei oder drei Erfolge aus zehn ein gutes Ergebnis.</p>\n<p>Was das Spiel so wertvoll macht: Jeder Versuch ist ein komplettes Mini-Leg mit Scoring, Stellen und Finish. Du kannst nicht „nur scoren“ oder „nur Doppel werfen“. Genau das verlangt auch das Match.</p>"
+    },
+    {
+     "titel": "Double-In: das Leg beginnt mit einem Doppel",
+     "html": "<p>Beim Double-In zählt erst der Dart, der ein Doppel trifft, und alles, was danach kommt. Der Doppeltreffer selbst zählt mit seinem Wert. Triffst du also mit dem zweiten Dart der ersten Aufnahme die D20, stehst du auf 301 minus 40 = 261, und der dritte Dart zählt schon voll mit.</p>\n<p>Das Format kennen viele aus dem World Grand Prix. Paul Nicholson hat dem Double-Start eine eigene Kolumne gewidmet. Als Trainingsdrill ist Double-In in den Quellen nicht eigens beschrieben, der Kurs nutzt es heute als Spielform.</p>\n<p>Was macht den Reiz aus? Der erste Dart eines Legs ist normalerweise der entspannteste: Scoring auf die T20, Zeit genug. Beim Double-In ist er ein Muss-Treffer. Wer drei, vier Aufnahmen für das Start-Doppel braucht, liegt sofort weit zurück. Das trainiert genau die Fähigkeit, die du am Spieltag brauchst: ein Doppel kalt und ohne Einwerfen treffen.</p>\n<p>Taktisch gilt: Wähle dein Start-Doppel bewusst. Die D20 liegt direkt neben der T20, auf die du danach weiter scorst. Wer die D16 sicherer trifft, startet dort. Wichtig ist, dass du dich vorher entscheidest und dabei bleibst. Ein Wechsel nach zwei Fehlversuchen kostet meist mehr, als er bringt.</p>"
+    },
+    {
+     "titel": "Cricket: Taktik statt Rechnen",
+     "html": "<p>Cricket ist ein bekanntes Spiel aus Kneipe und Verein. Die Ziele sind die Zahlen 20 bis 15 und das Bull. Jedes Ziel muss dreimal getroffen werden, um es zu „schließen“: Single zählt einmal, Doppel zweimal, Triple dreimal. Im Spiel gegeneinander punktet man auf eigenen offenen Zahlen, bis der Gegner sie ebenfalls schließt.</p>\n<p>Solo spielst du heute die einfachste Form, die in einer Spielesammlung beschrieben ist: Wie viele Darts brauchst du, bis alle sieben Ziele geschlossen sind? Du gehst die Zahlen der Reihe nach durch, von der 20 bis zur 15, dann das Bull. Beim Bull zählt das Single-Bull einmal, das Bullseye zweimal.</p>\n<p>Warum Cricket an einem Spieltag? Erstens ist es ein Wechsel: Kein Rechnen, keine Doppel, dafür Triples auf mehreren Zahlen hintereinander. Zweitens zeigt es dir die Triple-Sicherheit über die oberen Zahlen, die du für viele Finishes brauchst (T19, T18, T17, T16, T15). Drittens kannst du Cricket mit jedem Partner spielen, auch mit schwächeren, und trainierst dabei Präzision unter Wettkampfgefühl.</p>\n<p>Eine Strategiefrage für das Solo: Zielst du auf das Triple oder auf das große Single? Das Triple schließt schneller, wenn es sitzt, das Single trifft öfter. Probier heute das Triple und notiere, wie viele Darts dir jede Zahl kostet.</p>"
+    },
+    {
+     "titel": "Die Druck-Leiter: wenn jede Serie zählt",
+     "html": "<p>Die Druck-Leiter ist ein Kurs-Vorschlag, gebaut aus einem bewährten Prinzip vieler Trainingsspiele: Ein Fehler setzt dich zurück. Rock Around the Clock, Frustration, Thriller und Bullseye 500 arbeiten alle mit Rückfall oder Neustart, und genau daraus entsteht der Druck.</p>\n<p>So funktioniert die Leiter heute: Du ziehst zufällige Reste zwischen 41 und 80 und hast für jeden genau eine Aufnahme. Jeder Check verlängert deine Serie. Ein Fehlversuch setzt sie auf null. Gemessen wird die längste Serie in zwölf Minuten.</p>\n<p>Der Druck wächst mit der Serie. Beim ersten Rest ist nichts zu verlieren. Beim dritten Rest in Folge spürst du plötzlich, dass etwas auf dem Spiel steht, ganz ähnlich wie im Match, wenn du mit einem Check das Leg holst und mit einem Fehlwurf den Gegner zurückholst.</p>\n<p>Zwei Hinweise: Rechne mit kurzen Serien. Ein Rest zwischen 41 und 80 mit einer Aufnahme ist auf deinem Niveau eine echte Aufgabe, und eine Serie von zwei oder drei Checks ist schon ein starkes Ergebnis. Und: Behandle jeden Rest gleich. Der Moment, in dem du anfängst, die Serie zu verwalten statt den nächsten Dart zu werfen, ist genau der Moment, den du hier trainierst. Ein Wort, ausatmen, Routine. Wie beim echten Matchdart.</p>"
+    },
+    {
+     "titel": "Die 201-Leiter: über vier Aufnahmen planen",
+     "html": "<p>Bei der 201-Leiter hast du zwölf Darts, also vier Aufnahmen. Das klingt nach viel Zeit, verlangt aber einen Plan, denn mit jeder Stufe der Leiter wird der Start größer.</p>\n<p>Ein Beispiel von 201: Mit 100 in der ersten Aufnahme stehst du auf 101, und dafür kennst du das T20-Muster: 101 = T20 9 D16. Mit nur 60 stehst du auf 141 = T20 T19 D12, also einem großen Finish, das du eher als Zwei-Aufnahmen-Rest planst.</p>\n<p>Ab etwa 220 kommt die Bogey-Gefahr dazu. Von 221 aus bringt dich eine Aufnahme mit 59 auf 162, eine mit 56 auf 165, eine mit 53 auf 168. Alle drei sind Bogeys. Rechne deshalb vor dem dritten Dart der ersten Aufnahme kurz durch, wohin dich ein Triple oder eine Single bringen würde, so wie du es bei den großen Finishes gelernt hast.</p>\n<p>Ein bewährter Plan für die Leiter:</p>\n<ol><li><b>Aufnahme 1 und 2:</b> scoren, mit Blick auf einen Rest unter 100 ohne Bogey.</li><li><b>Aufnahme 3:</b> checken, wenn ein Weg da ist, sonst auf ein Lieblingsdoppel stellen.</li><li><b>Aufnahme 4:</b> das Doppel mit voller Routine.</li></ol>\n<p>Wer so plant, verschenkt keine Aufnahme auf einem toten Rest. Und die Leiter zeigt dir ganz nebenbei, wie gut deine Rechenwege inzwischen sitzen.</p>"
+    }
+   ],
+   "fehler": [
+    {
+     "bild": "Bei Advanced 201 jagst du mit allen drei ersten Darts die T20, auch wenn der Rest schon schlecht steht",
+     "ursache": "Fixierung auf den idealen Start 177.",
+     "korrektur": "Ziel nach drei Darts: unter 101 und kein Bogey. Nach einem schwachen ersten Dart lieber sauber stellen."
+    },
+    {
+     "bild": "Beim Double-In brauchst du viele Aufnahmen für das Start-Doppel",
+     "ursache": "Kalter Start ohne Einwerfen, der erste Dart wird zu vorsichtig geworfen.",
+     "korrektur": "Volle Routine schon vor dem ersten Dart des Legs und ein fest gewähltes Start-Doppel, das du nicht wechselst."
+    },
+    {
+     "bild": "Bei einer laufenden Serie in der Druck-Leiter wirst du schneller oder langsamer",
+     "ursache": "Du verwaltest die Serie statt den nächsten Dart zu werfen.",
+     "korrektur": "Jeder Rest bekommt dieselbe Routine. Bei Serie zwei oder mehr bewusst einmal ausatmen, bevor du den Rest ansagst."
+    },
+    {
+     "bild": "Nach den ersten Formaten bist du für die Revanche gegen den Geist schon müde",
+     "ursache": "Der Spieltag hat viele lange Formate, die Konzentration lässt nach.",
+     "korrektur": "Plane Pausen ein. Bei kurzem Tagesziel kommt die Revanche zuerst, die anderen Formate danach."
+    }
+   ],
+   "merke": [
+    "Jeder Versuch ein Mini-Match: Scoring, Stellen und Finish gehören zusammen.",
+    "Advanced 201: nach drei Darts unter 101 und ohne Bogey stehen.",
+    "Beim Double-In ist der erste Dart des Legs ein Muss-Treffer – Routine von Anfang an."
+   ]
+  },
+  "aufwaermen": {
+   "text": "Matchvorbereitung wie vor dem Match gegen den Geist: 2 Minuten Mobilisation, 6 Aufnahmen T20, 2 Aufnahmen T19, dann je 5 Darts auf D20, D16, D10 und D8 und zum Schluss zwei Runden Box-Atmung.",
+   "minuten": 8
+  },
+  "drills": [
+   {
+    "id": "t78-d1",
+    "titel": "Advanced 201 mit neun Darts",
+    "wie": "<p>Zehn Versuche: Start bei 201, du hast 9 Darts (drei Aufnahmen), Double-Out. Gecheckt = Versuch gewonnen. Bust-Regel wie im Leg. Ziel für die erste Aufnahme: 177 als Ideal, mindestens aber unter 101 ohne Bogey.</p>\n<p>Zähle die gewonnenen Versuche.</p>",
+    "minuten": 12,
+    "prio": 1,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 10,
+     "label": "Gecheckte Versuche (von 10)"
+    },
+    "ziel": {
+     "leicht": 1,
+     "normal": 2,
+     "schwer": 3
+    },
+    "tipp": "Wenn du oft mit dem letzten Dart auf einem ungeraden Rest stehst, war die zweite Aufnahme reines Scoring – stell dir dort bewusst ein Doppel.",
+    "varianten": {
+     "leichter": "Nicholsons zweite leichte Fassung: 101 mit sechs Darts.",
+     "schwerer": "Das Original: 201 mit sechs Darts, Best of 11 gegen dich selbst."
+    }
+   },
+   {
+    "id": "t78-d2",
+    "titel": "Die 201-Leiter",
+    "wie": "<p>Start bei 201. Du hast 12 Darts (vier Aufnahmen), um mit Double-Out zu checken. Gelingt es, ist die nächste Zahl 10 höher (211, 221 …). Gelingt es nicht, eine Zahl tiefer, aber nie unter 201.</p>\n<p>Spiele 15 Minuten und trag die höchste Zahl ein, die du gecheckt hast (0, wenn kein Check gelang).</p>",
+    "minuten": 15,
+    "prio": 2,
+    "eingabe": {
+     "typ": "punkte",
+     "label": "Höchste gecheckte Zahl"
+    },
+    "ziel": {
+     "leicht": 201,
+     "normal": 221,
+     "schwer": 231
+    },
+    "tipp": "Wenn du über 220 kommst, achte auf Bogeys nach der zweiten Aufnahme – ab etwa 230 Rest rechnest du vor dem dritten Dart, wohin ein Triple führt.",
+    "varianten": {
+     "leichter": "15 Darts pro Zahl.",
+     "schwerer": "9 Darts pro Zahl."
+    }
+   },
+   {
+    "id": "t78-d3",
+    "titel": "Revanche: Best of 3 gegen den Geist",
+    "wie": "<p>Drei Legs 501 mit Double-Out gegen den Geist wie beim ersten Match: Du gewinnst ein Leg, wenn du spätestens in deiner neunten Aufnahme (27 Darts) checkst. Spiele alle drei Legs aus, auch wenn du schon zwei gewonnen hast.</p>\n<p>Notiere pro Leg die Darts und trag die gewonnenen Legs ein.</p>",
+    "minuten": 15,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 3,
+     "label": "Gewonnene Legs (von 3)"
+    },
+    "ziel": {
+     "leicht": 1,
+     "normal": 2,
+     "schwer": 3
+    },
+    "tipp": "Wenn du Legs knapp verlierst, schau auf die Aufnahmen sieben und acht – dort entscheidet sich, ob du in Aufnahme neun noch eine echte Chance hast.",
+    "varianten": {
+     "leichter": "Der Geist checkt nach 30 Darts.",
+     "schwerer": "Der Geist checkt nach 24 Darts."
+    }
+   },
+   {
+    "id": "t78-d4",
+    "titel": "Druck-Leiter 41–80",
+    "wie": "<p>Ziehe zufällige Reste zwischen 41 und 80. Für jeden Rest hast du genau eine Aufnahme (3 Darts). Jeder Check verlängert deine Serie um eins, jeder Fehlversuch setzt sie auf null.</p>\n<p>Spiele 12 Minuten. Trag deine längste Serie ein.</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 30,
+     "label": "Längste Serie in 12 Minuten"
+    },
+    "ziel": {
+     "leicht": 1,
+     "normal": 2,
+     "schwer": 3
+    },
+    "tipp": "Wenn deine Serien immer nach dem ersten Check abreißen, sag dir vor dem nächsten Rest bewusst: neuer Rest, neue Aufnahme.",
+    "varianten": {
+     "leichter": "Reste zwischen 2 und 60.",
+     "schwerer": "Reste zwischen 61 und 100; ein Fehlversuch kostet zusätzlich 5 Aufnahmen auf die T20 als Strafe."
+    }
+   },
+   {
+    "id": "t78-d5",
+    "titel": "Cricket solo",
+    "wie": "<p>Schließe die Zahlen 20, 19, 18, 17, 16, 15 und das Bull der Reihe nach, jede dreimal. Single = 1, Doppel = 2, Triple = 3 Treffer, beim Bull Single-Bull = 1, Bullseye = 2. Zielpunkt bei den Zahlen ist das Triple.</p>\n<p>Zähle alle Darts, bis das Bull geschlossen ist.</p>",
+    "minuten": 12,
+    "prio": 3,
+    "eingabe": {
+     "typ": "darts",
+     "label": "Darts bis alles geschlossen ist"
+    },
+    "ziel": {
+     "leicht": 34,
+     "normal": 28,
+     "schwer": 23
+    },
+    "tipp": "Wenn einzelne Zahlen sehr viele Darts kosten, notiere sie – meist sind es dieselben, die dir auch im Shanghai schwerfielen.",
+    "varianten": {
+     "leichter": "Ziel ist das große Single-Feld, und das Bull entfällt.",
+     "schwerer": "Jede Zahl muss mit einem Triple geschlossen werden, Singles und Doppel zählen nur zum Auffüllen davor."
+    }
+   },
+   {
+    "id": "t78-d6",
+    "titel": "Double-In-Starts",
+    "wie": "<p>Zehn Starts wie beim Double-In: Wähle dein Start-Doppel (zum Beispiel D20) und wirf darauf, bis du es triffst. Jeder Start beginnt mit voller Routine, als wäre es der erste Dart eines Legs. Nach 15 Darts ohne Treffer brichst du den Start ab und notierst 15.</p>\n<p>Zähle die Darts aller zehn Starts zusammen.</p>",
+    "minuten": 10,
+    "prio": 3,
+    "eingabe": {
+     "typ": "darts",
+     "label": "Darts für zehn Start-Doppel"
+    },
+    "ziel": {
+     "leicht": 58,
+     "normal": 48,
+     "schwer": 38
+    },
+    "tipp": "Wenn der erste Dart eines Starts fast immer danebengeht, fehlt dir das Einwerfen – nimm dir vor jedem Start bewusst einen Atemzug und den vollen Blick.",
+    "varianten": {
+     "leichter": "Jedes Doppel zählt als Start, nicht nur das gewählte.",
+     "schwerer": "Wechsle das Start-Doppel nach jedem Start: D20, D16, D10, D8, D12."
+    }
+   }
+  ],
+  "challenge": {
+   "id": "t78-c",
+   "titel": "Das Grand-Prix-Leg: Double-In 301",
+   "wie": "<p>Spiele zwei Legs 301 mit Double-In und Double-Out. Das Leg beginnt erst mit einem Doppel-Treffer, dieser zählt schon mit seinem Wert, und alle Darts danach zählen ebenfalls. Alle geworfenen Darts zählen mit, auch die vor dem Start-Doppel.</p>\n<p>Trage die Darts des besseren Legs ein.</p>",
+   "eingabe": {
+    "typ": "darts",
+    "label": "Darts im besseren Leg 301 (Double-In)"
+   },
+   "medaillen": {
+    "bronze": 26,
+    "silber": 22,
+    "gold": 18
+   },
+   "minuten": 12
+  },
+  "reflexion": "Welches Format hat dich heute am meisten gefordert – und was davon nimmst du übermorgen in den Stufentest mit?",
+  "hausaufgabe": "Schreib deinen Matchplan für den Stufentest auf einen Zettel: deine Lieblingswege, dein Lieblingsdoppel, dein Gegenmittel und dein Matchdart-Ritual. Morgen arbeitest du damit."
+ },
+ {
+  "tag": 79,
+  "stufe": 4,
+  "titel": "Generalprobe: Matchplan, Kopfkino und Selbstvertrauen",
+  "fokus": "mental",
+  "minuten": 45,
+  "test": false,
+  "lektion": {
+   "html": "<p>Morgen ist Stufentest. Heute lernst du nichts Neues mehr. Heute rufst du ab, was du kannst, und legst fest, wie du es morgen einsetzt. Eine gute Generalprobe ist kein Härtetest, sondern ein ruhiger Durchlauf, nach dem du mit dem Gefühl ins Bett gehst: Ich weiß, was ich tue.</p>\n<p>Grundlage ist dein <b>Matchplan</b>, den du gestern aufgeschrieben hast. Er beantwortet alle Fragen, die du morgen nicht an der Linie klären willst:</p>\n<ul><li>Welche Wege spiele ich für meine häufigsten Reste, und was ist mein Plan B?</li>\n<li>Auf welches Doppel stelle ich mich, wenn ich die Wahl habe?</li>\n<li>Wie lautet meine Routine, mein Atem-Anker, mein Reset nach Fehlern, mein Matchdart-Ritual?</li>\n<li>Was ist mein Gegenmittel, wenn ich meine Druck-Signatur bemerke?</li></ul>\n<p>Heute testest du diesen Plan im Kleinen. Du spielst ein Leg nach Kopfkino, wirfst die bekannte Startroutine 15/15/15, zählst Doppel-Darts genau nach den Regeln des Stufentests und spielst Reste, wie sie im Leg vorkommen. Wer mehr Zeit hat, findet im Pool zusätzlich ein Halve-It mit Matchaufgaben, den kompletten Thriller und eine Übung zum Stellen mit zwei Darts.</p>\n<p>Wichtig ist die richtige Dosis. Wähle heute lieber ein mittleres Tagesziel als das längste. Müde Wiederholungen prägen eher Fehler ein als Können, und du willst morgen frisch an die Linie gehen. Wenn ein Durchgang heute schlecht läuft, ist das kein schlechtes Omen. Generalproben dürfen holpern. Entscheidend ist, dass du deinen Plan durchziehst und danach weißt, wo du morgen besonders aufmerksam sein willst. Schreib dir nach dem Training genau einen Punkt auf, den du morgen bewusst beachten willst, zum Beispiel „Ausatmen vor jedem Doppel“ oder „nach Fehlwurf: Reset“. Ein Punkt reicht, mehr würde dich nur ablenken.</p>\n<p>Und denk an die Prozessziele: Morgen bewertest du dich nicht nur nach Darts pro Leg und Doppelquote, sondern danach, ob du bei jedem Dart deine Routine hattest. Das kannst du vollständig steuern. Die Zahlen folgen, wenn der Prozess stimmt, und der Stufentest misst ohnehin nur einen Tag von vielen.</p>",
+   "vertiefung": [
+    {
+     "titel": "Wettkampf-Vorbereitung: was Trainer empfehlen",
+     "html": "<p>Die Technik- und Mental-Recherche zu diesem Kurs fasst bewährtes Trainerwissen zur Wettkampf-Vorbereitung zusammen. Das meiste davon kennst du inzwischen aus dieser Stufe:</p>\n<ul><li><b>Feste Einwurf-Sequenz:</b> vor jedem Liga- oder Turnierspiel immer gleich, damit Körper und Kopf wissen, dass es jetzt zählt. Deine Sequenz für den Test bekommst du morgen.</li>\n<li><b>Matchsimulation im Training:</b> 501 gegen einen Schatten mit fester Vorgabe, so wie dein Geist.</li>\n<li><b>Checkout-Wege vorher festlegen:</b> Entscheidungen, die du nicht am Board treffen musst, nehmen Druck heraus. Genau dafür ist dein Matchplan da.</li>\n<li><b>Nach dem Match:</b> drei Zeilen Tagebuch. Was lief gut? Was war das Hauptmuster bei Fehlwürfen? Was übe ich als Nächstes?</li></ul>\n<p>Dazu kommen allgemeine Hinweise ohne Gesundheitsversprechen: ausgeruht spielen, nüchtern spielen und bei Kaffee oder Tee bei der gewohnten Menge bleiben. Ein Test ist kein Moment für Experimente, weder beim Material noch bei der Tagesform.</p>\n<p>Diese Punkte sind Erfahrungswissen, keine Studienergebnisse. Sie passen aber gut zu dem, was über Routinen bekannt ist: Eine Meta-Analyse über Sportarten hinweg (Rupprecht, Tran und Gröpel, 2021) fand, dass feste Abläufe vor der Ausführung die Leistung verbessern, im Labor und im Wettkampf, mit und ohne Druck. Ein Matchplan ist im Grunde eine Routine für den ganzen Tag.</p>"
+    },
+    {
+     "titel": "Kopfkino vor dem Leg",
+     "html": "<p>Die Kernübung des Tages beginnt mit einer Minute Kopfkino: Du schließt die Augen und spielst ein Leg im Kopf durch. Erste Aufnahme auf die T20, die Darts stecken eng. Der Rest wird kleiner, du stellst dich auf dein Lieblingsdoppel, du sagst Plan A und Plan B an, der Matchdart sitzt. Dann öffnest du die Augen und spielst das Leg wirklich.</p>\n<p>Was weiß man über solche Vorstellungsübungen? Eine Meta-Analyse über 86 Studien (Liu und Kollegen, 2025) fand im Mittel einen mittleren Leistungsvorteil durch mentales Vorstellen, besonders in Kombination mit anderen mentalen Techniken wie Selbstgespräch. Die Autoren selbst bewerten die Qualität der Belege aber als niedrig, und Darts war nicht dabei. Es ist also ein sinnvolles Werkzeug mit ehrlichen Grenzen.</p>\n<p>Damit das Kopfkino wirkt, mach es konkret und ruhig. Nicht „ich spiele ein gutes Leg“, sondern Bilder: der Fuß in der Marke, das Ausatmen, der Punkt im Triple, die Flugbahn. Stell dir auch einen Fehlwurf vor und deinen Reset danach. Das ist kein Pessimismus, sondern Vorbereitung: Im echten Leg wird nicht jeder Dart sitzen, und du willst den Moment schon einmal erlebt haben.</p>\n<p>Morgen vor dem Test kannst du dieselbe Minute Kopfkino einbauen, zum Beispiel nach dem Einwerfen und vor dem ersten Leg.</p>"
+    },
+    {
+     "titel": "Doppel-Darts richtig zählen",
+     "html": "<p>Morgen misst du deine Doppelquote über fünf Legs. Damit das Ergebnis stimmt, musst du genau zählen, und das übst du heute mit der Doppelquote-Probe. Die Regeln sind dieselben wie im Stufentest:</p>\n<ul><li>Gezählt wird jeder Dart auf ein Doppel, mit dem du hättest checken können. Bei Rest 40 jeder Dart auf die D20, bei Rest 50 jeder Dart auf das Bullseye.</li>\n<li>Setup-Darts auf Singles zählen nicht, ebenso wenig Darts auf ein Doppel, das kein Finish wäre.</li>\n<li>Die Quote ist Treffer geteilt durch gezählte Darts, mal 100.</li></ul>\n<p>Ein Beispiel: Rest 34, der erste Dart landet in der Single 17 (ein Doppel-Dart, kein Treffer). Rest 17 ist ungerade, der zweite Dart geht als Setup auf die Single 1 (zählt nicht). Rest 16, der dritte Dart trifft die D8 (ein Doppel-Dart, ein Treffer). Ergebnis: zwei Doppel-Darts, ein Treffer.</p>\n<p>Die meisten Spieler zählen beim ersten Mal zu wenig Doppel-Darts, weil sie Fehlwürfe ins Single innen vergessen. Notiere deshalb direkt nach jedem Rest, nicht erst am Ende. Wer heute sauber zählt, muss morgen nicht nachdenken und hat den Kopf frei für den Wurf.</p>\n<p>Zur Einordnung: Selbst Weltklasse-Profis treffen ihre Doppel laut einer Auswertung von PDC-Daten mit rund 40 Prozent pro Dart. Für den Meilenstein dieser Stufe brauchst du 20 Prozent, also halb so viel wie die Besten der Welt.</p>"
+    },
+    {
+     "titel": "Was du bis hierher aufgebaut hast",
+     "html": "<p>Bevor du morgen an die Linie gehst, lohnt ein Blick zurück. Wer bis hierher regelmäßig trainiert hat, hat weit mehr als ein paar Übungen gesammelt: Er hat eine Gewohnheit aufgebaut.</p>\n<p>Eine Studie des University College London (Lally und Kollegen) fand, dass Menschen im Mittel 66 Tage brauchten, bis eine neue tägliche Handlung weitgehend automatisch ablief. Ein einzelner verpasster Tag beeinträchtigte das kaum, sehr unregelmäßiges Üben dagegen schon. Wer die Akademie von Anfang an durchlaufen hat, ist inzwischen deutlich über dieser Marke. Wer später eingestiegen ist, ist auf dem besten Weg dorthin. So oder so wird dein Training vom Vorsatz zur Gewohnheit.</p>\n<p>Das gilt auch für vieles am Board: Plan A und Plan B kommen schneller als am ersten Tag dieser Stufe, die Routine läuft, ohne dass du an sie denken musst, und nach einem Fehlwurf greifst du zum Reset, statt zu hadern. Solche Veränderungen tauchen in keiner Einzelzahl auf, aber sie tragen dich durch den Test.</p>\n<p>Deshalb ein Rat für morgen: Geh nicht mit der Frage an die Linie, ob du gut genug bist. Geh mit der Aufgabe an die Linie, deinen Plan umzusetzen. Wenn der Meilenstein fällt, wunderbar. Wenn nicht, zeigt dir der Test, wo die nächsten Schritte liegen, und die Akademie plant sie mit dir. Beides ist ein Erfolg, solange du ehrlich spielst und ehrlich zählst.</p>"
+    },
+    {
+     "titel": "Wenn die Nerven kommen",
+     "html": "<p>Am Tag eines Tests ist Nervosität normal. Herzklopfen, feuchte Hände, eine etwas schnellere Atmung: Das alles ist Aktivierung, die dein Körper vor wichtigen Momenten bereitstellt. Sie ist kein Zeichen, dass etwas schiefläuft.</p>\n<p>Zwei Befunde aus der Recherche helfen, das einzuordnen. Eine Auswertung von über 32.000 Checkout-Würfen aus der PDC (Ötting und Kollegen, 2020) fand im Mittel keinen Leistungsabfall unter Druck. Und in einer Studie mit Darts-Anfängern hielten diejenigen, die unter milder Anspannung trainiert hatten, ihre Leistung auch unter großer Anspannung (Oudejans und Pijpers, 2010). Genau das hast du in dieser Stufe getan: Muss-Treffer, Frustration, Puls-Training, Matchdarts und Matches gegen den Geist.</p>\n<p>Deine Werkzeuge für morgen kennst du: den Atem-Anker vor der Aufnahme, die Routine vor jedem Dart, den Reset nach jedem Fehler und dein Gegenmittel aus der Druck-Signatur. Du musst die Nervosität nicht wegdrücken. Es reicht, dass du trotz ihr bei deinem Ablauf bleibst.</p>\n<p>Ein letzter Gedanke: Der Stufentest ist eine Messung, keine Prüfung über deinen Wert als Spieler. Er sagt der Akademie, wie es für dich weitergeht. Mehr nicht, und weniger auch nicht.</p>"
+    }
+   ],
+   "fehler": [
+    {
+     "bild": "Du trainierst am Tag vor dem Test besonders lange und intensiv",
+     "ursache": "Der Wunsch, noch schnell etwas zu verbessern.",
+     "korrektur": "Mittleres Tagesziel wählen. Am Tag vor dem Test zählt Frische mehr als zusätzliche Wiederholungen."
+    },
+    {
+     "bild": "Ein schwaches Probe-Leg verunsichert dich für morgen",
+     "ursache": "Die Generalprobe wird als Vorhersage gelesen.",
+     "korrektur": "Ein einzelnes Leg schwankt stark. Notiere, was du morgen anders machen willst, und hak die Probe ab."
+    },
+    {
+     "bild": "Beim Zählen der Doppel-Darts vergisst du die Fehlwürfe ins Single innen",
+     "ursache": "Nur Treffer und offensichtliche Fehlwürfe bleiben im Gedächtnis.",
+     "korrektur": "Direkt nach jedem Rest notieren, jeden Dart auf ein mögliches Finish-Doppel mitzählen."
+    },
+    {
+     "bild": "Du änderst kurz vor dem Test noch Wege oder Material",
+     "ursache": "Unsicherheit sucht nach schnellen Lösungen.",
+     "korrektur": "Keine Experimente vor dem Test. Du spielst mit dem, was du kennst – das ist dein stärkstes Werkzeug."
+    }
+   ],
+   "merke": [
+    "Generalprobe heißt abrufen, nicht neu erfinden.",
+    "Dein Matchplan klärt vor dem Test, was du an der Linie nicht entscheiden willst.",
+    "Morgen zählt der Prozess: Routine bei jedem Dart, ehrlich zählen."
+   ]
+  },
+  "aufwaermen": {
+   "text": "Lies deinen Matchplan einmal laut. Dann 2 Minuten Mobilisation, 6 Aufnahmen locker auf die T20 und je 5 Darts auf deine zwei wichtigsten Doppel.",
+   "minuten": 8
+  },
+  "drills": [
+   {
+    "id": "t79-d1",
+    "titel": "Kopfkino-Leg 501",
+    "wie": "<p>Schließ eine Minute lang die Augen und spiel ein Leg im Kopf durch: Scoring, Stellen, Plan A und Plan B, ein Fehlwurf mit Reset, der Matchdart mit Ritual. Dann spielst du ein echtes Leg 501 mit Double-Out, mit voller Routine und nach deinem Matchplan.</p>\n<p>Trage die Darts ein (bei einem Bust zählen alle drei Darts der Aufnahme).</p>",
+    "minuten": 10,
+    "prio": 1,
+    "eingabe": {
+     "typ": "darts",
+     "label": "Darts im Leg 501"
+    },
+    "ziel": {
+     "leicht": 34,
+     "normal": 30,
+     "schwer": 26
+    },
+    "tipp": "Wenn das Leg ganz anders läuft als im Kopfkino, ist das normal – entscheidend ist, ob du nach dem ersten Fehlwurf deinen Reset gemacht hast.",
+    "varianten": {
+     "leichter": "Ein Leg 301; Ziel dann 22 / 19 / 16.",
+     "schwerer": "Zwei Legs 501, gezählt wird der Schnitt (aufgerundet)."
+    }
+   },
+   {
+    "id": "t79-d2",
+    "titel": "Startroutine 15/15/15",
+    "wie": "<p>Die Startroutine, die der Profi Stephen Bunting beschreibt: 15 Darts auf die D16, 15 auf die D20, 15 auf das Bull (nur Bullseye zählt). Volle Kurzroutine vor jedem Dart.</p>\n<p>Zähle alle Treffer. Bunting nennt eine Doppelquote von 50 Prozent als guten Standard für Profis im Match und einen Treffer aus 15 als ordentlichen Start für Anfänger.</p>",
+    "minuten": 8,
+    "prio": 2,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 45,
+     "label": "Treffer (von 45 Darts)"
+    },
+    "ziel": {
+     "leicht": 6,
+     "normal": 8,
+     "schwer": 10
+    },
+    "tipp": "Wenn die D20 deutlich schlechter läuft als die D16, prüfe deinen Zielpunkt oben: Viele zielen bei der D20 unbewusst zu weit innen.",
+    "varianten": {
+     "leichter": "Beim Bull zählen auch Treffer im Single-Bull.",
+     "schwerer": "Ersetze das Bull durch dein schwächstes Doppel aus dem Doppel-Profil."
+    }
+   },
+   {
+    "id": "t79-d3",
+    "titel": "Doppelquote-Probe nach Testregeln",
+    "wie": "<p>Spiele diese zehn Reste: 40, 36, 32, 34, 26, 24, 18, 16, 10, 50. Für jeden Rest hast du höchstens 6 Darts. Landet ein Dart innen in der Single, spielst du den neuen Rest weiter. Zähle nach den Testregeln aus der Vertiefung jeden Dart auf ein mögliches Finish-Doppel und die Treffer.</p>\n<p>Berechne deine Doppelquote: Treffer geteilt durch Doppel-Darts, mal 100.</p>",
+    "minuten": 12,
+    "prio": 2,
+    "eingabe": {
+     "typ": "prozent",
+     "label": "Doppelquote aus 10 Resten (%)"
+    },
+    "ziel": {
+     "leicht": 12,
+     "normal": 18,
+     "schwer": 25
+    },
+    "tipp": "Wenn du am Ende unsicher bist, wie viele Doppel-Darts es waren, hast du zu spät notiert – ein Strich pro Doppel-Dart direkt nach dem Wurf.",
+    "varianten": {
+     "leichter": "Nur gerade Reste bis 40, die sich halbieren lassen: 40, 32, 24, 16, 8.",
+     "schwerer": "Nur 3 Darts pro Rest, und der Rest 50 wird nur über das Bullseye gespielt."
+    }
+   },
+   {
+    "id": "t79-d4",
+    "titel": "Scoring-Kalibrierung",
+    "wie": "<p>12 Aufnahmen auf die T20 mit voller Routine, in deinem eigenen Takt. Addiere alle Punkte.</p>\n<p>Diese Übung ist keine Jagd auf Bestwerte, sondern eine Kalibrierung: Fühlt sich der Arm frisch an? Läuft der Takt? Notiere einen Satz dazu.</p>",
+    "minuten": 8,
+    "prio": 2,
+    "eingabe": {
+     "typ": "punkte",
+     "max": 2160,
+     "label": "Punkte aus 12 Aufnahmen"
+    },
+    "ziel": {
+     "leicht": 640,
+     "normal": 740,
+     "schwer": 840
+    },
+    "tipp": "Wenn die letzten Aufnahmen deutlich schwächer werden, ist das ein Hinweis auf Müdigkeit – dann ist für heute weniger mehr.",
+    "varianten": {
+     "leichter": "Auf die große 20 statt auf die T20.",
+     "schwerer": "Wechsle nach jeder Aufnahme zwischen T20 und T19."
+    }
+   },
+   {
+    "id": "t79-d5",
+    "titel": "Halve-It mit Matchaufgaben",
+    "wie": "<p>Eine eigene Halve-It-Fassung mit Aufgaben aus der Fassung von Paul Nicholson: Start bei 40 Punkten, je eine Aufnahme pro Runde. Runde 1: Punkte in der 20. Runde 2: beliebiges Doppel (Wert jedes getroffenen Doppels). Runde 3: 65+ (die ganze Aufnahme zählt, wenn sie mindestens 65 Punkte bringt). Runde 4: Punkte in der 19. Runde 5: Triangle (alle drei Darts in der 20, dann zählt die ganze Aufnahme). Runde 6: Bull (25 oder 50 pro Dart).</p>\n<p>Erfüllst du eine Aufgabe nicht, wird dein Stand halbiert (aufrunden). Zwei Durchgänge, trag den besseren ein.</p>",
+    "minuten": 12,
+    "prio": 3,
+    "eingabe": {
+     "typ": "punkte",
+     "label": "Bestes Halve-It-Ergebnis (Matchfassung)"
+    },
+    "ziel": {
+     "leicht": 110,
+     "normal": 170,
+     "schwer": 260
+    },
+    "tipp": "Wenn die 65+-Runde fast immer halbiert, denk an die Taktik aus Halve-It: Erst sichern, dann angreifen – hier heißt das, alle drei Darts voll auf die T20.",
+    "varianten": {
+     "leichter": "Ersetze 65+ durch 41+ und Triangle durch „zwei Darts in der 20“.",
+     "schwerer": "Hänge eine Runde „Exakt 41“ an: Die Aufnahme muss genau 41 Punkte ergeben."
+    }
+   },
+   {
+    "id": "t79-d6",
+    "titel": "Thriller komplett",
+    "wie": "<p>Das Druckspiel Thriller einer Trainingsplattform in voller Länge: 99 Darts (33 Aufnahmen) auf die 20. Du addierst die Punkte in der 20 (Single 20, Doppel 40, Triple 60). Eine Aufnahme ganz ohne Treffer in der 20 setzt deinen Stand auf 0.</p>\n<p>Trage deinen Stand nach 33 Aufnahmen ein.</p>",
+    "minuten": 15,
+    "prio": 3,
+    "eingabe": {
+     "typ": "punkte",
+     "label": "Thriller-Stand nach 99 Darts"
+    },
+    "ziel": {
+     "leicht": 700,
+     "normal": 1300,
+     "schwer": 1900
+    },
+    "tipp": "Wenn eine Nullrunde dich aus der Bahn wirft, mach den Reset wie im Match: ein Wort, ausatmen, Routine – der Stand ist weg, deine Technik nicht.",
+    "varianten": {
+     "leichter": "Die verkürzte Fassung mit 60 Darts aus dem Druck-Training.",
+     "schwerer": "Eine Aufnahme mit nur einem Treffer in der 20 halbiert deinen Stand, eine ohne Treffer setzt ihn auf 0."
+    }
+   },
+   {
+    "id": "t79-d7",
+    "titel": "Stellen mit zwei Darts: 131–170",
+    "wie": "<p>Ziehe 15 zufällige Reste zwischen 131 und 170. Stell dir vor, der erste Dart der Aufnahme ist schon geworfen: Du hast nur noch zwei Darts. Ziel ist ein Rest bis 110, den du mit zwei Darts checken kannst (also nicht 99, 102, 103, 105, 106, 108 oder 109), oder sogar der Check.</p>\n<p>Zähle die gelungenen Versuche. Vor jedem Versuch sagst du an, welchen Rest du stellen willst.</p>",
+    "minuten": 10,
+    "prio": 3,
+    "eingabe": {
+     "typ": "treffer",
+     "von": 15,
+     "label": "Gelungene Stell-Versuche (von 15)"
+    },
+    "ziel": {
+     "leicht": 4,
+     "normal": 5,
+     "schwer": 7
+    },
+    "tipp": "Wenn du über 150 oft auf einem schlechten Rest landest, wirf den ersten der beiden Darts auf die T20 und entscheide erst danach, ob der zweite ein Triple oder eine große Single wird.",
+    "varianten": {
+     "leichter": "Reste zwischen 121 und 150.",
+     "schwerer": "Erfolg zählt nur, wenn ein gerader Rest bis 40 oder die 50 stehen bleibt."
+    }
+   }
+  ],
+  "challenge": {
+   "id": "t79-c",
+   "titel": "Zwei Aufnahmen aus dem Stapel",
+   "wie": "<p>Ziehe 10 zufällige Reste zwischen 61 und 120. Für jeden Rest hast du zwei Aufnahmen (6 Darts), Double-Out, Plan A und Plan B vor dem ersten Dart, nach einem Fehlwurf gezielt stellen. So sehen die Finish-Phasen im Test aus.</p>\n<p>Zähle die Checks.</p>",
+   "eingabe": {
+    "typ": "treffer",
+    "von": 10,
+    "label": "Gecheckte Reste (von 10)"
+   },
+   "medaillen": {
+    "bronze": 3,
+    "silber": 4,
+    "gold": 6
+   },
+   "minuten": 12
+  },
+  "reflexion": "Worauf willst du morgen im Test besonders achten – und welcher Teil deines Matchplans gibt dir das meiste Vertrauen?",
+  "hausaufgabe": "Leg deinen Matchplan für morgen bereit und spiel vor dem Einschlafen einmal eine Minute Kopfkino: ein ruhiges Leg mit deiner Routine, einem Fehlwurf, deinem Reset und einem sitzenden Matchdart."
+ },
+ {
+  "tag": 80,
   "stufe": 4,
   "titel": "Stufentest: Matchpraxis",
   "fokus": "test",
   "minuten": 60,
   "test": true,
   "lektion": {
-   "html": "<p>Stufe 4 war die Stufe, in der aus dem Werfer ein Matchspieler werden sollte. Schau kurz zurück, was du dir in zwölf Trainingstagen erarbeitet hast:</p>\n<ul><li>Du gehst jedes Finish mit <b>Plan A und Plan B</b> an und weißt, was nach dem häufigsten Fehlwurf bleibt.</li>\n<li>Du kennst das <b>T20-Muster</b> für 101 bis 120, die Familien der großen Finishes bis 170 und die Bogey-Zahlen.</li>\n<li>Du hast eine <b>feste Routine</b> mit Atem-Anker und einen <b>Reset</b> für Fehler.</li>\n<li>Du hast erlebt, wie sich <b>Druck</b> anfühlt, und dass man ihn trainieren kann.</li>\n<li>Du hast gegen den <b>Geist</b> gespielt und deine Match-Statistik geführt.</li></ul>\n<p>Heute zeigst du, was davon im Ernstfall hält. Nach dem bekannten Einstufungstest der App (fünf Darts auf dein Doppel, fünf auf die T20) spielst du <b>drei Legs 501</b> mit Double-Out. Dabei misst du die zwei Werte, die zusammen den Meilenstein dieser Stufe bilden:</p>\n<ol><li><b>Darts pro Leg:</b> drei Legs im Schnitt in höchstens 27 Darts, also so schnell wie der Geist.</li>\n<li><b>Doppelquote:</b> mindestens 20 Prozent. Damit die Quote aussagekräftiger wird, spielst du im zweiten Drill noch zwei Zusatz-Legs und rechnest die Quote über alle fünf Legs.</li></ol>\n<p><b>Worauf es im Test ankommt:</b> Behandle ihn wie ein echtes Match. Aufwärmen mit deiner festen Einwurf-Sequenz, volle Routine bei jedem Dart, Reset nach Fehlern, Fokus auf den Prozess. Spiele die Legs am Stück und ohne Wiederholung, auch wenn eines schlecht läuft. Ein Test, bei dem man so lange spielt, bis die Zahlen passen, misst nichts.</p>\n<p>Zum Abschluss spielst du noch einmal Catch 20 mit den Resten 81 bis 100, die Challenge vom ersten Tag dieser Stufe. An keiner Zahl siehst du deinen Fortschritt im Finish so direkt.</p>\n<p>Erreichst du den Meilenstein noch nicht, ist das kein Grund zur Sorge. Die Akademie passt deinen Plan an und schiebt gezielte Wiederholungen ein. Erreichst du ihn, wartet Stufe 5: Training mit den Routinen ambitionierter Spieler.</p>",
+   "html": "<p>Stufe 4 war die Stufe, in der aus dem Werfer ein Matchspieler werden sollte. Schau kurz zurück, was du dir in zwanzig Trainingstagen erarbeitet hast:</p>\n<ul><li>Du gehst jedes Finish mit <b>Plan A und Plan B</b> an und weißt, was nach dem häufigsten Fehlwurf bleibt.</li>\n<li>Du kennst das <b>T20-Muster</b> für 101 bis 120, die Familien der großen Finishes bis 170 und die Bogey-Zahlen.</li>\n<li>Du hast eine <b>feste Routine</b> mit Atem-Anker und einen <b>Reset</b> für Fehler.</li>\n<li>Du hast erlebt, wie sich <b>Druck</b> anfühlt, und dass man ihn trainieren kann.</li>\n<li>Du hast gegen den <b>Geist</b> gespielt und deine Match-Statistik geführt.</li></ul>\n<p>Heute zeigst du, was davon im Ernstfall hält. Nach dem bekannten Einstufungstest der App (fünf Darts auf dein Doppel, fünf auf die T20) spielst du <b>drei Legs 501</b> mit Double-Out. Dabei misst du die zwei Werte, die zusammen den Meilenstein dieser Stufe bilden:</p>\n<ol><li><b>Darts pro Leg:</b> drei Legs im Schnitt in höchstens 27 Darts, also so schnell wie der Geist.</li>\n<li><b>Doppelquote:</b> mindestens 20 Prozent. Damit die Quote aussagekräftiger wird, spielst du im zweiten Drill noch zwei Zusatz-Legs und rechnest die Quote über alle fünf Legs.</li></ol>\n<p><b>Worauf es im Test ankommt:</b> Behandle ihn wie ein echtes Match. Aufwärmen mit deiner festen Einwurf-Sequenz, volle Routine bei jedem Dart, Reset nach Fehlern, Fokus auf den Prozess. Spiele die Legs am Stück und ohne Wiederholung, auch wenn eines schlecht läuft. Ein Test, bei dem man so lange spielt, bis die Zahlen passen, misst nichts.</p>\n<p>Zum Abschluss spielst du noch einmal Catch 20 mit den Resten 81 bis 100, die Challenge vom ersten Tag dieser Stufe. An keiner Zahl siehst du deinen Fortschritt im Finish so direkt.</p>\n<p>Erreichst du den Meilenstein noch nicht, ist das kein Grund zur Sorge. Die Akademie passt deinen Plan an und schiebt gezielte Wiederholungen ein. Erreichst du ihn, wartet Stufe 5: Training mit den Routinen ambitionierter Spieler.</p>",
    "vertiefung": [
     {
      "titel": "So misst du richtig",
@@ -2564,7 +4373,7 @@ export const tage = [
   },
   "drills": [
    {
-    "id": "t48-d1",
+    "id": "t80-d1",
     "titel": "Meilenstein: Darts pro Leg",
     "wie": "<p>Spiele drei Legs 501 mit Double-Out am Stück, mit voller Routine und Reset. Notiere für jedes Leg die geworfenen Darts und die Darts auf Finish-Doppel samt Treffern. Bilde den Durchschnitt der Darts (aufgerundet). Meilenstein: höchstens 27 Darts im Schnitt.</p>",
     "minuten": 15,
@@ -2585,7 +4394,7 @@ export const tage = [
     }
    },
    {
-    "id": "t48-d2",
+    "id": "t80-d2",
     "titel": "Meilenstein: Doppelquote über fünf Legs",
     "wie": "<p>Spiele im Anschluss zwei weitere Legs 501 und zähle wieder alle Darts auf Finish-Doppel und die Treffer. Berechne die Doppelquote über alle fünf Legs (drei aus dem ersten Drill plus diese zwei): Treffer geteilt durch Doppel-Darts, mal 100. Meilenstein: mindestens 20 Prozent.</p>",
     "minuten": 12,
@@ -2606,7 +4415,7 @@ export const tage = [
     }
    },
    {
-    "id": "t48-d3",
+    "id": "t80-d3",
     "titel": "Catch 20: die Reste 61–80",
     "wie": "<p>Reste von 61 bis 80 der Reihe nach, je höchstens 6 Darts, Double-Out. Punkte: Check mit 2 Darts = 3, mit 3 Darts = 2, mit 4 bis 6 Darts = 1. Vergleiche mit deinem Wert vom ersten Tag dieser Stufe.</p>",
     "minuten": 15,
@@ -2628,7 +4437,7 @@ export const tage = [
     }
    },
    {
-    "id": "t48-d4",
+    "id": "t80-d4",
     "titel": "Bob’s 27 – der Vergleich",
     "wie": "<p>Bob’s 27 nach den Kursregeln (Start 27, D1 bis D20 und Bull, je drei Darts, Treffer addieren, drei Fehlwürfe ziehen ab, Ende bei 0 oder darunter). Bis zu zwei Durchgänge. Trage für den besseren Durchgang die Runde ein, in der das Spiel endete (D1 = 1 bis Bull = 21, alles überstanden = 22), und vergleiche mit deinen Werten aus dieser Stufe.</p>",
     "minuten": 15,
@@ -2650,7 +4459,7 @@ export const tage = [
     }
    },
    {
-    "id": "t48-d5",
+    "id": "t80-d5",
     "titel": "121 mit Banker",
     "wie": "<p>Start 121, 9 Darts pro Zahl, Double-Out. Check: eine Zahl höher. Fehlschlag: zurück auf den Banker (die letzte Zahl, die du mit den ersten 3 Darts gecheckt hast, sonst 121). 15 Minuten. Trage die höchste gecheckte Zahl ein.</p>",
     "minuten": 15,
@@ -2671,7 +4480,7 @@ export const tage = [
     }
    },
    {
-    "id": "t48-d6",
+    "id": "t80-d6",
     "titel": "JDC Challenge – Vergleichswert",
     "wie": "<p>Spiele die JDC Challenge wie im Shanghai-Training: Shanghai 10–15, je ein Dart auf D1 bis D20 und Bull (Doppel = 50, Bullseye = 100), Shanghai 15–20, Shanghai = 100 Bonus. Trage die Punkte ein und vergleiche Farbgrad und Wert mit deinem ersten Durchgang.</p>",
     "minuten": 10,
@@ -2693,7 +4502,7 @@ export const tage = [
    }
   ],
   "challenge": {
-   "id": "t48-c",
+   "id": "t80-c",
    "titel": "Catch 20: die Reste 81–100 – die Revanche",
    "wie": "<p>Die Challenge vom ersten Tag dieser Stufe: Reste von 81 bis 100 der Reihe nach, je höchstens 6 Darts, Double-Out. Punkte: Check mit 2 Darts = 3, mit 3 Darts = 2, mit 4 bis 6 Darts = 1; 99 mit 3 Darts = 3. Vor jedem Rest Plan A und Plan B. Vergleiche mit deinem Startwert.</p>",
    "eingabe": {
