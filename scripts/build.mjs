@@ -1476,6 +1476,23 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
   }
 }
 
+/* ---------- Markenname mit Zusatz in der Landessprache (24.12.2026): „aktuell“ ist für Nicht-Deutsche ein fremdes Wort ----------
+   og:site_name und der WebSite-Alternativname bekommen auf EN/NL/ES/FR einen Zusatz, den man dort versteht. */
+{
+  const TAG = { en: 'Darts aktuell – darts news & live scores', nl: 'Darts aktuell – dartsnieuws & live-uitslagen', es: 'Darts aktuell – noticias de dardos', fr: 'Darts aktuell – l’actu des fléchettes' };
+  let n = 0;
+  for (const [lg, tag] of Object.entries(TAG)) {
+    const dir = path.join(OUT, lg); if (!fs.existsSync(dir)) continue;
+    const walkT = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name);
+      if (f.isDirectory()) { walkT(p); continue; } if (!f.name.endsWith('.html')) continue;
+      let h = fs.readFileSync(p, 'utf8'); const h0 = h;
+      h = h.replace('<meta property="og:site_name" content="Darts aktuell">', `<meta property="og:site_name" content="${tag}">`).replace('"Darts Aktuell – Darts-WM News"', JSON.stringify(tag));
+      if (h !== h0) { fs.writeFileSync(p, h); n++; } } };
+    walkT(dir);
+  }
+  console.log('Markenzusatz EN/NL/ES/FR:', n, 'Seiten');
+}
+
 /* ---------- Web-App (PWA): Service Worker + „App aufs Handy“-Knopf in allen Seiten (pwa.js, sw.js) – am 28.11. versehentlich verloren, 23.12. zurück ---------- */
 {
   const KEY_ = (cfg.match(/supabaseAnonKey:\s*'([^']+)'/) || [])[1] || '';
