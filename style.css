@@ -2014,12 +2014,3 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 .trip small{color:var(--soft)}
 .trip .trip-fn{font-size:13px;color:var(--soft);margin-top:12px}
 .rg-shops{margin-top:-4px}
-/* Liveticker: Ally-Pally-Musik (23.12.) */
-.lt-music{margin:0 0 18px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.ltm-t{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ltm-t b,.ltm-head b{display:block;font-size:16px}
-.ltm-t span{display:block;font-size:14px;opacity:.8}
-.ltm-n{margin:8px 0 0;font-size:12px;opacity:.65}
-.ltm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.ltm-x{background:none;border:0;color:inherit;opacity:.7;font-size:13px;min-height:40px;cursor:pointer;text-decoration:underline}
-.lt-music iframe{border-radius:12px;display:block}

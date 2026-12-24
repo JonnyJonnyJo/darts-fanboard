@@ -979,7 +979,7 @@ ${PG.promo}</div></section>`;
   // Liveticker
   const lUrl = C === 'de' ? '/liveticker/' : PATHS[C]['/liveticker/'];
   out(lUrl, P({ title: X.ltTitle, desc: X.ltDesc, url: lUrl, de: '/liveticker/', ld: crumbs([['Darts aktuell', home], [X.ltCrumb, lUrl]]) },
-    PG.intro(X.ltH1, X.ltIntro, PG.crumbs([[PG.T.home, home], [X.ltCrumb, lUrl]]), C === 'de' ? [lUrl, X.ltShare] : null) + `<section class="band"><div class="wrap"><div id="ltMusic" class="lt-music" data-lang="${C}"></div><div id="live" class="live" aria-live="polite"></div></div></section>`, ['db', 'live']));
+    PG.intro(X.ltH1, X.ltIntro, PG.crumbs([[PG.T.home, home], [X.ltCrumb, lUrl]]), C === 'de' ? [lUrl, X.ltShare] : null) + `<section class="band"><div class="wrap"><div id="live" class="live" aria-live="polite"></div></div></section>`, ['db', 'live']));
   pages.push({ url: lUrl, pri: '0.9', freq: 'always' });
   // Abmeldung von der Tipp-Erinnerung (Link aus der Mail)
   const UN = { de: ['/erinnerung-abmelden/', 'Tipp-Erinnerung abbestellen', 'Erinnerung <span>abbestellen</span>', 'Einen Moment …', 'Erledigt: Du bekommst keine Tipp-Erinnerungen mehr. Einschalten kannst du sie jederzeit wieder im Tippspiel.', 'Der Link ist ungültig oder schon benutzt. Du kannst die Erinnerung im Tippspiel unter deinem Spielernamen ausschalten.', 'Zum Tippspiel', '/darts-tippspiel/'],
