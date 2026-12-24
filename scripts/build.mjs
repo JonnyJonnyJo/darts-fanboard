@@ -428,6 +428,7 @@ const timeOf = iso => new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit
 const { flagSvg: FSVG } = await import('./v2.mjs');
 const CTRY_ALL = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8'));
 const MC_L = { de: { done: 'Beendet', live: 'Live', uhr: ' Uhr', day: { weekday: 'short', day: 'numeric', month: 'numeric' } }, en: { done: 'Finished', live: 'Live', uhr: '', day: { weekday: 'short', day: 'numeric', month: 'short' } }, nl: { done: 'Afgelopen', live: 'Live', uhr: ' uur', day: { weekday: 'short', day: 'numeric', month: 'short' } } };
+const { matchPath: MATCH_PATH } = await import('./runde5.mjs');
 const mCards = (rows, o = {}) => {
   const lang = o.lang || 'de', X = MC_L[lang] || BX(lang).mc, tz = o.tz || TZ, loc = o.locale || 'de-DE', rt = o.rt || {};
   const tm = iso => new Date(iso).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', timeZone: tz });
@@ -442,7 +443,8 @@ const mCards = (rows, o = {}) => {
     const when = (o.showDay ? new Date(m.starts_at).toLocaleDateString(loc, { ...X.day, timeZone: tz }) + ' · ' : '') + tm(m.starts_at) + X.uhr;
     const badge = done ? `<span class="lt-badge done">${X.done}</span>` : live ? `<span class="lt-badge live"><span class="lt-dot"></span>${X.live}</span>` : '';
     const row = (n, sc, w) => `<div class="lt-pl${w ? ' win' : ''}">${fl(n)}<span class="lt-n">${nm(n)}</span><b class="lt-s">${sc}</b></div>`;
-    return `<li class="lt-m ${st}${de ? ' de' : ''}"><div class="lt-top mc-top"><span><b>${when}</b> · ${esc(rt[m.round] || m.round || '')}</span>${badge}</div>${row(m.player1, s1, w1)}${row(m.player2, s2, w2)}</li>`;
+    const mpU = lang === 'de' && !o.noLink ? MATCH_PATH(m, NEWS_DRAW, slugify) : null; // Spielseite (Vorschau/Bericht), Runde 5
+    return `<li class="lt-m ${st}${de ? ' de' : ''}"><div class="lt-top mc-top"><span><b>${when}</b> · ${esc(rt[m.round] || m.round || '')}${mpU ? ` · <a class="mc-pg" href="${mpU}">${done ? 'Bericht' : 'Vorschau'}</a>` : ''}</span>${badge}</div>${row(m.player1, s1, w1)}${row(m.player2, s2, w2)}</li>`;
   }).join('')}</ol>`;
 };
 // Deutsche Spieler (für Hervorhebung in Spielplan/Startseite)
@@ -625,8 +627,9 @@ pages.push({ url: '/darts-tippspiel/', pri: '0.9', freq: 'daily' });
 const forumPage = (url, title, desc, h1, text, crumbsL, board) => {
   write(url.slice(1) + 'index.html', page({ title, desc, url, ld: [crumbs(crumbsL.map(([n, u], i) => [i ? n : 'Darts aktuell', u]))] }, // Brotkrumen auch als Markup (23.12.2026)
     intro(h1, text, crumbNav(crumbsL)) + `<section class="band"><div class="wrap"><div id="forum" class="forum" data-board="${board}"><noscript>Für das Forum wird JavaScript benötigt.</noscript></div></div></section>`,
-    ['db', 'forum']));
-  pages.push({ url, pri: '0.5', freq: 'daily' });
+    ['db', 'forum']).replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,follow">'));
+  // Runde 5 (24.12.2026): Die Beiträge lädt erst forum.js im Browser (Themen nur als #t123), für Suchmaschinen ist die Seite leer –
+  // und Gäste sehen derzeit einen Supabase-Fehler. Daher noindex,follow und nicht in der Sitemap, bis Beiträge im HTML stehen.
 };
 forumPage('/darts-tippspiel/forum/', 'Tipprunden-Forum: Darts-WM Tippspiel diskutieren | Darts aktuell', 'Das Forum zur Oche-Liga: über Tipps, Ergebnisse und die Tabelle diskutieren, Tipprunden-Mitglieder finden und Fragen zum Darts Tippspiel stellen.',
   'Tipprunden-<span>Forum</span>', 'Diskutier mit den anderen Tippern über Spiele, Tipps und die Tabelle – oder stell eine Frage zum Tippspiel. Schreiben mit deinem Tippspiel-Konto.',
@@ -1006,7 +1009,7 @@ for (const C of LANG_CODES) {
     const rows = ms.map(m => { const me1 = m.player1 === p.name, opp = me1 ? m.player2 : m.player1, done = m.sets1 != null && m.sets2 != null;
       const my = me1 ? m.sets1 : m.sets2, th = me1 ? m.sets2 : m.sets1, oppP = plMap.get(opp) ? `<a href="${plBase}${slugify(opp)}/">${esc(opp)}</a>` : esc(opp);
       const L = i => ` data-l="${esc(String(X.th[i] || '').replace(/<[^>]+>/g, ''))}"`; // Beschriftung für die gestapelte Handy-Ansicht (vorher leer, 23.12.2026)
-      return `<tr${done ? (my > th ? ' class="win"' : ' class="loss"') : ''}><td${L(0)}>${dOf(m.starts_at)}</td><td${L(1)}>${tOf(m.starts_at)}</td><td${L(2)}>${esc(rt[m.round] || m.round)}</td><td${L(3)}>${oppP}</td><td${L(4)}>${done ? `${my}:${th}` : '–'}</td></tr>`; }).join('');
+      return `<tr${done ? (my > th ? ' class="win"' : ' class="loss"') : ''}><td${L(0)}>${dOf(m.starts_at)}</td><td${L(1)}>${tOf(m.starts_at)}</td><td${L(2)}>${(() => { const u = C === 'de' ? MATCH_PATH(m, NEWS_DRAW, slugify) : null; return u ? `<a href="${u}">${esc(rt[m.round] || m.round)}</a>` : esc(rt[m.round] || m.round); })()}</td><td${L(3)}>${oppP}</td><td${L(4)}>${done ? `${my}:${th}` : '–'}</td></tr>`; }).join('');
     const lost = ms.find(m => m.sets1 != null && m.sets2 != null && ((m.player1 === p.name) ? m.sets1 < m.sets2 : m.sets2 < m.sets1));
     const nextM = ms.find(m => m.sets1 == null && new Date(m.starts_at) > new Date());
     const mvN = r && r.prev_rank ? r.prev_rank - r.rank : 0;
@@ -1070,6 +1073,9 @@ evergreenPages({ data, page, intro, crumbNav, crumbs, write, pages, esc, slugify
 // SEO-Runde 4 (nur DE): WM-2027-Archiv, Premier League 2027, Darts im TV, Darts in Deutschland, Preisgeld, Rekorde, Weiterleitungen alter News
 const { runde4Pages, wmNachher } = await import('./runde4.mjs');
 const R4 = runde4Pages({ data, DRAW, GER, oom, esc, slugify, write, page, intro, crumbNav, crumbs, pages, SITE, tippPromo, OUT, plSlugs: new Set(players.map(p => p.slug)), wmId: tpWm ? tpWm.id : null, plTour: tpTours.find(t => /^premier-league/.test(t.slug || '')) || null });
+// SEO-Runde 5 (nur DE): Spielseiten ab der 2. Runde + Rundenseiten 3. Runde bis Finale (scripts/runde5.mjs)
+const { runde5Pages, linkRounds } = await import('./runde5.mjs');
+{ const { FINALS } = await import('./evergreen.mjs'); runde5Pages({ data, DRAW, GER, oom, esc, slugify, write, page, intro, crumbNav, crumbs, pages, SITE, tippPromo, TZ, FINALS, plSlugs: new Set(players.map(p => p.slug)) }); }
 { const { affPrivacy } = await import('./affiliate.mjs'); const dp = path.join(OUT, 'datenschutz.html'), add = affPrivacy();
   if (add && fs.existsSync(dp)) { const h = fs.readFileSync(dp, 'utf8'); if (h.includes('<h2>6. Deine Rechte</h2>')) fs.writeFileSync(dp, h.replace('<h2>6. Deine Rechte</h2>', add + '\n<h2>6. Deine Rechte</h2>')); else console.warn('Datenschutz: Stelle für den Affiliate-Absatz nicht gefunden'); } }
 wmIntl({ DRAW, data, oom, esc, slugify, write, crumbs, pages, PAGERS, PATHS, PL_BASE, SITE });
@@ -1148,12 +1154,15 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
   const evLD = rows => rows.slice(0, 40).map(r => ({ '@context': 'https://schema.org', '@type': 'SportsEvent', name: `${r.player1} vs ${r.player2} – ${r.event}${r.round ? ' (' + r.round + ')' : ''}`, startDate: r.starts_at || r.day, sport: 'Darts', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'Place', name: r.wm ? 'Alexandra Palace, London' : (evOn(r.day || D0)[0] || {}).location || r.event }, competitor: [{ '@type': 'Person', name: r.player1 }, { '@type': 'Person', name: r.player2 }] }));
   const faq = qs => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const r0 = rowsFor(D0), r1 = rowsFor(D1), rp = rowsFor(DP);
+  // Spielpause (Weihnachten, Silvester): die Spiele des nächsten WM-Spieltags gleich zeigen, statt nur „weiter geht es am …“ (Runde 5, 24.12.2026)
+  const ND = (() => { if (r0.length || !wmPause(D0)) return null; const nx = data.matches.filter(m => m.starts_at && bOf(m.starts_at) > D0).sort((a, b) => a.starts_at.localeCompare(b.starts_at))[0]; const d = nx && bOf(nx.starts_at); return d && d !== DP ? d : null; })();
+  const nextDay = ND ? `<h2>Nächster WM-Spieltag: ${dLbl(ND)}</h2>${table(rowsFor(ND), false)}<p class="note">Alle Zeiten deutsche Zeit; live bei ${WMTV}.</p>` : '';
   const evNames = d => evOn(d).map(e => e.name).join(', ');
   const sum0 = r0.length ? `${r0.length} Spiele (${[...new Set(r0.map(r => r.event))].join(', ')}), davon ${r0.filter(done).length} beendet` : wmPause(D0) ? `heute spielfrei bei der Darts-WM${/-12-2[4-6]$/.test(D0) ? ' (Weihnachtspause)' : ''}` : (evNames(D0) ? `heute läuft: ${evNames(D0)}` : 'heute kein großes PDC-Turnier');
   const DH = [
     { url: '/darts-heute/', title: `Darts heute (${dShort(D0)}): Spiele, Ergebnisse, TV & Live-Ticker | Darts aktuell`, desc: `Darts heute, ${dLbl(D0)}: ${sum0}. Alle Spiele mit Uhrzeit, Ergebnisse, wer überträgt (TV & Stream) und der Live-Ticker.`, h1: 'Darts <span>heute</span>',
       lead: `${dLbl(D0)}: alle Darts-Spiele des Tages mit Uhrzeit und Ergebnis, die TV-Übertragung und der Live-Ticker – auf einen Blick.`,
-      body: `<h2>Was läuft heute?</h2>${evInfo(D0)}<h2>Spiele und Ergebnisse heute</h2>${table(r0, false) || '<p>Für heute sind keine Spiele eingetragen.</p>'}<p><a class="btn-r" href="/liveticker/">Zum Live-Ticker</a></p><h2>Darts heute im TV</h2>${tvInfo(D0)}${rp.length ? `<h2>Morgen, ${dLbl(DP)}</h2>${table(rp, false)}` : wmPause(DP) ? `<h2>Morgen, ${dLbl(DP)}</h2><p>${wmPause(DP).txt}</p>` : ''}${r1.length ? `<h2>Gestern</h2><p><a href="/darts-ergebnisse-gestern/">Alle Ergebnisse von gestern</a></p>` : ''}${newsOn(D0).length ? `<h2>Darts-News von heute</h2>${newsList(newsOn(D0))}` : ''}`,
+      body: `<h2>Was läuft heute?</h2>${evInfo(D0)}${nextDay}<h2>Spiele und Ergebnisse heute</h2>${table(r0, false) || '<p>Für heute sind keine Spiele eingetragen.</p>'}<p><a class="btn-r" href="/liveticker/">Zum Live-Ticker</a></p><h2>Darts heute im TV</h2>${tvInfo(D0)}${rp.length ? `<h2>Morgen, ${dLbl(DP)}</h2>${table(rp, false)}` : wmPause(DP) ? `<h2>Morgen, ${dLbl(DP)}</h2><p>${wmPause(DP).txt}</p>` : ''}${r1.length ? `<h2>Gestern</h2><p><a href="/darts-ergebnisse-gestern/">Alle Ergebnisse von gestern</a></p>` : ''}${newsOn(D0).length ? `<h2>Darts-News von heute</h2>${newsList(newsOn(D0))}` : ''}`,
       ld: [faq([['Wo läuft Darts heute im TV?', tvInfo(D0).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()], ['Welche Darts-Spiele sind heute?', sum0 + '.']]), ...evLD(r0)] },
     { url: '/darts-ergebnisse-heute/', title: `Darts Ergebnisse heute (${dShort(D0)}): alle Spiele & Resultate | Darts aktuell`, desc: `Darts-Ergebnisse von heute, ${dLbl(D0)}: ${r0.filter(done).length} von ${r0.length || 0} Spielen beendet. Alle Resultate, Sieger und laufende Spiele – aktualisiert alle 30 Minuten.`, h1: 'Darts Ergebnisse <span>heute</span>',
       lead: `Alle Darts-Ergebnisse von ${dLbl(D0)}. Sieger sind fett markiert, laufende Spiele siehst du im Live-Ticker.`,
@@ -1169,8 +1178,8 @@ write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'D
       ld: [faq([['Wo kann man Darts heute live sehen?', tvInfo(D0).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()]])] },
     { url: '/darts-spielplan-heute/', title: `Darts Spielplan heute & morgen (${dShort(D0)}) | Darts aktuell`, desc: `Darts-Spielplan für heute, ${dLbl(D0)}, und morgen: alle Partien mit Uhrzeit, Runde und Turnier.`, h1: 'Darts Spielplan <span>heute</span>',
       lead: `Alle Partien von heute und morgen mit Uhrzeit (deutsche Zeit), Runde und Turnier.`,
-      body: `<h2>Heute, ${dLbl(D0)}</h2>${table(r0, false) || evInfo(D0)}<h2>Morgen, ${dLbl(DP)}</h2>${table(rp, false) || evInfo(DP)}<p><a class="btn-y" href="/darts-wm-spielplan/">Kompletter WM-Spielplan</a></p>`,
-      ld: [...evLD([...r0, ...rp])] },
+      body: `<h2>Heute, ${dLbl(D0)}</h2>${table(r0, false) || evInfo(D0)}<h2>Morgen, ${dLbl(DP)}</h2>${table(rp, false) || evInfo(DP)}${nextDay}<p><a class="btn-y" href="/darts-wm-spielplan/">Kompletter WM-Spielplan</a></p>`,
+      ld: [...evLD([...r0, ...rp, ...(ND ? rowsFor(ND) : [])])] },
   ];
   for (const P of DH) {
     write(P.url.slice(1) + 'index.html', pageFn({ title: P.title, desc: P.desc, url: P.url, ld: [crumbs([['Darts aktuell', '/'], [P.h1.replace(/<[^>]+>/g, ''), P.url]]), ...P.ld] },
@@ -1430,6 +1439,7 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
 
 /* ---------- Nach dem WM-Finale: WM-Seiten auf „Ergebnis & Weltmeister“ umstellen, vorher Ausblick-Box (scripts/runde4.mjs) ---------- */
 wmNachher({ OUT, S: R4.S, esc, slugify });
+console.log('Runde 5: Runden-Leiste auf', linkRounds({ OUT, fs, path }), 'WM-Seiten');
 
 /* ---------- Affiliate (Awin): Reise-Box „Darts live erleben“ (DERTOUR) – nur wenn der Partner in scripts/affiliate.mjs an ist (scripts/aff-boxes.mjs) ---------- */
 { const { tripBoxes } = await import('./aff-boxes.mjs'); const { awinOn } = await import('./affiliate.mjs'); const n = tripBoxes({ OUT }); console.log(`Affiliate: DERTOUR ${awinOn('dertour') ? 'AN' : 'aus'} (Reise-Box ${n} Seiten), OTTO ${awinOn('otto') ? 'AN' : 'aus'}, dartworld ${awinOn('dartworld') ? 'AN' : 'aus'}`); }

@@ -1,5 +1,6 @@
 import { bracketPages } from './bracket-pages.mjs';
 import { wmResult } from './wm-result.mjs';
+import { matchPath } from './runde5.mjs';
 // WM-Zusatzseiten: Spielseiten je Duell, Turnierbaum, Preisgeld, Weg der Deutschen, Über uns/Redaktion, Kicktipp-Alternative
 // Wird aus build.mjs aufgerufen: wmExtra(ctx) – ctx enthält die Helfer aus build.mjs.
 export function wmExtra(c) {
@@ -71,7 +72,7 @@ export function wmExtra(c) {
     const body = `<section class="band"><div class="wrap mt-page">
 <div class="mt-head"><div class="mt-p">${t.seed ? `<span class="seed">(${t.seed})</span>` : ''}${plA(t.p1)}</div><div class="mt-s">${done ? `${s1}:${s2}` : 'vs'}</div><div class="mt-p">${plA(t.p2)}</div></div>
 <dl class="mt-facts"><div><dt>Runde</dt><dd>1. Runde · Duell ${t.n} von 64</dd></div><div><dt>Modus</dt><dd>Best of 5 Sätze</dd></div><div><dt>Termin</dt><dd>${esc(when)}</dd></div><div><dt>TV</dt><dd>${TV_DE}</dd></div><div><dt>Ort</dt><dd>Alexandra Palace, London</dd></div><div><dt>Preisgeld</dt><dd>${gbp(PRIZE[0])} für den Verlierer, mindestens ${gbp(PRIZE[1])} für den Sieger</dd></div></dl>
-${RES ? RES.html : ''}<h2>${RES ? 'Vorschau vor dem Spiel' : 'Vorschau'}</h2><p>${prev}</p>${de}
+${RES ? RES.html : ''}${RES ? (() => { const nx = data.matches.filter(x => x.round !== '1. Runde' && (x.player1 === RES.winner || x.player2 === RES.winner)).sort((a, b) => String(b.starts_at).localeCompare(String(a.starts_at)))[0], u = nx && matchPath(nx, T, slugify); return u ? `<p><a class="btn-y" href="${u}">${esc(nx.player1)} gegen ${esc(nx.player2)} (${esc(nx.round)}): ${nx.sets1 != null && nx.sets2 != null ? 'Ergebnis & Statistik' : 'Vorschau'}</a></p>` : ''; })() : ''}<h2>${RES ? 'Vorschau vor dem Spiel' : 'Vorschau'}</h2><p>${prev}</p>${de}
 <h2>Vergleich</h2><div class="kt-scroll"><table class="mt-cmp"><thead><tr><th></th><th>${esc(t.p1)}</th><th>${esc(t.p2)}</th></tr></thead><tbody>
 ${cmp('Setzplatz', t.seed ? t.seed : '–', '–')}${cmp('PDC-Weltrangliste', r1 ? `Platz ${r1.rank}` : 'nicht in den Top 128', r2 ? `Platz ${r2.rank}` : 'nicht in den Top 128')}${cmp('Preisgeld (2 Jahre)', r1 ? money(r1.prize_k) : '–', r2 ? money(r2.prize_k) : '–')}</tbody></table></div>
 <h2>Der Weg danach</h2><p>Der Sieger trifft in der <b>2. Runde</b> auf den Sieger aus <a href="${nbUrl}">${esc(nb.p1)} gegen ${esc(nb.p2)}</a>.${rivalSeed ? ` In der <b>3. Runde</b> wartet dann wahrscheinlich ${plA(rivalSeed.p1)} (gesetzt Nr. ${rivalSeed.seed}).` : ''} Den ganzen Weg zeigt der <a href="/darts-wm-turnierbaum/">Turnierbaum</a>.</p>
