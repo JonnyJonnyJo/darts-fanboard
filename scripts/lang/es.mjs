@@ -52,7 +52,7 @@ export default {
     "locale": "es-ES",
     "tz": "Europe/Madrid",
     "base": "/es/pronosticos-dardos/",
-    "nameKey": "name_en"
+    "nameKey": "name_es"
    },
    "unitSets": "sets",
    "unitLegs": "legs",

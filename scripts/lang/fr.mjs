@@ -50,7 +50,7 @@ export default {
     "locale": "fr-FR",
     "tz": "Europe/Paris",
     "base": "/fr/pronostics-flechettes/",
-    "nameKey": "name_en"
+    "nameKey": "name_fr"
    },
    "unitSets": "sets",
    "unitLegs": "manches",
