@@ -33,7 +33,7 @@
     nl: { title: 'Darts aktuell als app', sub: 'Gratis · live-uitslagen & poule', btn: 'App installeren', close: 'Sluiten', foot: '📲 App op je telefoon',
       iosH: 'Zo zet je de app op je iPhone', ios1: 'Tik onderaan (of bovenaan) op het deel-icoon', ios2: 'Kies „Zet op beginscherm” (eventueel iets naar beneden scrollen)', ios3: 'Tik rechtsboven op „Voeg toe” – klaar!',
       gH: 'Zo zet je de app op je telefoon', g1: 'Open het browsermenu (⋮ of ☰)', g2: 'Kies „App installeren” of „Toevoegen aan startscherm”', g3: 'Bevestig – het Darts-aktuell-icoon staat nu op je telefoon', ok: 'Begrepen', done: 'Geïnstalleerd ✓',
-      inH: 'Eerst openen in Safari', in1: 'Je zit nu in een app (bijv. Google, Instagram, TikTok). Daar ontbreekt „Zet op beginscherm”.', in2: 'Tik op ⋯ of het deel-icoon en kies „Open in Safari” (of „Open in browser”)', in3: 'In Safari: deel-icoon → „Zet op beginscherm” → „Voeg toe”', copy: 'Link kopiëren', copied: 'Link gekopieerd – plak hem in Safari ✓' }
+      inH: 'Eerst openen in Safari', in1: 'Je zit nu in een app (bijv. Google, Instagram, TikTok). Daar ontbreekt „Zet op beginscherm”.', in2: 'Tik op ⋯ of het deel-icoon en kies „Open in Safari” (of „Open in browser”)', in3: 'In Safari: deel-icoon → „Zet op beginscherm” → „Voeg toe”', copy: 'Link kopiëren', copied: 'Link gekopieerd – plak hem in Safari ✓' } /*+LANG:pwa*/
   }[lang] || null;
   if (!T) return;
 

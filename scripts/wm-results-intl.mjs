@@ -1,11 +1,13 @@
 // WM-Ergebnisse auf Englisch und Niederländisch (23.12.2026) – Gegenstück zu /darts-wm-ergebnisse/ (scripts/build.mjs)
 // /en/world-darts-championship-results/ und /nl/wk-darts-uitslagen/, alle 30 Minuten aus `matches` neu gebaut.
+import { INTL, langExt } from './i18n.mjs';
 const ROUNDS = ['Finale', 'Halbfinale', 'Viertelfinale', 'Achtelfinale', '3. Runde', '2. Runde', '1. Runde'];
-const RN = {
+export const RN = {
   en: { '1. Runde': 'Round 1', '2. Runde': 'Round 2', '3. Runde': 'Round 3', Achtelfinale: 'Last 16', Viertelfinale: 'Quarter-finals', Halbfinale: 'Semi-finals', Finale: 'Final' },
-  nl: { '1. Runde': '1e ronde', '2. Runde': '2e ronde', '3. Runde': '3e ronde', Achtelfinale: 'Achtste finales', Viertelfinale: 'Kwartfinales', Halbfinale: 'Halve finales', Finale: 'Finale' }
+  nl: { '1. Runde': '1e ronde', '2. Runde': '2e ronde', '3. Runde': '3e ronde', Achtelfinale: 'Achtste finales', Viertelfinale: 'Kwartfinales', Halbfinale: 'Halve finales', Finale: 'Finale' },
+  ...langExt('rn')
 };
-const X = {
+export const X = {
   en: { url: '/en/world-darts-championship-results/', crumb: 'Results', hub: ['Worlds 2027', '/en/world-darts-championship/'],
     title: 'World Darts Championship 2027 results: every score & who is out',
     desc: (n, d) => `All 2027 World Darts Championship results from Ally Pally (as of ${d}): ${n} matches played, scores by round and who is out or still in.`,
@@ -23,7 +25,8 @@ const X = {
     open: n => `nog ${n} wedstrijd${n === 1 ? '' : 'en'}`, out: 'Wie is uitgeschakeld op het WK darts 2027?', alive: 'Nog in het toernooi', outIn: r => `Uitgeschakeld in de ${r}`,
     stat: 'Hoogste gemiddelden tot nu toe', statNote: (n, d) => `Op basis van ${n} van ${d} gespeelde wedstrijden met statistieken.`, th: ['Speler', 'Gemiddelde', 'Wedstrijd'],
     near: [['Speelschema', '/nl/wk-darts-speelschema/'], ['Toernooischema', '/nl/wk-darts-toernooischema/'], ['Live-uitslagen', '/nl/live-uitslagen/'], ['Prijzengeld', '/nl/wk-darts-prijzengeld/'], ['WK-poule', '/nl/wk-darts-poule/'], ['Dartsnieuws', '/nl/nieuws/']],
-    locale: 'nl-NL', tz: 'Europe/Amsterdam', beat: (w, s, l) => `${w} wint ${s} van ${l}` }
+    locale: 'nl-NL', tz: 'Europe/Amsterdam', beat: (w, s, l) => `${w} wint ${s} van ${l}` },
+  ...langExt('wmRes')
 };
 
 export function wmResultsIntl({ data, esc, slugify, write, crumbs, pages, PAGERS, PL_BASE }) {
@@ -40,7 +43,7 @@ export function wmResultsIntl({ data, esc, slugify, write, crumbs, pages, PAGERS
   const st = done.filter(m => m.stats && m.stats.p1 && m.stats.p2);
   const perf = st.flatMap(m => [[m.player1, m.stats.p1, m], [m.player2, m.stats.p2, m]]).filter(p => p[1].average != null).sort((a, b) => b[1].average - a[1].average).slice(0, 10);
   let n = 0;
-  for (const C of ['en', 'nl']) {
+  for (const C of INTL) {
     const PG = PAGERS[C]; if (!PG) continue;
     const x = X[C], r = RN[C], url = x.url;
     const pl = nm => `<a href="${PL_BASE[C]}${slugify(nm)}/">${esc(nm)}</a>`;
@@ -58,7 +61,7 @@ export function wmResultsIntl({ data, esc, slugify, write, crumbs, pages, PAGERS
 <h3>${esc(x.alive)} (${alive.length})</h3><p>${alive.map(pl).join(', ')}</p>${statBox}
 <p class="co-near">${x.near.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join('')}</p>${PG.promo || ''}</div></section>`;
     const last = [...done].sort((a, b) => b.starts_at.localeCompare(a.starts_at)).slice(0, 5);
-    const faq = [[x.out, `${out.size}: ${last.map(loser).join(', ')} …`], [C === 'en' ? 'What are the latest World Darts Championship results?' : 'Wat zijn de laatste uitslagen van het WK darts?', last.map(m => x.beat(m.sets1 > m.sets2 ? m.player1 : m.player2, `${Math.max(m.sets1, m.sets2)}–${Math.min(m.sets1, m.sets2)}`, loser(m))).join('; ') + '.']];
+    const faq = [[x.out, `${out.size}: ${last.map(loser).join(', ')} …`], [x.latestQ || (C === 'en' ? 'What are the latest World Darts Championship results?' : 'Wat zijn de laatste uitslagen van het WK darts?'), last.map(m => x.beat(m.sets1 > m.sets2 ? m.player1 : m.player2, `${Math.max(m.sets1, m.sets2)}–${Math.min(m.sets1, m.sets2)}`, loser(m))).join('; ') + '.']];
     write(url.slice(1) + 'index.html', PG.page({ title: x.title, desc: x.desc(done.length, stand.split(',')[0]), url, de: '/darts-wm-ergebnisse/',
       ld: [crumbs([['Darts aktuell', PG.home], [x.hub[0], x.hub[1]], [x.crumb, url]]), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
       PG.intro(x.h1, esc(x.intro(curRound ? r[curRound] : '', alive.length, field.size)), PG.crumbs([[PG.T.home, PG.home], [x.hub[0], x.hub[1]], [x.crumb, url]]), [url, x.crumb]) + body, ['app']));

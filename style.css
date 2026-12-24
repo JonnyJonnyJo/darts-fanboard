@@ -2019,3 +2019,31 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 .trip small{color:var(--soft)}
 .trip .trip-fn{font-size:13px;color:var(--soft);margin-top:12px}
 .rg-shops{margin-top:-4px}
+
+/* ===== Sprachumschalter mit 5 Sprachen (DE EN NL ES FR, 24.12.2026) =====
+   Desktop 1360–1519 px und ab 1600 px: Leiste mit allen Kürzeln. Sonst (Handy, 1200–1359 px und 1520–1599 px, wo das Menü absolut zentriert wird und sonst anstößt): Knopf mit aktuellem Kürzel + Ausklapp-Liste (Skript im Menü, Esc/Pfeiltasten) */
+.langsw{position:relative}
+.lsw-b{display:none}
+.lsw-l{display:flex;gap:2px;align-items:center;list-style:none;margin:0;padding:0}
+.lsw-l li{margin:0;padding:0}
+.lsw-l a,.lsw-l b{display:block}
+.lsw-l abbr{text-decoration:none;border:0}
+.lsw-l span{display:none}
+@media(max-width:1359px),(min-width:1520px) and (max-width:1599px){
+  .lsw-b{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 9px 0 7px;border:1px solid var(--edge);border-radius:999px;background:transparent;color:var(--nink);font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;position:relative}
+  .lsw-b::after{content:'';position:absolute;inset:-5px -2px}
+  .lsw-b svg{flex:none;opacity:.85}
+  .langsw.open .lsw-b{background:var(--night2)}
+  .lsw-l{display:none;position:absolute;right:0;top:calc(100% + 10px);z-index:120;flex-direction:column;align-items:stretch;gap:2px;min-width:180px;padding:6px;background:var(--night2);border:1px solid var(--edge);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+  .langsw.open .lsw-l{display:flex}
+  .langsw .lsw-l a,.langsw .lsw-l b{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;font-size:15px;letter-spacing:0}
+  .langsw .lsw-l a{color:var(--nink)}
+  .langsw .lsw-l a:hover,.langsw .lsw-l a:focus-visible{background:var(--night)}
+  .langsw .lsw-l b{background:var(--night);color:var(--gold)}
+  .lsw-l abbr{min-width:24px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--nsoft)}
+  .lsw-l b abbr{color:var(--gold)}
+  .lsw-l span{display:inline;font-weight:600}
+  nav .langsw .lsw-l a::after{content:none}
+}
+@media(max-width:480px){.lsw-b{height:32px;padding:0 7px 0 6px;gap:3px}.lsw-b svg{width:14px;height:14px}}
+@media(max-width:360px){.lsw-b svg{display:none}.lsw-b{padding:0 7px}}

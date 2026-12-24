@@ -1,7 +1,8 @@
 // Ratgeber-Seite „Darts-Tipps: besser werden“ (Einsteiger + Fortgeschrittene) in drei Sprachen
 // /darts-tipps/, /en/darts-tips/, /nl/darts-tips/  – angelegt 21.12.2026 (Wunsch Jonas: Atmung, Stand, Technik usw.)
 // Aufbau: s = Liste aus ['#', Gruppenname] (Zwischenüberschrift) oder [Überschrift, HTML-Text]
-const C = {
+import { LANG_CODES, langExt } from './i18n.mjs';
+export const C = {
   de: {
     url: '/darts-tipps/', crumb: 'Darts-Tipps', home: 'Startseite',
     title: 'Darts-Tipps für Anfänger & Fortgeschrittene: Stand, Griff, Atmung, Training | Darts aktuell',
@@ -94,10 +95,11 @@ const C = {
       ['Hoe train je dubbels?', 'Met oefeningen als Bob’s 27 of Around the Clock op alleen dubbels – en met een favoriete dubbel zoals D16 of D20 die je vaak oefent.'],
       ['Hoe lang moet je darts trainen?', 'Drie- tot viermaal per week 45 tot 60 minuten levert meer op dan zelden heel lang trainen.']],
     more: 'Meer lezen', links: [['/darts-regeln/', 'Darts regels uitgelegd'], ['/checkout-rechner/', 'Uitgooitabel 170 tot 2'], ['/darts-punkte-rechner/', 'Darts scorebord'], ['/darts-tippspiel/', 'Gratis WK-poule']]
-  }
+  },
+  ...langExt('tipps')
 };
 export function tippsPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc, SITE, tippPromo }) {
-  for (const lang of ['de', 'en', 'nl']) {
+  for (const lang of LANG_CODES) {
     const c = C[lang], home = lang === 'de' ? '/' : `/${lang}/`;
     const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
     const art = { '@context': 'https://schema.org', '@type': 'Article', headline: c.title.split(' | ')[0], inLanguage: lang, author: { '@type': 'Person', name: 'Jonas Rembrink' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png' } }, mainEntityOfPage: SITE + c.url, dateModified: '2026-12-21' };

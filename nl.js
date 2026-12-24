@@ -2,12 +2,13 @@
 (function () {
   var EP = 'https://puxtqvnafzrbmynaefza.supabase.co/functions/v1/newsletter';
   var lang = (document.documentElement.lang || 'de').slice(0, 2);
-  if (['de', 'en', 'nl'].indexOf(lang) < 0) lang = 'de';
-  var M = {
+  var MM = {
     de: { wait: 'Einen Moment …', sent: 'Fast geschafft: Wir haben dir eine Mail geschickt. Bitte klick dort auf „Anmeldung bestätigen“.', already: 'Du bist schon angemeldet – danke!', bad: 'Bitte gib eine gültige E-Mail-Adresse ein.', rate: 'Zu viele Versuche – bitte später noch einmal.', err: 'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.', confirmed: '✅ Danke! Deine Anmeldung ist bestätigt. Der nächste Newsletter kommt zu dir.', unsubbed: 'Du bist abgemeldet und bekommst keinen Newsletter mehr.', badlink: 'Dieser Link ist ungültig oder abgelaufen.' },
     en: { wait: 'One moment …', sent: 'Almost there: we have sent you an email. Please click “Confirm sign-up” in it.', already: "You're already signed up – thanks!", bad: 'Please enter a valid email address.', rate: 'Too many attempts – please try again later.', err: "That didn't work. Please try again in a moment.", confirmed: "✅ Thanks! Your sign-up is confirmed. You'll get the next newsletter.", unsubbed: "You're unsubscribed and won't get the newsletter any more.", badlink: 'This link is invalid or has expired.' },
-    nl: { wait: 'Even geduld …', sent: 'Bijna klaar: we hebben je een mail gestuurd. Klik daarin op „Aanmelding bevestigen”.', already: 'Je bent al aangemeld – bedankt!', bad: 'Vul een geldig e-mailadres in.', rate: 'Te veel pogingen – probeer het later nog eens.', err: 'Dat lukte niet. Probeer het zo nog eens.', confirmed: '✅ Bedankt! Je aanmelding is bevestigd. De volgende nieuwsbrief komt naar jou.', unsubbed: 'Je bent afgemeld en krijgt geen nieuwsbrief meer.', badlink: 'Deze link is ongeldig of verlopen.' }
-  }[lang];
+    nl: { wait: 'Even geduld …', sent: 'Bijna klaar: we hebben je een mail gestuurd. Klik daarin op „Aanmelding bevestigen”.', already: 'Je bent al aangemeld – bedankt!', bad: 'Vul een geldig e-mailadres in.', rate: 'Te veel pogingen – probeer het later nog eens.', err: 'Dat lukte niet. Probeer het zo nog eens.', confirmed: '✅ Bedankt! Je aanmelding is bevestigd. De volgende nieuwsbrief komt naar jou.', unsubbed: 'Je bent afgemeld en krijgt geen nieuwsbrief meer.', badlink: 'Deze link is ongeldig of verlopen.' } /*+LANG:nl*/
+  };
+  if (!MM[lang]) lang = 'de';
+  var M = MM[lang];
   function post(o) {
     return fetch(EP, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(o) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })

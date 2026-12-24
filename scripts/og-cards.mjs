@@ -5,6 +5,7 @@
 // Aufruf: node scripts/og-cards.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { INTL } from './i18n.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, '_site');
@@ -40,7 +41,7 @@ h1{margin-top:16px;font-size:${title.length > 60 ? 46 : title.length > 36 ? 56 :
 fs.mkdirSync(path.join(OUT, 'og'), { recursive: true });
 const list = [];
 // Runde 4: auch die deutschen Hauptseiten (Ratgeber, WM-Seiten, Premier League, TV …) bekommen eine eigene Karte – nur indexierbare
-const SKIP = new Set(['en', 'nl', 'og', 'data', 'img', 'fonts', 'vendor', 'spieler', 'forum', 'klick', 'erinnerung-abmelden']);
+const SKIP = new Set([...INTL, 'og', 'data', 'img', 'fonts', 'vendor', 'spieler', 'forum', 'klick', 'erinnerung-abmelden']);
 const TOP = fs.readdirSync(OUT, { withFileTypes: true }).filter(d => d.isDirectory() && !SKIP.has(d.name)).map(d => d.name);
 for (const [dir, kicker] of [...AREAS, ['', 'Darts aktuell', TOP]]) {
   const base = path.join(OUT, dir);

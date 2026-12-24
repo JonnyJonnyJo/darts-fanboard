@@ -7,6 +7,7 @@
 //  - Titelkarten für News im Instagram-Look
 import fs from 'node:fs';
 import path from 'node:path';
+import { LANG_CODES, INTL, PATHS, BASES, langExt } from './i18n.mjs';
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -48,13 +49,14 @@ export const FLAGS = {
 export const CNAME = {
   de: { usa: 'USA', tur: 'Türkei', mac: 'Macau', arg: 'Argentinien', por: 'Portugal', rsa: 'Südafrika', eng: 'England', sco: 'Schottland', wal: 'Wales', nir: 'Nordirland', irl: 'Irland', ned: 'Niederlande', ger: 'Deutschland', bel: 'Belgien', fra: 'Frankreich', aut: 'Österreich', hun: 'Ungarn', ltu: 'Litauen', esp: 'Spanien', lat: 'Lettland', pol: 'Polen', cze: 'Tschechien', slo: 'Slowenien', swe: 'Schweden', sui: 'Schweiz', aus: 'Australien', nzl: 'Neuseeland', can: 'Kanada', jpn: 'Japan', chn: 'China', hkg: 'Hongkong', ind: 'Indien', phi: 'Philippinen', ken: 'Kenia' },
   en: { usa: 'USA', tur: 'Turkey', mac: 'Macau', arg: 'Argentina', por: 'Portugal', rsa: 'South Africa', eng: 'England', sco: 'Scotland', wal: 'Wales', nir: 'Northern Ireland', irl: 'Ireland', ned: 'Netherlands', ger: 'Germany', bel: 'Belgium', fra: 'France', aut: 'Austria', hun: 'Hungary', ltu: 'Lithuania', esp: 'Spain', lat: 'Latvia', pol: 'Poland', cze: 'Czechia', slo: 'Slovenia', swe: 'Sweden', sui: 'Switzerland', aus: 'Australia', nzl: 'New Zealand', can: 'Canada', jpn: 'Japan', chn: 'China', hkg: 'Hong Kong', ind: 'India', phi: 'Philippines', ken: 'Kenya' },
-  nl: { usa: 'Verenigde Staten', tur: 'Turkije', mac: 'Macau', arg: 'Argentinië', por: 'Portugal', rsa: 'Zuid-Afrika', eng: 'Engeland', sco: 'Schotland', wal: 'Wales', nir: 'Noord-Ierland', irl: 'Ierland', ned: 'Nederland', ger: 'Duitsland', bel: 'België', fra: 'Frankrijk', aut: 'Oostenrijk', hun: 'Hongarije', ltu: 'Litouwen', esp: 'Spanje', lat: 'Letland', pol: 'Polen', cze: 'Tsjechië', slo: 'Slovenië', swe: 'Zweden', sui: 'Zwitserland', aus: 'Australië', nzl: 'Nieuw-Zeeland', can: 'Canada', jpn: 'Japan', chn: 'China', hkg: 'Hongkong', ind: 'India', phi: 'Filipijnen', ken: 'Kenia' }
+  nl: { usa: 'Verenigde Staten', tur: 'Turkije', mac: 'Macau', arg: 'Argentinië', por: 'Portugal', rsa: 'Zuid-Afrika', eng: 'Engeland', sco: 'Schotland', wal: 'Wales', nir: 'Noord-Ierland', irl: 'Ierland', ned: 'Nederland', ger: 'Duitsland', bel: 'België', fra: 'Frankrijk', aut: 'Oostenrijk', hun: 'Hongarije', ltu: 'Litouwen', esp: 'Spanje', lat: 'Letland', pol: 'Polen', cze: 'Tsjechië', slo: 'Slovenië', swe: 'Zweden', sui: 'Zwitserland', aus: 'Australië', nzl: 'Nieuw-Zeeland', can: 'Canada', jpn: 'Japan', chn: 'China', hkg: 'Hongkong', ind: 'India', phi: 'Filipijnen', ken: 'Kenia' },
+  ...Object.fromEntries(Object.entries(langExt('v2')).map(([c, v]) => [c, v.cname]))
 };
 const CCOL = { eng: ['#CE1124', '#fff'], sco: ['#005EB8', '#fff'], wal: ['#00AB39', '#D30731'], nir: ['#CE1124', '#fff'], irl: ['#169B62', '#FF883E'], ned: ['#AE1C28', '#21468B'], ger: ['#DD0000', '#FFCE00'], bel: ['#EF3340', '#FDDA24'], fra: ['#002395', '#ED2939'], aut: ['#ED2939', '#fff'], swe: ['#006AA7', '#FECC00'], pol: ['#DC143C', '#fff'], aus: ['#012169', '#C8102E'], usa: ['#3C3B6E', '#B22234'], tur: ['#E30A17', '#fff'], mac: ['#00785E', '#fff'], arg: ['#74ACDF', '#fff'], por: ['#006600', '#FF0000'], rsa: ['#007749', '#FFB81C'] };
 export const flagSvg = (c, lang = 'de', cls = 'fl') => FLAGS[c] ? `<svg class="${cls}" viewBox="0 0 30 20" role="img" aria-label="${esc(CNAME[lang][c] || c)}"><title>${esc(CNAME[lang][c] || c)}</title>${FLAGS[c]}</svg>` : '';
 
 /* ---------- Texte & Navigation ---------- */
-const L = {
+export const L = {
   de: { home: '/', pl: '/spieler/', menu: [
     ['WM 2027', '/darts-wm/', [['Spielplan', '/darts-wm-spielplan/'], ['Ergebnisse', '/darts-wm-ergebnisse/'], ['Turnierbaum', '/darts-wm-turnierbaum/'], ['Auslosung', '/darts-wm-auslosung/'], ['Deutsche bei der WM', '/darts-wm-deutsche-spieler/'], ['Preisgeld', '/darts-wm-preisgeld/'], ['WM 2027: Bilanz', '/darts-wm-2027/'], ['Heute im TV', '/darts-heute-im-tv/'], ['Liveticker', '/liveticker/']]],
     ['Liveticker', '/liveticker/', []],
@@ -102,7 +104,8 @@ const L = {
     tileTxt: ['Speelschema, uitslagen, toernooischema, prijzengeld', 'Oche League: voorspellen, eigen poules, stand', 'Profielen en de wereldranglijst', 'Het laatste dartsnieuws', 'Kalender en alle wereldkampioenen', 'Scorebord, uitgooitabel, regels'],
     tour: ['/nl/darts-toernooien/', 'Dartstoernooien 2026/27: kalender & winnaars | Darts aktuell', 'Dartskalender 2026/27: alle grote PDC-toernooien met data, van het WK darts en de Premier League tot de World Series, en de winnaars van 2026.', 'Toernooi<span>kalender</span>', 'Alle grote PDC-toernooien van de komende maanden en wie in 2026 won.'],
     champ: ['/nl/wereldkampioenen/', 'PDC-wereldkampioenen darts: alle winnaars | Darts aktuell', 'Alle PDC-wereldkampioenen sinds 1994, records en het WK 2027 in cijfers.', 'De <span>wereldkampioenen</span>', 'Alle PDC-wereldkampioenen, records en het WK 2027 in cijfers.'],
-    plIdx: ['/nl/spelers/', 'Dartsspelers A–Z: profielen, ranking & WK | Darts aktuell', 'Alle dartsprofs met profiel: ranking, prijzengeld, land en WK-route 2027.'] }
+    plIdx: ['/nl/spelers/', 'Dartsspelers A–Z: profielen, ranking & WK | Darts aktuell', 'Alle dartsprofs met profiel: ranking, prijzengeld, land en WK-route 2027.'] },
+  ...langExt('v2') // ES/FR: scripts/lang/<code>.mjs → v2
 };
 const ICONS = ['🏆', '🎯', '👤', '📰', '📅', '🧮'];
 
@@ -183,7 +186,7 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     const T = L[C], groups = new Map();
     for (const p of PL) { const k = p.c || 'zz'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
     const order = ['ger', ...[...groups.keys()].filter(k => k !== 'ger' && k !== 'zz').sort((a, b) => (CNAME[C][a] || a).localeCompare(CNAME[C][b] || b)), 'zz'].filter(k => groups.has(k));
-    const body = `<section class="band"><div class="wrap"><p class="pl-jump">${order.map(k => `<a href="#${k}">${k === 'zz' ? '–' : flagSvg(k, C) + ' ' + esc(CNAME[C][k])}</a>`).join('')}</p>${order.map(k => `<h2 id="${k}" class="pl-ch">${k === 'zz' ? ({ de: 'Weitere', en: 'Others', nl: 'Overige' })[C] : flagSvg(k, C) + ' ' + esc(CNAME[C][k])}</h2><ul class="pl-grid">${groups.get(k).sort((a, b) => ((rankOf.get(a.n) || {}).rank || 999) - ((rankOf.get(b.n) || {}).rank || 999) || a.n.localeCompare(b.n)).map(p => { const r = rankOf.get(p.n); return `<li><a href="${T.pl}${p.slug}/"><span class="pg-r">${r ? '#' + r.rank : '–'}</span>${p.c ? flagSvg(p.c, C) : ''}<b>${esc(p.n)}</b></a></li>`; }).join('')}</ul>`).join('')}</div></section>`;
+    const body = `<section class="band"><div class="wrap"><p class="pl-jump">${order.map(k => `<a href="#${k}">${k === 'zz' ? '–' : flagSvg(k, C) + ' ' + esc(CNAME[C][k])}</a>`).join('')}</p>${order.map(k => `<h2 id="${k}" class="pl-ch">${k === 'zz' ? (({ de: 'Weitere', en: 'Others', nl: 'Overige' })[C] || T.others) : flagSvg(k, C) + ' ' + esc(CNAME[C][k])}</h2><ul class="pl-grid">${groups.get(k).sort((a, b) => ((rankOf.get(a.n) || {}).rank || 999) - ((rankOf.get(b.n) || {}).rank || 999) || a.n.localeCompare(b.n)).map(p => { const r = rankOf.get(p.n); return `<li><a href="${T.pl}${p.slug}/"><span class="pg-r">${r ? '#' + r.rank : '–'}</span>${p.c ? flagSvg(p.c, C) : ''}<b>${esc(p.n)}</b></a></li>`; }).join('')}</ul>`).join('')}</div></section>`;
     return derive(homeHtml, C, [T.plIdx[0], T.plIdx[1], T.plIdx[2], T.allPlH, T.allPlS], []).replace('</div></div></section>\n\n', '</div></div></section>\n' + body + '\n');
   };
 
@@ -192,26 +195,28 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     const p = bySlug.get(slug); if (!p) return ''; const T = L[C], r = rankOf.get(p.n), w = wmOf(p.n);
     const ini = p.n.split(/\s+/).map(x => x[0]).filter(c => /\p{Lu}/u.test(c)).slice(0, 2).join(''); const col = CCOL[p.c] || ['#1f6d45', '#f3c63f'];
     const mv = r && r.prev_rank ? r.prev_rank - r.rank : 0;
-    const money = r && r.prize_k != null ? '£' + Math.round(Number(r.prize_k) * 1000).toLocaleString(C === 'en' ? 'en-GB' : 'de-DE') : '–';
+    const money = r && r.prize_k != null ? '£' + Math.round(Number(r.prize_k) * 1000).toLocaleString(T.moneyLoc || (C === 'en' ? 'en-GB' : 'de-DE')) : '–';
     return `<div class="plc" style="--c1:${col[0]};--c2:${col[1]}"><div class="plc-av">${esc(ini)}${p.c ? flagSvg(p.c, C, 'plc-f') : ''}</div><div class="plc-d"><b class="plc-n">${p.c ? esc(CNAME[C][p.c]) : esc(p.n)}</b><dl class="plc-s"><div><dt>${T.rank}</dt><dd>${r ? '#' + r.rank : T.noRank}${mv ? ` <small class="${mv > 0 ? 'up' : 'down'}">${mv > 0 ? '▲' : '▼'}${Math.abs(mv)}</small>` : ''}</dd></div><div><dt>${T.prize}</dt><dd>${money}</dd></div><div><dt>${T.wmS}</dt><dd>${w ? (w.lost ? T.out : T.alive) : inDraw.has(p.n) ? T.inWm : T.notWm}</dd></div></dl></div></div>`;
   };
 
+  const RE_LANG = new RegExp(`<html lang="(${LANG_CODES.join('|')})`);
+  const RE_ANCH = id => new RegExp(`href="(\\/(?:(?:${INTL.join('|')})\\/)?)#${id}"`, 'g');
   const files = [];
   const walk = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) { if (!['data', 'img', 'fonts'].includes(f.name)) walk(p); } else if (f.name.endsWith('.html') && f.name !== 'admin.html') files.push(p); } };
   walk(OUT);
   const homes = {};
   for (const fp of files) {
     let h = fs.readFileSync(fp, 'utf8');
-    const C = (h.match(/<html lang="(de|en|nl)/) || [, 'de'])[1];
+    const C = (h.match(RE_LANG) || [, 'de'])[1];
     const rel = '/' + path.relative(OUT, fp).replace(/index\.html$/, '').split(path.sep).join('/');
     const T = L[C];
     // Navigation
-    h = h.replace(/<div class="links" id="menu"[^>]*>[\s\S]*?<\/div>(\s*<span class="langsw">)/, (m, s) => navHtml(C, rel) + s)
+    h = h.replace(/<div class="links" id="menu"[^>]*>[\s\S]*?<\/div>(\s*<div class="langsw">)/, (m, s) => navHtml(C, rel) + s)
       .replace(/<div class="links" id="menu"[^>]*>[\s\S]*?<\/div>(\n<\/div><\/nav>)/, (m, s) => navHtml(C, rel) + s);
     if (h.includes('nv-l') && !h.includes('data-nvjs')) h = h.replace('</nav>', '</nav>' + navJs.replace('<script>', '<script data-nvjs>'));
     // alte Anker auf neue Seiten
-    h = h.replace(/href="(\/(?:en\/|nl\/)?)#turniere"/g, (m, b) => `href="${{ '/': '/darts-turniere/', '/en/': '/en/darts-tournaments/', '/nl/': '/nl/darts-toernooien/' }[b]}"`)
-      .replace(/href="(\/(?:en\/|nl\/)?)#geschichte"/g, (m, b) => `href="${{ '/': '/darts-weltmeister/', '/en/': '/en/world-champions/', '/nl/': '/nl/wereldkampioenen/' }[b]}"`);
+    h = h.replace(RE_ANCH('turniere'), (m, b) => `href="${BASES.tour[b.slice(1, -1) || 'de']}"`)
+      .replace(RE_ANCH('geschichte'), (m, b) => `href="${BASES.champ[b.slice(1, -1) || 'de']}"`);
     const isHome = rel === T.home;
     const plSlug = rel.startsWith(T.pl) && rel !== T.pl ? rel.slice(T.pl.length).replace(/\/$/, '') : null;
     if (isHome) homes[C] = { fp, h };
@@ -236,17 +241,17 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
       if (!fs.existsSync(outP(hubU))) {
         const HT = { de: ['Darts-WM 2027: Spielplan, Turnierbaum, Auslosung & alle Spiele | Darts aktuell', 'Alles zur Darts-WM 2027 im Ally Pally: Spielplan mit Anwurfzeiten, Turnierbaum, Auslosung, Deutsche, Preisgeld und alle 64 Erstrundenspiele.', 'Darts-WM <span>2027</span>', '11. Dezember 2026 bis 3. Januar 2027 im Alexandra Palace, London. Wähle deinen Bereich.', 'Alle Spiele der 1. Runde'],
           en: ['World Darts Championship 2027: schedule, results & bracket', 'Everything on the 2027 World Darts Championship at Ally Pally: schedule with start times, bracket, draw, prize money and all 64 first-round matches.', 'World Championship <span>2027</span>', '11 December 2026 to 3 January 2027 at Alexandra Palace, London. Pick your section.', 'Every first-round match'],
-          nl: ['WK darts 2027: speelschema, uitslagen & loting | Darts aktuell', 'Alles over het WK darts 2027 in Ally Pally: speelschema met aanvangstijden, toernooischema, loting, prijzengeld en alle 64 eersterondewedstrijden.', 'WK darts <span>2027</span>', '11 december 2026 tot 3 januari 2027 in Alexandra Palace, Londen. Kies je onderdeel.', 'Alle wedstrijden van de eerste ronde'] }[C];
+          nl: ['WK darts 2027: speelschema, uitslagen & loting | Darts aktuell', 'Alles over het WK darts 2027 in Ally Pally: speelschema met aanvangstijden, toernooischema, loting, prijzengeld en alle 64 eersterondewedstrijden.', 'WK darts <span>2027</span>', '11 december 2026 tot 3 januari 2027 in Alexandra Palace, Londen. Kies je onderdeel.', 'Alle wedstrijden van de eerste ronde'] }[C] || T.hub;
         // Kurzbeschreibungen der Kacheln (23.12.2026: Kacheln wirkten mit nur Titel leer)
         const TD = { '/darts-wm-spielplan/': 'Alle Spiele mit Anwurfzeiten, Tag für Tag', '/darts-wm-ergebnisse/': 'Alle Resultate nach Runden, wer raus ist', '/darts-wm-turnierbaum/': 'Der Weg bis zum Finale auf einen Blick', '/darts-wm-auslosung/': 'Alle Paarungen der 1. Runde', '/darts-wm-deutsche-spieler/': 'Gegner, Termine und Ergebnisse der Deutschen', '/darts-wm-preisgeld/': 'Bis zu 1 Mio. £ für den Weltmeister', '/darts-wm-2027/': 'Stand, Bestwerte und Bilanz der WM', '/darts-heute-im-tv/': 'Sender, Stream und Uhrzeiten von heute', '/liveticker/': 'Laufende Spiele mit Sätzen und Legs',
           '/en/darts-world-championship-schedule/': 'Every match with start times', '/en/world-darts-championship-results/': 'All scores by round, who is out', '/en/world-darts-championship-bracket/': 'The road to the final at a glance', '/en/world-darts-championship-draw/': 'All first-round pairings', '/en/world-darts-championship-prize-money/': 'Up to £1 million for the champion', '/en/live-scores/': 'Live sets and legs',
-          '/nl/wk-darts-speelschema/': 'Alle wedstrijden met aanvangstijden', '/nl/wk-darts-uitslagen/': 'Alle uitslagen per ronde, wie is eruit', '/nl/wk-darts-toernooischema/': 'De weg naar de finale in één oogopslag', '/nl/wk-darts-loting/': 'Alle duels van de eerste ronde', '/nl/wk-darts-prijzengeld/': 'Tot £1 miljoen voor de wereldkampioen', '/nl/live-uitslagen/': 'Sets en legs live' };
+          '/nl/wk-darts-speelschema/': 'Alle wedstrijden met aanvangstijden', '/nl/wk-darts-uitslagen/': 'Alle uitslagen per ronde, wie is eruit', '/nl/wk-darts-toernooischema/': 'De weg naar de finale in één oogopslag', '/nl/wk-darts-loting/': 'Alle duels van de eerste ronde', '/nl/wk-darts-prijzengeld/': 'Tot £1 miljoen voor de wereldkampioen', '/nl/live-uitslagen/': 'Sets en legs live', ...Object.assign({}, ...Object.values(langExt('v2')).map(v => v.td || {})) };
         const tl = subs.filter(([, u]) => exists(u)).map(([l, u]) => `<a class="tile" href="${u}"><b>${l}</b>${TD[u] ? `<span>${TD[u]}</span>` : ''}<i aria-hidden="true">→</i></a>`).join('');
         const dir = path.join(OUT, hubU.replace(/^\//, ''));
         const games = fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(dir, d.name, 'index.html'))).map(d => { const x = fs.readFileSync(path.join(dir, d.name, 'index.html'), 'utf8').match(/<h1>([\s\S]*?)<\/h1>/); return [hubU + d.name + '/', x ? x[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : d.name]; }).sort((a, b) => a[1].localeCompare(b[1])) : [];
         const body = `<section class="band"><div class="wrap"><div class="tiles areas">${tl}</div>${games.length ? `<h2 style="margin-top:34px">${HT[4]}</h2><ul class="wm-hub-l">${games.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>` : ''}</div></section>`;
         // Strukturierte Daten für die WM-Übersicht: Turnier als SportsEvent + Brotkrumen (22.12.2026)
-        const hubName = { de: 'Darts-WM 2027', en: 'World Darts Championship 2027', nl: 'WK darts 2027' }[C];
+        const hubName = { de: 'Darts-WM 2027', en: 'World Darts Championship 2027', nl: 'WK darts 2027' }[C] || T.hubName;
         const hubLd = [{ '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2027', alternateName: hubName, sport: 'Darts', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, url: 'https://dartsaktuell.com' + hubU },
           { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Darts aktuell', item: 'https://dartsaktuell.com' + L[C].home }, { '@type': 'ListItem', position: 2, name: hubName, item: 'https://dartsaktuell.com' + hubU }] }];
         mk(hubU, derive(h2, C, [hubU, HT[0], HT[1], HT[2], HT[3]], []).replace('</div></div></section>\n\n', '</div></div></section>\n' + body + '\n').replace('</head>', `<script type="application/ld+json">${JSON.stringify(hubLd)}</script>\n</head>`));
@@ -255,7 +260,7 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     const cut = id => { s = s.replace(new RegExp(`<section[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/div><\\/section>\\n?`), ''); };
     ['rangliste', 'turniere', 'spielplan', 'tools', 'wm', 'tipprunden'].forEach(cut);
     // Der Spielplan-Abschnitt ist weg: Knopf „Spielplan“ im WM-Kasten auf die Spielplan-Seite statt ins Leere (#spielplan)
-    s = s.replace(/href="#spielplan"/g, `href="${{ de: '/darts-wm-spielplan/', en: '/en/darts-world-championship-schedule/', nl: '/nl/wk-darts-speelschema/' }[C]}"`);
+    s = s.replace(/href="#spielplan"/g, `href="${C === 'de' ? '/darts-wm-spielplan/' : PATHS[C]['/darts-wm-spielplan/']}"`);
     // News: Aufmacher + 2 Karten
     s = s.replace(/(<div class="newslist"[^>]*>)((?:\s*<article[\s\S]*?<\/article>)*)\s*(<\/div>)/, (m, o, inner, c) => { const cards = inner.match(/<article[\s\S]*?<\/article>/g) || []; return o + cards.slice(0, 2).join('') + c; });
     // Kacheln ohne den Liveticker-Punkt (keine Unterseiten), sonst verrutschen Titel, Symbol und Beschreibung um eins

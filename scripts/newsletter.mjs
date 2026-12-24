@@ -1,6 +1,7 @@
 // Newsletter-Seiten in drei Sprachen (/newsletter/, /en/newsletter/, /nl/nieuwsbrief/):
 // Anmeldung mit Double-Opt-in, dazu Bestätigung (?c=) und Abmeldung (?u=) über /nl.js
-const C = {
+import { LANG_CODES, langExt } from './i18n.mjs';
+export const C = {
   de: {
     url: '/newsletter/', crumb: 'Newsletter', home: 'Startseite',
     title: 'Darts-Newsletter: die wichtigsten Darts-News jede Woche per Mail | Darts aktuell',
@@ -39,11 +40,12 @@ const C = {
       ['Kost de nieuwsbrief iets?', 'Nee, de nieuwsbrief is gratis.'],
       ['Hoe meld ik me af?', 'Onderaan elke nieuwsbrief staat een afmeldlink. Eén klik is genoeg.']],
     share: 'Elke week het dartsnieuws, gratis per mail 📬'
-  }
+  },
+  ...langExt('newsletter')
 };
 
 export function newsletterPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc }) {
-  for (const lang of ['de', 'en', 'nl']) {
+  for (const lang of LANG_CODES) {
     const c = C[lang], home = lang === 'de' ? '/' : `/${lang}/`;
     const items = [['Darts aktuell', home], [c.crumb, c.url]];
     const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };

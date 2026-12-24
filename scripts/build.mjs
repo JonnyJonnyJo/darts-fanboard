@@ -11,17 +11,27 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const OUT = path.join(ROOT, '_site');
 const SITE = 'https://dartsaktuell.com';
 const TZ = 'Europe/Berlin';
-const { LANGS, PATHS, applyPairs } = await import('./i18n.mjs');
-// Sprachversionen derselben Seite (deutsche Adresse → en/nl), für hreflang und den Sprachumschalter
+const { LANGS, PATHS, applyPairs, LANG_CODES, INTL, BASES, EXTRA, injectLangs } = await import('./i18n.mjs');
+// Texte aus scripts/lang/<code>.mjs → build (nur ES/FR; EN/NL stehen weiter direkt hier im Code)
+const BX = c => (EXTRA[c] && EXTRA[c].build) || {};
+// Sprachversionen derselben Seite (deutsche Adresse → alle Sprachen), für hreflang und den Sprachumschalter
 const ALT = {};
-for (const de of Object.keys(PATHS.en)) ALT[de] = { de, en: PATHS.en[de], nl: PATHS.nl[de] };
-const altLinks = de => ALT[de] ? ['de', 'en', 'nl'].map(l => `<link rel="alternate" hreflang="${l}" href="https://dartsaktuell.com${ALT[de][l]}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="https://dartsaktuell.com${de}">` : '';
-const langSwitch = (de, cur) => ['de', 'en', 'nl'].map(l => { const u = (ALT[de] || ALT['/'])[l]; return l === cur ? `<b aria-current="true">${l.toUpperCase()}</b>` : `<a href="${u}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a>`; }).join('');
-const CO_BASE = { de: '/checkout-rechner/', en: '/en/darts-checkout-chart/', nl: '/nl/darts-uitgooi-tabel/' };
-const PL_BASE = { de: '/spieler/', en: '/en/players/', nl: '/nl/spelers/' };
-for (let v = 2; v <= 170; v++) ALT[`${CO_BASE.de}${v}/`] = { de: `${CO_BASE.de}${v}/`, en: `${CO_BASE.en}${v}/`, nl: `${CO_BASE.nl}${v}/` };
+const altOf = f => Object.fromEntries(LANG_CODES.map(l => [l, f(l)]).filter(([, u]) => u));
+for (const de of Object.keys(PATHS.en)) ALT[de] = altOf(l => l === 'de' ? de : PATHS[l] && PATHS[l][de]);
+const altLinks = de => ALT[de] ? LANG_CODES.filter(l => ALT[de][l]).map(l => `<link rel="alternate" hreflang="${l}" href="https://dartsaktuell.com${ALT[de][l]}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="https://dartsaktuell.com${de}">` : '';
+// Sprachumschalter: Desktop = Leiste mit allen Kürzeln, Handy = Knopf mit aktuellem Kürzel und Ausklapp-Liste (CSS .lsw, Skript LSW_JS)
+const LNAME = { de: 'Deutsch', en: 'English', nl: 'Nederlands', ...Object.fromEntries(Object.entries(EXTRA).filter(([, L]) => L).map(([c, L]) => [c, L.name])) };
+const LSW_LABEL = { de: 'Sprache', en: 'Language', nl: 'Taal', ...Object.fromEntries(Object.entries(EXTRA).filter(([, L]) => L).map(([c, L]) => [c, (L.t && L.t.lang) || 'Language'])) };
+const langSwitch = (de, cur) => { const A = ALT[de] || ALT['/'];
+  const items = LANG_CODES.filter(l => A[l]).map(l => l === cur ? `<li><b aria-current="true" lang="${l}"><abbr>${l.toUpperCase()}</abbr><span>${LNAME[l]}</span></b></li>` : `<li><a href="${A[l]}" hreflang="${l}" lang="${l}"><abbr>${l.toUpperCase()}</abbr><span>${LNAME[l]}</span></a></li>`).join('');
+  return `<button type="button" class="lsw-b" aria-expanded="false" aria-controls="lswL" aria-label="${LSW_LABEL[cur]}: ${LNAME[cur]}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9M12 3c-2.5 2.6-3.7 5.6-3.7 9s1.2 6.4 3.7 9"/></svg>${cur.toUpperCase()}</button><ul class="lsw-l" id="lswL" aria-label="${LSW_LABEL[cur]}">${items}</ul>${LSW_JS}`; };
+const LSW_JS = `<script>(function(){var b=document.querySelector('.lsw-b');if(!b)return;var w=b.parentNode,l=w.querySelector('.lsw-l');function s(o){w.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}b.addEventListener('click',function(e){e.stopPropagation();var o=!w.classList.contains('open');s(o);if(o){var f=l.querySelector('a');if(f&&e.detail===0)f.focus()}});document.addEventListener('click',function(e){if(!w.contains(e.target))s(false)});w.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('open')){s(false);b.focus()}else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&w.classList.contains('open')){var a=[].slice.call(l.querySelectorAll('a')),i=a.indexOf(document.activeElement);e.preventDefault();i=e.key==='ArrowDown'?(i+1)%a.length:(i<=0?a.length-1:i-1);a[i].focus()}});w.addEventListener('focusout',function(e){if(!w.contains(e.relatedTarget))s(false)})})()</script>`;
+const CO_BASE = BASES.co;
+const PL_BASE = BASES.pl;
+for (let v = 2; v <= 170; v++) ALT[`${CO_BASE.de}${v}/`] = altOf(l => CO_BASE[l] && `${CO_BASE[l]}${v}/`);
 const PAGERS = {};
-const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+// Browser-Skripte bekommen beim Lesen die ES/FR-Texte eingesetzt (Marker /*+LANG:…*/, Texte aus scripts/lang/<code>.mjs → client)
+const rd = f => { const t = fs.readFileSync(path.join(ROOT, f), 'utf8'); return f.endsWith('.js') ? injectLangs(t) : t; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeUrl = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '';
 const write = (rel, content) => { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, rel.endsWith('.html') ? localize(content) : content); };
@@ -102,7 +112,7 @@ let index = rd('index.html');
 const headEnd = index.indexOf('</head>');
 const head = index.slice(0, headEnd);
 const navStart = index.indexOf('<nav>'), navEnd = index.indexOf('</nav>') + 6;
-const nav = index.slice(navStart, navEnd).replace('</a></div>\n</div></nav>', '</a></div><span class="langsw"><!--LANGSW--></span>\n</div></nav>');
+const nav = index.slice(navStart, navEnd).replace('</a></div>\n</div></nav>', '</a></div><div class="langsw"><!--LANGSW--></div>\n</div></nav>');
 if (!nav.includes('<!--LANGSW-->')) console.warn('Sprachumschalter: Platz im Menü nicht gefunden');
 const footStart = index.indexOf('<footer'), footEnd = index.indexOf('</footer>') + 9;
 const footer = index.slice(footStart, footEnd);
@@ -171,7 +181,7 @@ const WA_INV = {
   en: ['Invite friends on WhatsApp', 'Play the free World Darts Championship predictor with me 🎯', '/en/darts-predictor/'],
   nl: ['Vrienden uitnodigen via WhatsApp', 'Speel mee in de gratis WK-darts poule 🎯', '/nl/wk-darts-poule/']
 };
-const waInvite = c => { const [l, t, u] = WA_INV[c]; return `<a class="btn-wa" href="https://wa.me/?text=${encodeURIComponent(t + ' https://dartsaktuell.com' + u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>${l}</a>`; };
+const waInvite = c => { const [l, t, u] = WA_INV[c] || BX(c).waInv; return `<a class="btn-wa" href="https://wa.me/?text=${encodeURIComponent(t + ' https://dartsaktuell.com' + u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>${l}</a>`; };
 const crumbNav = items => `<nav aria-label="Brotkrumen" class="crumbs">${items.map((it, i) => i < items.length - 1 ? `<a href="${it[1]}">${esc(it[0])}</a>` : `<span>${esc(it[0])}</span>`).join(' › ')}</nav>`;
 const SCRIPTS = {
   app: '<script src="/app.js"></script>',
@@ -207,7 +217,7 @@ const cardHtml = (n, h = 'h3') => `<article class="ncard">${meta(n)}<${h}><a hre
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of ['admin.html', 'impressum.html', 'datenschutz.html', 'teilnahmebedingungen.html', 'config.js', 'tippspiel.js', 'news.js', 'app.js', 'live.js', 'tabelle.js', 'forum.js', 'kurs.js', 'nl.js', 'style.css', 'CNAME', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg'])
-  if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
+  if (fs.existsSync(path.join(ROOT, f))) { if (f.endsWith('.js')) fs.writeFileSync(path.join(OUT, f), rd(f)); else fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); }
 fs.cpSync(path.join(ROOT, 'data'), path.join(OUT, 'data'), { recursive: true });
 if (fs.existsSync(path.join(ROOT, 'img'))) fs.cpSync(path.join(ROOT, 'img'), path.join(OUT, 'img'), { recursive: true });
 
@@ -250,7 +260,7 @@ const crypto = await import('node:crypto');
 const VER = {};
 for (const f of ['style.css', 'app.js', 'news.js', 'tippspiel.js', 'live.js', 'tabelle.js', 'forum.js', 'kurs.js', 'nl.js', 'config.js']) {
   const p = path.join(ROOT, f);
-  if (fs.existsSync(p)) VER[f] = crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex').slice(0, 8);
+  if (fs.existsSync(p)) VER[f] = crypto.createHash('sha1').update(f.endsWith('.js') ? rd(f) : fs.readFileSync(p)).digest('hex').slice(0, 8);
 }
 // Eigene, datensparsame Besucherzählung (keine Cookies, keine IP-Speicherung) – zählt nur echte Besuche auf dartsaktuell.com
 fs.writeFileSync(path.join(OUT, 'track.js'), `(function(){try{if(location.hostname!=='dartsaktuell.com'||navigator.webdriver)return;var r='';try{r=document.referrer?new URL(document.referrer).hostname.replace(/^www\\./,''):''}catch(e){}try{var u=new URLSearchParams(location.search).get('utm_source');if(u)r='utm-'+u.toLowerCase().replace(/[^a-z0-9.-]/g,'').slice(0,30)}catch(e){}fetch(${JSON.stringify(URL_ + '/rest/v1/rpc/track_view')},{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:${JSON.stringify(KEY)},Authorization:'Bearer '+${JSON.stringify(KEY)}},body:JSON.stringify({p_path:location.pathname,p_ref:r})}).catch(function(){});document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-social]');if(!a)return;fetch(${JSON.stringify(URL_ + '/rest/v1/rpc/track_view')},{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:${JSON.stringify(KEY)},Authorization:'Bearer '+${JSON.stringify(KEY)}},body:JSON.stringify({p_path:'/klick/'+a.getAttribute('data-social'),p_ref:location.pathname.slice(0,60)})}).catch(function(){})})}catch(e){}})();\n`);
@@ -419,7 +429,7 @@ const { flagSvg: FSVG } = await import('./v2.mjs');
 const CTRY_ALL = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8'));
 const MC_L = { de: { done: 'Beendet', live: 'Live', uhr: ' Uhr', day: { weekday: 'short', day: 'numeric', month: 'numeric' } }, en: { done: 'Finished', live: 'Live', uhr: '', day: { weekday: 'short', day: 'numeric', month: 'short' } }, nl: { done: 'Afgelopen', live: 'Live', uhr: ' uur', day: { weekday: 'short', day: 'numeric', month: 'short' } } };
 const mCards = (rows, o = {}) => {
-  const lang = o.lang || 'de', X = MC_L[lang], tz = o.tz || TZ, loc = o.locale || 'de-DE', rt = o.rt || {};
+  const lang = o.lang || 'de', X = MC_L[lang] || BX(lang).mc, tz = o.tz || TZ, loc = o.locale || 'de-DE', rt = o.rt || {};
   const tm = iso => new Date(iso).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', timeZone: tz });
   const fl = n => CTRY_ALL[n] ? FSVG(CTRY_ALL[n], lang, 'lt-f') : '<span class="lt-f lt-f0" aria-hidden="true"></span>';
   const nm = n => n && !/^(tbd|tba)$/i.test(n) ? `<a href="${PL_BASE[lang]}${slugify(n)}/">${esc(n)}</a>` : esc(n || '–');
@@ -465,7 +475,7 @@ let DRAW = null; try { DRAW = JSON.parse(rd('data/draw.json')); } catch (e) {}
 if (DRAW) for (const g of DRAW.german || []) GER.add(g);
 // Spielseiten gibt es in drei Sprachen: Sprach-Verweise (hreflang) vorab eintragen
 const { wmIntl, WM_MATCH_BASE } = await import('./wm-intl.mjs');
-if (DRAW) for (const t of DRAW.ties) { const s = `${slugify(t.p1)}-vs-${slugify(t.p2)}/`; ALT[WM_MATCH_BASE.de + s] = { de: WM_MATCH_BASE.de + s, en: WM_MATCH_BASE.en + s, nl: WM_MATCH_BASE.nl + s }; }
+if (DRAW) for (const t of DRAW.ties) { const s = `${slugify(t.p1)}-vs-${slugify(t.p2)}/`; ALT[WM_MATCH_BASE.de + s] = altOf(l => WM_MATCH_BASE[l] + s); }
 const drawOpp = n => { if (!DRAW) return null; const t = DRAW.ties.find(t => t.p1 === n || t.p2 === n); return t ? (t.p1 === n ? t.p2 : t.p1) : null; };
 let drawHtml = '';
 if (DRAW) {
@@ -693,7 +703,7 @@ ${tippPromo}
 ));
 pages.push({ url: '/pdc-weltrangliste/', pri: '0.9', freq: 'daily' });
 
-/* ---------- Internationale Version: /en/ und /nl/ ---------- */
+/* ---------- Internationale Version: /en/, /nl/ (Texte in scripts/i18n.mjs) und /es/, /fr/ (scripts/lang/*.mjs) ---------- */
 let intlNews = [];
 try { intlNews = await rest('news_intl?select=*&order=published_at.desc,id.desc&limit=300'); console.log(`Supabase: ${intlNews.length} internationale News`); }
 catch (err) { console.warn('Internationale News nicht geladen:', err.message); }
@@ -706,7 +716,7 @@ for (const L of Object.values(LANGS)) {
   let tpl = applyPairs(rd('index.html'), L.tpl, `${C}/index.html`);
   const tHead = tpl.slice(0, tpl.indexOf('</head>'));
   const ns = tpl.indexOf('<nav>'), ne = tpl.indexOf('</nav>') + 6;
-  const tNav = tpl.slice(ns, ne).replace('</a></div>\n</div></nav>', '</a></div><span class="langsw"><!--LANGSW--></span>\n</div></nav>').replace('href="/"', `href="/${C}/"`);
+  const tNav = tpl.slice(ns, ne).replace('</a></div>\n</div></nav>', '</a></div><div class="langsw"><!--LANGSW--></div>\n</div></nav>').replace('href="/"', `href="/${C}/"`);
   const tFooter = tpl.slice(tpl.indexOf('<footer'), tpl.indexOf('</footer>') + 9);
   const tSection = id => { const m = tpl.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</div></section>`)); if (!m) throw new Error(`${C}: Abschnitt fehlt: ${id}`); return m[0]; };
   const tBase = tHead.replace(/<title>[\s\S]*?<\/title>\n?/, '').replace(/<meta name="description"[^>]*>\n?/, '').replace(/<link rel="canonical"[^>]*>\n?/, '')
@@ -733,7 +743,7 @@ for (const L of Object.values(LANGS)) {
   const tSrc = n => { const u = safeUrl(n.url); return u ? `<span class="src">${T.source} <a href="${esc(u)}" rel="noopener" target="_blank">${esc(n.source || 'Link')}</a></span>` : ''; };
   const tLead = n => `${tMeta(n)}<h2><a href="${n.path}">${esc(n.title)}</a></h2><p>${esc(n.teaser)}</p>${tSrc(n)}`;
   const tCard = (n, h = 'h3') => `<article class="ncard">${tMeta(n)}<${h}><a href="${n.path}">${esc(n.title)}</a></${h}><p>${esc(n.teaser)}</p>${tSrc(n)}</article>`;
-  const tOomRow = r => oomRow(r, 0, null, C).replace('title="Deutschland">DE<', `title="${T.germany}">${C === 'en' ? 'GER' : 'DU'}<`).replace('href="/spieler/', `href="${PL_BASE[C]}`);
+  const tOomRow = r => oomRow(r, 0, null, C).replace('title="Deutschland">DE<', `title="${T.germany}">${BX(C).gerShort || (C === 'en' ? 'GER' : 'DU')}<`).replace('href="/spieler/', `href="${PL_BASE[C]}`);
   PAGERS[C] = { page: tPage, intro: tIntro, crumbs: tCrumbNav, promo: tPromo, home, T, L, news, dLong };
   const tMoney = k => '£' + Math.round(Number(k) * 1000).toLocaleString(L.locale);
   const tStand = oomMeta ? `${T.asOf}: ${dLong(oomMeta.as_of)}` : '';
@@ -747,7 +757,7 @@ for (const L of Object.values(LANGS)) {
   }
 
   // Startseite
-  const bg = n => ['Hintergrund', 'Background', 'Achtergrond'].includes(n.tag);
+  const bg = n => ['Hintergrund', 'Background', 'Achtergrond', ...(BX(C).bgTag ? [BX(C).bgTag] : [])].includes(n.tag);
   const newsH = [...news].sort((a, b) => bg(a) - bg(b));
   const li2 = Math.max(0, newsH.findIndex(n => n.top && !bg(n)));
   let h = tpl.replace(tSection('tippspiel'), '').replace('<!--PRERENDER:oom-->', oom.slice(0, 10).map(tOomRow).join('')).replace('<!--PRERENDER:oomstand-->', tStand)
@@ -763,9 +773,12 @@ for (const L of Object.values(LANGS)) {
 
   // NL: interne Links zwischen den WK-Seiten im Inhalt (24.12.2026, SEO NL/BE)
   const nlWkLinks = cur => C !== 'nl' ? '' : `<section class="band"><div class="wrap"><h2>Meer over het WK darts 2027</h2><div class="row">${[['Speelschema', '/nl/wk-darts-speelschema/'], ...(data.matches.some(m => m.sets1 != null && m.sets2 != null) ? [['Uitslagen', '/nl/wk-darts-uitslagen/']] : []), ['Toernooischema', '/nl/wk-darts-toernooischema/'], ['WK-poule', '/nl/wk-darts-poule/'], ['Dartsnieuws', '/nl/nieuws/'], ['Prijzengeld', '/nl/wk-darts-prijzengeld/']].filter(([, u]) => u !== cur).map(([l, u]) => `<a class="btn-y" href="${u}">${l}</a>`).join('')}</div></div></section>`;
+  // ES/FR: dieselben internen WM-Links, Texte aus scripts/lang/<code>.mjs → build.wkLinks
+  const wkL = BX(C).wkLinks;
+  const wkLinks = cur => C === 'nl' ? nlWkLinks(cur) : !wkL ? '' : `<section class="band"><div class="wrap"><h2>${wkL.h}</h2><div class="row">${wkL.items.filter(([, , o]) => o !== 'res' || data.matches.some(m => m.sets1 != null && m.sets2 != null)).map(([l, u]) => [l, MAP[u] || u]).filter(([, u]) => u !== cur).map(([l, u]) => `<a class="btn-y" href="${u}">${l}</a>`).join('')}</div></div></section>`;
   // News
   out(`${MAP['/news/'].slice(4)}index.html`, tPage({ title: P.news.title, desc: P.news.desc, url: MAP['/news/'], de: '/news/', ld: crumbs([['Darts aktuell', home], ['News', MAP['/news/']]]) },
-    tIntro(P.news.h1, P.news.intro, tCrumbNav([[T.home, home], ['News', MAP['/news/']]])) + `<section class="band"><div class="wrap"><div class="newslist">${news.map(n => tCard(n, 'h2')).join('')}</div></div></section>` + nlWkLinks(MAP['/news/'])));
+    tIntro(P.news.h1, P.news.intro, tCrumbNav([[T.home, home], ['News', MAP['/news/']]])) + `<section class="band"><div class="wrap"><div class="newslist">${news.map(n => tCard(n, 'h2')).join('')}</div></div></section>` + wkLinks(MAP['/news/'])));
   pages.push({ url: MAP['/news/'], pri: '0.7', freq: 'hourly' });
   for (const n of news) {
     const u = safeUrl(n.url), more = news.filter(x => x !== n).slice(0, 3);
@@ -787,9 +800,9 @@ ${tPromo}
   let tMatches = '';
   if (data.matches.length) {
     const days = [...new Set(data.matches.map(m => tDay(m.starts_at)))].sort();
-    const tToday = tDay(new Date().toISOString()), TODAY = { en: 'Today', nl: 'Vandaag' }[C] || 'Today';
+    const tToday = tDay(new Date().toISOString()), TODAY = { en: 'Today', nl: 'Vandaag' }[C] || BX(C).today || 'Today';
     // Tagesleiste wie auf der deutschen Seite (vorher fehlte sie: über 60 000 px scrollen bis heute, 23.12.2026)
-    const tNavD = `<div class="wm-days" role="navigation" aria-label="${C === 'nl' ? 'Speeldagen' : 'Match days'}">${days.map(d => d === tToday ? `<a class="on" aria-current="date" href="#day-${d}">${TODAY}</a>` : `<a href="#day-${d}">${loc(d, { day: 'numeric', month: C === 'en' ? 'short' : 'numeric' })}</a>`).join('')}</div>`;
+    const tNavD = `<div class="wm-days" role="navigation" aria-label="${C === 'nl' ? 'Speeldagen' : BX(C).matchDays || 'Match days'}">${days.map(d => d === tToday ? `<a class="on" aria-current="date" href="#day-${d}">${TODAY}</a>` : `<a href="#day-${d}">${loc(d, { day: 'numeric', month: BX(C).dayNavMonth || (C === 'en' ? 'short' : 'numeric') })}</a>`).join('')}</div>`;
     tMatches = `<div class="wrap"><h2>${T.matchesH}</h2>${tNavD}${days.map(d => `<h3 id="day-${d}">${loc(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</h3>${mCards(data.matches.filter(m => tDay(m.starts_at) === d).sort((a, b) => a.starts_at.localeCompare(b.starts_at)), { lang: C, tz: L.tz, locale: L.locale, rt: L.rt })}`).join('')}</div>`;
   }
   const S = P.schedule, sUrl = MAP['/darts-wm-spielplan/'];
@@ -798,7 +811,8 @@ ${tPromo}
       location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, image: SITE + '/img/og.png', subEvent: wmSubEvents(r => L.rt[r] || r) }] },
     tIntro(S.h1, S.intro, tCrumbNav([[T.home, home], [S.crumb, sUrl]]), [sUrl, S.share]) + (C === 'nl'
       ? tippCta(MAP['/darts-tippspiel/'], '🎯 Doe nu mee met de WK-poule!', 'Gratis en zonder abonnement: voorspel de wedstrijden uit het speelschema en klim in de live ranglijst. Elke dag nieuwe wedstrijden tot de finale op 3 januari.', 'Nu meedoen')
-      : tippCta(MAP['/darts-tippspiel/'], '🎯 Join the predictor – the World Championship is on!', 'Free, no subscription: predict the matches on the schedule and climb the live leaderboard. New matches every day until the final on 3 January.', 'Join now')) + wmFirst(tSection('spielplan')) + `<section class="band"><div class="wrap">${tPromo}</div></section>` + (tMatches ? `<section class="band">${tMatches}</section>` : '') + nlWkLinks(sUrl) + tSection('turniere'),
+      : BX(C).schedCta ? tippCta(MAP['/darts-tippspiel/'], ...BX(C).schedCta)
+      : tippCta(MAP['/darts-tippspiel/'], '🎯 Join the predictor – the World Championship is on!', 'Free, no subscription: predict the matches on the schedule and climb the live leaderboard. New matches every day until the final on 3 January.', 'Join now')) + wmFirst(tSection('spielplan')) + `<section class="band"><div class="wrap">${tPromo}</div></section>` + (tMatches ? `<section class="band">${tMatches}</section>` : '') + wkLinks(sUrl) + tSection('turniere'),
     ['app', 'db', 'news']));
   pages.push({ url: sUrl, pri: '0.9', freq: 'hourly' });
 
@@ -807,7 +821,7 @@ ${tPromo}
     const TB = {
       en: { t: 'Darts Predictor Leaderboard: Oche League table | Darts aktuell', d: 'The full darts predictor leaderboard: every player from every league with points, exact scores and bonus points – live during the Darts World Championship 2027.', h: 'Predictor <span>Leaderboard</span>', i: 'Every player of the Oche League from all leagues in one ranking – with points, exact scores and bonus points. The table updates itself after every result.', n: 'Leaderboard', p: 'Predictor', load: 'Loading leaderboard …', help: 'Points: exact score, correct winner and bonus questions – the rules are in the <a href="/en/darts-predictor/#konto">predictor under “Profile”</a>. Your private leagues with friends are in the predictor under “Table”.', go: 'Play now', sp: 'WC schedule', share: 'Darts predictor: the full leaderboard 🎯' },
       nl: { t: 'WK darts poule stand: alle deelnemers | Darts aktuell', d: 'De volledige stand van de WK darts poule: alle deelnemers uit alle poules met punten, exacte uitslagen en bonuspunten – live tijdens het WK Darts 2027.', h: 'Poule <span>Stand</span>', i: 'Alle deelnemers van de Oche League uit alle poules in één ranglijst – met punten, exacte uitslagen en bonuspunten. De stand werkt zichzelf bij na elke uitslag.', n: 'Stand', p: 'WK-poule', load: 'Stand wordt geladen …', help: 'Punten: exacte uitslag, juiste winnaar en bonusvragen – de regels staan in de <a href="/nl/wk-darts-poule/#konto">poule onder „Profiel”</a>. Je eigen poules met vrienden zie je in de poule onder „Stand”.', go: 'Nu meedoen', sp: 'WK-speelschema', share: 'WK darts poule: de volledige stand 🎯' }
-    }[C];
+    }[C] || BX(C).tb;
     const tbUrl = MAP['/darts-tippspiel/tabelle/'], tpUrl = MAP['/darts-tippspiel/'];
     write(tbUrl.slice(1) + 'index.html', tPage(
       { title: TB.t, desc: TB.d, url: tbUrl, de: '/darts-tippspiel/tabelle/', ld: [crumbs([['Darts aktuell', home], [TB.p, tpUrl], [TB.n, tbUrl]])] },
@@ -821,23 +835,24 @@ ${tPromo}
 
   // Tippspiel
   // EN: 'Join now'-Zeile ganz oben (Jonas 11.12.) – Text passt sich dem Datum an, nach der WM (ab 4.1.) ausgeblendet
+  const joinNowFor = (tz, t1, t2) => `<p class="join-now" id="joinNow" hidden><a href="#tAccount"></a></p><script>(function(){var n=new Date(),d=new Date(n.toLocaleString('en-US',{timeZone:${JSON.stringify(tz)}})),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),t='';if(k===20261211)t=${JSON.stringify(t1)};else if(k>=20261212&&k<=20270103)t=${JSON.stringify(t2)};if(t){var e=document.getElementById('joinNow');e.firstChild.textContent=t+' →';e.hidden=false}})()</script>`;
   const JOIN_NOW_EN = `<p class="join-now" id="joinNow" hidden><a href="#tAccount"></a></p><script>(function(){var n=new Date(),d=new Date(n.toLocaleString('en-US',{timeZone:'Europe/London'})),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),t='';if(k===20261211)t='Join now – first match tonight';else if(k>=20261212&&k<=20270103)t='Join now – World Championship matches every day until 3 January';if(t){var e=document.getElementById('joinNow');e.firstChild.textContent=t+' →';e.hidden=false}})()</script>`;
   const Pr = P.predictor, pUrl = MAP['/darts-tippspiel/'];
   const TPL = tpLiveFor(C, L.rt, MAP['/darts-tippspiel/tabelle/'], MAP['/darts-wm-spielplan/']);
   const prFaq = [...TPL.faq.map(([q, a]) => [esc(q), esc(a)]), ...(Pr.faq || [])];
   const prIntro = (TPL.introAdd ? esc(TPL.introAdd) + ' ' : '') + Pr.intro;
   const prLd = [crumbs([['Darts aktuell', home], [Pr.crumb, pUrl]]),
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: Pr.title.split(/ [–:] /)[0], url: SITE + pUrl, applicationCategory: 'GameApplication', operatingSystem: 'Browser', inLanguage: L.locale, offers: { '@type': 'Offer', price: '0', priceCurrency: C === 'nl' ? 'EUR' : 'GBP' } },
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: Pr.title.split(/ [–:] /)[0], url: SITE + pUrl, applicationCategory: 'GameApplication', operatingSystem: 'Browser', inLanguage: L.locale, offers: { '@type': 'Offer', price: '0', priceCurrency: L.currency || (C === 'nl' ? 'EUR' : 'GBP') } },
     { '@context': 'https://schema.org', '@type': 'WebPage', name: Pr.title.split(' | ')[0], url: SITE + pUrl, inLanguage: L.locale, dateModified: TPL.dateModified }];
   if (prFaq.length) prLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', dateModified: TPL.dateModified, mainEntity: prFaq.map(([q, a]) => ({ '@type': 'Question', name: q.replace(/<[^>]+>/g, ''), acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
   const prGuide = Pr.guide ? `<section class="band"><div class="wrap">${Pr.guide}<h2>${Pr.faqH || 'FAQ'}</h2><div class="faq">${prFaq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>` : '';
   const prDesc = TP_LIVE && TP_LIVE.players && Pr.descLive ? Pr.descLive(TP_LIVE.players) : Pr.desc;
   out(`${pUrl.slice(4)}index.html`, tPage({ title: Pr.title, desc: prDesc, url: pUrl, de: '/darts-tippspiel/', ld: prLd },
-    (Pr.cta ? tIntro(Pr.h1, prIntro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${prIntro}</p></div>`, `<p>${prIntro}</p>${C === 'en' ? JOIN_NOW_EN : ''}<div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div><div class="cta-join">${waInvite(C)}</div>${TPL.stats}</div>`) : tIntro(Pr.h1, prIntro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${prIntro}</p></div>`, `<p>${prIntro}</p><div class="cta-join">${waInvite(C)}</div>${TPL.stats}</div>`)) + tSection('tippspiel') + TPL.body + prGuide, ['db', 'tipp']));
+    (Pr.cta ? tIntro(Pr.h1, prIntro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${prIntro}</p></div>`, `<p>${prIntro}</p>${C === 'en' ? JOIN_NOW_EN : BX(C).joinNow ? joinNowFor(L.tz, ...BX(C).joinNow) : ''}<div class="cta-join"><a class="btn-r" href="#tAccount">${Pr.cta[0]} →</a><span>${Pr.cta[1]}</span></div><div class="cta-join">${waInvite(C)}</div>${TPL.stats}</div>`) : tIntro(Pr.h1, prIntro, tCrumbNav([[T.home, home], [Pr.crumb, pUrl]]), [pUrl, Pr.share]).replace(`<p>${prIntro}</p></div>`, `<p>${prIntro}</p><div class="cta-join">${waInvite(C)}</div>${TPL.stats}</div>`)) + tSection('tippspiel') + TPL.body + prGuide, ['db', 'tipp']));
   pages.push({ url: pUrl, pri: '0.8', freq: 'daily' });
   { // Tippabgabe in der Sprache: nur Anmeldung + Tippen (20.12.2026)
     const TA = { en: ['submit-picks/', 'Submit <span>picks</span>', 'Submit picks – Darts Predictor World Championship 2027 | Darts aktuell', 'Straight to your picks: sign in, predict the World Darts Championship and save them with one button.'],
-      nl: ['voorspellen/', 'Voorspellingen <span>invullen</span>', 'Voorspellingen invullen – WK darts poule 2027 | Darts aktuell', 'Direct naar je voorspellingen: inloggen, het WK darts voorspellen en alles met één knop opslaan.'] }[C];
+      nl: ['voorspellen/', 'Voorspellingen <span>invullen</span>', 'Voorspellingen invullen – WK darts poule 2027 | Darts aktuell', 'Direct naar je voorspellingen: inloggen, het WK darts voorspellen en alles met één knop opslaan.'] }[C] || BX(C).ta;
     if (TA) out(`${pUrl.slice(4)}${TA[0]}index.html`, tPage({ title: TA[2], desc: TA[3], url: pUrl + TA[0], de: '/darts-tippspiel/tippabgabe/' },
       tSection('tippspiel').replace('<section class="band tp" id="tippspiel"><div class="wrap">', `<section class="band tp tp-only" id="tippspiel"><div class="wrap"><h1 class="tpo-h">${TA[1]}</h1>`).replace(/<div class="tp-head">[\s\S]*?<\/div>\n/, ''),
       ['db', 'tipp']).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">'));
@@ -938,6 +953,8 @@ const XT = {
         ltTitle: 'WK darts live: uitslagen & stand vandaag | Darts aktuell', ltDesc: 'WK darts 2027 live: alle partijen van de dag met tussenstanden in sets en legs, uitslagen en aanvangstijden – ververst vanzelf.', ltH1: 'WK darts <span>live</span>', ltIntro: 'Alle partijen van de dag met de tussenstand in sets en legs. De pagina ververst elke 30 seconden – laat hem gewoon openstaan.', ltCrumb: 'Live-uitslagen', ltShare: 'WK darts live-uitslagen 🎯' }
 };
 function tm(c, k) { return '£' + Math.round(Number(k) * 1000).toLocaleString(c === 'en' ? 'en-GB' : 'nl-NL'); }
+// ES/FR: Texte der Finish-/Spieler-/Liveticker-Seiten aus scripts/lang/<code>.mjs → xt (Funktion, bekommt die Hilfsfunktionen)
+for (const [c, L] of Object.entries(EXTRA)) if (L && L.xt) XT[c] = L.xt({ lbl, chips, co, tm: k => '£' + Math.round(Number(k) * 1000).toLocaleString(L.locale) });
 const POPULAR = [170, 167, 164, 161, 160, 141, 121, 100, 81, 60, 40, 32];
 // Spieler: Weltrangliste + alle WM-Teilnehmer aus den Paarungen
 const plMap = new Map();
@@ -946,11 +963,11 @@ for (const m of data.matches) for (const n of [m.player1, m.player2]) if (n && !
 if (DRAW) for (const t of DRAW.ties) for (const n of [t.p1, t.p2]) if (!plMap.has(n)) plMap.set(n, { name: n, r: null });
 const players = [...plMap.values()].map(p => ({ ...p, slug: slugify(p.name) })).filter(p => p.slug);
 const { bioBlock, bioLd } = await import('./evergreen.mjs'); // Steckbriefe (nur DE)
-for (const p of players) ALT[`${PL_BASE.de}${p.slug}/`] = { de: `${PL_BASE.de}${p.slug}/`, en: `${PL_BASE.en}${p.slug}/`, nl: `${PL_BASE.nl}${p.slug}/` };
-ALT['/erinnerung-abmelden/'] = { de: '/erinnerung-abmelden/', en: '/en/unsubscribe/', nl: '/nl/afmelden/' };
-ALT['/liveticker/'] = ALT['/liveticker/'] || { de: '/liveticker/', en: PATHS.en['/liveticker/'], nl: PATHS.nl['/liveticker/'] };
+for (const p of players) ALT[`${PL_BASE.de}${p.slug}/`] = altOf(l => `${PL_BASE[l]}${p.slug}/`);
+ALT['/erinnerung-abmelden/'] = altOf(l => BASES.unsub[l]);
+ALT['/liveticker/'] = ALT['/liveticker/'] || altOf(l => l === 'de' ? '/liveticker/' : PATHS[l]['/liveticker/']);
 
-for (const C of ['de', 'en', 'nl']) {
+for (const C of LANG_CODES) {
   const PG = PAGERS[C]; if (!PG) continue;
   const X = XT[C], home = PG.home, coBase = CO_BASE[C], plBase = PL_BASE[C];
   const loc = PG.L.locale, tz = PG.L.tz, rt = PG.L.rt || {};
@@ -997,7 +1014,7 @@ for (const C of ['de', 'en', 'nl']) {
     const neigh = r ? sorted.filter(x => x.r && Math.abs(x.r.rank - r.rank) <= 2 && x !== p) : [];
     const body = `<section class="band"><div class="wrap pl-page">
 <h2>${X.wm}</h2>${ms.length ? `${nextM ? `<p class="pl-next"><b>${X.next}:</b> ${dOf(nextM.starts_at)}, ${tOf(nextM.starts_at)} – ${X.vs} ${esc(nextM.player1 === p.name ? nextM.player2 : nextM.player1)} (${esc(rt[nextM.round] || nextM.round)})${C === 'de' ? ` · ${SESS_L[sessOf(nextM.starts_at)]} · TV: ${TV_DE}` : ''}</p>` : ''}${lost ? `<p class="pl-out">${X.out(rt[lost.round] || lost.round)}</p>` : ''}
-<table class="stack"><thead><tr>${X.th.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : (drawOpp(p.name) ? `<p class="pl-next"><b>${{ de: '1. Runde', en: 'First round', nl: 'Eerste ronde' }[C]}:</b> ${X.vs} <a href="${plBase}${slugify(drawOpp(p.name))}/">${esc(drawOpp(p.name))}</a> – ${{ de: 'Termin folgt', en: 'date to be confirmed', nl: 'datum volgt' }[C]}${(() => { const t = DRAW.ties.find(t => t.p1 === p.name || t.p2 === p.name); return ` · <a href="${WM_MATCH_BASE[C]}${slugify(t.p1)}-vs-${slugify(t.p2)}/">${{ de: 'Vorschau zum Spiel', en: 'Match preview', nl: 'Voorbeschouwing' }[C]}</a> · <a href="${C === 'de' ? '/darts-wm-turnierbaum/' : PATHS[C]['/darts-wm-turnierbaum/']}">${{ de: 'Turnierbaum', en: 'Bracket', nl: 'Toernooischema' }[C]}</a>`; })()}</p>` : `<p>${X.wmNone}</p>`)}
+<table class="stack"><thead><tr>${X.th.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : (drawOpp(p.name) ? `<p class="pl-next"><b>${{ de: '1. Runde', en: 'First round', nl: 'Eerste ronde' }[C] || BX(C).firstRound.r1}:</b> ${X.vs} <a href="${plBase}${slugify(drawOpp(p.name))}/">${esc(drawOpp(p.name))}</a> – ${{ de: 'Termin folgt', en: 'date to be confirmed', nl: 'datum volgt' }[C] || BX(C).firstRound.tbc}${(() => { const t = DRAW.ties.find(t => t.p1 === p.name || t.p2 === p.name); return ` · <a href="${WM_MATCH_BASE[C]}${slugify(t.p1)}-vs-${slugify(t.p2)}/">${{ de: 'Vorschau zum Spiel', en: 'Match preview', nl: 'Voorbeschouwing' }[C] || BX(C).firstRound.preview}</a> · <a href="${C === 'de' ? '/darts-wm-turnierbaum/' : PATHS[C]['/darts-wm-turnierbaum/']}">${{ de: 'Turnierbaum', en: 'Bracket', nl: 'Toernooischema' }[C] || BX(C).firstRound.bracket}</a>`; })()}</p>` : `<p>${X.wmNone}</p>`)}
 ${C === 'de' ? bioBlock(p.slug, esc) : ''}
 ${storyUrl ? `<p><a class="btn-y" href="${storyUrl}">${X.story} ${esc(p.name)}</a></p>` : ''}
 ${neigh.length ? `<h2>${X.neigh}</h2><p class="co-near">${neigh.map(x => `<a href="${plBase}${x.slug}/">${x.r.rank}. ${esc(x.name)}</a>`).join(' ')}</p>` : ''}
@@ -1017,7 +1034,7 @@ ${PG.promo}</div></section>`;
   // Abmeldung von der Tipp-Erinnerung (Link aus der Mail)
   const UN = { de: ['/erinnerung-abmelden/', 'Tipp-Erinnerung abbestellen', 'Erinnerung <span>abbestellen</span>', 'Einen Moment …', 'Erledigt: Du bekommst keine Tipp-Erinnerungen mehr. Einschalten kannst du sie jederzeit wieder im Tippspiel.', 'Der Link ist ungültig oder schon benutzt. Du kannst die Erinnerung im Tippspiel unter deinem Spielernamen ausschalten.', 'Zum Tippspiel', '/darts-tippspiel/'],
     en: ['/en/unsubscribe/', 'Unsubscribe from reminders', 'Stop <span>reminders</span>', 'One moment …', 'Done: you will not get any more reminders. You can switch them back on in the predictor at any time.', 'This link is invalid or was already used. You can switch reminders off in the predictor below your player name.', 'Go to the predictor', '/en/darts-predictor/'],
-    nl: ['/nl/afmelden/', 'Afmelden voor herinneringen', 'Herinneringen <span>uitzetten</span>', 'Een moment …', 'Gelukt: je krijgt geen herinneringen meer. Je kunt ze in de poule altijd weer aanzetten.', 'Deze link is ongeldig of al gebruikt. Je kunt herinneringen in de poule onder je spelersnaam uitzetten.', 'Naar de poule', '/nl/wk-darts-poule/'] }[C];
+    nl: ['/nl/afmelden/', 'Afmelden voor herinneringen', 'Herinneringen <span>uitzetten</span>', 'Een moment …', 'Gelukt: je krijgt geen herinneringen meer. Je kunt ze in de poule altijd weer aanzetten.', 'Deze link is ongeldig of al gebruikt. Je kunt herinneringen in de poule onder je spelersnaam uitzetten.', 'Naar de poule', '/nl/wk-darts-poule/'] }[C] || BX(C).un;
   out(UN[0], P({ title: UN[1] + ' | Darts aktuell', desc: UN[1], url: UN[0], de: '/erinnerung-abmelden/', noindex: true },
     PG.intro(UN[2], '', '', null) + `<section class="band"><div class="wrap"><p id="unsub" class="lt-empty">${UN[3]}</p><p><a class="btn-r" href="${UN[7]}" style="display:inline-block;padding:10px 18px;text-decoration:none;font-weight:700">${UN[6]}</a></p></div></section>
 <script>addEventListener('load',async()=>{const o=document.getElementById('unsub'),t=new URLSearchParams(location.search).get('t'),C=window.DARTS_CONFIG||{};let ok=false;try{if(t&&/^[0-9a-f-]{36}$/i.test(t)&&window.supabase){const sb=window.DARTS_SB||window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey);const r=await sb.rpc('reminder_unsubscribe',{p_token:t});ok=!r.error&&r.data===true}}catch(e){}o.textContent=ok?${JSON.stringify(UN[4])}:${JSON.stringify(UN[5])}})</script>`, ['db']).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'));
@@ -1055,7 +1072,7 @@ const R4 = runde4Pages({ data, DRAW, GER, oom, esc, slugify, write, page, intro,
 { const { affPrivacy } = await import('./affiliate.mjs'); const dp = path.join(OUT, 'datenschutz.html'), add = affPrivacy();
   if (add && fs.existsSync(dp)) { const h = fs.readFileSync(dp, 'utf8'); if (h.includes('<h2>6. Deine Rechte</h2>')) fs.writeFileSync(dp, h.replace('<h2>6. Deine Rechte</h2>', add + '\n<h2>6. Deine Rechte</h2>')); else console.warn('Datenschutz: Stelle für den Affiliate-Absatz nicht gefunden'); } }
 wmIntl({ DRAW, data, oom, esc, slugify, write, crumbs, pages, PAGERS, PATHS, PL_BASE, SITE });
-{ const { wmResultsIntl } = await import('./wm-results-intl.mjs'); console.log('WM-Ergebnisse EN/NL:', wmResultsIntl({ data, esc, slugify, write, crumbs, pages, PAGERS, PL_BASE })); }
+{ const { wmResultsIntl } = await import('./wm-results-intl.mjs'); console.log('WM-Ergebnisse EN/NL/ES/FR:', wmResultsIntl({ data, esc, slugify, write, crumbs, pages, PAGERS, PL_BASE })); }
 const { newsletterPages } = await import('./newsletter.mjs');
 newsletterPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc });
 /* ---------- Dünne Vorlagen-Seiten: noindex,follow und raus aus der Sitemap (17.12.2026) ----------
@@ -1064,10 +1081,12 @@ newsletterPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc });
    Google soll sie nur nicht mehr indexieren. WM-Spielseiten, Spielerseiten der WM-Teilnehmer und alles andere bleiben drin. */
 const WM_SLUGS = new Set([...data.matches.flatMap(m => [m.player1, m.player2]), ...(DRAW ? DRAW.ties.flatMap(t => [t.p1, t.p2]) : [])].filter(n => n && !/^(tbd|tba)$/i.test(n)).map(slugify));
 const STORY_SLUGS = new Set(data.news.map(n => n.slug0 || n.slug).filter(x => /-darts-wm-2027$/.test(x || '')).map(x => x.replace(/-darts-wm-2027$/, '')));
+const reAlt = b => Object.values(b).map(x => x.slice(1, -1).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|');
+const RE_THIN_CO = new RegExp(`^\\/(?:${reAlt(CO_BASE)})\\/\\d+\\/$`), RE_THIN_PL = new RegExp(`^\\/(?:${reAlt(PL_BASE)})\\/([^/]+)\\/$`);
 const isThin = u => {
   if (NEWS_NOINDEX.has(u)) return true;
-  if (/^\/(?:checkout-rechner|en\/darts-checkout-chart|nl\/darts-uitgooi-tabel)\/\d+\/$/.test(u)) return true;
-  const m = u.match(/^\/(?:spieler|en\/players|nl\/spelers)\/([^/]+)\/$/);
+  if (RE_THIN_CO.test(u)) return true;
+  const m = u.match(RE_THIN_PL);
   return m ? !WM_SLUGS.has(m[1]) && !STORY_SLUGS.has(m[1]) : false;
 };
 { const before = pages.length; for (let i = pages.length; i--;) if (isThin(pages[i].url)) pages.splice(i, 1); console.log(`noindex: ${before - pages.length} dünne Seiten aus der Sitemap genommen`); }
@@ -1077,7 +1096,7 @@ const now = new Date().toISOString().slice(0, 10);
 write('robots.txt', `User-agent: *\nDisallow: /admin.html\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/news-sitemap.xml\n`);
 write('404.html', page({ title: 'Seite nicht gefunden | Darts aktuell', desc: 'Diese Seite gibt es nicht (mehr).', url: '/404.html' },
   intro('Daneben <span>geworfen</span>', 'Diese Seite gibt es nicht (mehr). Vielleicht suchst du eines davon:') + `<section class="band"><div class="wrap"><p class="nf-links" id="nfLinks" style="display:flex;flex-wrap:wrap;gap:10px">${[['/', 'Startseite'], ['/liveticker/', 'Liveticker'], ['/darts-wm-spielplan/', 'WM-Spielplan'], ['/darts-wm-ergebnisse/', 'WM-Ergebnisse'], ['/darts-tippspiel/', 'Tippspiel'], ['/pdc-weltrangliste/', 'Weltrangliste'], ['/darts-kurs/', 'Darts-Kurs'], ['/news/', 'News']].map(([u, t]) => `<a class="btn-y" href="${u}">${t}</a>`).join('')}</p></div></section>
-<script>(function(){var l=location.pathname.slice(0,4);var L={'/en/':{h:'Missed <span>the board</span>',p:'This page does not exist (any more). Maybe you are looking for one of these:',a:[['/en/','Home'],['/en/live-scores/','Live scores'],['/en/darts-world-championship-schedule/','World Championship schedule'],['/en/darts-predictor/','Predictor'],['/en/world-darts-championship-results/','Results'],['/en/pdc-order-of-merit/','Order of Merit'],['/en/news/','News']]},'/nl/':{h:'Mis <span>gegooid</span>',p:'Deze pagina bestaat niet (meer). Misschien zoek je een van deze:',a:[['/nl/','Home'],['/nl/live-uitslagen/','Live-uitslagen'],['/nl/wk-darts-speelschema/','WK-speelschema'],['/nl/wk-darts-poule/','Poule'],['/nl/wk-darts-uitslagen/','Uitslagen'],['/nl/pdc-wereldranglijst/','Wereldranglijst'],['/nl/nieuws/','Nieuws']]}}[l];if(!L)return;document.documentElement.lang=l.slice(1,3);var h=document.querySelector('h1');if(h)h.innerHTML=L.h;var p=h&&h.parentNode.querySelector('p');if(p)p.textContent=L.p;document.title=(l==='/en/'?'Page not found':'Pagina niet gevonden')+' | Darts aktuell';document.getElementById('nfLinks').innerHTML=L.a.map(function(x){return '<a class="btn-y" href="'+x[0]+'">'+x[1]+'</a>'}).join('')})()</script>`).replace(/<meta name="robots" content="[^"]*">\n?/, '').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')); // nur ein robots-Tag (vorher zusätzlich max-image-preview)
+<script>(function(){var l=location.pathname.slice(0,4);var L={'/en/':{h:'Missed <span>the board</span>',p:'This page does not exist (any more). Maybe you are looking for one of these:',a:[['/en/','Home'],['/en/live-scores/','Live scores'],['/en/darts-world-championship-schedule/','World Championship schedule'],['/en/darts-predictor/','Predictor'],['/en/world-darts-championship-results/','Results'],['/en/pdc-order-of-merit/','Order of Merit'],['/en/news/','News']]},'/nl/':{h:'Mis <span>gegooid</span>',p:'Deze pagina bestaat niet (meer). Misschien zoek je een van deze:',a:[['/nl/','Home'],['/nl/live-uitslagen/','Live-uitslagen'],['/nl/wk-darts-speelschema/','WK-speelschema'],['/nl/wk-darts-poule/','Poule'],['/nl/wk-darts-uitslagen/','Uitslagen'],['/nl/pdc-wereldranglijst/','Wereldranglijst'],['/nl/nieuws/','Nieuws']]}${Object.entries(EXTRA).filter(([, X]) => X && X.build && X.build.nf404).map(([c, X]) => `,'/${c}/':${JSON.stringify({ ...X.build.nf404, t: X.build.nf404Title })}`).join('')}}[l];if(!L)return;document.documentElement.lang=l.slice(1,3);var h=document.querySelector('h1');if(h)h.innerHTML=L.h;var p=h&&h.parentNode.querySelector('p');if(p)p.textContent=L.p;document.title=(L.t||(l==='/en/'?'Page not found':'Pagina niet gevonden'))+' | Darts aktuell';document.getElementById('nfLinks').innerHTML=L.a.map(function(x){return '<a class="btn-y" href="'+x[0]+'">'+x[1]+'</a>'}).join('')})()</script>`).replace(/<meta name="robots" content="[^"]*">\n?/, '').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">')); // nur ein robots-Tag (vorher zusätzlich max-image-preview)
 /* ---------- „Darts heute“: Seiten für die häufigsten Tages-Suchanfragen ---------- */
 {
   const dayStr = off => new Date(Date.now() + off * 864e5).toLocaleDateString('sv-SE', { timeZone: TZ });
@@ -1310,7 +1329,7 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
 
 // Spielerliste fürs Tippspiel-Dropdown (Weltrangliste + WM-Feld), alle Sprachen
 { const names = [...new Set([...oom.slice(0, 160).map(r => r.player), ...data.matches.flatMap(m => [m.player1, m.player2])].filter(n => n && !/^(tbd|tba|offen)$/i.test(n)))];
-  for (const f of ['index.html', 'en/index.html', 'nl/index.html']) { const ip0 = path.join(OUT, f); if (!fs.existsSync(ip0)) continue;
+  for (const f of ['index.html', ...INTL.map(c => `${c}/index.html`)]) { const ip0 = path.join(OUT, f); if (!fs.existsSync(ip0)) continue;
     const h0 = fs.readFileSync(ip0, 'utf8'); fs.writeFileSync(ip0, h0.replace(/<datalist id="tPlayers">[\s\S]*?<\/datalist>/, `<datalist id="tPlayers">${names.map(n => `<option>${esc(n)}</option>`).join('')}</datalist>`)); } }
 
 /* ---------- Startseite im „App“-Stil (angelehnt an kompakte Tippspiel-Startseiten):
@@ -1337,7 +1356,9 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
       stepsH: 'Eigen <span>poules</span>', stepsS: 'Start een poule voor je club, café of kantoor – jullie eigen stand, gratis en zonder inzet.',
       steps: [['Poule starten', 'Naam invullen, klaar. Kost nog geen minuut.'], ['Link delen', 'Stuur hem via WhatsApp naar je club, vrienden of collega’s.'], ['Tegen elkaar voorspellen', 'Na elke wedstrijd zie je wie bovenaan staat.']],
       stepsC: 'Poule starten', toolsH: 'Zelf <span>gooien</span>', toolsS: 'Handige tools voor je eigen bord.',
-      tools: [['/nl/darts-scorebord/', 'Darts-scorebord', 'Tik op het bord, rest en gemiddelde lopen mee.'], ['/nl/darts-uitgooi-tabel/', 'Uitgooitabel', 'De beste route naar de finish, van 170 tot 2.'], ['/nl/darts-regels/', 'Dartsregels', '501, double-out, sets en legs simpel uitgelegd.']] }
+      tools: [['/nl/darts-scorebord/', 'Darts-scorebord', 'Tik op het bord, rest en gemiddelde lopen mee.'], ['/nl/darts-uitgooi-tabel/', 'Uitgooitabel', 'De beste route naar de finish, van 170 tot 2.'], ['/nl/darts-regels/', 'Dartsregels', '501, double-out, sets en legs simpel uitgelegd.']] },
+    // ES/FR: scripts/lang/<code>.mjs → hl
+    ...Object.fromEntries(Object.entries(EXTRA).filter(([, X]) => X && X.hl).map(([c, X]) => [c, { file: `${c}/index.html`, ...X.hl }]))
   };
   const isoIn = (d, tz) => d.toLocaleDateString('sv-SE', { timeZone: tz });
   const cut = (h, id) => h.replace(new RegExp(`<section[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/div><\\/section>\\n?`), '');
@@ -1414,7 +1435,7 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
 
 /* ---------- Hell/Dunkel-Schalter in allen Seiten ---------- */
 {
-  const TL = { de: ['Hell/Dunkel umschalten'], en: ['Switch light/dark mode'], nl: ['Licht/donker wisselen'] };
+  const TL = { de: ['Hell/Dunkel umschalten'], en: ['Switch light/dark mode'], nl: ['Licht/donker wisselen'], ...Object.fromEntries(Object.entries(EXTRA).filter(([, X]) => X && X.build).map(([c, X]) => [c, [X.build.theme]])) };
   const headJs = `<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>`;
   const btn = lab => `<button type="button" class="themebtn" aria-label="${lab}" title="${lab}" onclick="var h=document.documentElement,c=h.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}"><svg class="th-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><svg class="th-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>`;
   let n = 0;
@@ -1424,7 +1445,7 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
     const lang = (h.match(/<html[^>]*lang="(\w+)/) || [])[1] || 'de'; const lab = (TL[lang] || TL.de)[0];
     const i = h.indexOf('<button type="button" class="burger"'); if (i < 0) continue;
     h = h.slice(0, i) + btn(lab) + h.slice(i);
-    h = h.replace('</li></ul><span class="langsw">', `</li><li class="nv nv-theme">${btn(lab).replace('class="themebtn"', 'class="themebtn themebtn-m"').replace('</button>', `<span>${lab}</span></button>`)}</li></ul><span class="langsw">`);
+    h = h.replace('</li></ul><div class="langsw">', `</li><li class="nv nv-theme">${btn(lab).replace('class="themebtn"', 'class="themebtn themebtn-m"').replace('</button>', `<span>${lab}</span></button>`)}</li></ul><div class="langsw">`);
     h = h.replace(/<head>/, '<head>' + headJs);
     fs.writeFileSync(p, h); n++; } };
   walkT(OUT); console.log('Theme-Schalter:', n, 'Seiten');
@@ -1457,7 +1478,7 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
 /* ---------- Web-App (PWA): Service Worker + „App aufs Handy“-Knopf in allen Seiten (pwa.js, sw.js) – am 28.11. versehentlich verloren, 23.12. zurück ---------- */
 {
   const KEY_ = (cfg.match(/supabaseAnonKey:\s*'([^']+)'/) || [])[1] || '';
-  const pj = fs.readFileSync(path.join(ROOT, 'pwa.js'), 'utf8').split('__SB_URL__').join(URL_ || '').split('__SB_KEY__').join(KEY_);
+  const pj = rd('pwa.js').split('__SB_URL__').join(URL_ || '').split('__SB_KEY__').join(KEY_);
   fs.writeFileSync(path.join(OUT, 'pwa.js'), pj);
   fs.copyFileSync(path.join(ROOT, 'sw.js'), path.join(OUT, 'sw.js'));
   const pv = crypto.createHash('sha1').update(pj).digest('hex').slice(0, 8);
@@ -1482,11 +1503,10 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
   const fileOf = u => path.join(OUT, u.replace(/^\//, ''), 'index.html');
   const indexable = h => !/<meta name="robots" content="[^"]*noindex/.test(h) && !/<meta http-equiv="refresh"/.test(h);
   // 1) Übersichtsseiten ohne hreflang (aus der Startseite abgeleitet bzw. eigene Seiten): gegenseitig verknüpfen
-  const CL = [['/darts-turniere/', '/en/darts-tournaments/', '/nl/darts-toernooien/'], ['/darts-weltmeister/', '/en/world-champions/', '/nl/wereldkampioenen/'],
-    ['/spieler/', '/en/players/', '/nl/spelers/'], ['/darts-wm/', '/en/world-darts-championship/', '/nl/wk-darts/']];
+  const CL = [BASES.tour, BASES.champ, BASES.pl, BASES.wm].map(b => LANG_CODES.map(l => b[l]));
   let nh = 0;
   for (const grp of CL) {
-    const ok = grp.map((u, i) => [['de', 'en', 'nl'][i], u]).filter(([, u]) => fs.existsSync(fileOf(u)) && indexable(fs.readFileSync(fileOf(u), 'utf8')));
+    const ok = grp.map((u, i) => [LANG_CODES[i], u]).filter(([, u]) => u && fs.existsSync(fileOf(u)) && indexable(fs.readFileSync(fileOf(u), 'utf8')));
     if (ok.length < 2) continue;
     const xd = ok.find(([l]) => l === 'de') || ok[0];
     const tags = ok.map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${u}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${xd[1]}">`;
@@ -1501,7 +1521,7 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
     const h = fs.readFileSync(p, 'utf8'); const m = h.match(/<title>([^<]*) \| Darts aktuell<\/title>/);
     if (!m || m[1].replace(/&amp;/g, '&').length + 16 <= 65) continue;
     fs.writeFileSync(p, h.replace(m[0], `<title>${m[1]}</title>`)); nt++; } };
-  if (fs.existsSync(path.join(OUT, 'en'))) walkT(path.join(OUT, 'en'));
+  for (const c of INTL.filter(c => c !== 'nl')) if (fs.existsSync(path.join(OUT, c))) walkT(path.join(OUT, c)); // EN, ES, FR (NL behält den Markenzusatz)
   // 3) Sitemap: Sprachversionen (xhtml:link) aus den hreflang-Angaben der Seiten
   const smP = path.join(OUT, 'sitemap.xml');
   if (fs.existsSync(smP)) {

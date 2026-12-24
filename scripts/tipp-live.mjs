@@ -24,7 +24,8 @@ export async function loadTippLive({ URL_, KEY }) {
   };
 }
 
-const TX = {
+import { langExt } from './i18n.mjs';
+export const TX = {
   de: {
     locale: 'de-DE', tz: 'Europe/Berlin', uhr: ' Uhr', asOf: 'Stand',
     players: 'Mitspieler registriert', tips: 'Tipps abgegeben', active: 'haben schon getippt',
@@ -102,7 +103,8 @@ const TX = {
     fCountA: (st, p, a, t) => `${p} aangemelde deelnemers, ${a} daarvan hebben al voorspeld, samen ${t} voorspellingen. ${st}.`,
     fLockQ: 'Wanneer is de volgende deadline?',
     fLockA: (lock, n) => `De volgende deadline is ${lock}. Dan begint de sessie met ${n === 1 ? 'de volgende wedstrijd' : `de volgende ${n} wedstrijden`}. Tot dan kun je je voorspellingen aanpassen.`
-  }
+  },
+  ...langExt('tippLive')
 };
 
 // c: { live, matches, mCards, esc, lang, rt, now, waInvite, tableUrl, schedUrl }

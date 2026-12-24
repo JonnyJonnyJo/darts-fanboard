@@ -1,15 +1,37 @@
-// Übersetzungen für die internationale Version (/en/ und /nl/).
+// Übersetzungen für die internationale Version (/en/, /nl/, /es/, /fr/).
+// EN und NL stehen hier und in den einzelnen Bau-Skripten; ES und FR stehen KOMPLETT in scripts/lang/es.mjs und scripts/lang/fr.mjs
+// (Anleitung: docs/UEBERSETZUNG-ES-FR.md). Neue Sprache = neue Datei in scripts/lang/ + Eintrag in LANG_CODES.
+import ES from './lang/es.mjs';
+import FR from './lang/fr.mjs';
+
+// EINE zentrale Liste aller Sprachen (Reihenfolge = Reihenfolge im Sprachumschalter und in hreflang)
+export const LANG_CODES = ['de', 'en', 'nl', 'es', 'fr'];
+export const INTL = LANG_CODES.filter(c => c !== 'de');
+// Sprachen mit eigener Sprach-Datei (scripts/lang/<code>.mjs)
+export const EXTRA = { es: ES, fr: FR };
+// Teil einer Sprach-Datei für alle Zusatzsprachen, z. B. langExt('wm') → { es: ES.wm, fr: FR.wm }
+export const langExt = key => Object.fromEntries(Object.entries(EXTRA).filter(([, L]) => L && L[key] !== undefined).map(([c, L]) => [c, L[key]]));
 // Jede Zeile ist [deutscher Text aus der Vorlage, Übersetzung]. Der Build ersetzt exakt diese Texte
 // und meldet eine Warnung, wenn ein Text in der Vorlage nicht mehr vorkommt (dann hier nachziehen).
 
 // Deutsche Adresse → Adresse in der jeweiligen Sprache
 export const PATHS = {
   en: { '/darts-wm-ergebnisse/': '/en/world-darts-championship-results/', '/': '/en/', '/darts-tipps/': '/en/darts-tips/', '/darts-tippspiel/tippabgabe/': '/en/darts-predictor/submit-picks/', '/news/': '/en/news/', '/darts-wm-spielplan/': '/en/darts-world-championship-schedule/', '/darts-tippspiel/': '/en/darts-predictor/', '/darts-tippspiel/tabelle/': '/en/darts-predictor/leaderboard/', '/darts-punkte-rechner/': '/en/darts-scorer/', '/checkout-rechner/': '/en/darts-checkout-chart/', '/pdc-weltrangliste/': '/en/pdc-order-of-merit/', '/liveticker/': '/en/live-scores/', '/darts-regeln/': '/en/darts-rules/', '/newsletter/': '/en/newsletter/', '/darts-wm-auslosung/': '/en/world-darts-championship-draw/', '/darts-wm-turnierbaum/': '/en/world-darts-championship-bracket/', '/darts-wm-turnierbaum/viertel-1/': '/en/world-darts-championship-bracket/quarter-1/', '/darts-wm-turnierbaum/viertel-2/': '/en/world-darts-championship-bracket/quarter-2/', '/darts-wm-turnierbaum/viertel-3/': '/en/world-darts-championship-bracket/quarter-3/', '/darts-wm-turnierbaum/viertel-4/': '/en/world-darts-championship-bracket/quarter-4/', '/darts-wm-turnierbaum/halbfinale-finale/': '/en/world-darts-championship-bracket/semi-finals-final/', '/darts-wm-preisgeld/': '/en/world-darts-championship-prize-money/' },
-  nl: { '/darts-wm-ergebnisse/': '/nl/wk-darts-uitslagen/', '/': '/nl/', '/darts-tipps/': '/nl/darts-tips/', '/darts-tippspiel/tippabgabe/': '/nl/wk-darts-poule/voorspellen/', '/news/': '/nl/nieuws/', '/darts-wm-spielplan/': '/nl/wk-darts-speelschema/', '/darts-tippspiel/': '/nl/wk-darts-poule/', '/darts-tippspiel/tabelle/': '/nl/wk-darts-poule/stand/', '/darts-punkte-rechner/': '/nl/darts-scorebord/', '/checkout-rechner/': '/nl/darts-uitgooi-tabel/', '/pdc-weltrangliste/': '/nl/pdc-wereldranglijst/', '/liveticker/': '/nl/live-uitslagen/', '/darts-regeln/': '/nl/darts-regels/', '/newsletter/': '/nl/nieuwsbrief/', '/darts-wm-auslosung/': '/nl/wk-darts-loting/', '/darts-wm-turnierbaum/': '/nl/wk-darts-toernooischema/', '/darts-wm-turnierbaum/viertel-1/': '/nl/wk-darts-toernooischema/kwart-1/', '/darts-wm-turnierbaum/viertel-2/': '/nl/wk-darts-toernooischema/kwart-2/', '/darts-wm-turnierbaum/viertel-3/': '/nl/wk-darts-toernooischema/kwart-3/', '/darts-wm-turnierbaum/viertel-4/': '/nl/wk-darts-toernooischema/kwart-4/', '/darts-wm-turnierbaum/halbfinale-finale/': '/nl/wk-darts-toernooischema/halve-finales-finale/', '/darts-wm-preisgeld/': '/nl/wk-darts-prijzengeld/' }
+  nl: { '/darts-wm-ergebnisse/': '/nl/wk-darts-uitslagen/', '/': '/nl/', '/darts-tipps/': '/nl/darts-tips/', '/darts-tippspiel/tippabgabe/': '/nl/wk-darts-poule/voorspellen/', '/news/': '/nl/nieuws/', '/darts-wm-spielplan/': '/nl/wk-darts-speelschema/', '/darts-tippspiel/': '/nl/wk-darts-poule/', '/darts-tippspiel/tabelle/': '/nl/wk-darts-poule/stand/', '/darts-punkte-rechner/': '/nl/darts-scorebord/', '/checkout-rechner/': '/nl/darts-uitgooi-tabel/', '/pdc-weltrangliste/': '/nl/pdc-wereldranglijst/', '/liveticker/': '/nl/live-uitslagen/', '/darts-regeln/': '/nl/darts-regels/', '/newsletter/': '/nl/nieuwsbrief/', '/darts-wm-auslosung/': '/nl/wk-darts-loting/', '/darts-wm-turnierbaum/': '/nl/wk-darts-toernooischema/', '/darts-wm-turnierbaum/viertel-1/': '/nl/wk-darts-toernooischema/kwart-1/', '/darts-wm-turnierbaum/viertel-2/': '/nl/wk-darts-toernooischema/kwart-2/', '/darts-wm-turnierbaum/viertel-3/': '/nl/wk-darts-toernooischema/kwart-3/', '/darts-wm-turnierbaum/viertel-4/': '/nl/wk-darts-toernooischema/kwart-4/', '/darts-wm-turnierbaum/halbfinale-finale/': '/nl/wk-darts-toernooischema/halve-finales-finale/', '/darts-wm-preisgeld/': '/nl/wk-darts-prijzengeld/' },
+  ...langExt('paths')
+};
+// Weitere Adress-Stämme je Sprache (Finish-Seiten, Spielerseiten, WM-Spielseiten, Abmeldung, abgeleitete Übersichten)
+export const BASES = {
+  co: { de: '/checkout-rechner/', en: '/en/darts-checkout-chart/', nl: '/nl/darts-uitgooi-tabel/', ...Object.fromEntries(Object.entries(langExt('base')).map(([c, b]) => [c, b.co])) },
+  pl: { de: '/spieler/', en: '/en/players/', nl: '/nl/spelers/', ...Object.fromEntries(Object.entries(langExt('base')).map(([c, b]) => [c, b.pl])) },
+  wm: { de: '/darts-wm/', en: '/en/world-darts-championship/', nl: '/nl/wk-darts/', ...Object.fromEntries(Object.entries(langExt('base')).map(([c, b]) => [c, b.wm])) },
+  unsub: { de: '/erinnerung-abmelden/', en: '/en/unsubscribe/', nl: '/nl/afmelden/', ...Object.fromEntries(Object.entries(langExt('base')).map(([c, b]) => [c, b.unsub])) },
+  tour: { de: '/darts-turniere/', en: '/en/darts-tournaments/', nl: '/nl/darts-toernooien/', ...Object.fromEntries(Object.entries(langExt('base')).map(([c, b]) => [c, b.tour])) },
+  champ: { de: '/darts-weltmeister/', en: '/en/world-champions/', nl: '/nl/wereldkampioenen/', ...Object.fromEntries(Object.entries(langExt('base')).map(([c, b]) => [c, b.champ])) }
 };
 
 // Runden, Bonusfragen und Turniernamen aus der Datenbank (nur Anzeige, gespeichert wird weiter der deutsche Wert)
-const RT = {
+export const RT = {
   en: { '1. Runde': 'Round 1', '2. Runde': 'Round 2', '3. Runde': 'Round 3', 'Achtelfinale': 'Last 16', 'Viertelfinale': 'Quarter-final', 'Halbfinale': 'Semi-final', 'Finale': 'Final', 'Weltmeister': 'World Champion',
     'Abend 1': 'Night 1', 'Abend 2': 'Night 2', 'Abend 3': 'Night 3', 'Abend 4': 'Night 4', 'Abend 5': 'Night 5', 'Abend 6': 'Night 6', 'Abend 7': 'Night 7', 'Abend 8': 'Night 8', 'Abend 9': 'Night 9', 'Abend 10': 'Night 10', 'Abend 11': 'Night 11', 'Abend 12': 'Night 12', 'Abend 13': 'Night 13', 'Abend 14': 'Night 14', 'Abend 15': 'Night 15', 'Abend 16': 'Night 16', 'Abend 17': 'Night 17', 'Play-offs': 'Play-offs', 'Gruppenphase': 'Group stage',
     'Wer wird Weltmeister?': 'Who will be world champion?', 'Wer gewinnt das Bahrain Darts Masters?': 'Who will win the Bahrain Darts Masters?', 'Wer gewinnt das Dubai Darts Masters?': 'Who will win the Dubai Darts Masters?', 'Wer gewinnt die World Masters 2027?': 'Who will win the 2027 World Masters?', 'Wer gewinnt die Premier League 2027?': 'Who will win the 2027 Premier League?', 'Wer ist nach der Ligaphase Tabellenerster?': 'Who will top the table after the league phase?',
@@ -23,7 +45,7 @@ const RT = {
 };
 
 // Texte der Oche-Liga in tippspiel.js (ersetzen den Block /*W*/…/*W*/ als Ganzes)
-const OCHE_W = {
+export const OCHE_W = {
  "en": {
   "cfg": {
    "lang": "en",
@@ -614,7 +636,7 @@ const OCHE_W = {
  }
 };
 
-const EN = {
+export const EN = {
   code: 'en', html: 'en', locale: 'en-GB', og: 'en_GB', tz: 'Europe/London', name: 'English', rt: RT.en,
   // Vorlage index.html
   tpl: [
@@ -811,7 +833,7 @@ const EN = {
   }
 };
 
-const NL = {
+export const NL = {
   code: 'nl', html: 'nl', locale: 'nl-NL', og: 'nl_NL', tz: 'Europe/Amsterdam', name: 'Nederlands', rt: RT.nl,
   tpl: [
     ['<html lang="de">', '<html lang="nl">'],
@@ -1011,7 +1033,14 @@ NL.t = {
   }
 };
 
-export const LANGS = { en: EN, nl: NL };
+// Zusatzsprachen (ES, FR): Struktur wie EN, tippspiel.js-Texte kommen aus ocheW der Sprach-Datei
+const fromExtra = L => ({ ...L, rt: L.rt, js: { ...(L.js || {}), 'tippspiel.js': [[/\/\*W\*\/[\s\S]*?\/\*W\*\//, '/*W*/const W = ' + JSON.stringify(L.ocheW) + ';/*W*/']] } });
+export const LANGS = { en: EN, nl: NL, ...Object.fromEntries(Object.entries(EXTRA).filter(([, L]) => L).map(([c, L]) => [c, fromExtra(L)])) };
+
+// Browser-Skripte (live.js, tabelle.js, pwa.js, nl.js, app.js): Marker /*+LANG:schlüssel*/ in einem Sprach-Objekt
+// wird beim Bauen durch die Einträge der Zusatzsprachen ersetzt (,es:{…},fr:{…}) – Marker direkt hinter den letzten Eintrag setzen (ohne Komma) – Texte aus scripts/lang/<code>.mjs → client.<schlüssel>
+const toSrc = v => typeof v === 'function' || v instanceof RegExp ? v.toString() : Array.isArray(v) ? '[' + v.map(toSrc).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.entries(v).map(([k, x]) => JSON.stringify(k) + ':' + toSrc(x)).join(',') + '}' : JSON.stringify(v);
+export const injectLangs = src => src.replace(/\/\*\+LANG:(\w+)\*\//g, (m, key) => Object.entries(EXTRA).filter(([, L]) => L && L.client && L.client[key] !== undefined).map(([c, L]) => `,${c}:${toSrc(L.client[key])}`).join(''));
 
 // Ersetzt exakt die Texte aus der Liste; fehlende Texte werden gemeldet
 export function applyPairs(src, pairs, label) {

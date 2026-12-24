@@ -1,10 +1,11 @@
 import { bracketPages } from './bracket-pages.mjs';
 import { wmResult } from './wm-result.mjs';
-// WM-Seiten auf Englisch und Niederländisch: Auslosung, Turnierbaum, Preisgeld und eine Seite je Erstrunden-Duell.
+import { INTL, BASES, langExt } from './i18n.mjs';
+// WM-Seiten auf Englisch, Niederländisch (hier) und Spanisch/Französisch (scripts/lang/*.mjs → wm): Auslosung, Turnierbaum, Preisgeld und eine Seite je Erstrunden-Duell.
 // Gegenstück zu wm-extra.mjs (deutsch). Wird aus build.mjs aufgerufen, nachdem PAGERS für en/nl gefüllt ist.
-export const WM_MATCH_BASE = { de: '/darts-wm/', en: '/en/world-darts-championship/', nl: '/nl/wk-darts/' };
+export const WM_MATCH_BASE = BASES.wm;
 
-const X = {
+export const X = {
   en: {
     tv: 'Sky Sports', rounds: ['First round', 'Second round', 'Third round', 'Last 16', 'Quarter-finals', 'Semi-finals', 'Final'],
     sess: ['afternoon session', 'evening session'], when: (d, t, s) => `${d}, ${t} UK time (${s})`,
@@ -126,7 +127,8 @@ const X = {
       faq: [['Hoeveel prijzengeld krijgt de wereldkampioen darts?', 'De wereldkampioen krijgt 1 miljoen pond, de hoogste prijs in het darts. Voor het WK 2026 is de hoofdprijs verdubbeld: daarvoor was die 500.000 pond.'],
         ['Hoe hoog is het totale prijzengeld van het WK darts?', 'In totaal wordt 5 miljoen pond uitgekeerd. Wie in de eerste ronde verliest, krijgt al 15.000 pond.'],
         ['Is er een bonus voor een negendarter?', 'Bij het WK 2026 was er een bonus van 60.000 pond voor een negendarter. Of dat in 2027 zo blijft, bevestigt de PDC voor het begin van het toernooi.']] }
-  }
+  },
+  ...langExt('wm')
 };
 
 export function wmIntl(c) {
@@ -150,7 +152,7 @@ export function wmIntl(c) {
   const faqLd = faq => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const faqHtml = faq => `<div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
 
-  for (const C of ['en', 'nl']) {
+  for (const C of INTL) {
     const PG = PAGERS[C]; if (!PG) continue;
     const x = X[C], MAP = PATHS[C], home = PG.home, loc = PG.L.locale, tz = PG.L.tz;
     const base = WM_MATCH_BASE[C], matchUrl = t => `${base}${slugT(t)}/`;

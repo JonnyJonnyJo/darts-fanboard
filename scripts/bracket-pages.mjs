@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { flagSvg } from './v2.mjs';
+import { langExt } from './i18n.mjs';
 
 const CTRY = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'data', 'countries.json'), 'utf8'));
 
@@ -53,7 +54,8 @@ export const BP_LABELS = {
     sfNote: (a, b) => `Halve finale: winnaar kwart ${a} tegen winnaar kwart ${b}`,
     title: q => `WK darts 2027 toernooischema: ${q} | Darts aktuell`, desc: (q, fav) => `Het toernooischema van het WK darts 2027, ${q}: alle wedstrijden van de eerste ronde tot de kwartfinale${fav ? ` met favoriet ${fav}` : ''} – met uitslagen.`,
     finTitle: 'WK darts 2027: halve finales & finale | Darts aktuell', finDesc: 'De halve finales en de finale van het WK darts 2027 in Alexandra Palace – met uitslagen zodra er gespeeld is.'
-  }
+  },
+  ...langExt('bp')
 };
 
 // ctx: { lang, base, T, slots, mOf, winOf, BEST, rounds, esc, slugify, plBase, matchUrl, write, pages, page(meta, body, scripts), intro(h1, text, crumbHtml, share), crumbNav(items), crumbsLd(items), home, homeLabel, baseCrumb, promo, ger(Set) }

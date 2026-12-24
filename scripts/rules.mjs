@@ -1,5 +1,6 @@
 // Ratgeber-Seite „Darts Regeln“ in drei Sprachen (/darts-regeln/, /en/darts-rules/, /nl/darts-regels/)
-const C = {
+import { LANG_CODES, langExt } from './i18n.mjs';
+export const C = {
   de: {
     url: '/darts-regeln/', crumb: 'Darts Regeln', home: 'Startseite',
     title: 'Darts Regeln einfach erklärt: 501, Double Out, Cricket, Legs & Sätze | Darts aktuell',
@@ -69,10 +70,11 @@ const C = {
       ['Wat gebeurt er bij een bust?', 'Kom je onder 0, houd je 1 over of kom je op 0 zonder dubbel, dan telt de beurt niet en blijft je score zoals hij was.'],
       ['Wat is de hoogste score met drie pijlen?', '180 – drie keer triple 20.']],
     more: 'Meer lezen', links: [['/darts-punkte-rechner/', 'Darts scorebord'], ['/checkout-rechner/', 'Uitgooi-tabel 170 tot 2'], ['/darts-wm-spielplan/', 'WK darts speelschema'], ['/darts-tippspiel/', 'Gratis WK-poule']]
-  }
+  },
+  ...langExt('rules')
 };
 export function rulesPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc, SITE, tippPromo }) {
-  for (const lang of ['de', 'en', 'nl']) {
+  for (const lang of LANG_CODES) {
     const c = C[lang], home = lang === 'de' ? '/' : `/${lang}/`;
     const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
     const art = { '@context': 'https://schema.org', '@type': 'Article', headline: c.title.split(' | ')[0], inLanguage: lang, author: { '@type': 'Person', name: 'Jonas Rembrink' }, publisher: { '@type': 'Organization', name: 'Darts aktuell', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png' } }, mainEntityOfPage: SITE + c.url, dateModified: '2026-12-22' };

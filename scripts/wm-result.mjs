@@ -2,7 +2,8 @@
 // Wird von wm-extra.mjs (DE) und wm-intl.mjs (EN/NL) genutzt. Alles aus `matches` berechnet → der
 // 30-Minuten-Build macht aus einer Vorschau automatisch eine Ergebnisseite.
 
-const TX = {
+import { langExt } from './i18n.mjs';
+export const TX = {
   de: {
     h: 'Ergebnis', loc: 'de-DE', tz: 'Europe/Berlin', uhr: ' Uhr', vs: 'gegen',
     won: (w, s, l) => `<b>${w}</b> gewinnt mit ${s} Sätzen gegen ${l} und steht in der 2. Runde.`,
@@ -56,7 +57,8 @@ const TX = {
     desc: (w, l, s) => `Uitslag WK darts 2027, eerste ronde: ${w} wint met ${s} van ${l}. De volgende tegenstander, datum en de weg in het toernooischema.`,
     faqQ: (a, b) => `Hoe is ${a} tegen ${b} afgelopen?`, faqA: (w, l, s) => `${w} heeft met ${s} in sets van ${l} gewonnen.`,
     faqNextQ: w => `Tegen wie speelt ${w} hierna?`
-  }
+  },
+  ...langExt('wmResult')
 };
 
 // c: { lang, t, nb, data, mOf, esc, plUrl(name), matchUrl(tie), tipUrl, rn(round), sep (':' oder '-'), gbp(n), prize }

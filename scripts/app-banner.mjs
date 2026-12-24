@@ -19,6 +19,7 @@
 // die App-Store-Seite genauso geprüft und iPhones bekommen Banner, Box und App-Store-Link.
 import fs from 'node:fs';
 import path from 'node:path';
+import { langExt } from './i18n.mjs';
 
 export const APP = {
   name: 'dartsaktuell: Live & Tippspiel',
@@ -101,7 +102,7 @@ const box = (st, medium, text) => `<aside class="appbox" aria-label="App ${NAME}
   + `<div class="appbox-t"><b>Hol dir die App</b><span>${text}</span></div>`
   + `<a class="appbox-go" href="${playUrl(medium).replace(/&/g, '&amp;')}" data-app="${medium}" data-social="app-${medium}" rel="noopener">${goLabel(st)}</a></aside>`;
 
-const FOOT = { de: 'App', en: 'App (German)', nl: 'App (Duits)' };
+const FOOT = { de: 'App', en: 'App (German)', nl: 'App (Duits)', ...langExt('appFoot') };
 const FOOT_HOOK = '<p style="margin:8px 0 0"><a href="/ueber-uns/">';
 
 // Nach allen anderen Schritten: Banner, Boxen und Fußlink in die fertigen Seiten setzen
