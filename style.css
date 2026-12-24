@@ -1760,8 +1760,8 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 .k-prog{flex:none;margin-left:auto;font:700 18px Oswald,sans-serif;color:var(--soft);white-space:nowrap}
 .k-stage-h>div{flex:1;min-width:0}
 .k-bar{height:6px;border-radius:9px;background:var(--tint);overflow:hidden;margin:0 0 12px}
-.k-tiles{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0;margin:0}
-@media(min-width:760px){.k-tiles{grid-template-columns:repeat(12,minmax(0,1fr))}}
+.k-tiles{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0;margin:0}
+@media(min-width:760px){.k-tiles{grid-template-columns:repeat(10,minmax(0,1fr))}}
 .k-tile{position:relative;display:flex;align-items:center;justify-content:center;gap:2px;aspect-ratio:1;min-height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);font:700 17px Oswald,sans-serif;transition:transform .12s}
 .k-tile:hover{transform:translateY(-2px);border-color:var(--cta)}
 .k-tile svg{position:absolute;right:3px;top:3px;width:12px;height:12px}
@@ -1771,6 +1771,9 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 @keyframes kring{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--cta) 25%,transparent)}}
 .k-tile.skip{border-style:dashed;color:var(--soft);background:transparent}
 .k-tile.lock{color:var(--soft);opacity:.7}
+.k-tile.add{border-style:dashed;border-color:color-mix(in srgb,var(--cta) 60%,var(--line));color:var(--ink);background:transparent}
+.k-tile.add svg{color:var(--k-gold)}
+.k-mignote p svg{width:14px;height:14px;vertical-align:-2px;color:var(--k-gold)}
 .k-tile.test:not(.done) svg{color:var(--gold)}
 .k-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;color:var(--soft)}
 .k-legend .k-tile{width:18px;min-height:18px;height:18px;border-radius:5px;display:inline-flex;animation:none;margin-right:-8px}
@@ -1805,8 +1808,9 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 .k-tbl summary{cursor:pointer;font-size:14px;color:var(--green-ink);font-weight:700;min-height:44px;display:flex;align-items:center}
 .k-tbl table th,.k-tbl table td{font-size:14px;padding:6px}
 .k-twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.k-mgrid{list-style:none;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;padding:0;margin:0}
-@media(min-width:760px){.k-mgrid{grid-template-columns:repeat(12,minmax(0,1fr))}}
+.k-mgrid{list-style:none;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;padding:0;margin:0}
+@media(min-width:760px){.k-mgrid{grid-template-columns:repeat(20,minmax(0,1fr))}}
+.k-mgrid li svg{max-width:100%;height:auto}
 .k-mgrid li{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--tint);font-size:12px;color:var(--soft);font-weight:700}
 .k-mgrid li.nm{background:color-mix(in srgb,var(--cta) 20%,var(--tint));color:var(--ink)}
 .k-mgrid li[class^=m]{background:transparent}
@@ -2001,6 +2005,7 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
   .k-tm-t{min-width:50px}
 }
 @media(prefers-reduced-motion:reduce){.k-ring-fg,.k-tm-bar{transition:none}}
+@media(max-width:380px){.k-sum{gap:4px 9px}.k-sum span{letter-spacing:.03em}.k-sum>div:not(.k-sum-bar){gap:4px}} /* „Tag 12/100“ + Ziel in einer Zeile bei 360 px */
 /* === KURS END === */
 /* Desktop: Menüleiste mittig zwischen Logo und rechten Knöpfen (23.12.) */
 @media(min-width:1200px){nav ul.nv-l{margin:0 auto;flex:1 1 auto;justify-content:center}}

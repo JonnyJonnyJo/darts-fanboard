@@ -55,7 +55,10 @@
   const medalSvg = (m, size = 28) => m ? `<svg class="k-medal k-m${m}" width="${size}" height="${size}" viewBox="0 0 32 32" role="img" aria-label="${MEDAL[m]}-Medaille"><path d="M10 2h5l3 8h-5zM22 2h-5l-3 8h5z" class="k-ribbon"/><circle cx="16" cy="20" r="10"/><circle cx="16" cy="20" r="6.5" class="k-mi"/></svg>` : '';
 
   /* ---------- Speicher ---------- */
-  const LS = 'darts_kurs_v1', VERSION = 2; // Schlüssel bleibt, Version 2 = Tagesziel (goal, goalToday) + Minuten im Log
+  /* Kurs-Länge (Bauplan v3): 5 Stufen à 20 Tage = 100 Tage. Die tatsächlichen Grenzen kommen, sobald geladen, aus den Daten
+     (stFrom/lastTag in Abschnitt 4) – diese Konstanten sind nur der Rückfallwert und die Grundlage der Migration. */
+  const STUFEN = 5, DPS = 20;
+  const LS = 'darts_kurs_v1', VERSION = 3; // Schlüssel bleibt · v2 = Tagesziel (goal, goalToday) + Minuten im Log · v3 = 100 Tage (Tag-Nummern umgerechnet)
   const blank = () => ({
     v: VERSION, updated: 0, created: Date.now(),
     onboarded: false, hand: 'R', name: '',
@@ -70,13 +73,65 @@
     notice: null,       // Hinweis der adaptiven Logik für den nächsten Tag
     repeatWeek: null, draft: null,
     goal: null,         // Tagesziel in Minuten (15/30/45/60/90), null = noch nicht gewählt
-    goalToday: null     // { date: ISO, min } – „nur heute anders“
+    goalToday: null,    // { date: ISO, min } – „nur heute anders“
+    mig100: null        // nach der Umstellung 60 → 100 Tage: { at, added:[neue Tage, die nicht nachgeholt werden müssen], seen }
   });
-  // Migration: v1 → v2 ohne Datenverlust (alle alten Felder bleiben, neue kommen dazu). Unbekannte neuere Versionen werden nicht verworfen.
+  /* MIGRATION 60 → 100 Tage (v ≤ 2 → v3), Zuordnung laut Bauplan v3 – NICHT abweichen:
+     alter Tag t: Stufe s = ceil(t/12), k = t − (s−1)·12, neue Position p = OLD2NEW[k−1], neuer Tag = (s−1)·20 + p (t > 60 → t + 40).
+     Umgerechnet werden: cur (= Tag nach dem letzten erledigten bzw. übersprungenen alten Tag, damit neue Tage DAVOR nicht nachgeholt
+     werden müssen, neue Tage DANACH aber regulär drankommen), queue, days-Schlüssel, log[].d, tests[].day, draft.day, notice.day/from
+     sowie jede Drill-/Challenge-id t<alt>-dN / t<alt>-c (als Schlüssel oder Wert, überall im Stand). Nicht-Tag-Daten bleiben unverändert.
+     Die Umrechnung ist umkehrbar eindeutig (keine Kollisionen); vor der ersten Migration wird der alte Stand zusätzlich gesichert. */
+  const OLD_DPS = 12, OLD2NEW = [1, 2, 4, 5, 7, 9, 10, 12, 14, 15, 17, 20];
+  const mapTag = t => {
+    if (typeof t === 'string' && /^\d+$/.test(t)) return String(mapTag(+t));
+    if (!Number.isInteger(t) || t < 1) return t;
+    if (t > STUFEN * OLD_DPS) return t + STUFEN * (DPS - OLD_DPS);
+    const s = Math.ceil(t / OLD_DPS), k = t - (s - 1) * OLD_DPS;
+    return (s - 1) * DPS + OLD2NEW[k - 1];
+  };
+  const ID_RE = /^t(\d+)-(d\d+|c)$/;
+  const mapId = v => typeof v === 'string' && ID_RE.test(v) ? v.replace(ID_RE, (m, t, x) => `t${mapTag(+t)}-${x}`) : v;
+  const mapIds = o => Array.isArray(o) ? o.map(mapIds) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [mapId(k), mapIds(v)])) : mapId(o);
+  function migrate100(s) {
+    try { if (!localStorage.getItem(LS + '_v2_backup')) localStorage.setItem(LS + '_v2_backup', JSON.stringify(s)); } catch (e) { /* Sicherung ist nur ein Extra */ }
+    const o = mapIds(s);                                         // alle ids (Schlüssel und Werte)
+    const oldCur = Number.isInteger(+o.cur) ? +o.cur : 1;
+    const days = {};
+    for (const [k, v] of Object.entries(o.days && typeof o.days === 'object' ? o.days : {})) days[mapTag(k)] = v;
+    o.days = days;
+    o.cur = oldCur > 1 ? mapTag(oldCur - 1) + 1 : 1;
+    if (Array.isArray(o.queue)) o.queue = o.queue.map(mapTag);
+    if (Array.isArray(o.log)) for (const l of o.log) if (l && typeof l === 'object') l.d = mapTag(l.d);
+    if (Array.isArray(o.tests)) for (const t of o.tests) if (t && typeof t === 'object' && t.day) t.day = mapTag(t.day);
+    if (o.draft && typeof o.draft === 'object' && o.draft.day) o.draft.day = mapTag(o.draft.day);
+    if (o.notice && typeof o.notice === 'object') {
+      for (const k of ['day', 'from']) if (o.notice[k] != null) o.notice[k] = mapTag(o.notice[k]);
+      // Hinweis für den bisher nächsten Tag gilt jetzt für den neuen nächsten Tag (samt eingeschobenem Schwächen-Modul)
+      const old = mapTag(oldCur), nd = days[old];
+      if (o.notice.day === old && old !== o.cur && !(days[o.cur] && days[o.cur].done) && !(nd && nd.done)) {
+        o.notice.day = o.cur;
+        if (nd && Array.isArray(nd.extra) && nd.extra.length) { const r = days[o.cur] = days[o.cur] || { r: {}, diff: {}, extra: [], noExtra: [] }; r.extra = [...new Set([...(r.extra || []), ...nd.extra])]; nd.extra = []; }
+      }
+    }
+    // neue Tage vor dem aktuellen Tag: offen, freiwillig („Zusatztag“) – nicht nachholen müssen
+    const added = [];
+    if (o.onboarded || (o.log && o.log.length)) {
+      const first = ((+o.startStufe || 1) - 1) * DPS + 1;
+      for (let n = first; n < Math.min(o.cur, STUFEN * DPS + 1); n++) if (!OLD2NEW.includes((n - 1) % DPS + 1) && !(days[n] && days[n].done)) added.push(n);
+      o.mig100 = { at: Date.now(), from: +s.v || 1, added, seen: false };
+    }
+    o.v = VERSION;
+    return o;
+  }
+  // Migration ohne Datenverlust (alle alten Felder bleiben, neue kommen dazu). Idempotent: umgerechnet wird nur bei v < 3.
+  // Unbekannte neuere Versionen werden nicht verworfen.
   const migrate = s => {
     if (!s || typeof s !== 'object' || !(+s.v >= 1)) return blank();
+    if (+s.v < 3) s = migrate100(s);
     const b = blank();
     for (const k of Object.keys(b)) if (s[k] === undefined) s[k] = b[k];
+    if (!s.days || typeof s.days !== 'object') s.days = {};
     if (!Array.isArray(s.queue)) s.queue = [];
     if (!Array.isArray(s.log)) s.log = [];
     if (!GOAL_MIN.includes(s.goal)) s.goal = null;
@@ -85,13 +140,14 @@
     return s;
   };
   let S;
-  let storageOk = true;
-  try { S = migrate(JSON.parse(localStorage.getItem(LS) || 'null')); } catch (e) { S = blank(); storageOk = false; }
+  let storageOk = true, migratedNow = false;
+  try { const raw = JSON.parse(localStorage.getItem(LS) || 'null'); migratedNow = !!(raw && +raw.v >= 1 && +raw.v < 3); S = migrate(raw); } catch (e) { S = blank(); storageOk = false; }
   const save = (touch = true) => {
     if (touch) S.updated = Date.now();
     try { localStorage.setItem(LS, JSON.stringify(S)); storageOk = true; } catch (e) { if (storageOk) toast('Speichern im Browser nicht möglich (privater Modus?). Dein Fortschritt geht beim Schließen verloren.'); storageOk = false; }
     if (touch) Sync.schedule();
   };
+  if (migratedNow) save(false); // umgerechneten Stand sofort sichern (updated bleibt – die Umrechnung ist kein neuer Trainingsstand)
 
   /* ---------- Sync mit dem Tippspiel-Konto (optional) ----------
      Gleicher Supabase-Client/gleiche Auth-Session wie tippspiel.js (window.DARTS_CONFIG, Speicher-Schlüssel des Clients).
@@ -121,7 +177,7 @@
         if (rs && +rs.v >= 1 && (rs.updated || 0) > (S.updated || 0)) {
           S = migrate(rs); save(false); this.at = Date.now(); this.status = 'ok';
           toast('Dein Kursstand wurde aus deinem Konto geladen.'); render();
-        } else if (S.onboarded && (!rs || (S.updated || 0) > (rs.updated || 0))) await this.push();
+        } else if (S.onboarded && (!rs || (S.updated || 0) > (rs.updated || 0) || (+rs.v < VERSION && (S.updated || 0) >= (rs.updated || 0)))) await this.push(); // auch: Konto-Stand auf 100 Tage umgerechnet hochladen
         else { this.at = Date.now(); this.status = 'ok'; }
       } catch (e) { this.status = 'err'; }
       paintSync();
@@ -462,10 +518,15 @@
   /* ================= 4. Kursplan ================= */
   let K = { stufen: [], tage: [], schwaechen: {} };
   const day = n => K.tage.find(t => t.tag === n);
-  /* Anzeige: jeder zählt ab seinem Einstieg bei Tag 1 – intern bleibt n der Inhalts-Tag (1–60). */
-  const kOff = () => Math.max(0, ((S.startStufe || 1) - 1) * 12);
+  // Kurs-Grenzen aus den Daten (Rückfall: 5 Stufen à DPS Tage)
+  const stFrom = s => { const t = K.tage.find(x => x.stufe === s); return t ? t.tag : (s - 1) * DPS + 1; };   // erster Tag der Stufe
+  const lastTag = () => K.tage.length ? K.tage[K.tage.length - 1].tag : STUFEN * DPS;
+  const totTage = () => K.tage.length || STUFEN * DPS;
+  const isAdded = n => !!(S.mig100 && Array.isArray(S.mig100.added) && S.mig100.added.includes(n));   // neuer Zusatztag nach der Umstellung auf 100 Tage
+  /* Anzeige: jeder zählt ab seinem Einstieg bei Tag 1 – intern bleibt n der Inhalts-Tag (1–100). */
+  const kOff = () => Math.max(0, stFrom(S.startStufe || 1) - 1);
   const kNum = n => n > kOff() ? n - kOff() : 'B' + n;
-  const kTot = () => 60 - kOff();
+  const kTot = () => Math.max(1, lastTag() - kOff());
   const kTag = n => n > kOff() ? `Tag ${n - kOff()}` : `Basis-Tag ${n}`;
   const stufe = n => K.stufen.find(s => s.n === n) || { n, name: 'Stufe ' + n };
   const rec = n => (S.days[n] = S.days[n] || { r: {}, diff: {}, extra: [], noExtra: [] });
@@ -481,7 +542,7 @@
   const maxOf = inp => inp.typ === 'treffer' ? inp.von : inp.typ === 'prozent' ? 100 : inp.max || (inp.typ === 'darts' ? 999 : 9999);
   function nextDay() {
     if (S.queue.length) return S.queue[0];
-    for (let n = Math.max(1, S.cur); n <= 60; n++) if (day(n) && !isDone(n) && !(peek(n) && peek(n).skipped)) return n;
+    for (let n = Math.max(1, S.cur), end = lastTag(); n <= end; n++) if (day(n) && !isDone(n) && !(peek(n) && peek(n).skipped)) return n;
     return null;
   }
 
@@ -498,10 +559,13 @@
         Seit v2 (Tagesziel): Drills aus b) sind immer eingeplant, Drills aus c) nur, wenn sie ins Tagesziel passen (sonst unter „Zusatz-Drills“), siehe TAGESPLAN.
      d) Ein Tag ist „stark“, wenn die Challenge Gold ist und alle Drills mit Ziel „schwer“ erreichen. Dann gibt es eine Bonus-Challenge
         (Gold-Wert +15 % bzw. bei „darts“ −15 %). Zwei starke Tage in Folge ⇒ Angebot, den nächsten Tag zu überspringen (nicht vor Testtagen).
-     e) Stufentest (Tag 12/24/36/48/60) bestanden, wenn die Meilenstein-Drills mindestens „normal“ erreichen ODER der Board-Test eine höhere
+     e) Stufentest (letzter Tag jeder Stufe: 20/40/60/80/100, test: true in den Daten) bestanden, wenn die Meilenstein-Drills mindestens „normal“ erreichen ODER der Board-Test eine höhere
         Stufe als die aktuelle ergibt (Stufe 5: Board-Test Stufe 5). Ohne Mess-Drills entscheidet der Board-Test (≥ aktuelle Stufe).
-        Bestanden ⇒ Urkunde + nächste Stufe. Nicht bestanden ⇒ Wiederholungswoche: die 3 schwächsten Tage der Stufe, danach der Test erneut
-        (man darf sich bewusst dagegen entscheiden und weitergehen). */
+        Bestanden ⇒ Urkunde + nächste Stufe. Nicht bestanden ⇒ Wiederholungswoche: die 3 schwächsten absolvierten Tage der Stufe
+        (Tage ohne Ergebnis – übersprungen, vor dem Einstieg, neue Zusatztage – nur, wenn es weniger als 3 absolvierte gibt), danach der
+        Test erneut (man darf sich bewusst dagegen entscheiden und weitergehen).
+     f) Tage vor dem aktuellen Tag (S.cur), die nicht erledigt und nicht in der Warteschlange sind, sind freiwillig (vor der Startstufe,
+        übersprungen oder neue Zusatztage aus der Umstellung auf 100 Tage). */
   const lastGrades = fokus => {
     const by = [], all = [];
     for (let i = S.log.length - 1; i >= 0 && (by.length < 4 || all.length < 4); i--) {
@@ -531,7 +595,7 @@
     if (isDone(n)) return 'done';
     const nx = nextDay();
     if (n === nx || S.queue.includes(n)) return 'active';
-    if (n < (S.startStufe - 1) * 12 + 1 || (peek(n) && peek(n).skipped) || (nx != null && n < nx) || nx == null) return 'optional';
+    if (n < stFrom(S.startStufe) || n < S.cur || (peek(n) && peek(n).skipped) || (nx != null && n < nx) || nx == null) return 'optional';
     return 'preview';
   }
   function freezeDiff(n) {
@@ -708,7 +772,9 @@
         <div class="k-row"><button type="button" class="k-btn k-ghost k-sm" data-act="skipRepeat">Trotzdem zur nächsten Stufe</button></div></div>`);
     }
     if (mode === 'preview') out.push(`<div class="k-note" role="note"><b>Vorschau</b><p>Diesen Tag schaltest du frei, wenn du die Tage davor abgeschlossen hast.${nextDay() ? ` Dein nächster Trainingstag ist <a href="#tag-${nextDay()}">${kTag(nextDay())}</a>.` : ''}</p></div>`);
-    if (mode === 'optional' && !isDone(n)) out.push(`<div class="k-note" role="note"><b>${n < (S.startStufe - 1) * 12 + 1 ? 'Durch die Einstufung übersprungen' : peek(n) && peek(n).skipped ? 'Übersprungen' : 'Freiwillig'}</b><p>Du kannst diesen Tag jederzeit freiwillig trainieren. Dein Plan geht danach normal weiter.</p></div>`);
+    if (mode === 'optional' && !isDone(n)) out.push(isAdded(n) && !(peek(n) && peek(n).skipped)
+      ? `<div class="k-note" role="note"><b>Neuer Zusatztag</b><p>Diesen Tag gibt es seit der Erweiterung auf ${totTage()} Trainingstage. Du hast die Tage drumherum schon geschafft und musst ihn nicht nachholen – trainiere ihn freiwillig, wenn du magst. Dein Plan geht danach normal weiter.</p></div>`
+      : `<div class="k-note" role="note"><b>${n < stFrom(S.startStufe) ? 'Durch die Einstufung übersprungen' : peek(n) && peek(n).skipped ? 'Übersprungen' : 'Freiwillig'}</b><p>Du kannst diesen Tag jederzeit freiwillig trainieren. Dein Plan geht danach normal weiter.</p></div>`);
     return out.join('');
   }
   function lessonHtml(t, r, mode, dis) {
@@ -729,7 +795,7 @@
     if (mode === 'active' || mode === 'optional') freezeDiff(n);
     const r = peek(n) || { r: {}, diff: {} }, st = stufe(t.stufe), P = planFor(n);
     const c = t.challenge;
-    const prev = n > 1 ? n - 1 : null, nxt = n < 60 && day(n + 1) ? n + 1 : null;
+    const prev = n > 1 && day(n - 1) ? n - 1 : null, nxt = day(n + 1) ? n + 1 : null;
     const testT = r.testIdx != null ? S.tests[r.testIdx] : null;
     const restOpen = P.rest.some(d => drillDone(d, r));
     return `<article class="k-day" aria-labelledby="dayH">
@@ -878,9 +944,11 @@
       if (S.cur <= n) S.cur = n + 1;
     } else {
       // Wiederholungswoche: die 3 schwächsten Tage der Stufe (nach Drill-Noten des letzten Durchgangs), dann der Test erneut
-      const from = (st - 1) * 12 + 1, score = d => { const e = [...S.log].reverse().find(l => l.d === d); if (!e) return -1; const g = e.drills.filter(x => x.grade != null && !x.extra); return (g.length ? g.reduce((a, x) => a + x.grade, 0) / g.length : 1.5) + (e.ch && e.ch.medal != null ? e.ch.medal * .2 : 0); };
-      const days = []; for (let d = from; d < n; d++) if (day(d)) days.push(d);
-      const weak = days.sort((a, b) => score(a) - score(b) || a - b).slice(0, 3).sort((a, b) => a - b);
+      const from = stFrom(st), score = d => { const e = [...S.log].reverse().find(l => l.d === d); if (!e) return -1; const g = e.drills.filter(x => x.grade != null && !x.extra); return (g.length ? g.reduce((a, x) => a + x.grade, 0) / g.length : 1.5) + (e.ch && e.ch.medal != null ? e.ch.medal * .2 : 0); };
+      const days = []; for (let d = from; d < n; d++) if (day(d) && day(d).stufe === st) days.push(d);
+      const byScore = arr => arr.sort((a, b) => score(a) - score(b) || a - b);
+      const tried = byScore(days.filter(d => score(d) >= 0)), open = days.filter(d => score(d) < 0);
+      const weak = [...tried, ...open].slice(0, 3).sort((a, b) => a - b);
       for (const d of [...weak, n]) { const r = rec(d); r.done = null; r.r = {}; r.c = null; r.diff = {}; r.read = r.warm = false; r.skipped = false; if (d === n) r.testIdx = null; }
       S.queue = [...weak, n]; S.repeatWeek = { stufe: st, tries: ((S.repeatWeek && S.repeatWeek.tries) || 0) + 1 };
     }
@@ -972,15 +1040,15 @@
   function planHtml() {
     const nx = nextDay();
     return `<div class="k-plan">${[1, 2, 3, 4, 5].map(sn => {
-      const st = stufe(sn), ts = K.tage.filter(t => t.stufe === sn), done = ts.filter(t => isDone(t.tag)).length;
-      return `<section class="k-card k-stage${S.stufeDone[sn] ? ' passed' : ''}" aria-labelledby="st${sn}"><div class="k-stage-h"><span class="k-sno">${sn}</span><div><h3 class="k-h3" id="st${sn}">${esc(st.name)}</h3>${st.ziel ? `<p class="k-small">${esc(st.ziel)}</p>` : ''}</div><span class="k-prog">${done}/${ts.length || 12}</span></div>
-        <div class="k-bar" role="progressbar" aria-label="Stufe ${sn}" aria-valuemin="0" aria-valuemax="12" aria-valuenow="${done}"><i style="width:${done / 12 * 100}%"></i></div>
-        <ol class="k-tiles">${ts.map(t => { const n = t.tag, dn = isDone(n), sk = peek(n) && peek(n).skipped, pre = n < (S.startStufe - 1) * 12 + 1 && !dn, m = bestMedal(n);
-          const cls = [dn ? 'done' : '', n === nx ? 'now' : '', sk || pre ? 'skip' : '', t.test ? 'test' : '', !dn && !sk && !pre && n !== nx && dayMode(n) === 'preview' ? 'lock' : '', m ? 'm' + m : ''].filter(Boolean).join(' ');
-          return `<li><a class="k-tile ${cls}" href="#tag-${n}" aria-label="${kTag(n)}: ${esc(t.titel)}${dn ? ', abgeschlossen' : sk || pre ? ', übersprungen' : n === nx ? ', heute dran' : ''}${m ? ', ' + MEDAL[m] : ''}"><b>${kNum(n)}</b>${t.test ? ICON.flag : dn ? ICON.check : ''}</a></li>`; }).join('')}</ol>
+      const st = stufe(sn), ts = K.tage.filter(t => t.stufe === sn), done = ts.filter(t => isDone(t.tag)).length, all = ts.length || DPS;
+      return `<section class="k-card k-stage${S.stufeDone[sn] ? ' passed' : ''}" aria-labelledby="st${sn}"><div class="k-stage-h"><span class="k-sno">${sn}</span><div><h3 class="k-h3" id="st${sn}">${esc(st.name)}</h3>${st.ziel ? `<p class="k-small">${esc(st.ziel)}</p>` : ''}</div><span class="k-prog">${done}/${all}</span></div>
+        <div class="k-bar" role="progressbar" aria-label="Stufe ${sn}" aria-valuemin="0" aria-valuemax="${all}" aria-valuenow="${done}"><i style="width:${done / all * 100}%"></i></div>
+        <ol class="k-tiles">${ts.map(t => { const n = t.tag, dn = isDone(n), sk = peek(n) && peek(n).skipped, pre = n < stFrom(S.startStufe) && !dn, add = !dn && !sk && !pre && n !== nx && isAdded(n) && dayMode(n) === 'optional', m = bestMedal(n);
+          const cls = [dn ? 'done' : '', n === nx ? 'now' : '', sk || pre ? 'skip' : '', add ? 'add' : '', t.test ? 'test' : '', !dn && !sk && !pre && !add && n !== nx && dayMode(n) === 'preview' ? 'lock' : '', m ? 'm' + m : ''].filter(Boolean).join(' ');
+          return `<li><a class="k-tile ${cls}" href="#tag-${n}" aria-label="${kTag(n)}: ${esc(t.titel)}${dn ? ', abgeschlossen' : sk || pre ? ', übersprungen' : add ? ', neuer Zusatztag, freiwillig' : n === nx ? ', heute dran' : ''}${m ? ', ' + MEDAL[m] : ''}"><b>${kNum(n)}</b>${t.test ? ICON.flag : dn ? ICON.check : add ? ICON.star : ''}</a></li>`; }).join('')}</ol>
         ${st.meilenstein ? `<p class="k-small"><b>Meilenstein:</b> ${esc(st.meilenstein)}</p>` : ''}
         ${S.stufeDone[sn] ? `<button type="button" class="k-btn k-ghost k-sm" data-act="cert" data-v="${sn}">Urkunde Stufe ${sn}</button>` : ''}</section>`;
-    }).join('')}<p class="k-legend"><span class="k-lgi"><span class="k-tile done"></span>abgeschlossen</span> <span class="k-lgi"><span class="k-tile now"></span>dran</span> <span class="k-lgi"><span class="k-tile skip"></span>übersprungen</span> <span class="k-lgi"><span class="k-tile test">${ICON.flag}</span>Stufentest</span></p></div>`;
+    }).join('')}<p class="k-legend"><span class="k-lgi"><span class="k-tile done"></span>abgeschlossen</span> <span class="k-lgi"><span class="k-tile now"></span>dran</span> <span class="k-lgi"><span class="k-tile skip"></span>übersprungen</span> ${S.mig100 && S.mig100.added && S.mig100.added.length ? `<span class="k-lgi"><span class="k-tile add">${ICON.star}</span>neu, freiwillig</span> ` : ''}<span class="k-lgi"><span class="k-tile test">${ICON.flag}</span>Stufentest</span></p></div>`;
   }
   // Liniendiagramm (SVG): eine y-Achse, direkte Beschriftung am Linienende, Tooltip, Tabellenansicht
   function lineChart({ id, series, yUnit, lowerBetter, ref, title }) {
@@ -1026,7 +1094,7 @@
     const first = S.tests[0], lastT = S.tests[S.tests.length - 1];
     return `<div class="k-prog-v">
       <div class="k-kpis">
-        <div class="k-kpi"><span>Trainingstage</span><b>${doneDays.length}<small>/60</small></b></div>
+        <div class="k-kpi"><span>Trainingstage</span><b>${doneDays.length}<small>/${totTage()}</small></b></div>
         <div class="k-kpi k-kpi-fl"><span>Serie</span><b>${ICON.flame}${sk.cur}</b><small>${sk.today ? 'heute erledigt' : sk.cur ? 'heute trainieren hält sie' : 'starte heute'}</small></div>
         <div class="k-kpi"><span>Längste Serie</span><b>${sk.best}</b></div>
         <div class="k-kpi"><span>Medaillen</span><b class="k-kpi-m">${[3, 2, 1].map(m => `<em title="${MEDAL[m]}">${medalSvg(m, 22)}${med[m]}</em>`).join('')}</b></div>
@@ -1035,7 +1103,7 @@
       <section class="k-card">${calendarHtml()}</section>
       <section class="k-card">${weekChart(wk)}</section>
       <section class="k-card">${lineChart({ id: 'chT', title: 'Board-Test: Ø Abstand zum Ziel', yUnit: 'mm', lowerBetter: true, series: [s1, s2] })}
-        ${tests.length < 2 ? '<p class="k-small">Die Kurve wächst mit jedem Stufentest (alle 12 Trainingstage). Du kannst den Board-Test auch zwischendurch unter „Mehr“ machen.</p>' : ''}</section>
+        ${tests.length < 2 ? '<p class="k-small">Die Kurve wächst mit jedem Stufentest (alle ${DPS} Trainingstage). Du kannst den Board-Test auch zwischendurch unter „Mehr“ machen.</p>' : ''}</section>
       <section class="k-card">${lineChart({ id: 'chC', title: 'Challenges: Ergebnis in % vom Gold-Wert', yUnit: '%', ref: 100, series: [{ name: 'Challenge', pts: chPts }] })}</section>
       ${first && lastT && first !== lastT ? `<section class="k-card"><h3 class="k-h3">Start vs. jetzt</h3><div class="k-twin">${resultBoard(first, evalTest(first), 'Einstufung')}${resultBoard(lastT, evalTest(lastT), 'Letzter Test')}</div>${compareHtml(first, lastT)}</section>` : ''}
       <section class="k-card"><h3 class="k-h3">Medaillen-Sammlung</h3><ol class="k-mgrid">${K.tage.map(t => { const m = bestMedal(t.tag); return `<li class="${m ? 'm' + m : isDone(t.tag) ? 'nm' : ''}" title="${kTag(t.tag)}${m ? ': ' + MEDAL[m] : ''}">${m ? medalSvg(m, 26) : `<span>${t.tag}</span>`}</li>`; }).join('')}</ol></section>
@@ -1084,7 +1152,7 @@
     return `<div class="k-card k-welcome">
       <p class="k-eyebrow">Darts-Akademie</p>
       <h2 class="k-h">Dein persönlicher Weg vom Anfänger zum Pro-Training</h2>
-      <p class="k-lead">60 Trainingstage in 5 Stufen. Jeden Tag eine kurze Lektion, Drills mit Zielen und eine Challenge am Board. Der Kurs misst deine Ergebnisse und passt sich an – leichter, wenn es hakt, schneller, wenn du durchstartest.</p>
+      <p class="k-lead">${totTage()} Trainingstage in ${STUFEN} Stufen. Jeden Tag eine kurze Lektion, Drills mit Zielen und eine Challenge am Board. Der Kurs misst deine Ergebnisse und passt sich an – leichter, wenn es hakt, schneller, wenn du durchstartest.</p>
       <ol class="k-how"><li><b>Einstufungstest</b><span>5 Darts auf dein Lieblingsdoppel, 5 auf die T20 – du tippst auf der Scheibe an, wo sie stecken.</span></li><li><b>Dein Plan</b><span>Startstufe, Schwächen und passende Extra-Drills aus deinen Pfeilen.</span></li><li><b>Täglich besser</b><span>Du wählst 15–90 Minuten pro Tag – die App baut daraus deinen Plan. Medaillen, Serie und Stufentests mit Urkunde.</span></li></ol>
       <div class="k-need"><b>Du brauchst:</b> eine Steeldarts-Scheibe (Bullmitte 1,73 m hoch, Abwurflinie 2,37 m entfernt), deine Pfeile und ca. 10 Minuten.</div>
       <div class="k-field"><span>Mit welcher Hand wirfst du?</span><div class="k-seg" role="radiogroup" aria-label="Wurfhand">${[['R', 'Rechts'], ['L', 'Links']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${S.hand === k}" class="${S.hand === k ? 'on' : ''}" data-act="hand" data-v="${k}">${l}</button>`).join('')}</div></div>
@@ -1110,7 +1178,7 @@
     const tabs = [['heute', 'Heute'], ['plan', 'Plan'], ['fortschritt', 'Fortschritt'], ['mehr', 'Mehr']];
     const cur = rt.v === 'tag' ? (rt.n === nx ? 'heute' : 'plan') : rt.v;
     const st = nx ? day(nx).stufe : 5;
-    return `<div class="k-top"><div class="k-sum"><div><span>Stufe</span><b>${st}</b></div><div><span>Tag</span><b>${nx ? kNum(nx) : kTot()}<small>/${kTot()}</small></b></div><div class="k-fl${sk.today ? ' on' : ''}"><span>Serie</span><b>${ICON.flame}${sk.cur}</b></div>${S.goal ? `<div class="k-gl"><span>Ziel</span><b>${goalFor()}<small> Min.</small></b></div>` : ''}<div class="k-sum-bar" aria-hidden="true"><i style="width:${(K.tage.filter(t => isDone(t.tag)).length / 60) * 100}%"></i></div></div>
+    return `<div class="k-top"><div class="k-sum"><div><span>Stufe</span><b>${st}</b></div><div><span>Tag</span><b>${nx ? kNum(nx) : kTot()}<small>/${kTot()}</small></b></div><div class="k-fl${sk.today ? ' on' : ''}"><span>Serie</span><b>${ICON.flame}${sk.cur}</b></div>${S.goal ? `<div class="k-gl"><span>Ziel</span><b>${goalFor()}<small> Min.</small></b></div>` : ''}<div class="k-sum-bar" aria-hidden="true"><i style="width:${(K.tage.filter(t => isDone(t.tag)).length / totTage()) * 100}%"></i></div></div>
       <div class="k-tabs" role="navigation" aria-label="Kurs-Bereiche">${tabs.map(([k, l]) => `<a href="#${k}" class="${cur === k ? 'on' : ''}"${cur === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</div></div>`;
   }
   let lastView = '';
@@ -1130,7 +1198,7 @@
       else if (S.goal == null) { body = goalScreenHtml(); key = 'goal'; }
       else if (rt.v === 'tag') body = dayHtml(rt.n);
       else { const nx = nextDay(); body = nx ? dayHtml(nx) : completeHtml(); }
-      html = headHtml(rt) + `<div class="k-view">${body}</div>`;
+      html = headHtml(rt) + `<div class="k-view">${migNoteHtml(rt.v)}${body}</div>`;
     }
     root.innerHTML = html;
     root.classList.add('k-on');
@@ -1143,6 +1211,13 @@
       lastView = key;
     }
   }
+  // einmaliger Hinweis nach der Umstellung 60 → 100 Tage (nur für Bestandsnutzer, verschwindet nach „Alles klar“)
+  function migNoteHtml(view) {
+    const M = S.mig100; if (!M || M.seen) return '';
+    const a = (M.added || []).length;
+    return `<div class="k-note k-note-good k-mignote" role="note"><b>Neu: Der Kurs hat jetzt ${totTage()} Tage</b><p>Jede Stufe hat jetzt ${DPS} statt 12 Trainingstage – mit neuen Übungen, Spieltagen und Wochen-Checks. Dein Fortschritt, deine Ergebnisse, Medaillen und Urkunden sind komplett übernommen. ${a ? `Die ${a} neuen Tage vor deinem aktuellen Stand musst du nicht nachholen: Sie stehen als freiwillige Zusatztage (${ICON.star}) im Plan.` : 'Die neuen Tage kommen ganz normal in deinem Plan dran.'}</p>
+      <div class="k-row"><button type="button" class="k-btn k-sm" data-act="migSeen">Alles klar</button>${view !== 'plan' ? '<a class="k-btn k-ghost k-sm" href="#plan" data-act="migSeen" data-v="plan">Im Plan ansehen</a>' : ''}</div></div>`;
+  }
   function goalScreenHtml() {
     const cur = goalSel || S.goal || 30, migrated = S.log.length > 0;
     return `<div class="k-card k-goalscreen"><p class="k-eyebrow">${migrated ? 'Neu in der Darts-Akademie' : 'Letzter Schritt'}</p>
@@ -1153,7 +1228,7 @@
       <div class="k-row"><button type="button" class="k-btn k-big" data-act="goalStart">Mit ${cur} Minuten pro Tag starten</button></div></div>`;
   }
   function completeHtml() {
-    return `<div class="k-card k-welcome"><p class="k-eyebrow">Geschafft</p><h2 class="k-h">Alle 60 Trainingstage abgeschlossen</h2><p class="k-lead">Du hast die Darts-Akademie durchgezogen. Halte dein Niveau mit 3–4 Einheiten pro Woche: Tage aus Stufe 4 und 5 kannst du jederzeit im Plan wiederholen.</p>
+    return `<div class="k-card k-welcome"><p class="k-eyebrow">Geschafft</p><h2 class="k-h">Alle ${totTage()} Trainingstage abgeschlossen</h2><p class="k-lead">Du hast die Darts-Akademie durchgezogen. Halte dein Niveau mit 3–4 Einheiten pro Woche: Tage aus Stufe 4 und 5 kannst du jederzeit im Plan wiederholen.</p>
       <div class="k-row"><a class="k-btn" href="#fortschritt">Fortschritt & Urkunden</a><a class="k-btn k-ghost" href="#plan">Zum Plan</a></div></div>`;
   }
   function bindCharts() {
@@ -1220,7 +1295,7 @@
       }
       case 'pickStage': S._pick = +v; render(); break;
       case 'redoPlacement': S.tests.pop(); S._pick = null; startTest('start'); render(); break;
-      case 'startCourse': { const lv = S.tests.length ? evalTest(S.tests[S.tests.length - 1]).level : (S.rec || 1); const p = S._pick && S._pick <= lv ? S._pick : lv; S.rec = lv; S.startStufe = p; S.cur = (p - 1) * 12 + 1; S.onboarded = true; delete S._pick; save(); location.hash = 'heute'; render(); toast(`Los geht's: Stufe ${p}, Tag ${S.cur}.`); break; }
+      case 'startCourse': { const lv = S.tests.length ? evalTest(S.tests[S.tests.length - 1]).level : (S.rec || 1); const p = S._pick && S._pick <= lv ? S._pick : lv; S.rec = lv; S.startStufe = p; S.cur = stFrom(p); S.onboarded = true; delete S._pick; save(); location.hash = 'heute'; render(); toast(`Los geht's: Stufe ${p}, Tag ${kNum(S.cur)}.`); break; }
       case 'read': case 'warm': { if (!n) return; const r = rec(n); r[a] = !r[a]; save(); el.classList.toggle('on', r[a]); el.setAttribute('aria-pressed', r[a]); el.querySelector('span').textContent = a === 'read' ? (r[a] ? 'Gelesen' : 'Lektion gelesen') : (r[a] ? 'Aufgewärmt' : 'Aufwärmen erledigt'); updateDay(n); break; }
       case 'toggle': { const id = el.dataset.id, r = rec(n); if (id === '__c') r.c = r.c ? null : 1; else if (r.r[id]) delete r.r[id]; else r.r[id] = 1; save(); const on = id === '__c' ? !!r.c : !!r.r[id]; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); el.querySelector('span').textContent = on ? 'Erledigt' : ((id === '__c' ? day(n).challenge.eingabe : drillsFor(n).find(d => d.id === id).eingabe).label || 'Als erledigt markieren'); updateDay(n, id); break; }
       case 'step': { const id = el.dataset.id, dn = id === '__bonus' ? bonusDay : n, inEl = (el.closest('.k-num') || root).querySelector('input'); if (!dn || !inEl) return; const cur = inEl.value === '' ? null : +inEl.value; const nv = cur == null ? (+el.dataset.d > 0 ? 1 : 0) : cur + +el.dataset.d; const vv = setVal(id, String(nv), dn); inEl.value = vv ?? ''; if (id !== '__bonus') updateDay(dn, id); else bonusFb(); break; }
@@ -1247,6 +1322,7 @@
       case 'closeDlg': closeDialog(); break;
       case 'repeatPrev': { const d = +v; const r = rec(d); r.done = null; r.r = {}; r.c = null; r.diff = {}; r.read = r.warm = false; S.queue.unshift(d); S.notice = null; save(); location.hash = 'heute'; render(); break; }
       case 'dismissNotice': S.notice = null; save(); render(); break;
+      case 'migSeen': if (S.mig100) S.mig100.seen = true; save(); if (v === 'plan' && location.hash !== '#plan') location.hash = 'plan'; else render(); break;
       case 'skipDay': { const d = +v; rec(d).skipped = true; if (S.cur <= d) S.cur = d + 1; S.notice = null; save(); location.hash = 'heute'; render(); toast(`${kTag(d)} übersprungen – du findest ihn jederzeit im Plan.`); break; }
       case 'skipRepeat': { const last = S.queue[S.queue.length - 1]; S.queue = []; S.repeatWeek = null; if (last && S.cur <= last) S.cur = last + 1; save(); render(); break; }
       case 'dayTest': startTest('tag', +v); render(); break;
@@ -1293,7 +1369,7 @@
     if (S.draft && S.draft.phase) T = S.draft;
     // Empfehlung immer nach der aktuellen Einstufungsregel (alte Stände hatten z. B. Stufe 4 statt 2 gespeichert)
     { const st = [...S.tests].reverse().find(x => x && x.ctx === 'start'); if (st) try { S.rec = evalTest(st).level; } catch (e) { /* alter Test unvollständig */ } }
-    if (S.cur > 60 && !S.queue.length) S.cur = 61;
+    if (S.cur > lastTag() && !S.queue.length) S.cur = lastTag() + 1;
     render();
     Sync.init();
   }).catch(() => { root.innerHTML = '<div class="k-card"><p><b>Der Kurs konnte nicht geladen werden.</b> Prüfe deine Verbindung und versuch es noch einmal.</p><button type="button" class="k-btn" id="kRetry">Erneut laden</button></div>'; document.getElementById('kRetry').onclick = load; });

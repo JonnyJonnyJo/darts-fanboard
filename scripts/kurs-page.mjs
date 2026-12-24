@@ -3,8 +3,10 @@
 // so ist alles auch ohne JavaScript lesbar und für Suchmaschinen sichtbar.
 const FOKUS = { stand: 'Stand', griff: 'Griff', zielen: 'Zielen', wurf: 'Wurf', rhythmus: 'Rhythmus', atmung: 'Atmung', gruppierung: 'Gruppierung', scoring: 'Scoring', doppel: 'Doppel', checkout: 'Checkout', bull: 'Bull', mental: 'Mentales', match: 'Matchplay', test: 'Stufentest' };
 const FAQ = [
-  ['Ist der Darts-Kurs kostenlos?', 'Ja. Die komplette Darts-Akademie mit allen 60 Trainingstagen, dem Einstufungstest und den Urkunden ist kostenlos und ohne Anmeldung nutzbar. Ein Konto brauchst du nur, wenn dein Fortschritt auf mehreren Geräten mitlaufen soll.'],
+  ['Ist der Darts-Kurs kostenlos?', 'Ja. Die komplette Darts-Akademie mit allen 100 Trainingstagen, dem Einstufungstest und den Urkunden ist kostenlos und ohne Anmeldung nutzbar. Ein Konto brauchst du nur, wenn dein Fortschritt auf mehreren Geräten mitlaufen soll.'],
   ['Für wen ist der Kurs gedacht?', 'Für alle, die zu Hause oder im Verein an einer Steeldarts-Scheibe trainieren – vom Einsteiger, der zum ersten Mal einen Trainingsplan nutzt, bis zum Ligaspieler, der seine Doppel und sein Scoring stabilisieren will. Der Einstufungstest sorgt dafür, dass du auf deinem Niveau einsteigst.'],
+  ['Wie lange dauert der ganze Kurs?', 'Der Kurs hat 100 Trainingstage in 5 Stufen à 20 Tage. Jede Stufe endet mit einem Stufentest (Tag 20, 40, 60, 80 und 100). Bei drei bis fünf Einheiten pro Woche bist du etwa fünf bis acht Monate unterwegs. Wer über den Einstufungstest in einer höheren Stufe einsteigt, ist entsprechend schneller durch.'],
+  ['Ich habe mit dem alten 60-Tage-Kurs angefangen – was passiert mit meinem Fortschritt?', 'Nichts geht verloren. Deine erledigten Tage, Ergebnisse, Medaillen, Notizen und Urkunden werden automatisch in den 100-Tage-Plan übernommen. Neue Tage, die vor deinem aktuellen Stand liegen, musst du nicht nachholen – sie stehen als freiwillige Zusatztage im Plan. Weiter geht es mit dem nächsten Tag nach deinem zuletzt erledigten.'],
   ['Wie funktioniert der Einstufungstest?', 'Du wirfst 5 Darts auf ein Doppel deiner Wahl und 5 Darts auf die Triple 20 und tippst auf einer Dartscheibe an, wo jeder Pfeil steckt. Die App misst den Abstand zum Ziel in Millimetern, die Streuung und ob deine Pfeile eher zu hoch, zu tief, links oder rechts landen. Daraus ergeben sich deine Startstufe und deine persönlichen Schwächen-Drills.'],
   ['Wie lange dauert ein Trainingstag?', 'Das bestimmst du: Wähle ein Tagesziel von 15, 30, 45, 60 oder 90 Minuten. Die App stellt daraus deinen Tagesplan zusammen – Aufwärmen, die Kern-Drills und die Challenge sind immer dabei, mit mehr Zeit kommen empfohlene Drills aus dem Drill-Pool des Tages dazu. Dein Tagesziel kannst du jederzeit ändern, auch nur für heute.'],
   ['Reichen 15 Minuten am Tag?', 'Ja. Der 15-Minuten-Plan enthält das Wichtigste des Tages: ein kurzes Aufwärmen, die Kern-Drills und die Challenge. Regelmäßig kurz zu trainieren bringt mehr als selten lange. Wer mehr Zeit hat, holt sich unter „Mehr Zeit? Zusatz-Drills“ weitere Übungen dazu.'],
@@ -18,14 +20,15 @@ export function kursPages({ page, intro, crumbNav, crumbs, write, pages, esc, SI
   const url = '/darts-kurs/';
   const stufen = [1, 2, 3, 4, 5].map(n => (KURS.stufen || []).find(s => s.n === n) || { n, name: 'Stufe ' + n });
   const tage = (KURS.tage || []).slice().sort((a, b) => a.tag - b.tag);
-  const title = 'Darts Kurs: Darts lernen mit Trainingsplan in 60 Tagen | Darts aktuell';
-  const desc = 'Kostenloser Darts-Kurs mit Einstufungstest am Board und täglichem Trainingsplan für 15–90 Minuten, Drills und Challenges: in 5 Stufen vom Anfänger zum Pro-Training. Darts lernen, Doppel und Scoring verbessern.';
+  const N = tage.length || 100, DPS = Math.round(N / 5); // 100 Tage, 20 je Stufe (Bauplan v3)
+  const title = `Darts Kurs: Darts lernen mit Trainingsplan in ${N} Tagen | Darts aktuell`;
+  const desc = `Kostenloser Darts-Kurs: ${N} Trainingstage mit Einstufungstest am Board, täglichem Plan für 15–90 Minuten, Drills und Challenges – in 5 Stufen vom Anfänger zum Pro-Training. Doppel und Scoring verbessern.`;
   const course = {
-    '@context': 'https://schema.org', '@type': 'Course', name: 'Darts-Akademie: Darts lernen in 60 Tagen', description: desc, url: SITE + url,
+    '@context': 'https://schema.org', '@type': 'Course', name: `Darts-Akademie: Darts lernen in ${N} Tagen`, description: desc, url: SITE + url,
     inLanguage: 'de', isAccessibleForFree: true, educationalLevel: 'Anfänger bis Fortgeschrittene',
     provider: { '@type': 'Organization', name: 'Darts aktuell', sameAs: SITE + '/' },
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', category: 'Free', availability: 'https://schema.org/InStock' },
-    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'P60D', inLanguage: 'de' },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: `P${N}D`, inLanguage: 'de' },
     syllabusSections: stufen.map(s => ({ '@type': 'Syllabus', name: `Stufe ${s.n}: ${s.name}`, ...(s.ziel ? { description: s.ziel } : {}) }))
   };
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
@@ -35,7 +38,7 @@ export function kursPages({ page, intro, crumbNav, crumbs, write, pages, esc, SI
     ['Dein Tagesziel', 'Wähle 15–90 Minuten pro Tag – wie bei einer Sprach-App. Aus dem Drill-Pool jedes Tages entsteht dein persönlicher Tagesplan mit Zeitleiste und Timer.'],
     ['Täglich trainieren', 'Jeder Tag: Lektion mit Fehlerbildern und Vertiefungen, Aufwärmen, Drills mit Zielwerten und eine Challenge mit Bronze, Silber oder Gold.'],
     ['Der Plan passt sich an', 'Zu schwer? Die Ziele werden leichter, es gibt Wiederholungen. Zu leicht? Bonus-Challenges und Tage überspringen.'],
-    ['Stufentest & Urkunde', 'Alle 12 Tage zeigt der Board-Test, wie viel enger deine Pfeile liegen. Bestanden heißt: Urkunde und nächste Stufe.']
+    ['Stufentest & Urkunde', `Alle ${DPS} Tage zeigt der Board-Test, wie viel enger deine Pfeile liegen. Bestanden heißt: Urkunde und nächste Stufe.`]
   ];
   const stufenHtml = stufen.map(s => {
     const ts = tage.filter(t => t.stufe === s.n);
@@ -49,7 +52,7 @@ ${ts.length ? `<ol class="kp-days" start="${ts[0].tag}">${ts.map(t => `<li value
 <ol class="kp-how">${how.map(([h, t]) => `<li><b>${esc(h)}</b> ${esc(t)}</li>`).join('')}</ol>
 <p>Du wählst, wie viel Zeit du hast: 15, 30, 45, 60 oder 90 Minuten pro Tag. Kern-Drills und Challenge sind immer dabei, mit mehr Zeit kommen empfohlene und Zusatz-Drills dazu – dein Tagesziel siehst du im Kalender mit einer Flamme, wenn du es erreicht hast.</p>
 <p>Der Kurs ist kostenlos und funktioniert ohne Anmeldung direkt im Browser – am Handy neben der Scheibe genauso wie am Computer. Grundlagen zu Stand, Griff und Atmung findest du auch in unseren <a href="/darts-tipps/">Darts-Tipps</a>, die Wege zum Auschecken in der <a href="/checkout-rechner/">Checkout-Tabelle</a>.</p>
-<h2 id="lehrplan">Der Trainingsplan: 5 Stufen, 60 Tage</h2>
+<h2 id="lehrplan">Der Trainingsplan: 5 Stufen à ${DPS} Tage, ${N} Tage</h2>
 ${stufenHtml}
 <h2>Häufige Fragen</h2>
 <div class="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
@@ -57,7 +60,7 @@ ${tippPromo}
 </div></section>`;
   write('darts-kurs/index.html', page(
     { title, desc, url, ld: [crumbs([['Darts aktuell', '/'], ['Darts-Kurs', url]]), course, faqLd] },
-    intro('Darts-<span>Kurs</span>', 'Darts lernen mit Plan: Einstufungstest am Board, 60 Trainingstage in 5 Stufen, wähle 15–90 Minuten pro Tag – tägliche Drills und Challenges vom Anfänger zum Pro-Training. Kostenlos.', crumbNav([['Startseite', '/'], ['Darts-Kurs', url]]), [url, 'Darts-Kurs: in 60 Tagen vom Anfänger zum Pro-Training 🎯']) + body,
+    intro('Darts-<span>Kurs</span>', `Darts lernen mit Plan: Einstufungstest am Board, ${N} Trainingstage in 5 Stufen à ${DPS} Tage, wähle 15–90 Minuten pro Tag – tägliche Drills und Challenges vom Anfänger zum Pro-Training. Kostenlos.`, crumbNav([['Startseite', '/'], ['Darts-Kurs', url]]), [url, `Darts-Kurs: in ${N} Tagen vom Anfänger zum Pro-Training 🎯`]) + body,
     ['db', 'kurs']));
   pages.push({ url, pri: '0.9', freq: 'weekly' });
 }
