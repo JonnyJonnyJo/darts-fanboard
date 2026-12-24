@@ -803,7 +803,7 @@ ${tPromo}
   // Tippspiel-Tabelle (alle Mitspieler)
   {
     const TB = {
-      en: { t: 'Darts Predictor Leaderboard: all players of the Oche League | Darts aktuell', d: 'The full darts predictor leaderboard: every player from every league with points, exact scores and bonus points – live during the Darts World Championship 2027.', h: 'Predictor <span>Leaderboard</span>', i: 'Every player of the Oche League from all leagues in one ranking – with points, exact scores and bonus points. The table updates itself after every result.', n: 'Leaderboard', p: 'Predictor', load: 'Loading leaderboard …', help: 'Points: exact score, correct winner and bonus questions – the rules are in the <a href="/en/darts-predictor/#konto">predictor under “Profile”</a>. Your private leagues with friends are in the predictor under “Table”.', go: 'Play now', sp: 'WC schedule', share: 'Darts predictor: the full leaderboard 🎯' },
+      en: { t: 'Darts Predictor Leaderboard: Oche League table | Darts aktuell', d: 'The full darts predictor leaderboard: every player from every league with points, exact scores and bonus points – live during the Darts World Championship 2027.', h: 'Predictor <span>Leaderboard</span>', i: 'Every player of the Oche League from all leagues in one ranking – with points, exact scores and bonus points. The table updates itself after every result.', n: 'Leaderboard', p: 'Predictor', load: 'Loading leaderboard …', help: 'Points: exact score, correct winner and bonus questions – the rules are in the <a href="/en/darts-predictor/#konto">predictor under “Profile”</a>. Your private leagues with friends are in the predictor under “Table”.', go: 'Play now', sp: 'WC schedule', share: 'Darts predictor: the full leaderboard 🎯' },
       nl: { t: 'WK Darts Poule Stand: alle deelnemers van de Oche League | Darts aktuell', d: 'De volledige stand van de WK darts poule: alle deelnemers uit alle poules met punten, exacte uitslagen en bonuspunten – live tijdens het WK Darts 2027.', h: 'Poule <span>Stand</span>', i: 'Alle deelnemers van de Oche League uit alle poules in één ranglijst – met punten, exacte uitslagen en bonuspunten. De stand werkt zichzelf bij na elke uitslag.', n: 'Stand', p: 'WK-poule', load: 'Stand wordt geladen …', help: 'Punten: exacte uitslag, juiste winnaar en bonusvragen – de regels staan in de <a href="/nl/wk-darts-poule/#konto">poule onder „Profiel”</a>. Je eigen poules met vrienden zie je in de poule onder „Stand”.', go: 'Nu meedoen', sp: 'WK-speelschema', share: 'WK darts poule: de volledige stand 🎯' }
     }[C];
     const tbUrl = MAP['/darts-tippspiel/tabelle/'], tpUrl = MAP['/darts-tippspiel/'];
@@ -919,7 +919,7 @@ const XT = {
         alts: 'Alternatives', planB: 'If the first dart misses', planBtxt: (f, n, left, r2) => `If ${f} only finds the single ${n}, you are left on <b>${left}</b>. ${r2 ? `Then go ${chips(r2)}.` : 'That is no longer a two-dart finish – use your second dart to leave a good double.'}`,
         setup: 'How to set up a finish', setupTxt: (s) => `Throw ${chips(s.d)} and leave yourself <b>${s.left}</b> – next visit you check it out with ${chips(co.suggest(s.left, 3))}.`,
         near: 'Other scores', calc: 'Checkout calculator', faqQ: v => `How do you check out ${v} in darts?`, faqA: (v, r) => r ? `The best way to check out ${v} is ${lbl(r)}.` : `${v} cannot be checked out with three darts (bogey number).`,
-        plTitle: n => `${n}: Order of Merit, prize money & World Darts Championship 2027 | Darts aktuell`, plDesc: (n, r) => r ? `${n} is number ${r.rank} on the PDC Order of Merit (${tm('en', r.prize_k)}). Every World Championship match, opponent, start time and result at the 2027 World Darts Championship.` : `${n} at the 2027 World Darts Championship: opponents, start times and results.`,
+        plTitle: n => (n.length <= 15 ? `${n}: ranking, results & World Darts Championship 2027` : `${n}: ranking & World Darts Championship 2027`), plDesc: (n, r) => r ? `${n} is number ${r.rank} on the PDC Order of Merit (${tm('en', r.prize_k)}). World Darts Championship 2027 matches, UK start times and results.` : `${n} at the 2027 World Darts Championship: opponents, start times and results.`,
         plLead: (n, r) => r ? `${n} is <b>number ${r.rank}</b> on the PDC Order of Merit with ${tm('en', r.prize_k)} in prize money from the last two years.` : `${n} is in the field for the 2027 World Darts Championship.`, plCrumb: 'Players', mv: m => m > 0 ? ` Up ${m} ${m === 1 ? 'place' : 'places'} since the last update.` : m < 0 ? ` Down ${-m} ${-m === 1 ? 'place' : 'places'} since the last update.` : '',
         wm: 'At the 2027 World Darts Championship', wmNone: 'Not in the field for the 2027 World Darts Championship.', next: 'Next match', out: r => `Knocked out in ${r.toLowerCase()}.`, th: ['Date', 'Time (UK)', 'Round', 'Opponent', 'Result'], vs: 'vs', story: 'More on', neigh: 'Next to him in the rankings', toOom: 'Full Order of Merit', toTipp: 'Predict his matches', pro: 'Professional darts player',
         ltTitle: 'World Darts Championship live scores 2027 | Darts aktuell', ltDesc: 'World Darts Championship 2027 live: every match of the day with live set and leg scores, results and UK start times – updates automatically.', ltH1: 'World Championship <span>live scores</span>', ltIntro: 'Every match of the day with the live score in sets and legs. The page reloads every 30 seconds – just leave it open.', ltCrumb: 'Live scores', ltShare: 'World Darts Championship live scores 🎯' },
@@ -1473,4 +1473,46 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
   const st = await appStoreState();
   const n = appBanner({ OUT, st });
   console.log(`App-Banner: ${st.a || st.i ? 'AN' : 'aus'} (${st.why})${n.pages ? `, Banner ${n.banner}, Boxen ${n.boxes}, Fußlink ${n.foot} Seiten` : ''}`);
+}
+
+/* ---------- SEO (24.12.2026): Sprachverweise für Übersichtsseiten, kürzere EN-Titel, Sprachversionen in der Sitemap ---------- */
+{
+  const fileOf = u => path.join(OUT, u.replace(/^\//, ''), 'index.html');
+  const indexable = h => !/<meta name="robots" content="[^"]*noindex/.test(h) && !/<meta http-equiv="refresh"/.test(h);
+  // 1) Übersichtsseiten ohne hreflang (aus der Startseite abgeleitet bzw. eigene Seiten): gegenseitig verknüpfen
+  const CL = [['/darts-turniere/', '/en/darts-tournaments/', '/nl/darts-toernooien/'], ['/darts-weltmeister/', '/en/world-champions/', '/nl/wereldkampioenen/'],
+    ['/spieler/', '/en/players/', '/nl/spelers/'], ['/darts-wm/', '/en/world-darts-championship/', '/nl/wk-darts/']];
+  let nh = 0;
+  for (const grp of CL) {
+    const ok = grp.map((u, i) => [['de', 'en', 'nl'][i], u]).filter(([, u]) => fs.existsSync(fileOf(u)) && indexable(fs.readFileSync(fileOf(u), 'utf8')));
+    if (ok.length < 2) continue;
+    const xd = ok.find(([l]) => l === 'de') || ok[0];
+    const tags = ok.map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${u}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${xd[1]}">`;
+    for (const [, u] of ok) { const p = fileOf(u); const h = fs.readFileSync(p, 'utf8');
+      if (/<link rel="alternate" hreflang=/.test(h) || !/<link rel="canonical"[^>]*>/.test(h)) continue;
+      fs.writeFileSync(p, h.replace(/(<link rel="canonical"[^>]*>)/, `$1\n${tags}`)); nh++; }
+  }
+  // 2) EN: Google kürzt Titel ab ~60–65 Zeichen – Markenzusatz weglassen, wenn der Titel sonst zu lang ist
+  let nt = 0;
+  const walkT = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name);
+    if (f.isDirectory()) { walkT(p); continue; } if (!f.name.endsWith('.html')) continue;
+    const h = fs.readFileSync(p, 'utf8'); const m = h.match(/<title>([^<]*) \| Darts aktuell<\/title>/);
+    if (!m || m[1].replace(/&amp;/g, '&').length + 16 <= 65) continue;
+    fs.writeFileSync(p, h.replace(m[0], `<title>${m[1]}</title>`)); nt++; } };
+  if (fs.existsSync(path.join(OUT, 'en'))) walkT(path.join(OUT, 'en'));
+  // 3) Sitemap: Sprachversionen (xhtml:link) aus den hreflang-Angaben der Seiten
+  const smP = path.join(OUT, 'sitemap.xml');
+  if (fs.existsSync(smP)) {
+    let sm = fs.readFileSync(smP, 'utf8'), na = 0;
+    if (!sm.includes('xmlns:xhtml')) sm = sm.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"');
+    sm = sm.replace(/<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g, (all, loc, rest) => {
+      if (rest.includes('xhtml:link') || !loc.startsWith(SITE)) return all;
+      const p = fileOf(loc.slice(SITE.length)); if (!fs.existsSync(p)) return all;
+      const alts = [...fs.readFileSync(p, 'utf8').slice(0, 20000).matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+      if (alts.length < 2) return all; na++;
+      return `<url><loc>${loc}</loc>${rest}${alts.map(a => `<xhtml:link rel="alternate" hreflang="${a[1]}" href="${a[2]}"/>`).join('')}</url>`;
+    });
+    fs.writeFileSync(smP, sm);
+    console.log(`SEO: hreflang für ${nh} Übersichtsseiten, ${nt} EN-Titel gekürzt, Sitemap-Sprachversionen für ${na} Adressen`);
+  }
 }

@@ -28,8 +28,8 @@ const C = {
   },
   en: {
     url: '/en/darts-rules/', crumb: 'Darts rules', home: 'Home',
-    title: 'Darts rules explained: 501, double out, legs & sets | Darts aktuell',
-    desc: 'Darts rules for beginners: how 501 works, what double out means, dartboard height and throwing distance, legs and sets, busting and checkouts – short and simple.',
+    title: 'Darts rules explained: 501, double out, legs & sets',
+    desc: 'Darts rules for beginners: how 501 and double out work, dartboard height and oche distance, legs and sets, busting and checkouts – short and simple.',
     h1: 'Darts <span>rules</span>', intro: 'Everything you need for your first game – and to follow the World Darts Championship – in plain English.',
     s: [
       ['Darts in one sentence', 'Each player starts on <b>501</b> and throws three darts per visit. The score is deducted, and the first player to reach exactly <b>zero</b> – finishing on a <b>double</b> – wins the leg.'],

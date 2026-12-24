@@ -10,8 +10,8 @@ const X = {
     sess: ['afternoon session', 'evening session'], when: (d, t, s) => `${d}, ${t} UK time (${s})`,
     whenOpen: 'to follow – the PDC confirms the times with the session schedule', v: 'v', seedNo: n => `seed ${n}`,
     // Spielseite
-    mTitle: (a, b) => `${a} v ${b}: start time, TV & preview | World Darts Championship 2027`,
-    mDesc: (a, b) => `${a} v ${b} in the first round of the 2027 World Darts Championship: start time in UK time, TV channel, world ranking comparison and the route to round two.`,
+    mTitle: (a, b) => [`${a} v ${b}: start time, TV & preview | Worlds 2027`, `${a} v ${b}: World Darts Championship 2027`, `${a} v ${b}: Worlds 2027 preview`].find(t => t.length <= 62) || `${a} v ${b}: Worlds 2027`,
+    mDesc: (a, b) => `${a} v ${b}, 2027 World Darts Championship first round: UK start time, Sky Sports TV, ranking comparison and the road to round two.`,
     mIntro: when => `World Darts Championship 2027, first round. ${when || 'Start time to follow'}. TV: Sky Sports.`,
     mIntroDone: (w, l, s, when) => `World Darts Championship 2027, first round result: ${w} beat ${l} ${s}. Played on ${when}.`,
     mShare: (a, b) => `${a} v ${b} – World Darts Championship 2027`,
@@ -36,7 +36,7 @@ const X = {
     // Auslosung
     draw: { url: '/en/world-darts-championship-draw/', crumb: 'World Championship draw',
       title: 'World Darts Championship 2027 draw: all 64 first-round matches | Darts aktuell',
-      desc: 'The full draw for the 2027 World Darts Championship: all 64 first-round matches, the seeds in each quarter and who Luke Littler, Luke Humphries and Michael van Gerwen play at Ally Pally.',
+      desc: 'The full 2027 World Darts Championship draw: all 64 first-round matches, the seeds and who Luke Littler, Luke Humphries and Michael van Gerwen face.',
       h1: 'World Darts Championship 2027 <span>draw</span>', intro: 'All 64 first-round matches at Alexandra Palace, with the seeds and a preview page for every match.',
       share: 'World Darts Championship 2027: the full draw', h2: 'The draw: all 64 first-round matches',
       lead: (date, sched) => `Drawn on ${date}. Seeds are shown with their seeding in brackets. Start times in UK time are on the <a href="${sched}">World Championship schedule</a>. TV: Sky Sports.`,
@@ -57,7 +57,7 @@ const X = {
       best: n => `Best of ${n} sets`, winner: n => `Winner match ${n}`, open: 'to be decided' },
     // Preisgeld
     prize: { url: '/en/world-darts-championship-prize-money/', crumb: 'World Championship prize money',
-      title: 'World Darts Championship 2027 prize money: £1 million for the winner | Darts aktuell',
+      title: 'World Darts Championship 2027 prize money: £1m for the winner',
       desc: 'World Darts Championship 2027 prize money round by round: £1 million for the champion, £5 million in total and £15,000 for a first-round exit.',
       h1: 'World Darts Championship 2027 <span>prize money</span>', intro: '£1 million for the world champion and £5 million in total. This is what each round pays at Ally Pally.',
       share: 'World Darts Championship 2027: the prize money', th: ['Stage', 'Players', 'Prize money per player'], euro: false,

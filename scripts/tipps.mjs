@@ -35,8 +35,8 @@ const C = {
   },
   en: {
     url: '/en/darts-tips/', crumb: 'Darts tips', home: 'Home',
-    title: 'Darts tips for beginners & advanced players: stance, grip, breathing, practice | Darts aktuell',
-    desc: 'Play better darts: tips on stance, grip, throwing technique, breathing and aiming for beginners – plus practice routines like Bob’s 27, checkout routes and a training plan for advanced players.',
+    title: 'Darts tips for beginners: stance, grip, throw & practice',
+    desc: 'Play better darts: stance, grip, throwing technique and aim for beginners, plus practice routines like Bob’s 27 and a training plan for advanced players.',
     h1: 'Darts tips: <span>get better</span>', intro: 'From the basics to a practice plan – hit treble 20 more often and finish with confidence.',
     s: [
       ['#', 'For beginners'],

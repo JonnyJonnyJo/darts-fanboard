@@ -34,8 +34,8 @@ const TX = {
     elim: (w, rd, o) => `${w} went out ${rd} against ${o}.`,
     champ: w => `${w} is the 2027 world champion.`,
     all: w => `All matches of ${w}`,
-    title: (a, b, s) => `${a} v ${b} ${s}: result and next match | World Darts Championship 2027`,
-    desc: (w, l, s) => `World Darts Championship 2027 first round result: ${w} beat ${l} ${s}. The winner’s next opponent, date and route through the bracket.`,
+    title: (a, b, s) => [`${a} v ${b} ${s}: World Darts Championship 2027 result`, `${a} v ${b} ${s}: Worlds 2027 result & next match`, `${a} v ${b} ${s}: Worlds 2027 result`].find(t => t.length <= 62) || `${a} v ${b} ${s}: result`, // ≤ ~62 Zeichen für Google UK (24.12.2026)
+    desc: (w, l, s) => `World Darts Championship 2027 result: ${w} beat ${l} ${s}. The winner’s next opponent, date and route through the bracket.`,
     faqQ: (a, b) => `What was the result of ${a} v ${b}?`, faqA: (w, l, s) => `${w} beat ${l} ${s} in sets.`,
     faqNextQ: w => `Who does ${w} play next?`
   },

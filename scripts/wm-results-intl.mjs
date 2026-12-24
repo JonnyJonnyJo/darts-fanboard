@@ -7,13 +7,13 @@ const RN = {
 };
 const X = {
   en: { url: '/en/world-darts-championship-results/', crumb: 'Results', hub: ['Worlds 2027', '/en/world-darts-championship/'],
-    title: 'World Darts Championship 2027 results: every score & who is out | Darts aktuell',
-    desc: (n, d) => `All results of the 2027 World Darts Championship at Ally Pally (as of ${d}): ${n} matches played, scores by round, eliminated players and who is still in.`,
+    title: 'World Darts Championship 2027 results: every score & who is out',
+    desc: (n, d) => `All 2027 World Darts Championship results from Ally Pally (as of ${d}): ${n} matches played, scores by round and who is out or still in.`,
     h1: 'World Championship 2027 <span>results</span>', intro: (r, a, f) => `Every score from Ally Pally by round – newest first. ${r ? `Now playing: ${r}; ${a} of ${f} players are still in.` : ''}`,
     stand: (s, d, a) => `As of ${s} (UK time) – ${d} of ${a} scheduled matches finished. Updated every 30 minutes.`,
     open: n => `${n} match${n === 1 ? '' : 'es'} to play`, out: 'Who is out of the World Darts Championship 2027?', alive: 'Still in', outIn: r => `Out in ${r}`,
     stat: 'Highest averages so far', statNote: (n, d) => `Based on ${n} of ${d} finished matches with statistics.`, th: ['Player', 'Average', 'Match'],
-    near: [['Schedule', '/en/darts-world-championship-schedule/'], ['Bracket', '/en/world-darts-championship-bracket/'], ['Live scores', '/en/live-scores/'], ['Prize money', '/en/world-darts-championship-prize-money/'], ['Predictor', '/en/darts-predictor/']],
+    near: [['Schedule', '/en/darts-world-championship-schedule/'], ['Bracket', '/en/world-darts-championship-bracket/'], ['Live scores', '/en/live-scores/'], ['Prize money', '/en/world-darts-championship-prize-money/'], ['Predictor', '/en/darts-predictor/'], ['Darts news', '/en/news/']],
     locale: 'en-GB', tz: 'Europe/London', beat: (w, s, l) => `${w} beat ${l} ${s}` },
   nl: { url: '/nl/wk-darts-uitslagen/', crumb: 'Uitslagen', hub: ['WK 2027', '/nl/wk-darts/'],
     title: 'WK darts 2027 uitslagen: alle wedstrijden & wie is uitgeschakeld | Darts aktuell',

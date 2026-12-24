@@ -17,7 +17,7 @@ const C = {
   en: {
     url: '/en/newsletter/', crumb: 'Newsletter', home: 'Home',
     title: 'Darts newsletter: the week in darts by email | Darts aktuell',
-    desc: 'Free weekly darts newsletter: the big stories from the World Darts Championship and the PDC, what is coming up next and the latest predictor table. Unsubscribe any time.',
+    desc: 'Free weekly darts newsletter: big stories from the World Darts Championship and the PDC, what is coming up and the predictor table. Unsubscribe any time.',
     h1: 'Darts <span>newsletter</span>', intro: 'The week in darts, once a week in your inbox – free and with no bookmaker adverts.',
     get: "What you'll get", items: ['The big darts stories of the week – World Championship, Premier League and every major PDC event', 'The next tournaments and dates', 'The latest predictor table and ideas for your own league'],
     formH: 'Sign up for free', label: 'Your email address', ph: 'name@example.com', btn: 'Sign me up',
