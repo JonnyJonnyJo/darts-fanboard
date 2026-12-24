@@ -462,6 +462,11 @@
   /* ================= 4. Kursplan ================= */
   let K = { stufen: [], tage: [], schwaechen: {} };
   const day = n => K.tage.find(t => t.tag === n);
+  /* Anzeige: jeder zählt ab seinem Einstieg bei Tag 1 – intern bleibt n der Inhalts-Tag (1–60). */
+  const kOff = () => Math.max(0, ((S.startStufe || 1) - 1) * 12);
+  const kNum = n => n > kOff() ? n - kOff() : 'B' + n;
+  const kTot = () => 60 - kOff();
+  const kTag = n => n > kOff() ? `Tag ${n - kOff()}` : `Basis-Tag ${n}`;
   const stufe = n => K.stufen.find(s => s.n === n) || { n, name: 'Stufe ' + n };
   const rec = n => (S.days[n] = S.days[n] || { r: {}, diff: {}, extra: [], noExtra: [] });
   const peek = n => S.days[n] || null;
@@ -692,17 +697,17 @@
     if (mode === 'active' && N && N.type === 'struggle' && N.day === n) {
       const W = K.schwaechen[N.tag] || {};
       out.push(`<div class="k-note k-note-warn" role="note"><b>Zwei Tage in Folge unter dem Ziel – kein Problem, das gehört dazu.</b><p>Heute ist deshalb das Schwächen-Modul <b>${esc(W.titel || TAG_NAME[N.tag])}</b> als Zusatz-Drill dabei. Die Ziele sind automatisch eine Stufe leichter, bis es wieder läuft. Lieber den letzten Tag noch einmal machen?</p>
-        <div class="k-row"><button type="button" class="k-btn k-sm" data-act="repeatPrev" data-v="${N.from}">Tag ${N.from} wiederholen</button><button type="button" class="k-btn k-ghost k-sm" data-act="dismissNotice">Mit Modul weiter</button></div></div>`);
+        <div class="k-row"><button type="button" class="k-btn k-sm" data-act="repeatPrev" data-v="${N.from}">${kTag(N.from)} wiederholen</button><button type="button" class="k-btn k-ghost k-sm" data-act="dismissNotice">Mit Modul weiter</button></div></div>`);
     }
     if (mode === 'active' && N && N.type === 'skip' && N.day === n) {
-      out.push(`<div class="k-note k-note-good" role="note"><b>Zwei starke Tage in Folge!</b><p>Du hast Gold geholt und alle Profi-Ziele geknackt. Wenn sich Tag ${n} zu leicht anfühlt, kannst du ihn überspringen – er bleibt im Plan und du kannst ihn jederzeit nachholen.</p>
-        <div class="k-row"><button type="button" class="k-btn k-sm" data-act="skipDay" data-v="${n}">Tag ${n} überspringen</button><button type="button" class="k-btn k-ghost k-sm" data-act="dismissNotice">Nein, normal weiter</button></div></div>`);
+      out.push(`<div class="k-note k-note-good" role="note"><b>Zwei starke Tage in Folge!</b><p>Du hast Gold geholt und alle Profi-Ziele geknackt. Wenn sich ${kTag(n)} zu leicht anfühlt, kannst du ihn überspringen – er bleibt im Plan und du kannst ihn jederzeit nachholen.</p>
+        <div class="k-row"><button type="button" class="k-btn k-sm" data-act="skipDay" data-v="${n}">${kTag(n)} überspringen</button><button type="button" class="k-btn k-ghost k-sm" data-act="dismissNotice">Nein, normal weiter</button></div></div>`);
     }
     if (mode === 'active' && S.repeatWeek && S.queue.includes(n)) {
       out.push(`<div class="k-note" role="note"><b>Wiederholungswoche Stufe ${S.repeatWeek.stufe}</b><p>Noch ${S.queue.length} ${S.queue.length === 1 ? 'Einheit' : 'Einheiten'}: deine schwächsten Tage der Stufe, danach der Stufentest erneut. So festigst du genau das, was im Test gefehlt hat.</p>
         <div class="k-row"><button type="button" class="k-btn k-ghost k-sm" data-act="skipRepeat">Trotzdem zur nächsten Stufe</button></div></div>`);
     }
-    if (mode === 'preview') out.push(`<div class="k-note" role="note"><b>Vorschau</b><p>Diesen Tag schaltest du frei, wenn du die Tage davor abgeschlossen hast.${nextDay() ? ` Dein nächster Trainingstag ist <a href="#tag-${nextDay()}">Tag ${nextDay()}</a>.` : ''}</p></div>`);
+    if (mode === 'preview') out.push(`<div class="k-note" role="note"><b>Vorschau</b><p>Diesen Tag schaltest du frei, wenn du die Tage davor abgeschlossen hast.${nextDay() ? ` Dein nächster Trainingstag ist <a href="#tag-${nextDay()}">${kTag(nextDay())}</a>.` : ''}</p></div>`);
     if (mode === 'optional' && !isDone(n)) out.push(`<div class="k-note" role="note"><b>${n < (S.startStufe - 1) * 12 + 1 ? 'Durch die Einstufung übersprungen' : peek(n) && peek(n).skipped ? 'Übersprungen' : 'Freiwillig'}</b><p>Du kannst diesen Tag jederzeit freiwillig trainieren. Dein Plan geht danach normal weiter.</p></div>`);
     return out.join('');
   }
@@ -728,7 +733,7 @@
     const testT = r.testIdx != null ? S.tests[r.testIdx] : null;
     const restOpen = P.rest.some(d => drillDone(d, r));
     return `<article class="k-day" aria-labelledby="dayH">
-      <div class="k-daynav"><a class="k-ib" ${prev ? `href="#tag-${prev}"` : 'aria-disabled="true"'} aria-label="Vorheriger Tag">${ICON.back}</a><span>Tag <b>${n}</b> von 60</span><a class="k-ib" ${nxt ? `href="#tag-${nxt}"` : 'aria-disabled="true"'} aria-label="Nächster Tag">${ICON.next}</a></div>
+      <div class="k-daynav"><a class="k-ib" ${prev ? `href="#tag-${prev}"` : 'aria-disabled="true"'} aria-label="Vorheriger Tag">${ICON.back}</a><span>${n > kOff() ? `Tag <b>${kNum(n)}</b> von ${kTot()}` : `Basis-Tag <b>${n}</b>`}</span><a class="k-ib" ${nxt ? `href="#tag-${nxt}"` : 'aria-disabled="true"'} aria-label="Nächster Tag">${ICON.next}</a></div>
       <header class="k-dayhead">
         <p class="k-eyebrow">Stufe ${t.stufe} · ${esc(st.name)}${t.test ? ' · Stufentest' : ''}</p>
         <h2 class="k-h" id="dayH">${esc(t.titel)}</h2>
@@ -756,7 +761,7 @@
       <section class="k-card" aria-labelledby="rH"><h3 class="k-h3" id="rH" tabindex="-1">Reflexion</h3><p>${esc(t.reflexion)}</p>
         <label class="k-vh" for="notiz">Deine Notiz</label><textarea id="notiz" data-note rows="3" placeholder="Deine Gedanken – nur für dich">${esc(r.notiz || '')}</textarea></section>
       ${t.hausaufgabe ? `<aside class="k-card k-hw" aria-label="Hausaufgabe"><p class="k-eyebrow">Hausaufgabe · ohne Board</p><p>${esc(t.hausaufgabe)}</p></aside>` : ''}
-      <div class="k-finish">${mode === 'done' ? `<button type="button" class="k-btn k-ghost" data-act="again" data-v="${n}">Tag nochmal trainieren</button><a class="k-btn" href="#heute">${nextDay() ? `Weiter zu Tag ${nextDay()}` : 'Zur Übersicht'}</a>` : mode === 'preview' ? `<a class="k-btn" href="#heute">Zum aktuellen Tag</a>` : `<p class="k-small" id="finMsg" aria-live="polite"></p><button type="button" class="k-btn k-big" data-act="finish" data-v="${n}">Tag ${n} abschließen</button>`}</div>
+      <div class="k-finish">${mode === 'done' ? `<button type="button" class="k-btn k-ghost" data-act="again" data-v="${n}">Tag nochmal trainieren</button><a class="k-btn" href="#heute">${nextDay() ? `Weiter zu ${kTag(nextDay())}` : 'Zur Übersicht'}</a>` : mode === 'preview' ? `<a class="k-btn" href="#heute">Zum aktuellen Tag</a>` : `<p class="k-small" id="finMsg" aria-live="polite"></p><button type="button" class="k-btn k-big" data-act="finish" data-v="${n}">${kTag(n)} abschließen</button>`}</div>
     </article>`;
   }
   const varHtml = (d, df) => {
@@ -854,7 +859,7 @@
         if (K.schwaechen[tg]) { const rn = rec(nx); if (!rn.extra.includes(tg)) rn.extra.push(tg); S.notice = { type: 'struggle', day: nx, from: n, tag: tg }; }
         msgs.push('Zwei Tage in Folge unter dem Ziel: Morgen gibt es ein passendes Schwächen-Modul und leichtere Ziele.');
       } else if (verfehlt) msgs.push('Heute lag einiges unter dem Ziel. Bleib dran – die Ziele passen sich deinem Stand an.');
-      if (stark && prevE && prevE.stark && nx && day(nx) && !day(nx).test && !S.queue.length) { S.notice = { type: 'skip', day: nx }; msgs.push(`Zwei starke Tage in Folge – du kannst Tag ${nx} überspringen, wenn du willst.`); }
+      if (stark && prevE && prevE.stark && nx && day(nx) && !day(nx).test && !S.queue.length) { S.notice = { type: 'skip', day: nx }; msgs.push(`Zwei starke Tage in Folge – du kannst ${kTag(nx)} überspringen, wenn du willst.`); }
       if (!verfehlt && !stark) msgs.push('Solider Tag. Genau so entsteht Konstanz.');
     }
     if (S.repeatWeek && !S.queue.length && !t.test) S.repeatWeek = null;
@@ -904,10 +909,10 @@
       : `<div class="k-note k-note-warn"><b>Stufe ${testOut.st} noch nicht ganz geschafft.</b><p>Der Meilenstein ist noch nicht erreicht (Board-Test: Stufe ${testOut.ev.level}). Das ist normal – fast jeder braucht für eine Stufe mal eine Extrarunde. Jetzt folgt eine Wiederholungswoche mit deinen ${S.queue.length - 1} schwächsten Tagen, dann der Test erneut.</p></div>`;
     const bonus = stark && c && c.medaillen && !t.test ? (() => { const g = c.medaillen.gold, lo = low(c.eingabe); let z = lo ? Math.max(1, Math.floor(g * 0.85)) : Math.ceil(g * 1.15); z = Math.min(z, maxOf(c.eingabe)); rec(n).bonus = rec(n).bonus || { ziel: z, v: null }; bonusDay = n; save(false); return `<div class="k-note k-note-good"><b>${ICON.star} Bonus-Challenge freigeschaltet</b><p>Gold war dir zu wenig? Wiederhole „${esc(c.titel)}“ mit dem Ziel <b>${esc(goalText(c.eingabe, z))}</b>.</p>${inputHtml('__bonus', c.eingabe, rec(n).bonus.v, false)}<div class="k-fbw" id="fb-bonus"></div></div>`; })() : '';
     openDialog(`<div class="k-celebrate${reduced() ? '' : ' anim'}" aria-hidden="true">${e.ch && e.ch.medal ? medalSvg(e.ch.medal, 84) : `<span class="k-bigcheck">${ICON.check}</span>`}</div>
-      <h2 class="k-h">Tag ${n} geschafft!</h2>
+      <h2 class="k-h">${kTag(n)} geschafft!</h2>
       <ul class="k-sumlist">${core.length ? `<li>${core.filter(d => d.met).length} von ${core.length} Drill-Zielen erreicht</li>` : ''}${e.ch && e.ch.v != null ? `<li>Challenge: ${e.ch.v} ${UNIT[e.ch.typ] || ''} – ${e.ch.medal ? MEDAL[e.ch.medal] : 'keine Medaille'}</li>` : ''}<li>${ICON.clock} ${e.min} Min. trainiert · ${dayMin(e.date) >= e.goal ? `Tagesziel (${e.goal} Min.) erreicht` : `Tagesziel ${e.goal} Min. – heute ${dayMin(e.date)} Min.`}</li><li>${ICON.flame} Serie: ${streak} ${streak === 1 ? 'Tag' : 'Tage'}</li></ul>
       ${msgs.map(m => `<p>${esc(m)}</p>`).join('')}${testHtml2}${bonus}
-      <div class="k-row"><button type="button" class="k-btn" data-act="closeGo" data-v="${nx || ''}">${nx ? `Weiter zu Tag ${nx}` : 'Zum Fortschritt'}</button><button type="button" class="k-btn k-ghost" data-act="closeGo" data-v="fortschritt">Fortschritt</button></div>`, 'k-dlg-fin', () => { bonusDay = null; render(); });
+      <div class="k-row"><button type="button" class="k-btn" data-act="closeGo" data-v="${nx || ''}">${nx ? `Weiter zu ${kTag(nx)}` : 'Zum Fortschritt'}</button><button type="button" class="k-btn k-ghost" data-act="closeGo" data-v="fortschritt">Fortschritt</button></div>`, 'k-dlg-fin', () => { bonusDay = null; render(); });
   }
 
   /* ================= 5. Fortschritt ================= */
@@ -972,7 +977,7 @@
         <div class="k-bar" role="progressbar" aria-label="Stufe ${sn}" aria-valuemin="0" aria-valuemax="12" aria-valuenow="${done}"><i style="width:${done / 12 * 100}%"></i></div>
         <ol class="k-tiles">${ts.map(t => { const n = t.tag, dn = isDone(n), sk = peek(n) && peek(n).skipped, pre = n < (S.startStufe - 1) * 12 + 1 && !dn, m = bestMedal(n);
           const cls = [dn ? 'done' : '', n === nx ? 'now' : '', sk || pre ? 'skip' : '', t.test ? 'test' : '', !dn && !sk && !pre && n !== nx && dayMode(n) === 'preview' ? 'lock' : '', m ? 'm' + m : ''].filter(Boolean).join(' ');
-          return `<li><a class="k-tile ${cls}" href="#tag-${n}" aria-label="Tag ${n}: ${esc(t.titel)}${dn ? ', abgeschlossen' : sk || pre ? ', übersprungen' : n === nx ? ', heute dran' : ''}${m ? ', ' + MEDAL[m] : ''}"><b>${n}</b>${t.test ? ICON.flag : dn ? ICON.check : ''}</a></li>`; }).join('')}</ol>
+          return `<li><a class="k-tile ${cls}" href="#tag-${n}" aria-label="${kTag(n)}: ${esc(t.titel)}${dn ? ', abgeschlossen' : sk || pre ? ', übersprungen' : n === nx ? ', heute dran' : ''}${m ? ', ' + MEDAL[m] : ''}"><b>${kNum(n)}</b>${t.test ? ICON.flag : dn ? ICON.check : ''}</a></li>`; }).join('')}</ol>
         ${st.meilenstein ? `<p class="k-small"><b>Meilenstein:</b> ${esc(st.meilenstein)}</p>` : ''}
         ${S.stufeDone[sn] ? `<button type="button" class="k-btn k-ghost k-sm" data-act="cert" data-v="${sn}">Urkunde Stufe ${sn}</button>` : ''}</section>`;
     }).join('')}<p class="k-legend"><span class="k-lgi"><span class="k-tile done"></span>abgeschlossen</span> <span class="k-lgi"><span class="k-tile now"></span>dran</span> <span class="k-lgi"><span class="k-tile skip"></span>übersprungen</span> <span class="k-lgi"><span class="k-tile test">${ICON.flag}</span>Stufentest</span></p></div>`;
@@ -1015,9 +1020,9 @@
     const mins = S.log.reduce((a, l) => a + entryMin(l), 0);
     const wk = weekMins(8), thisWeek = wk[wk.length - 1].m;
     const tests = S.tests.map((t, i) => ({ t, e: evalTest(t), i }));
-    const s1 = { name: 'Doppel', pts: tests.filter(x => x.e.d.score != null).map(x => ({ x: x.i, y: x.e.d.score, xl: fmtShort(x.t.ts), tl: (x.t.ctx === 'start' ? 'Einstufung' : x.t.day ? 'Tag ' + x.t.day : 'Test') + ' ' + fmtShort(x.t.ts) })) };
-    const s2 = { name: 'T20', pts: tests.filter(x => x.e.t.score != null).map(x => ({ x: x.i, y: x.e.t.score, xl: fmtShort(x.t.ts), tl: (x.t.ctx === 'start' ? 'Einstufung' : x.t.day ? 'Tag ' + x.t.day : 'Test') + ' ' + fmtShort(x.t.ts) })) };
-    const chPts = S.log.filter(l => l.ch && l.ch.v != null && l.ch.gold).map((l, i) => ({ x: i, y: Math.min(200, l.ch.typ === 'darts' ? (l.ch.gold / Math.max(1, l.ch.v)) * 100 : (l.ch.v / l.ch.gold) * 100), xl: 'T' + l.d, tl: 'Tag ' + l.d + ' ' + fmtShort(l.ts) }));
+    const s1 = { name: 'Doppel', pts: tests.filter(x => x.e.d.score != null).map(x => ({ x: x.i, y: x.e.d.score, xl: fmtShort(x.t.ts), tl: (x.t.ctx === 'start' ? 'Einstufung' : x.t.day ? kTag(x.t.day) : 'Test') + ' ' + fmtShort(x.t.ts) })) };
+    const s2 = { name: 'T20', pts: tests.filter(x => x.e.t.score != null).map(x => ({ x: x.i, y: x.e.t.score, xl: fmtShort(x.t.ts), tl: (x.t.ctx === 'start' ? 'Einstufung' : x.t.day ? kTag(x.t.day) : 'Test') + ' ' + fmtShort(x.t.ts) })) };
+    const chPts = S.log.filter(l => l.ch && l.ch.v != null && l.ch.gold).map((l, i) => ({ x: i, y: Math.min(200, l.ch.typ === 'darts' ? (l.ch.gold / Math.max(1, l.ch.v)) * 100 : (l.ch.v / l.ch.gold) * 100), xl: 'T' + kNum(l.d), tl: kTag(l.d) + ' ' + fmtShort(l.ts) }));
     const first = S.tests[0], lastT = S.tests[S.tests.length - 1];
     return `<div class="k-prog-v">
       <div class="k-kpis">
@@ -1030,10 +1035,10 @@
       <section class="k-card">${calendarHtml()}</section>
       <section class="k-card">${weekChart(wk)}</section>
       <section class="k-card">${lineChart({ id: 'chT', title: 'Board-Test: Ø Abstand zum Ziel', yUnit: 'mm', lowerBetter: true, series: [s1, s2] })}
-        ${tests.length < 2 ? '<p class="k-small">Die Kurve wächst mit jedem Stufentest (Tag 12, 24, 36 …). Du kannst den Board-Test auch zwischendurch unter „Mehr“ machen.</p>' : ''}</section>
+        ${tests.length < 2 ? '<p class="k-small">Die Kurve wächst mit jedem Stufentest (alle 12 Trainingstage). Du kannst den Board-Test auch zwischendurch unter „Mehr“ machen.</p>' : ''}</section>
       <section class="k-card">${lineChart({ id: 'chC', title: 'Challenges: Ergebnis in % vom Gold-Wert', yUnit: '%', ref: 100, series: [{ name: 'Challenge', pts: chPts }] })}</section>
       ${first && lastT && first !== lastT ? `<section class="k-card"><h3 class="k-h3">Start vs. jetzt</h3><div class="k-twin">${resultBoard(first, evalTest(first), 'Einstufung')}${resultBoard(lastT, evalTest(lastT), 'Letzter Test')}</div>${compareHtml(first, lastT)}</section>` : ''}
-      <section class="k-card"><h3 class="k-h3">Medaillen-Sammlung</h3><ol class="k-mgrid">${K.tage.map(t => { const m = bestMedal(t.tag); return `<li class="${m ? 'm' + m : isDone(t.tag) ? 'nm' : ''}" title="Tag ${t.tag}${m ? ': ' + MEDAL[m] : ''}">${m ? medalSvg(m, 26) : `<span>${t.tag}</span>`}</li>`; }).join('')}</ol></section>
+      <section class="k-card"><h3 class="k-h3">Medaillen-Sammlung</h3><ol class="k-mgrid">${K.tage.map(t => { const m = bestMedal(t.tag); return `<li class="${m ? 'm' + m : isDone(t.tag) ? 'nm' : ''}" title="${kTag(t.tag)}${m ? ': ' + MEDAL[m] : ''}">${m ? medalSvg(m, 26) : `<span>${t.tag}</span>`}</li>`; }).join('')}</ol></section>
       <section class="k-card"><h3 class="k-h3">Urkunden</h3><div class="k-certs">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="k-cert-b${S.stufeDone[n] ? '' : ' off'}" data-act="cert" data-v="${n}"${S.stufeDone[n] ? '' : ' disabled'}>${S.stufeDone[n] ? ICON.star : ICON.lock}<span>Stufe ${n}</span><small>${esc(stufe(n).name)}</small></button>`).join('')}</div></section>
     </div>`;
   }
@@ -1094,7 +1099,7 @@
     return resultView(t, ev, {
       footer: `<h3 class="k-h3">Wo möchtest du starten?</h3><p class="k-small">Wir empfehlen Stufe ${ev.level}. Du kannst bewusst tiefer einsteigen – die Ziele werden dann automatisch etwas anspruchsvoller.</p>
         <div class="k-stagepick" role="radiogroup" aria-label="Startstufe">${[1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="${pick === n}" class="${pick === n ? 'on' : ''}${n === ev.level ? ' rec' : ''}" data-act="pickStage" data-v="${n}"${n > ev.level ? ' disabled' : ''}><b>${n}</b><span>${esc(stufe(n).name)}</span>${n === ev.level ? '<em>empfohlen</em>' : ''}</button>`).join('')}</div>
-        <div class="k-row"><button type="button" class="k-btn k-big" data-act="startCourse">Mit Stufe ${pick} starten · Tag ${(pick - 1) * 12 + 1}</button><button type="button" class="k-btn k-ghost" data-act="redoPlacement">Test wiederholen</button></div>`
+        <div class="k-row"><button type="button" class="k-btn k-big" data-act="startCourse">Mit Stufe ${pick} starten · Tag 1</button><button type="button" class="k-btn k-ghost" data-act="redoPlacement">Test wiederholen</button></div>`
     });
   }
 
@@ -1105,7 +1110,7 @@
     const tabs = [['heute', 'Heute'], ['plan', 'Plan'], ['fortschritt', 'Fortschritt'], ['mehr', 'Mehr']];
     const cur = rt.v === 'tag' ? (rt.n === nx ? 'heute' : 'plan') : rt.v;
     const st = nx ? day(nx).stufe : 5;
-    return `<div class="k-top"><div class="k-sum"><div><span>Stufe</span><b>${st}</b></div><div><span>Tag</span><b>${nx || 60}<small>/60</small></b></div><div class="k-fl${sk.today ? ' on' : ''}"><span>Serie</span><b>${ICON.flame}${sk.cur}</b></div>${S.goal ? `<div class="k-gl"><span>Ziel</span><b>${goalFor()}<small> Min.</small></b></div>` : ''}<div class="k-sum-bar" aria-hidden="true"><i style="width:${(K.tage.filter(t => isDone(t.tag)).length / 60) * 100}%"></i></div></div>
+    return `<div class="k-top"><div class="k-sum"><div><span>Stufe</span><b>${st}</b></div><div><span>Tag</span><b>${nx ? kNum(nx) : kTot()}<small>/${kTot()}</small></b></div><div class="k-fl${sk.today ? ' on' : ''}"><span>Serie</span><b>${ICON.flame}${sk.cur}</b></div>${S.goal ? `<div class="k-gl"><span>Ziel</span><b>${goalFor()}<small> Min.</small></b></div>` : ''}<div class="k-sum-bar" aria-hidden="true"><i style="width:${(K.tage.filter(t => isDone(t.tag)).length / 60) * 100}%"></i></div></div>
       <div class="k-tabs" role="navigation" aria-label="Kurs-Bereiche">${tabs.map(([k, l]) => `<a href="#${k}" class="${cur === k ? 'on' : ''}"${cur === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</div></div>`;
   }
   let lastView = '';
@@ -1242,7 +1247,7 @@
       case 'closeDlg': closeDialog(); break;
       case 'repeatPrev': { const d = +v; const r = rec(d); r.done = null; r.r = {}; r.c = null; r.diff = {}; r.read = r.warm = false; S.queue.unshift(d); S.notice = null; save(); location.hash = 'heute'; render(); break; }
       case 'dismissNotice': S.notice = null; save(); render(); break;
-      case 'skipDay': { const d = +v; rec(d).skipped = true; if (S.cur <= d) S.cur = d + 1; S.notice = null; save(); location.hash = 'heute'; render(); toast(`Tag ${d} übersprungen – du findest ihn jederzeit im Plan.`); break; }
+      case 'skipDay': { const d = +v; rec(d).skipped = true; if (S.cur <= d) S.cur = d + 1; S.notice = null; save(); location.hash = 'heute'; render(); toast(`${kTag(d)} übersprungen – du findest ihn jederzeit im Plan.`); break; }
       case 'skipRepeat': { const last = S.queue[S.queue.length - 1]; S.queue = []; S.repeatWeek = null; if (last && S.cur <= last) S.cur = last + 1; save(); render(); break; }
       case 'dayTest': startTest('tag', +v); render(); break;
       case 'freeTest': startTest('frei'); render(); break;
