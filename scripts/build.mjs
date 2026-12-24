@@ -128,12 +128,36 @@ const headFor = ({ title, desc, url, type = 'website', ld, canon }) => baseHead.
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${SITE}${url}">${ALT[url] ? '\n' + altLinks(url) : ''}${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}`) + '</head>\n<body>\n';
+<meta property="og:url" content="${SITE}${url}">${ALT[url] ? '\n' + altLinks(url) : ''}${ld ? `\n<script type="application/ld+json">${JSON.stringify(enrichLd(ld)).replace(/</g, '\\u003c')}</script>` : ''}`) + '</head>\n<body>\n';
 const crumbs = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it[0], item: SITE + it[1] })) });
 const enc = encodeURIComponent;
 // Teilen-Leiste: reine Links (keine Fremd-Skripte), dazu „Link teilen“ über das Handy-Menü bzw. Kopieren
 const shareBar = (url, text) => { const u = SITE + url; return `<div class="share" aria-label="Seite teilen"><span class="share-l">Teilen:</span>
 <a class="sh sh-wa" href="https://wa.me/?text=${enc(text + ' ' + u)}" target="_blank" rel="noopener">WhatsApp</a><a class="sh sh-x" href="https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(u)}" target="_blank" rel="noopener">X</a><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=${enc(u)}" target="_blank" rel="noopener">Facebook</a><a class="sh sh-tg" href="https://t.me/share/url?url=${enc(u)}&text=${enc(text)}" target="_blank" rel="noopener">Telegram</a><button type="button" class="sh sh-more" data-u="${esc(u)}" data-t="${esc(text)}" onclick="var b=this;(navigator.share?navigator.share({title:document.title,text:b.dataset.t,url:b.dataset.u}):navigator.clipboard.writeText(b.dataset.u).then(function(){b.textContent='Link kopiert ✓'})).catch(function(){})">Link teilen</button></div>`; };
+
+// Google „Ereignisse“-Bericht (24.12.2026): fehlende empfohlene Felder bei SportsEvent ergänzen –
+// nur aus vorhandenen Angaben abgeleitet (keine erfundenen Ticketpreise, daher kein „offers“).
+const LD_ORG = { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' };
+function enrichLd(x) {
+  if (Array.isArray(x)) return x.map(enrichLd);
+  if (!x || typeof x !== 'object') return x;
+  const o = {}; for (const k of Object.keys(x)) o[k] = enrichLd(x[k]);
+  if (o['@type'] === 'SportsEvent' && o.startDate) {
+    o.eventStatus = o.eventStatus || 'https://schema.org/EventScheduled';
+    o.eventAttendanceMode = o.eventAttendanceMode || 'https://schema.org/OfflineEventAttendanceMode';
+    if (!o.endDate) { const sd = String(o.startDate); o.endDate = /T|\d:\d/.test(sd) && !isNaN(new Date(sd)) ? new Date(new Date(sd).getTime() + 4 * 3600e3).toISOString() : sd.slice(0, 10); }
+    o.organizer = o.organizer || (/premier league|world|wm|pdc|grand slam|masters|matchplay|grand prix|uk open|players/i.test(o.name || '') ? LD_ORG : undefined);
+    if (!o.organizer) delete o.organizer;
+    if (!o.performer) o.performer = Array.isArray(o.competitor) && o.competitor.length ? o.competitor : (o.organizer || LD_ORG);
+    o.image = o.image || SITE + '/img/og.png';
+    if (!o.description) { const d = String(o.startDate).slice(0, 10).split('-').reverse().join('.'); o.description = `${o.name} – Darts (${d})${o.location && o.location.name ? ', ' + o.location.name : ''}.`; }
+    if (o.location && o.location['@type'] === 'Place' && !o.location.address) {
+      const n = String(o.location.name || '');
+      o.location = { ...o.location, address: /alexandra palace|ally pally/i.test(n) ? { '@type': 'PostalAddress', streetAddress: 'Alexandra Palace Way', addressLocality: 'London', postalCode: 'N22 7AY', addressCountry: 'GB' } : { '@type': 'PostalAddress', addressLocality: n.replace(/^.*,\s*/, '') || n } };
+    }
+  }
+  return o;
+}
 // Einzelspiele als Unter-Ereignisse für Google (SportsEvent je Partie)
 const wmSubEvents = (rt = x => x) => (data.matches || []).filter(m => m.starts_at && m.player1 && m.player2).slice(0, 140).map(m => ({ '@type': 'SportsEvent', name: `${m.player1} vs ${m.player2} – PDC World Darts Championship 2027, ${rt(m.round)}`, sport: 'Darts', startDate: m.starts_at,
   eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', image: SITE + '/img/og.png',
@@ -696,7 +720,7 @@ for (const L of Object.values(LANGS)) {
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${SITE}${url}">${de && ALT[de] ? '\n' + altLinks(de) : ''}${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}`) + '</head>\n<body>\n';
+<meta property="og:url" content="${SITE}${url}">${de && ALT[de] ? '\n' + altLinks(de) : ''}${ld ? `\n<script type="application/ld+json">${JSON.stringify(enrichLd(ld)).replace(/</g, '\\u003c')}</script>` : ''}`) + '</head>\n<body>\n';
   const tPage = (meta, body, scripts = []) => mapLinks(`${tHeadFor(meta)}${tNav.replace('<!--LANGSW-->', langSwitch(meta.de || '/', C))}\n${body}\n${tFooter}\n${RTS}\n${scripts.map(s => tScripts[s]).join('\n')}\n</body>\n</html>\n`);
   const tCrumbNav = items => `<nav aria-label="${T.crumbs}" class="crumbs">${items.map((it, i) => i < items.length - 1 ? `<a href="${it[1]}">${esc(it[0])}</a>` : `<span>${esc(it[0])}</span>`).join(' › ')}</nav>`;
   const tShare = (url, text) => shareBar(url, text).replace('aria-label="Seite teilen"', `aria-label="${T.shareAria}"`).replace('>Teilen:<', `>${T.share}<`).replace(">Link teilen</button>", `>${T.shareLink}</button>`).replace("'Link kopiert ✓'", `'${T.copied}'`);
@@ -1416,6 +1440,16 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
     h = /<meta name="robots" content="[^"]*">/.test(h) ? h.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,follow">') : h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">');
     fs.writeFileSync(p, h); n++; } };
   walkN(OUT); console.log('noindex,follow:', n, 'dünne Seiten');
+}
+
+/* ---------- Weiterleitungen für gelöschte EN/NL-News (Search Console 404, 24.12.2026) ---------- */
+{
+  const GONE_INTL = { 'en/news/dubai-darts-masters-2027-world-series-returns': '/en/news/' };
+  for (const [p, to] of Object.entries(GONE_INTL)) {
+    const f = path.join(OUT, p, 'index.html'); if (fs.existsSync(f)) continue;
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, `<!DOCTYPE html>\n<html lang="${p.slice(0, 2)}"><head><meta charset="utf-8"><title>Redirect | Darts aktuell</title><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=${to}"><meta name="robots" content="noindex"></head><body><p><a href="${to}">${to}</a></p></body></html>\n`);
+  }
 }
 
 /* ---------- Web-App (PWA): Service Worker + „App aufs Handy“-Knopf in allen Seiten (pwa.js, sw.js) – am 28.11. versehentlich verloren, 23.12. zurück ---------- */
