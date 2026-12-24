@@ -66,8 +66,8 @@ const C = {
   },
   nl: {
     url: '/nl/darts-tips/', crumb: 'Darts tips', home: 'Home',
-    title: 'Darts tips voor beginners & gevorderden: stand, grip, ademhaling, training | Darts aktuell',
-    desc: 'Beter darten: tips over stand, grip, werptechniek, ademhaling en mikken voor beginners – en oefeningen als Bob’s 27, uitgooiroutes en een trainingsschema voor gevorderden.',
+    title: 'Darts tips: stand, grip, techniek & training | Darts aktuell',
+    desc: 'Beter darten: tips over stand, grip, werptechniek en ademhaling voor beginners, plus oefeningen als Bob’s 27 en een trainingsschema voor gevorderden.',
     h1: 'Darts tips: <span>beter worden</span>', intro: 'Van de basis tot een trainingsschema – zo gooi je vaker triple 20 en gooi je zekerder uit.',
     s: [
       ['#', 'Voor beginners'],

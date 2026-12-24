@@ -16,13 +16,13 @@ const X = {
     near: [['Schedule', '/en/darts-world-championship-schedule/'], ['Bracket', '/en/world-darts-championship-bracket/'], ['Live scores', '/en/live-scores/'], ['Prize money', '/en/world-darts-championship-prize-money/'], ['Predictor', '/en/darts-predictor/'], ['Darts news', '/en/news/']],
     locale: 'en-GB', tz: 'Europe/London', beat: (w, s, l) => `${w} beat ${l} ${s}` },
   nl: { url: '/nl/wk-darts-uitslagen/', crumb: 'Uitslagen', hub: ['WK 2027', '/nl/wk-darts/'],
-    title: 'WK darts 2027 uitslagen: alle wedstrijden & wie is uitgeschakeld | Darts aktuell',
+    title: 'WK darts 2027 uitslagen per ronde & wie is eruit | Darts aktuell',
     desc: (n, d) => `Alle uitslagen van het WK darts 2027 in Ally Pally (stand ${d}): ${n} wedstrijden gespeeld, uitslagen per ronde, uitgeschakelde spelers en wie nog meedoet.`,
     h1: 'WK darts 2027 <span>uitslagen</span>', intro: (r, a, f) => `Alle uitslagen uit Ally Pally per ronde – nieuwste eerst. ${r ? `Nu bezig: ${r}; ${a} van de ${f} spelers doen nog mee.` : ''}`,
     stand: (s, d, a) => `Stand: ${s} uur – ${d} van ${a} geplande wedstrijden gespeeld. Elke 30 minuten bijgewerkt.`,
     open: n => `nog ${n} wedstrijd${n === 1 ? '' : 'en'}`, out: 'Wie is uitgeschakeld op het WK darts 2027?', alive: 'Nog in het toernooi', outIn: r => `Uitgeschakeld in de ${r}`,
     stat: 'Hoogste gemiddelden tot nu toe', statNote: (n, d) => `Op basis van ${n} van ${d} gespeelde wedstrijden met statistieken.`, th: ['Speler', 'Gemiddelde', 'Wedstrijd'],
-    near: [['Speelschema', '/nl/wk-darts-speelschema/'], ['Toernooischema', '/nl/wk-darts-toernooischema/'], ['Live-uitslagen', '/nl/live-uitslagen/'], ['Prijzengeld', '/nl/wk-darts-prijzengeld/'], ['WK-poule', '/nl/wk-darts-poule/']],
+    near: [['Speelschema', '/nl/wk-darts-speelschema/'], ['Toernooischema', '/nl/wk-darts-toernooischema/'], ['Live-uitslagen', '/nl/live-uitslagen/'], ['Prijzengeld', '/nl/wk-darts-prijzengeld/'], ['WK-poule', '/nl/wk-darts-poule/'], ['Dartsnieuws', '/nl/nieuws/']],
     locale: 'nl-NL', tz: 'Europe/Amsterdam', beat: (w, s, l) => `${w} wint ${s} van ${l}` }
 };
 

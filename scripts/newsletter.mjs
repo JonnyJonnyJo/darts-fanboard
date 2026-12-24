@@ -29,8 +29,8 @@ const C = {
   },
   nl: {
     url: '/nl/nieuwsbrief/', crumb: 'Nieuwsbrief', home: 'Home',
-    title: 'Darts nieuwsbrief: elke week het belangrijkste dartsnieuws | Darts aktuell',
-    desc: 'Gratis darts nieuwsbrief: één keer per week het belangrijkste nieuws van het WK darts en de PDC, de volgende toernooien en de stand in de WK-poule. Altijd af te melden.',
+    title: 'Darts nieuwsbrief: wekelijks het dartsnieuws | Darts aktuell',
+    desc: 'Gratis darts nieuwsbrief: elke week het belangrijkste nieuws van het WK darts en de PDC, de volgende toernooien en de stand in de WK-poule.',
     h1: 'Darts <span>nieuwsbrief</span>', intro: 'Eén keer per week het belangrijkste dartsnieuws in je mailbox – gratis en zonder reclame van gokbedrijven.',
     get: 'Dit krijg je', items: ['Het belangrijkste dartsnieuws van de week – WK darts, Premier League en alle grote PDC-toernooien', 'De volgende toernooien en data', 'De stand in de WK-poule en tips voor je eigen poule'],
     formH: 'Gratis aanmelden', label: 'Je e-mailadres', ph: 'naam@voorbeeld.nl', btn: 'Aanmelden',

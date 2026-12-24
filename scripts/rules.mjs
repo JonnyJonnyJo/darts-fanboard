@@ -50,7 +50,7 @@ const C = {
   },
   nl: {
     url: '/nl/darts-regels/', crumb: 'Darts regels', home: 'Home',
-    title: 'Darts regels uitgelegd: 501, uitgooien op dubbel, legs & sets | Darts aktuell',
+    title: 'Darts regels uitgelegd: 501, dubbel, legs & sets | Darts aktuell',
     desc: 'Darts regels voor beginners: hoe 501 werkt, uitgooien op een dubbel, hoogte en afstand van het dartbord, legs en sets, bust en finishes – kort en duidelijk.',
     h1: 'Darts <span>regels</span>', intro: 'Alles wat je nodig hebt voor je eerste potje – en om het WK darts te volgen – kort en duidelijk.',
     s: [

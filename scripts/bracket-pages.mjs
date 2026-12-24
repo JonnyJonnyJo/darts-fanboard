@@ -52,7 +52,7 @@ export const BP_LABELS = {
     finIntro: 'De vier kwartwinnaars spelen de halve finales om een plek in de finale op 3 januari.',
     sfNote: (a, b) => `Halve finale: winnaar kwart ${a} tegen winnaar kwart ${b}`,
     title: q => `WK darts 2027 toernooischema: ${q} | Darts aktuell`, desc: (q, fav) => `Het toernooischema van het WK darts 2027, ${q}: alle wedstrijden van de eerste ronde tot de kwartfinale${fav ? ` met favoriet ${fav}` : ''} – met uitslagen.`,
-    finTitle: 'WK darts 2027 toernooischema: halve finales & finale | Darts aktuell', finDesc: 'De halve finales en de finale van het WK darts 2027 in Alexandra Palace – met uitslagen zodra er gespeeld is.'
+    finTitle: 'WK darts 2027: halve finales & finale | Darts aktuell', finDesc: 'De halve finales en de finale van het WK darts 2027 in Alexandra Palace – met uitslagen zodra er gespeeld is.'
   }
 };
 

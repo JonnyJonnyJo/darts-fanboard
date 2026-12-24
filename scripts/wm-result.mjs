@@ -52,7 +52,7 @@ const TX = {
     elim: (w, rd, o) => `${w} is ${rd} uitgeschakeld door ${o}.`,
     champ: w => `${w} is wereldkampioen 2027.`,
     all: w => `Alle wedstrijden van ${w}`,
-    title: (a, b, s) => `${a} – ${b} ${s}: uitslag en volgende wedstrijd | WK darts 2027`,
+    title: (a, b, s) => `${a} – ${b} ${s}: uitslag | WK darts 2027`, // ≤ 65 Zeichen (SEO NL)
     desc: (w, l, s) => `Uitslag WK darts 2027, eerste ronde: ${w} wint met ${s} van ${l}. De volgende tegenstander, datum en de weg in het toernooischema.`,
     faqQ: (a, b) => `Hoe is ${a} tegen ${b} afgelopen?`, faqA: (w, l, s) => `${w} heeft met ${s} in sets van ${l} gewonnen.`,
     faqNextQ: w => `Tegen wie speelt ${w} hierna?`
