@@ -92,7 +92,7 @@ export function bioLd(slug, name, url, SITE) {
 }
 
 /* ---------- Weltmeister ---------- */
-const FINALS = [
+export const FINALS = [
   [1994, 'Dennis Priestley', '6:1', 'Phil Taylor'], [1995, 'Phil Taylor', '6:2', 'Rod Harrington'], [1996, 'Phil Taylor', '6:4', 'Dennis Priestley'], [1997, 'Phil Taylor', '6:3', 'Dennis Priestley'],
   [1998, 'Phil Taylor', '6:0', 'Dennis Priestley'], [1999, 'Phil Taylor', '6:2', 'Peter Manley'], [2000, 'Phil Taylor', '7:3', 'Dennis Priestley'], [2001, 'Phil Taylor', '7:0', 'John Part'],
   [2002, 'Phil Taylor', '7:0', 'Peter Manley'], [2003, 'John Part', '7:6', 'Phil Taylor'], [2004, 'Phil Taylor', '7:6', 'Kevin Painter'], [2005, 'Phil Taylor', '7:4', 'Mark Dudbridge'],
