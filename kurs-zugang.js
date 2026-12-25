@@ -84,7 +84,7 @@
     location.href = `${API}/kaufen?code=${encodeURIComponent(c)}&q=${encodeURIComponent(q || 'kurs')}${window.DARTS_KURS_TEST ? '&test=1' : ''}`;
   }
 
-  const LEGAL = `<p class="kz-legal">Einmalzahlung inkl. MwSt., kein Abo. Verkäufer: Marvin Rembrink, Berlin. Bezahlt wird auf der sicheren Seite von Stripe. Zugang sofort und unbegrenzt, auf allen Geräten. 14 Tage Widerrufsrecht. <a href="/darts-kurs/kaufbedingungen/">Kaufbedingungen und Widerrufsbelehrung</a></p>`;
+  const LEGAL = `<p class="kz-legal">Einmalzahlung inkl. MwSt., kein Abo. Verkäufer: Marvin Rembrink, Berlin. Bezahlt wird auf der sicheren Seite von Stripe (Shopname dort und auf dem Kontoauszug: „Einstellungstest App“). Zugang sofort und unbegrenzt, auf allen Geräten. 14 Tage Widerrufsrecht. <a href="/darts-kurs/kaufbedingungen/">Kaufbedingungen und Widerrufsbelehrung</a></p>`;
   const FEATURES = ['Alle 100 Trainingstage in 5 Stufen: Lektionen, Fehlerbilder, 6–8 Drills pro Tag, Challenges', 'Stufentests mit Board-Vergleich und Urkunden, Abschlusstest an Tag 100 mit Zertifikat', 'Checkout-Trainer: alle Finishes von 2 bis 170 üben, mit Standardweg', 'Trainingsplan deiner Stufe zum Ausdrucken (PDF), mit Feldern für deine Ergebnisse', 'Mentaltraining, Matchsimulationen, Druck- und Doppel-Training ab Stufe 2'];
 
   /** Angebotsbox (Kursseite, Paywall). q = Zählquelle. */

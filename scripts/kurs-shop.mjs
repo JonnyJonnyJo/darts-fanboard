@@ -18,7 +18,7 @@ const FEATURES = [
   'Trainingsplan deiner Stufe zum Ausdrucken (PDF), mit Feldern für deine Ergebnisse',
   'Mentaltraining, Matchsimulationen, Druck- und Doppel-Training ab Stufe 2'
 ];
-const LEGAL = `<p class="kz-legal">Einmalzahlung inkl. MwSt., kein Abo. Verkäufer: Marvin Rembrink, Berlin. Bezahlt wird auf der sicheren Seite von Stripe. Zugang sofort und unbegrenzt, auf allen Geräten. 14 Tage Widerrufsrecht. <a href="/darts-kurs/kaufbedingungen/">Kaufbedingungen und Widerrufsbelehrung</a></p>`;
+const LEGAL = `<p class="kz-legal">Einmalzahlung inkl. MwSt., kein Abo. Verkäufer: Marvin Rembrink, Berlin. Bezahlt wird auf der sicheren Seite von Stripe (Shopname dort und auf dem Kontoauszug: „Einstellungstest App“). Zugang sofort und unbegrenzt, auf allen Geräten. 14 Tage Widerrufsrecht. <a href="/darts-kurs/kaufbedingungen/">Kaufbedingungen und Widerrufsbelehrung</a></p>`;
 /** Statische Angebotsbox auf der Kursseite (Kauf-Knopf braucht kurs-zugang.js). */
 export function offerBox(q, P = kursPreis()) {
   return `<div class="kz-offer kz-static">
@@ -62,7 +62,7 @@ export function kursShopPages({ page, intro, crumbNav, crumbs, write, esc }) {
 <h2>Vertragsschluss</h2>
 <p>Die Darstellung des Vollkurses auf der Website ist kein bindendes Angebot. Mit dem Klick auf den Bezahlen-Button auf der Bezahlseite von Stripe gibt der Kunde ein verbindliches Angebot ab. Der Vertrag kommt zustande, wenn die Zahlung bestätigt und der Vollkurs freigeschaltet wird. Vertragssprache ist Deutsch.</p>
 <h2>Preis und Zahlung</h2>
-<p>Der Preis beträgt ${P.launch ? '29,99 € (Einführungspreis für Käufe bis einschließlich 31.12.2026); für Käufe ab dem 01.01.2027 beträgt der Preis 99,00 €' : '99,00 €'}. Alle Preise sind Endpreise inklusive Mehrwertsteuer, als Einmalzahlung; Versandkosten fallen nicht an. Maßgeblich ist der Preis, der dem Kunden vor dem Klick auf den Bezahlen-Button angezeigt wird. Die Zahlung wird über den Zahlungsdienstleister Stripe abgewickelt; die verfügbaren Zahlungsarten werden auf der Bezahlseite angezeigt.</p>
+<p>Der Preis beträgt ${P.launch ? '29,99 € (Einführungspreis für Käufe bis einschließlich 31.12.2026); für Käufe ab dem 01.01.2027 beträgt der Preis 99,00 €' : '99,00 €'}. Alle Preise sind Endpreise inklusive Mehrwertsteuer, als Einmalzahlung; Versandkosten fallen nicht an. Maßgeblich ist der Preis, der dem Kunden vor dem Klick auf den Bezahlen-Button angezeigt wird. Die Zahlung wird über den Zahlungsdienstleister Stripe abgewickelt; die verfügbaren Zahlungsarten werden auf der Bezahlseite angezeigt. Auf der Bezahlseite, in der Zahlungsbestätigung und auf dem Kontoauszug erscheint der Shopname des Verkäufers „Einstellungstest App“.</p>
 <h2>Bereitstellung</h2>
 <p>Der Vollkurs wird direkt nach der Zahlung in dem Browser freigeschaltet, in dem der Kauf begonnen wurde. Der Zugangscode wird danach angezeigt und ist im Kurs unter „Mehr“ abrufbar. Die Zahlungsbestätigung kommt per E-Mail von Stripe an die beim Kauf angegebene Adresse. Geht der Zugangscode verloren, hilft der Verkäufer nach Nachweis des Kaufs (z. B. über die Kauf-E-Mail-Adresse) weiter.</p>
 <h2>Haftung</h2>
