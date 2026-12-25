@@ -1518,8 +1518,8 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
   }
   const pj = JSON.stringify(out);
   fs.writeFileSync(path.join(OUT, 'spieler-daten.json'), pj);
-  const pv = crypto.createHash('sha1').update(pj + fs.readFileSync(path.join(ROOT, 'pcard.js'), 'utf8')).digest('hex').slice(0, 8);
-  fs.writeFileSync(path.join(OUT, 'pcard.js'), fs.readFileSync(path.join(ROOT, 'pcard.js'), 'utf8').replace('__PDATA__', '/spieler-daten.json?v=' + pv));
+  const pv = crypto.createHash('sha1').update(pj + fs.readFileSync(path.join(ROOT, 'pcard.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'scripts', 'badge.mjs'), 'utf8')).digest('hex').slice(0, 8);
+  fs.writeFileSync(path.join(OUT, 'pcard.js'), fs.readFileSync(path.join(ROOT, 'pcard.js'), 'utf8').replace('/*__BADGE__*/', 'const badge = ' + (await import('./badge.mjs')).badge.toString() + ';').replace('__PDATA__', '/spieler-daten.json?v=' + pv));
   let k = 0;
   const walkC = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const q = path.join(d, f.name);
     if (f.isDirectory()) { if (f.name !== 'darts-kurs') walkC(q); continue; } if (!f.name.endsWith('.html')) continue;

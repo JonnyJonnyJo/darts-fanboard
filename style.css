@@ -2084,3 +2084,9 @@ html.pc-lock{overflow:hidden}
 .pc-res small{opacity:.7}
 .pc-best,.pc-next{margin:6px 0;font-size:15px}
 .pc-go{display:inline-block;margin-top:12px}
+
+/* Spieler-Abzeichen statt Initialen-Kreis (scripts/badge.mjs) – 25.12.2026 */
+.pc-av.pc-badge,.plc-av.plc-badge{background:none;border:0;box-shadow:none;display:block}
+.pc-av.pc-badge{flex:0 0 84px;width:84px;height:84px}
+.pbadge{display:block;width:100%;height:100%}
+.plc-av.plc-badge{width:120px;height:120px}

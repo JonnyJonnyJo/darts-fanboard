@@ -1,7 +1,7 @@
 /* Spieler-Kurzprofil als Popup (25.12.2026)
    Antippen eines Spielernamens (Liveticker: .pc-open, sonst Links auf Spielerseiten) öffnet ein Fenster mit
    Daten und Fakten: Land, Weltranglistenplatz, Preisgeld, WM-2027-Weg mit Averages, nächstes Spiel, Steckbrief.
-   Bild: eigenes Avatar (Initialen + Flagge) – keine Pressefotos (Urheber- und Persönlichkeitsrechte).
+   Bild: eigenes Abzeichen (Landesfarben, Initialen, Spitznamen-Symbol) – keine Pressefotos (Urheber- und Persönlichkeitsrechte).
    Daten: /spieler-daten.json (wird beim Bauen alle 30 Minuten neu erzeugt). Schließen: ×, Esc, Klick daneben. */
 (function () {
   'use strict';
@@ -31,10 +31,9 @@
   const money = k => '£' + nf(Math.round(k * 1000));
   const flagSvg = c => { const f = FL && FL.F && FL.F[c]; const nm = c && FL && FL.N && (FL.N[LANG] || {})[c] || ''; return f ? `<svg class="pc-flag" viewBox="0 0 30 20" role="img" aria-label="${esc(nm)}"><title>${esc(nm)}</title>${f}</svg>` : ''; };
   const cname = c => (c && FL && FL.N && (FL.N[LANG] || {})[c]) || '';
-  // Avatar: Initialen auf einer Farbe, die aus dem Namen abgeleitet ist (gleicher Spieler = gleiche Farbe)
-  const avatar = (n, c) => { let h = 0; for (const ch of n) h = (h * 31 + ch.charCodeAt(0)) % 360;
-    const ini = n.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-    return `<div class="pc-av" style="--h:${h}" aria-hidden="true"><span>${esc(ini)}</span>${flagSvg(c)}</div>`; };
+  // Abzeichen statt Foto: Landesfarben, Initialen, Symbol zum Spitznamen, Ranglistenplatz (Quelltext aus scripts/badge.mjs, beim Bauen eingesetzt)
+  /*__BADGE__*/
+  const avatar = (n, d) => `<div class="pc-av pc-badge" aria-hidden="true">${badge({ n, id: 'pc-' + slug(n), flag: d && d.c && FL && FL.F ? FL.F[d.c] || '' : '', rk: d && d.rk, nick: d && d.nick })}</div>`;
 
   // Name aus dem Link-Ziel (Slug) bestimmen – der Linktext kann Flaggen-Titel o. Ä. enthalten
   const bySlug = (name, href) => { const m = String(href || '').match(/\/([a-z0-9-]+)\/?$/); const sl = m ? m[1] : slug(name);
@@ -70,7 +69,7 @@
       if (w.nx && w.st !== 'out') { const t = new Date(w.nx.t); nx = `<p class="pc-next"><b>${T.next}:</b> ${esc(R(w.nx.r))}, ${esc(T.vs)} ${esc(w.nx.o)} – ${esc(t.toLocaleDateString(T.loc, { weekday: 'short', day: 'numeric', month: 'short', timeZone: T.tz }))}, ${esc(t.toLocaleTimeString(T.loc, { hour: '2-digit', minute: '2-digit', timeZone: T.tz }))}${T.clock}</p>`; }
       wm = `<h3 class="pc-h3">${T.wm} ${st}</h3>${res ? `<ul class="pc-res">${res}</ul>` : ''}${best ? `<p class="pc-best">${T.best}: <b>${nf(best, 2)}</b></p>` : ''}${nx}`;
     }
-    box.querySelector('.pc-body').innerHTML = `<div class="pc-head">${avatar(name, d && d.c)}<h2 class="pc-name">${esc(name)}</h2></div>
+    box.querySelector('.pc-body').innerHTML = `<div class="pc-head">${avatar(name, d)}<h2 class="pc-name">${esc(name)}</h2></div>
       ${rows.length ? `<dl class="pc-dl">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : `<p>${T.none}</p>`}${wm}
       <a class="btn-y pc-go" href="${esc(url)}">${T.profile} →</a>`;
   };

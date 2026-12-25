@@ -8,6 +8,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { LANG_CODES, INTL, PATHS, BASES, langExt } from './i18n.mjs';
+import { badge } from './badge.mjs';
+import { BIO } from './evergreen.mjs';
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -196,7 +198,7 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
     const ini = p.n.split(/\s+/).map(x => x[0]).filter(c => /\p{Lu}/u.test(c)).slice(0, 2).join(''); const col = CCOL[p.c] || ['#1f6d45', '#f3c63f'];
     const mv = r && r.prev_rank ? r.prev_rank - r.rank : 0;
     const money = r && r.prize_k != null ? '£' + Math.round(Number(r.prize_k) * 1000).toLocaleString(T.moneyLoc || (C === 'en' ? 'en-GB' : 'de-DE')) : '–';
-    return `<div class="plc" style="--c1:${col[0]};--c2:${col[1]}"><div class="plc-av">${esc(ini)}${p.c ? flagSvg(p.c, C, 'plc-f') : ''}</div><div class="plc-d"><b class="plc-n">${p.c ? esc(CNAME[C][p.c]) : esc(p.n)}</b><dl class="plc-s"><div><dt>${T.rank}</dt><dd>${r ? '#' + r.rank : T.noRank}${mv ? ` <small class="${mv > 0 ? 'up' : 'down'}">${mv > 0 ? '▲' : '▼'}${Math.abs(mv)}</small>` : ''}</dd></div><div><dt>${T.prize}</dt><dd>${money}</dd></div><div><dt>${T.wmS}</dt><dd>${w ? (w.lost ? T.out : T.alive) : inDraw.has(p.n) ? T.inWm : T.notWm}</dd></div></dl></div></div>`;
+    return `<div class="plc" style="--c1:${col[0]};--c2:${col[1]}"><div class="plc-av plc-badge">${badge({ n: p.n, id: 'pg-' + slug, flag: FLAGS[p.c] || '', rk: r ? r.rank : null, nick: (BIO[slug] || {}).nick, label: p.n })}</div><div class="plc-d"><b class="plc-n">${p.c ? esc(CNAME[C][p.c]) : esc(p.n)}</b><dl class="plc-s"><div><dt>${T.rank}</dt><dd>${r ? '#' + r.rank : T.noRank}${mv ? ` <small class="${mv > 0 ? 'up' : 'down'}">${mv > 0 ? '▲' : '▼'}${Math.abs(mv)}</small>` : ''}</dd></div><div><dt>${T.prize}</dt><dd>${money}</dd></div><div><dt>${T.wmS}</dt><dd>${w ? (w.lost ? T.out : T.alive) : inDraw.has(p.n) ? T.inWm : T.notWm}</dd></div></dl></div></div>`;
   };
 
   const RE_LANG = new RegExp(`<html lang="(${LANG_CODES.join('|')})`);
