@@ -1493,6 +1493,42 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
   console.log('Markenzusatz EN/NL/ES/FR:', n, 'Seiten');
 }
 
+/* ---------- Spieler-Kurzprofil (Popup beim Antippen eines Spielernamens, pcard.js) – 25.12.2026 ----------
+   Keine Pressefotos (Urheber-/Persönlichkeitsrechte): das Popup zeigt ein eigenes Avatar-Bild mit Initialen und Flagge. */
+{
+  const { BIO } = await import('./evergreen.mjs');
+  const ROUNDS = ['1. Runde', '2. Runde', '3. Runde', 'Achtelfinale', 'Viertelfinale', 'Halbfinale', 'Finale'];
+  const wm = (data.matches || []).filter(m => /^WM27-/.test(m.ext_key || '') && m.player1 && m.player2);
+  const CT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'countries.json'), 'utf8'));
+  const age = b => { if (!b) return null; const d = new Date(b), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
+  const out = {};
+  for (const p of players) {
+    const n = p.name, mine = wm.filter(m => m.player1 === n || m.player2 === n).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+    const res = mine.filter(m => m.sets1 != null && m.sets2 != null).map(m => { const me1 = m.player1 === n, st = m.stats && (me1 ? m.stats.p1 : m.stats.p2);
+      return { o: me1 ? m.player2 : m.player1, a: me1 ? m.sets1 : m.sets2, b: me1 ? m.sets2 : m.sets1, r: ROUNDS.indexOf(m.round), av: st && st.average != null ? +(+st.average).toFixed(2) : null }; });
+    const next = mine.find(m => m.sets1 == null || m.sets2 == null);
+    const lost = res.find(x => x.a < x.b);
+    const bio = BIO[p.slug] || {};
+    const e = { c: CT[n] || (GER.has(n) ? 'ger' : null), rk: p.r ? +p.r.rank : null, pk: p.r && p.r.prize_k != null ? +p.r.prize_k : null };
+    if (mine.length) e.wm = { st: lost ? 'out' : (next ? 'in' : (res.length ? 'in' : null)), out: lost ? lost.r : null, res, nx: next ? { o: next.player1 === n ? next.player2 : next.player1, t: next.starts_at, r: ROUNDS.indexOf(next.round) } : null };
+    if (bio.nick) e.nick = bio.nick.replace(/[„“"]/g, '').split(',')[0].trim();
+    if (age(bio.born)) e.age = age(bio.born);
+    if (bio.home) e.home = bio.home;
+    out[n] = e;
+  }
+  const pj = JSON.stringify(out);
+  fs.writeFileSync(path.join(OUT, 'spieler-daten.json'), pj);
+  const pv = crypto.createHash('sha1').update(pj + fs.readFileSync(path.join(ROOT, 'pcard.js'), 'utf8')).digest('hex').slice(0, 8);
+  fs.writeFileSync(path.join(OUT, 'pcard.js'), fs.readFileSync(path.join(ROOT, 'pcard.js'), 'utf8').replace('__PDATA__', '/spieler-daten.json?v=' + pv));
+  let k = 0;
+  const walkC = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const q = path.join(d, f.name);
+    if (f.isDirectory()) { if (f.name !== 'darts-kurs') walkC(q); continue; } if (!f.name.endsWith('.html')) continue;
+    let h = fs.readFileSync(q, 'utf8'); if (h.includes('/pcard.js') || !h.includes('</body>')) continue;
+    if (!/\/(spieler|en\/players|nl\/spelers|es\/jugadores|fr\/joueurs)\/|id="live"/.test(h)) continue;
+    fs.writeFileSync(q, h.replace('</body>', `<script src="/pcard.js?v=${pv}" defer></script>\n</body>`)); k++; } };
+  walkC(OUT); console.log('Spieler-Popup:', Object.keys(out).length, 'Spieler,', k, 'Seiten');
+}
+
 /* ---------- Web-App (PWA): Service Worker + „App aufs Handy“-Knopf in allen Seiten (pwa.js, sw.js) – am 28.11. versehentlich verloren, 23.12. zurück ---------- */
 {
   const KEY_ = (cfg.match(/supabaseAnonKey:\s*'([^']+)'/) || [])[1] || '';

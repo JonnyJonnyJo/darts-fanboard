@@ -91,7 +91,7 @@
       // live_note wird nur auf Deutsch gepflegt → auf EN/NL nicht anzeigen (23.12.2026)
       const note = st === 'live' && m.live_note && LANG === 'de' ? `<p class="lt-note">${esc(m.live_note)}</p>` : '';
       const sc = v => v != null ? v : st === 'live' ? 0 : '–';
-      const row = (n, s, w) => `<div class="lt-pl${w ? ' win' : ''}">${flag(n)}<span class="lt-n">${esc(n)}</span><b class="lt-s">${sc(s)}</b></div>`;
+      const row = (n, s, w) => `<div class="lt-pl${w ? ' win' : ''}">${flag(n)}<button type="button" class="lt-n pc-open" data-pl="${esc(n)}">${esc(n)}</button><b class="lt-s">${sc(s)}</b></div>`;
       const can = st === 'done', op = can && openD.has(m.id);
       return `<li class="lt-m ${st === 'up' ? 'next up' : st}${can ? ' can' : ''}${op ? ' open' : ''}"${can ? ` data-m="${m.id}" role="button" tabindex="0" aria-expanded="${op}"` : ''}>${top}${row(m.player1, s1, w1)}${row(m.player2, s2, w2)}${note}${can ? `<span class="lt-more">${TX.det} ${op ? '▴' : '▾'}</span>` : ''}${op ? details(m) : ''}</li>`;
     };
