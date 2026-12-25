@@ -1,7 +1,7 @@
 // Prüft den Lehrplan gegen docs/KURS-SPEC.md. Aufruf: node scripts/kurs/check.mjs [--partial]
 import { KURS } from './index.mjs';
 const partial = process.argv.includes('--partial') || process.argv.includes('--tage');
-const ti = process.argv.indexOf('--tage'); const [TA, TB] = ti > 0 ? process.argv[ti + 1].split('-').map(Number) : [1, 60];
+const ti = process.argv.indexOf('--tage'); const [TA, TB] = ti > 0 ? process.argv[ti + 1].split('-').map(Number) : [1, 100];
 const inRange = n => n >= TA && n <= TB;
 const FOKUS = ['stand','griff','zielen','wurf','rhythmus','atmung','gruppierung','scoring','doppel','checkout','bull','mental','match','test'];
 const TYP = ['treffer','punkte','darts','prozent','erledigt'];
@@ -27,7 +27,7 @@ const seen = new Set(KURS.tage.map(t => t.tag));
 for (let i = TA; i <= TB; i++) if (!partial || ti > 0) for (let _ of [0]) if (!seen.has(i)) e('Lehrplan', `Tag ${i} fehlt`);
 for (const t of KURS.tage.filter(t => inRange(t.tag))) {
   const w = `Tag ${t.tag}`;
-  if (t.stufe !== Math.ceil(t.tag / 12)) e(w, 'stufe passt nicht');
+  if (t.stufe !== Math.ceil(t.tag / 20)) e(w, 'stufe passt nicht (20 Tage je Stufe)');
   if (!t.titel) e(w, 'titel fehlt');
   if (!FOKUS.includes(t.fokus)) e(w, 'fokus ungültig: ' + t.fokus);
   if (!(t.minuten >= 15 && t.minuten <= 90)) e(w, 'minuten unplausibel');
@@ -49,7 +49,7 @@ for (const t of KURS.tage.filter(t => inRange(t.tag))) {
   if (p1 < 7 || p1 > 15) e(w, `prio-1-Drills ${p1} Min. (7–15)`);
   if (total < 90) e(w, `Gesamtpool ${total} Min. (< 90)`);
   if (!t.reflexion) e(w, 'reflexion fehlt');
-  if (!!t.test !== (t.tag % 12 === 0)) e(w, 'test nur an Tag 12/24/36/48/60');
+  if (!!t.test !== (t.tag % 20 === 0)) e(w, 'test nur an Tag 20/40/60/80/100');
 }
 for (const s of KURS.stufen) for (const k of ['name','ziel','fuer','meilenstein']) if (!s[k]) e('Stufe ' + s.n, k + ' fehlt');
 if (!partial || process.argv.includes('--schwaechen')) for (const tg of TAGS) { const r = KURS.schwaechen?.[tg]; if (!r) { e('Schwächen', tg + ' fehlt'); continue; } okHtml('Schwäche ' + tg, r.warum); const n = wc(r.warum); if (n < 240 || n > 520) e('Schwäche ' + tg, `warum ${n} Wörter (250–500)`); if (!(r.fixes?.length >= 4 && r.fixes.length <= 6)) e('Schwäche ' + tg, 'fixes 4–6'); if (!r.drill) e('Schwäche ' + tg, 'drill fehlt'); else { chkIn('Schwäche ' + tg, r.drill.eingabe, r.drill.ziel, 'ziel'); if (!(r.drill.minuten >= 8 && r.drill.minuten <= 15)) e('Schwäche ' + tg, 'drill.minuten 8–15'); if (!r.drill.varianten?.leichter || !r.drill.varianten?.schwerer) e('Schwäche ' + tg, 'drill.varianten'); } }

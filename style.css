@@ -1760,8 +1760,8 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 .k-prog{flex:none;margin-left:auto;font:700 18px Oswald,sans-serif;color:var(--soft);white-space:nowrap}
 .k-stage-h>div{flex:1;min-width:0}
 .k-bar{height:6px;border-radius:9px;background:var(--tint);overflow:hidden;margin:0 0 12px}
-.k-tiles{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0;margin:0}
-@media(min-width:760px){.k-tiles{grid-template-columns:repeat(12,minmax(0,1fr))}}
+.k-tiles{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0;margin:0}
+@media(min-width:760px){.k-tiles{grid-template-columns:repeat(10,minmax(0,1fr))}}
 .k-tile{position:relative;display:flex;align-items:center;justify-content:center;gap:2px;aspect-ratio:1;min-height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);font:700 17px Oswald,sans-serif;transition:transform .12s}
 .k-tile:hover{transform:translateY(-2px);border-color:var(--cta)}
 .k-tile svg{position:absolute;right:3px;top:3px;width:12px;height:12px}
@@ -1771,6 +1771,9 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 @keyframes kring{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--cta) 25%,transparent)}}
 .k-tile.skip{border-style:dashed;color:var(--soft);background:transparent}
 .k-tile.lock{color:var(--soft);opacity:.7}
+.k-tile.add{border-style:dashed;border-color:color-mix(in srgb,var(--cta) 60%,var(--line));color:var(--ink);background:transparent}
+.k-tile.add svg{color:var(--k-gold)}
+.k-mignote p svg{width:14px;height:14px;vertical-align:-2px;color:var(--k-gold)}
 .k-tile.test:not(.done) svg{color:var(--gold)}
 .k-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;color:var(--soft)}
 .k-legend .k-tile{width:18px;min-height:18px;height:18px;border-radius:5px;display:inline-flex;animation:none;margin-right:-8px}
@@ -1805,8 +1808,9 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 .k-tbl summary{cursor:pointer;font-size:14px;color:var(--green-ink);font-weight:700;min-height:44px;display:flex;align-items:center}
 .k-tbl table th,.k-tbl table td{font-size:14px;padding:6px}
 .k-twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.k-mgrid{list-style:none;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;padding:0;margin:0}
-@media(min-width:760px){.k-mgrid{grid-template-columns:repeat(12,minmax(0,1fr))}}
+.k-mgrid{list-style:none;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;padding:0;margin:0}
+@media(min-width:760px){.k-mgrid{grid-template-columns:repeat(20,minmax(0,1fr))}}
+.k-mgrid li svg{max-width:100%;height:auto}
 .k-mgrid li{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--tint);font-size:12px;color:var(--soft);font-weight:700}
 .k-mgrid li.nm{background:color-mix(in srgb,var(--cta) 20%,var(--tint));color:var(--ink)}
 .k-mgrid li[class^=m]{background:transparent}
@@ -2001,6 +2005,7 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
   .k-tm-t{min-width:50px}
 }
 @media(prefers-reduced-motion:reduce){.k-ring-fg,.k-tm-bar{transition:none}}
+@media(max-width:380px){.k-sum{gap:4px 9px}.k-sum span{letter-spacing:.03em}.k-sum>div:not(.k-sum-bar){gap:4px}} /* „Tag 12/100“ + Ziel in einer Zeile bei 360 px */
 /* === KURS END === */
 /* Desktop: Menüleiste mittig zwischen Logo und rechten Knöpfen (23.12.) */
 @media(min-width:1200px){nav ul.nv-l{margin:0 auto;flex:1 1 auto;justify-content:center}}
@@ -2047,3 +2052,41 @@ nav .navacc::after{content:'';position:absolute;inset:-5px -2px}
 }
 @media(max-width:480px){.lsw-b{height:32px;padding:0 7px 0 6px;gap:3px}.lsw-b svg{width:14px;height:14px}}
 @media(max-width:360px){.lsw-b svg{display:none}.lsw-b{padding:0 7px}}
+/* Spieler-Popup (pcard.js, 25.12.) */
+.lt-n.pc-open{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+html.pc-lock{overflow:hidden}
+.pc-wrap{position:fixed;inset:0;z-index:10000;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:640px){.pc-wrap{align-items:center}}
+.pc-back{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.pc{position:relative;width:min(440px,100%);max-height:88vh;overflow:auto;background:var(--bg,#111);color:var(--ink);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.4);animation:pcUp .18s ease-out}
+@media(min-width:640px){.pc{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.pc{animation:none}}
+@keyframes pcUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.pc-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:28px;line-height:1;cursor:pointer;border-radius:50%}
+.pc-x:focus-visible{outline:2px solid currentColor}
+.pc-head{display:flex;align-items:center;gap:14px;margin:0 40px 14px 0}
+.pc-av{position:relative;flex:0 0 72px;width:72px;height:72px;border-radius:50%;background:hsl(var(--h) 45% 32%);display:grid;place-items:center;color:#fff;font-family:Oswald,sans-serif;font-size:28px;font-weight:700;letter-spacing:1px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
+.pc-av .pc-flag{position:absolute;right:-4px;bottom:2px;width:28px;height:19px;border-radius:3px;box-shadow:0 0 0 2px var(--bg,#111)}
+.pc-name{margin:0;font-size:24px;line-height:1.15}
+.pc-dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:0 0 14px}
+.pc-dl div{min-width:0}
+.pc-dl dt{font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:.04em}
+.pc-dl dd{margin:2px 0 0;font-size:16px;display:flex;align-items:center;gap:6px}
+.pc-dl .pc-flag{width:22px;height:15px;border-radius:2px;flex:none}
+.pc-h3{margin:10px 0 8px;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pc-in,.pc-out{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
+.pc-in{background:rgba(42,212,125,.18);color:light-dark(#138a4c,#2ad47d)}
+.pc-out{background:rgba(230,57,70,.16);color:light-dark(#c22b36,#ff6b75)}
+.pc-res{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.pc-res li{font-size:15px;line-height:1.35}
+.pc-rd{display:inline-block;min-width:7.5em;opacity:.7;font-size:13px}
+.pc-w{font-weight:700;color:light-dark(#138a4c,#2ad47d)}.pc-l{font-weight:700;color:light-dark(#c22b36,#ff6b75)}
+.pc-res small{opacity:.7}
+.pc-best,.pc-next{margin:6px 0;font-size:15px}
+.pc-go{display:inline-block;margin-top:12px}
+
+/* Spieler-Abzeichen statt Initialen-Kreis (scripts/badge.mjs) – 25.12.2026 */
+.pc-av.pc-badge,.plc-av.plc-badge{background:none;border:0;box-shadow:none;display:block}
+.pc-av.pc-badge{flex:0 0 84px;width:84px;height:84px}
+.pbadge{display:block;width:100%;height:100%}
+.plc-av.plc-badge{width:120px;height:120px}

@@ -160,3 +160,21 @@ Die App stellt daraus den Tagesplan zusammen. Deshalb hat **jeder Tag einen Pool
 ## Research
 Recherche-Ergebnisse (mit Quellen) liegen in `docs/kurs-research/*.md` – Autoren nutzen sie, schreiben aber in eigenen Worten
 (nichts wörtlich übernehmen), keine Fakten über reale Profis, die nicht in den Quellen belegt sind; im Zweifel weglassen.
+
+
+---
+# Version 3 (24.12.2026) – 100 Trainingstage (5 Stufen à 20 Tage)
+Jede Stufe wächst von 12 auf 20 Tage. Die bisherigen 12 Tage jeder Stufe bleiben (lektoriert!) und rücken nach dieser festen Tabelle
+(die App migriert gespeicherte Fortschritte genau so – NICHT abweichen):
+
+| alter Tag in der Stufe (k) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 (Test) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| neue Position in der Stufe (p) | 1 | 2 | 4 | 5 | 7 | 9 | 10 | 12 | 14 | 15 | 17 | 20 (Test) |
+
+Neue Tage an den Positionen **3, 6, 8, 11, 13, 16, 18, 19** jeder Stufe. Globale Nummer: tag = (stufe−1)·20 + p.
+Beim Umnummerieren: `tag`, alle Drill-ids `t<alt>-dN` → `t<neu>-dN` (N bleibt gleich!), `challenge.id` → `t<neu>-c`, Querverweise im Text
+(„Tag 14“, „gestern“, „übermorgen“) anpassen. Stufentest jetzt an Tag 20/40/60/80/100 (`test: true`).
+Neue Tage: v2-Schema wie alle anderen (Kern-Lektion 300–500 Wörter, 3–6 Vertiefungen, 3–6 Fehlerbilder, 6–9 Drills, Pool ≥ 90 Min., prio-1 7–15 Min.),
+inhaltlich echte Ergänzung: Wiederholung/Festigung mit neuen Übungen, Themen, die bisher zu kurz kamen, Spieltage/Matchpraxis, Leistungstests
+(z. B. Wochen-Benchmark), Mentales. Keine Kopien bestehender Tage. Die Steigerung über die 20 Tage muss stimmig bleiben.
+Prüfen: `node scripts/kurs/check.mjs --tage A-B`.
