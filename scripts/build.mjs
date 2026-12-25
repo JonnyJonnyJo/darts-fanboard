@@ -1539,6 +1539,13 @@ console.log('Runde 5: Runden-Leiste auf', linkRounds({ OUT, fs, path }), 'WM-Sei
   walkC(OUT); console.log('Spieler-Popup:', Object.keys(out).length, 'Spieler,', k, 'Seiten');
 }
 
+/* ---------- Inhalte für die App (MarvinRem/dartsaktuell-app): _site/app/inhalte.json ---------- */
+{
+  const { appExport } = await import('./app-export.mjs');
+  const r = appExport({ OUT, suggest });
+  console.log('App-Inhalte:', r.pages, 'Seiten,', Math.round(r.bytes / 1024), 'KB');
+}
+
 /* ---------- Web-App (PWA): Service Worker + „App aufs Handy“-Knopf in allen Seiten (pwa.js, sw.js) – am 28.11. versehentlich verloren, 23.12. zurück ---------- */
 {
   const KEY_ = (cfg.match(/supabaseAnonKey:\s*'([^']+)'/) || [])[1] || '';
