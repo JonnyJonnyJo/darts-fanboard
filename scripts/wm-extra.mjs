@@ -173,25 +173,25 @@ ${gp.map(g => { const m = mOf(g.t.p1, g.t.p2); return `<div class="dg" id="${slu
 
   /* ---------- 5) Über uns & Redaktion (für Google News) ---------- */
   write('ueber-uns/index.html', page(
-    { title: 'Über uns – Darts aktuell', desc: 'Zwei Darts-Fans, eine Idee: Alex aus Gütersloh und Jonas aus Oelde stehen hinter Darts Aktuell – News, Spielpläne, Ergebnisse, Statistiken und die Oche-Liga an einem Ort.', url: '/ueber-uns/',
-      ld: [crumbs([['Darts aktuell', '/'], ['Über uns', '/ueber-uns/']]), { '@context': 'https://schema.org', '@type': 'NewsMediaOrganization', name: 'Darts aktuell', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png', width: 512, height: 512 }, founder: [{ '@type': 'Person', name: 'Jonas Rembrink', homeLocation: 'Oelde' }, { '@type': 'Person', name: 'Alex', homeLocation: 'Gütersloh' }], foundingDate: '2026', address: { '@type': 'PostalAddress', addressLocality: 'Oelde', addressCountry: 'DE' }, publishingPrinciples: SITE + '/redaktion/', sameAs: ['https://www.instagram.com/darts_aktuell_com/', 'https://www.tiktok.com/@darts_aktuell_com'] }] },
-    intro('Über <span>uns</span>', 'Zwei Darts-Fans. Eine gemeinsame Idee.', crumbNav([['Startseite', '/'], ['Über uns', '/ueber-uns/']]))
+    { title: 'Über uns – Darts aktuell', desc: 'Ein Darts-Fan, eine Idee: Jonas aus Oelde steht hinter Darts Aktuell – News, Spielpläne, Ergebnisse, Statistiken und das Tippspiel an einem Ort.', url: '/ueber-uns/',
+      ld: [crumbs([['Darts aktuell', '/'], ['Über uns', '/ueber-uns/']]), { '@context': 'https://schema.org', '@type': 'NewsMediaOrganization', name: 'Darts aktuell', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/img/icon-512.png', width: 512, height: 512 }, founder: [{ '@type': 'Person', name: 'Jonas Rembrink', homeLocation: 'Oelde' }], foundingDate: '2026', address: { '@type': 'PostalAddress', addressLocality: 'Oelde', addressCountry: 'DE' }, publishingPrinciples: SITE + '/redaktion/', sameAs: ['https://www.instagram.com/darts_aktuell_com/', 'https://www.tiktok.com/@darts_aktuell_com'] }] },
+    intro('Über <span>uns</span>', 'Ein Darts-Fan. Eine Idee.', crumbNav([['Startseite', '/'], ['Über uns', '/ueber-uns/']]))
     + `<section class="band"><div class="wrap prose ueber">
-<div class="team"><div class="ub-tm"><span class="ub-av">A</span><b>Alex</b><small>aus Gütersloh</small></div><div class="ub-tm"><span class="ub-av">J</span><b>Jonas</b><small>aus Oelde</small></div></div>
-<p class="lead">Hinter Darts Aktuell stehen Alex aus Gütersloh und Jonas aus Oelde – zwei Freunde, die ihre Begeisterung für den Dartsport mit einer gemeinsamen Idee verbinden.</p>
-<p>Kennengelernt haben wir uns über den Fußball. Alex war zunächst Mitspieler und später Spielertrainer in der Mannschaft, in der Jonas gespielt hat. Was uns neben dem Fußball verbindet, ist die Leidenschaft für den Dartsport. Ob Darts-WM, Premier League oder andere große Turniere: Wir verfolgen die Szene seit Jahren mit Begeisterung. Auch live waren wir bereits mehrfach dabei – unter anderem bei der European Championship in Dortmund und 2026 zum zweiten Mal bei der Darts-WM in London.</p>
+<div class="team"><div class="ub-tm"><span class="ub-av">J</span><b>Jonas</b><small>aus Oelde</small></div></div>
+<p class="lead">Hinter Darts Aktuell steht Jonas aus Oelde – ein Darts-Fan, der seine Begeisterung für den Sport zu einem eigenen Projekt gemacht hat.</p>
+<p>Ob Darts-WM, Premier League oder andere große Turniere: Ich verfolge die Szene seit Jahren mit Begeisterung. Auch live war ich schon mehrfach dabei – unter anderem bei der European Championship in Dortmund und 2026 zum zweiten Mal bei der Darts-WM in London.</p>
 <h2>Wie ist Darts Aktuell entstanden?</h2>
-<p>Irgendwann haben wir uns gefragt: Warum gibt es eigentlich keine Plattform, auf der man als Darts-Fan die wichtigsten Informationen übersichtlich an einem Ort findet?</p>
-<p>Aktuelle News, Spielpläne, Ergebnisse, Weltranglisten, Statistiken und alles Wissenswerte rund um die Spieler und Turniere – genau das haben wir gesucht. Da uns bestehende Angebote nicht vollständig überzeugt haben, entstand die Idee, selbst etwas auf die Beine zu stellen.</p>
+<p>Irgendwann habe ich mich gefragt: Warum gibt es eigentlich keine Plattform, auf der man als Darts-Fan die wichtigsten Informationen übersichtlich an einem Ort findet?</p>
+<p>Aktuelle News, Spielpläne, Ergebnisse, Weltranglisten, Statistiken und alles Wissenswerte rund um die Spieler und Turniere – genau das habe ich gesucht. Weil mich die bestehenden Angebote nicht vollständig überzeugt haben, entstand die Idee, selbst etwas auf die Beine zu stellen.</p>
 <p>Aus dieser Idee wurde Darts Aktuell.</p>
-<h2>Was uns antreibt</h2>
-<p>Wir möchten der Darts-Community eine Plattform bieten, auf der Fans alles finden, was sie rund um ihren Sport interessiert. Ohne zwischen verschiedenen Webseiten und Apps wechseln zu müssen.</p>
-<p>Neben aktuellen Informationen und Statistiken gehört dazu auch unsere <a href="/darts-tippspiel/">Oche-Liga</a>. Mit unserem kostenlosen Tippspiel möchten wir Fans, Freunde, Familien und Arbeitskollegen zusammenbringen. Gemeinsam tippen, mitfiebern und sich miteinander messen – denn genau das macht den Dartsport für uns auch abseits des Boards aus.</p>
-<h2>Unsere Vision</h2>
-<p>Darts Aktuell ist ein Projekt, das mit viel Leidenschaft entstanden ist und sich stetig weiterentwickeln soll. Wir möchten eine feste Anlaufstelle für Darts-Fans schaffen und den Sport in Deutschland aktiv mitgestalten.</p>
-<p>Unsere Reise hat gerade erst begonnen. Wir haben noch viel vor – und freuen uns über jeden, der uns dabei begleitet.</p>
+<h2>Was mich antreibt</h2>
+<p>Ich möchte der Darts-Community eine Plattform bieten, auf der Fans alles finden, was sie rund um ihren Sport interessiert – ohne zwischen verschiedenen Webseiten und Apps wechseln zu müssen.</p>
+<p>Neben aktuellen Informationen und Statistiken gehört dazu auch das <a href="/darts-tippspiel/">Tippspiel</a>. Damit möchte ich Fans, Freunde, Familien und Arbeitskollegen zusammenbringen. Gemeinsam tippen, mitfiebern und sich miteinander messen – denn genau das macht den Dartsport für mich auch abseits des Boards aus.</p>
+<h2>Meine Vision</h2>
+<p>Darts Aktuell ist ein Projekt, das mit viel Leidenschaft entstanden ist und sich stetig weiterentwickeln soll. Ich möchte eine feste Anlaufstelle für Darts-Fans schaffen und den Sport in Deutschland aktiv mitgestalten.</p>
+<p>Die Reise hat gerade erst begonnen. Ich habe noch viel vor – und freue mich über jeden, der mich dabei begleitet.</p>
 <p class="ueber-end">Schön, dass du Teil von Darts Aktuell bist!</p>
-<p><a class="btn-y" href="/darts-tippspiel/">Zur Oche-Liga</a> <a class="btn-y" href="/redaktion/">So arbeitet die Redaktion</a></p>
+<p><a class="btn-y" href="/darts-tippspiel/">Zum Tippspiel</a> <a class="btn-y" href="/redaktion/">So arbeitet die Redaktion</a></p>
 <p class="muted">Hinweise, Korrekturen und Fragen gern per E-Mail – die Adresse steht im <a href="/impressum.html">Impressum</a>.</p></div></section>`, []));
   write('redaktion/index.html', page(
     { title: 'Redaktion & Grundsätze – Darts aktuell', desc: 'So arbeitet die Redaktion von Darts aktuell: Quellen, Faktencheck, Korrekturen, Unabhängigkeit und Umgang mit KI-Werkzeugen.', url: '/redaktion/',
