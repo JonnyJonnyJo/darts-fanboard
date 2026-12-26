@@ -25,7 +25,14 @@ const chkIn = (w, inp, zielOrMed, kind) => {
 };
 const seen = new Set(KURS.tage.map(t => t.tag));
 for (let i = TA; i <= TB; i++) if (!partial || ti > 0) for (let _ of [0]) if (!seen.has(i)) e('Lehrplan', `Tag ${i} fehlt`);
-for (const t of KURS.tage.filter(t => inRange(t.tag))) {
+for (const t of KURS.tage.filter(t => inRange(t.tag) && t.locked)) {
+  const w = `Tag ${t.tag} (Vollkurs)`;
+  if (t.stufe !== Math.ceil(t.tag / 20)) e(w, 'stufe passt nicht (20 Tage je Stufe)');
+  if (!t.titel) e(w, 'titel fehlt');
+  if (!FOKUS.includes(t.fokus)) e(w, 'fokus ungültig: ' + t.fokus);
+  if (t.lektion || t.drills || t.challenge) e(w, 'Vollkurs-Inhalt im öffentlichen Repo');
+}
+for (const t of KURS.tage.filter(t => inRange(t.tag) && !t.locked)) {
   const w = `Tag ${t.tag}`;
   if (t.stufe !== Math.ceil(t.tag / 20)) e(w, 'stufe passt nicht (20 Tage je Stufe)');
   if (!t.titel) e(w, 'titel fehlt');
@@ -54,4 +61,4 @@ for (const t of KURS.tage.filter(t => inRange(t.tag))) {
 for (const s of KURS.stufen) for (const k of ['name','ziel','fuer','meilenstein']) if (!s[k]) e('Stufe ' + s.n, k + ' fehlt');
 if (!partial || process.argv.includes('--schwaechen')) for (const tg of TAGS) { const r = KURS.schwaechen?.[tg]; if (!r) { e('Schwächen', tg + ' fehlt'); continue; } okHtml('Schwäche ' + tg, r.warum); const n = wc(r.warum); if (n < 240 || n > 520) e('Schwäche ' + tg, `warum ${n} Wörter (250–500)`); if (!(r.fixes?.length >= 4 && r.fixes.length <= 6)) e('Schwäche ' + tg, 'fixes 4–6'); if (!r.drill) e('Schwäche ' + tg, 'drill fehlt'); else { chkIn('Schwäche ' + tg, r.drill.eingabe, r.drill.ziel, 'ziel'); if (!(r.drill.minuten >= 8 && r.drill.minuten <= 15)) e('Schwäche ' + tg, 'drill.minuten 8–15'); if (!r.drill.varianten?.leichter || !r.drill.varianten?.schwerer) e('Schwäche ' + tg, 'drill.varianten'); } }
 if (err.length) { console.error(err.join('\n')); console.error(`✗ ${err.length} Fehler`); process.exit(1); }
-console.log(`✓ Lehrplan ok: ${KURS.tage.length} Tage, ${KURS.stufen.length} Stufen, ${Object.keys(KURS.schwaechen || {}).length} Schwächen-Module`);
+console.log(`✓ Lehrplan ok: ${KURS.tage.length} Tage (${KURS.tage.filter(t => !t.locked).length} kostenlos, ${KURS.tage.filter(t => t.locked).length} Vollkurs), ${KURS.stufen.length} Stufen, ${Object.keys(KURS.schwaechen || {}).length} Schwächen-Module`);

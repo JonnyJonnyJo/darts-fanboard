@@ -191,6 +191,7 @@ const SCRIPTS = {
   live: '<script src="/flags.js"></script>\n<script src="/live.js"></script>',
   tabelle: '<script src="/tabelle.js"></script>',
   forum: '<script src="/forum.js"></script>',
+  kurszugang: '<script src="/kurs-zugang.js"></script>',
   kurs: '<script>window.KURS_URL="/kurs-data.json"</script>\n<script src="/kurs.js"></script>'
 };
 const pageFn = (meta, body, scripts = []) => `${headFor(meta)}${nav.replace('<!--LANGSW-->', langSwitch(meta.url, 'de'))}\n${body}\n${footer}\n${scripts.map(s => SCRIPTS[s]).join('\n')}\n</body>\n</html>\n`;
@@ -216,7 +217,7 @@ const cardHtml = (n, h = 'h3') => `<article class="ncard">${meta(n)}<${h}><a hre
 /* ---------- Ausgabe ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['admin.html', 'impressum.html', 'datenschutz.html', 'teilnahmebedingungen.html', 'config.js', 'tippspiel.js', 'news.js', 'app.js', 'live.js', 'tabelle.js', 'forum.js', 'kurs.js', 'nl.js', 'style.css', 'CNAME', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg'])
+for (const f of ['admin.html', 'impressum.html', 'datenschutz.html', 'teilnahmebedingungen.html', 'config.js', 'tippspiel.js', 'news.js', 'app.js', 'live.js', 'tabelle.js', 'forum.js', 'kurs.js', 'kurs-zugang.js', 'nl.js', 'style.css', 'CNAME', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg'])
   if (fs.existsSync(path.join(ROOT, f))) { if (f.endsWith('.js')) fs.writeFileSync(path.join(OUT, f), rd(f)); else fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); }
 fs.cpSync(path.join(ROOT, 'data'), path.join(OUT, 'data'), { recursive: true });
 if (fs.existsSync(path.join(ROOT, 'img'))) fs.cpSync(path.join(ROOT, 'img'), path.join(OUT, 'img'), { recursive: true });
@@ -258,7 +259,7 @@ try {
 // Cache-Busting: geänderte Dateien bekommen eine neue Versionsnummer, damit Browser sofort die neue Fassung laden
 const crypto = await import('node:crypto');
 const VER = {};
-for (const f of ['style.css', 'app.js', 'news.js', 'tippspiel.js', 'live.js', 'tabelle.js', 'forum.js', 'kurs.js', 'nl.js', 'config.js']) {
+for (const f of ['style.css', 'app.js', 'news.js', 'tippspiel.js', 'live.js', 'tabelle.js', 'forum.js', 'kurs.js', 'kurs-zugang.js', 'nl.js', 'config.js']) {
   const p = path.join(ROOT, f);
   if (fs.existsSync(p)) VER[f] = crypto.createHash('sha1').update(f.endsWith('.js') ? rd(f) : fs.readFileSync(p)).digest('hex').slice(0, 8);
 }
@@ -299,7 +300,9 @@ index = index.replace('<!--PRERENDER:lead-->', lead ? leadHtml(lead) : '')
   .replace('<!--PRERENDER:list-->', homeNews.filter((_, i) => i !== li).slice(0, 6).map(n => cardHtml(n)).join(''));
 index = index.replace(navStart >= 0 ? index.slice(navStart, navEnd) : '', nav.replace('<!--LANGSW-->', langSwitch('/', 'de'))).replace('<link rel="canonical" href="https://dartsaktuell.com/">', '<link rel="canonical" href="https://dartsaktuell.com/">\n' + altLinks('/'));
 // Die Startseite zeigt das Tippspiel nur als Bühne; gespielt wird auf /darts-tippspiel/
-write('index.html', index.replace(section('tippspiel'), ''));
+// Darts-Akademie: dezenter Hinweis vor der Checkout-Tabelle (statisch im HTML, kein Layout-Sprung; nur Deutsch)
+const { kursHint } = await import('./kurs-shop.mjs');
+write('index.html', index.replace(section('tippspiel'), '').replace('<section class="band" id="checkout"', `<section class="band kz-hintband" id="darts-kurs-hinweis"><div class="wrap">${kursHint('home')}</div></section>\n<section class="band" id="checkout"`));
 
 const pages = [{ url: '/', pri: '1.0', freq: 'hourly' }];
 
@@ -1058,11 +1061,15 @@ tippsPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS, esc, SITE, tip
 // Darts-Akademie (Kurs, nur Deutsch): Lehrplan in scripts/kurs/, App in kurs.js – Bauplan docs/KURS-SPEC.md
 {
   const { KURS } = await import('./kurs/index.mjs');
-  const kj = JSON.stringify(KURS);
+  // Standardwege der Checkout-Tabelle für den Checkout-Trainer (Vollkurs), gleiche Logik wie /checkout-rechner/
+  const checkouts = {}; for (let v = 2; v <= 170; v++) { const r = suggest(v); if (r) checkouts[v] = r.map(d => d.l); }
+  const kj = JSON.stringify({ ...KURS, checkouts });
   fs.writeFileSync(path.join(OUT, 'kurs-data.json'), kj);
   const kv = crypto.createHash('sha1').update(kj).digest('hex').slice(0, 8);
   const { kursPages } = await import('./kurs-page.mjs');
   kursPages({ page: (m, b, sc) => page(m, b, sc).replace('"/kurs-data.json"', `"/kurs-data.json?v=${kv}"`), intro, crumbNav, crumbs, write, pages, esc, SITE, tippPromo, KURS });
+  const { kursShopPages } = await import('./kurs-shop.mjs');
+  kursShopPages({ page, intro, crumbNav, crumbs, write, esc });
 }
 // Ratgeber & Kaufberatung (nur Deutsch): Aufhängen/Maße, Dartscheibe, Pfeile, E-Dart, Licht, Matte – Affiliate-Schalter in scripts/affiliate.mjs (aus)
 const { ratgeberPages } = await import('./ratgeber.mjs');

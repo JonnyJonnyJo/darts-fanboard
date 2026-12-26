@@ -1,3 +1,4 @@
+import { kursHint } from './kurs-shop.mjs';
 // Ratgeber-Seite „Darts Regeln“ in drei Sprachen (/darts-regeln/, /en/darts-rules/, /nl/darts-regels/)
 import { LANG_CODES, langExt } from './i18n.mjs';
 export const C = {
@@ -85,7 +86,7 @@ export function rulesPages({ page, intro, crumbNav, crumbs, write, pages, PAGERS
 <h2>${c.more}</h2><ul>${c.links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div></section>`;
     if (lang === 'de') {
       write('darts-regeln/index.html', page({ title: c.title, desc: c.desc, url: c.url, ld: [crumbs(items), faq, art] },
-        intro(c.h1, c.intro, crumbNav([[c.home, '/'], [c.crumb, c.url]]), [c.url, 'Darts Regeln einfach erklärt 🎯']) + body + `<section class="band"><div class="wrap">${tippPromo}</div></section>`, ['app']));
+        intro(c.h1, c.intro, crumbNav([[c.home, '/'], [c.crumb, c.url]]), [c.url, 'Darts Regeln einfach erklärt 🎯']) + body + `<section class="band"><div class="wrap">${kursHint('regeln')}${tippPromo}</div></section>`, ['app']));
     } else {
       const PG = PAGERS[lang]; if (!PG) continue;
       write(c.url.slice(1) + 'index.html', PG.page({ title: c.title, desc: c.desc, url: c.url, de: '/darts-regeln/', ld: [crumbs(items), faq, art] },

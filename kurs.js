@@ -163,7 +163,7 @@
         const { data } = await this.sb.auth.getSession();
         this.user = data.session?.user || null;
         this.status = this.user ? 'ok' : 'anon';
-        this.sb.auth.onAuthStateChange((_e, ses) => { const u = ses?.user || null; if ((u && u.id) !== (this.user && this.user.id)) { this.user = u; this.status = u ? 'ok' : 'anon'; if (u) this.pull(); paintSync(); } });
+        this.sb.auth.onAuthStateChange((_e, ses) => { const u = ses?.user || null; if ((u && u.id) !== (this.user && this.user.id)) { this.user = u; this.status = u ? 'ok' : 'anon'; if (u) this.pull(); paintSync(); refreshPaid(); } });
         if (this.user) await this.pull();
       } catch (e) { this.status = 'err'; }
       paintSync();
@@ -788,9 +788,43 @@
         </details><button type="button" class="k-done-btn k-sm${r.read ? ' on' : ''}" data-act="read" aria-pressed="${!!r.read}"${dis ? ' disabled' : ''}>${ICON.check}<span>${r.read ? 'Gelesen' : 'Lektion gelesen'}</span></button>
       </section>`;
   }
+  /* ---------- Vollkurs (kurs-zugang.js): gesperrte Tage, Inhalte nach dem Kauf ---------- */
+  const Z = () => window.DartsKursZugang || null;
+  let baseTage = [], paidState = 'none'; // none | cached | live | offline
+  function lockedHtml(t) {
+    const n = t.tag, st = stufe(t.stufe), z = Z();
+    const prev = n > 1 && day(n - 1) ? n - 1 : null, nxt = day(n + 1) ? n + 1 : null;
+    const has = z && z.hasAccess();
+    return `<article class="k-day k-locked" aria-labelledby="dayH">
+      <div class="k-daynav"><a class="k-ib" ${prev ? `href="#tag-${prev}"` : 'aria-disabled="true"'} aria-label="Vorheriger Tag">${ICON.back}</a><span>${n > kOff() ? `Tag <b>${kNum(n)}</b> von ${kTot()}` : `Basis-Tag <b>${n}</b>`}</span><a class="k-ib" ${nxt ? `href="#tag-${nxt}"` : 'aria-disabled="true"'} aria-label="Nächster Tag">${ICON.next}</a></div>
+      <header class="k-dayhead">
+        <p class="k-eyebrow">Stufe ${t.stufe} · ${esc(st.name)}${t.test ? ' · Stufentest' : ''}</p>
+        <h2 class="k-h" id="dayH">${esc(t.titel)}</h2>
+        <div class="k-meta"><span>${ICON.target}${esc(FOKUS[t.fokus] || t.fokus)}</span><span>${ICON.clock}ca. ${t.minuten || 30} Min.</span><span>${ICON.lock}Vollkurs</span></div>
+      </header>
+      ${has ? `<div class="k-card"><p><b>${paidState === 'offline' ? 'Keine Verbindung.' : 'Die Vollkurs-Inhalte werden geladen …'}</b> ${paidState === 'offline' ? 'Die Inhalte kommen, sobald du wieder online bist.' : ''}</p><button type="button" class="k-btn k-ghost k-sm" data-act="paidRetry">Erneut laden</button></div>`
+        : `<div class="k-card k-paywall"><p>${n > kOff() ? kTag(n) : `Basis-Tag ${n}`} gehört zum <b>Vollkurs</b>. Kostenlos sind der Einstufungstest, die komplette Stufe 1 und der erste Tag jeder weiteren Stufe – dein Fortschritt bleibt gespeichert.</p>${z ? z.offerHtml('tag-' + n) : '<p>Bitte lade die Seite neu.</p>'}</div>`}
+    </article>`;
+  }
+  function applyPaid(tage) {
+    const by = new Map((tage || []).map(t => [t.tag, normDay(t)]));
+    K.tage = baseTage.map(t => t.locked && by.has(t.tag) ? by.get(t.tag) : t);
+  }
+  const lockedCount = () => K.tage.filter(t => t.locked).length;
+  async function refreshPaid() {
+    const z = Z(); if (!z) return;
+    if (!z.hasAccess() && !Sync.user) { if (paidState !== 'none') { paidState = 'none'; applyPaid([]); render(); } return; }
+    const before = lockedCount();
+    const r = await z.inhalt();
+    if (Array.isArray(r)) { applyPaid(r); paidState = 'live'; }
+    else if (r === null) { applyPaid([]); paidState = 'none'; }
+    else { if (paidState !== 'cached') paidState = 'offline'; if (lockedCount()) render(); return; }
+    if (lockedCount() !== before || (T == null && route().v === 'mehr')) render();
+  }
   function dayHtml(n) {
     const t = day(n);
     if (!t) return `<div class="k-card"><p>Diesen Tag gibt es (noch) nicht.</p><a class="k-btn" href="#heute">Zu heute</a></div>`;
+    if (t.locked) return lockedHtml(t);
     const mode = dayMode(n), dis = mode === 'preview' || mode === 'done';
     if (mode === 'active' || mode === 'optional') freezeDiff(n);
     const r = peek(n) || { r: {}, diff: {} }, st = stufe(t.stufe), P = planFor(n);
@@ -1044,11 +1078,11 @@
       return `<section class="k-card k-stage${S.stufeDone[sn] ? ' passed' : ''}" aria-labelledby="st${sn}"><div class="k-stage-h"><span class="k-sno">${sn}</span><div><h3 class="k-h3" id="st${sn}">${esc(st.name)}</h3>${st.ziel ? `<p class="k-small">${esc(st.ziel)}</p>` : ''}</div><span class="k-prog">${done}/${all}</span></div>
         <div class="k-bar" role="progressbar" aria-label="Stufe ${sn}" aria-valuemin="0" aria-valuemax="${all}" aria-valuenow="${done}"><i style="width:${done / all * 100}%"></i></div>
         <ol class="k-tiles">${ts.map(t => { const n = t.tag, dn = isDone(n), sk = peek(n) && peek(n).skipped, pre = n < stFrom(S.startStufe) && !dn, add = !dn && !sk && !pre && n !== nx && isAdded(n) && dayMode(n) === 'optional', m = bestMedal(n);
-          const cls = [dn ? 'done' : '', n === nx ? 'now' : '', sk || pre ? 'skip' : '', add ? 'add' : '', t.test ? 'test' : '', !dn && !sk && !pre && !add && n !== nx && dayMode(n) === 'preview' ? 'lock' : '', m ? 'm' + m : ''].filter(Boolean).join(' ');
-          return `<li><a class="k-tile ${cls}" href="#tag-${n}" aria-label="${kTag(n)}: ${esc(t.titel)}${dn ? ', abgeschlossen' : sk || pre ? ', übersprungen' : add ? ', neuer Zusatztag, freiwillig' : n === nx ? ', heute dran' : ''}${m ? ', ' + MEDAL[m] : ''}"><b>${kNum(n)}</b>${t.test ? ICON.flag : dn ? ICON.check : add ? ICON.star : ''}</a></li>`; }).join('')}</ol>
+          const cls = [dn ? 'done' : '', n === nx ? 'now' : '', sk || pre ? 'skip' : '', add ? 'add' : '', t.test ? 'test' : '', !dn && !sk && !pre && !add && n !== nx && dayMode(n) === 'preview' ? 'lock' : '', t.locked && !dn ? 'pay' : '', m ? 'm' + m : ''].filter(Boolean).join(' ');
+          return `<li><a class="k-tile ${cls}" href="#tag-${n}" aria-label="${kTag(n)}: ${esc(t.titel)}${t.locked && !dn ? ', Vollkurs' : ''}${dn ? ', abgeschlossen' : sk || pre ? ', übersprungen' : add ? ', neuer Zusatztag, freiwillig' : n === nx ? ', heute dran' : ''}${m ? ', ' + MEDAL[m] : ''}"><b>${kNum(n)}</b>${t.test ? ICON.flag : dn ? ICON.check : add ? ICON.star : t.locked ? ICON.lock : ''}</a></li>`; }).join('')}</ol>
         ${st.meilenstein ? `<p class="k-small"><b>Meilenstein:</b> ${esc(st.meilenstein)}</p>` : ''}
         ${S.stufeDone[sn] ? `<button type="button" class="k-btn k-ghost k-sm" data-act="cert" data-v="${sn}">Urkunde Stufe ${sn}</button>` : ''}</section>`;
-    }).join('')}<p class="k-legend"><span class="k-lgi"><span class="k-tile done"></span>abgeschlossen</span> <span class="k-lgi"><span class="k-tile now"></span>dran</span> <span class="k-lgi"><span class="k-tile skip"></span>übersprungen</span> ${S.mig100 && S.mig100.added && S.mig100.added.length ? `<span class="k-lgi"><span class="k-tile add">${ICON.star}</span>neu, freiwillig</span> ` : ''}<span class="k-lgi"><span class="k-tile test">${ICON.flag}</span>Stufentest</span></p></div>`;
+    }).join('')}<p class="k-legend"><span class="k-lgi"><span class="k-tile done"></span>abgeschlossen</span> <span class="k-lgi"><span class="k-tile now"></span>dran</span> <span class="k-lgi"><span class="k-tile skip"></span>übersprungen</span> ${S.mig100 && S.mig100.added && S.mig100.added.length ? `<span class="k-lgi"><span class="k-tile add">${ICON.star}</span>neu, freiwillig</span> ` : ''}<span class="k-lgi"><span class="k-tile test">${ICON.flag}</span>Stufentest</span>${lockedCount() ? ` <span class="k-lgi"><span class="k-tile pay">${ICON.lock}</span>Vollkurs</span>` : ''}</p>${lockedCount() && Z() ? `<section class="k-card">${Z().offerHtml('plan', { title: `Alle ${totTage()} Tage freischalten` })}</section>` : ''}</div>`;
   }
   // Liniendiagramm (SVG): eine y-Achse, direkte Beschriftung am Linienende, Tooltip, Tabellenansicht
   function lineChart({ id, series, yUnit, lowerBetter, ref, title }) {
@@ -1113,14 +1147,15 @@
   function certHtml(n) {
     const st = stufe(n), d = S.stufeDone[n] || { ts: Date.now() };
     const name = S.name || 'Darts-Spieler:in';
-    return `<div class="k-cert"><div class="k-cert-in"><p class="k-cert-k">Darts-Akademie · Darts aktuell</p><h2>Urkunde</h2><p>Hiermit wird bestätigt, dass</p><p class="k-cert-n">${esc(name)}</p>
-      <p>die <b>Stufe ${n} – ${esc(st.name)}</b> der Darts-Akademie erfolgreich abgeschlossen hat.</p>${st.meilenstein ? `<p class="k-cert-m">Meilenstein: ${esc(st.meilenstein)}</p>` : ''}
+    const fin = n === 5;
+    return `<div class="k-cert"><div class="k-cert-in"><p class="k-cert-k">Darts-Akademie · Darts aktuell</p><h2>${fin ? 'Abschlusszertifikat' : 'Urkunde'}</h2><p>Hiermit wird bestätigt, dass</p><p class="k-cert-n">${esc(name)}</p>
+      ${fin ? `<p>den <b>Vollkurs der Darts-Akademie</b> – ${totTage()} Trainingstage in 5 Stufen – mit dem Abschlusstest der <b>Stufe 5 – ${esc(st.name)}</b> erfolgreich abgeschlossen hat.</p>` : `<p>die <b>Stufe ${n} – ${esc(st.name)}</b> der Darts-Akademie erfolgreich abgeschlossen hat.</p>`}${st.meilenstein ? `<p class="k-cert-m">Meilenstein: ${esc(st.meilenstein)}</p>` : ''}
       <svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"><use href="#kb-art" transform="translate(50 50) scale(.2)"/></svg>
       <p class="k-cert-d">${fmtDate(d.ts)} · dartsaktuell.com/darts-kurs/</p></div></div>`;
   }
   function showCert(n) {
     certN = n;
-    openDialog(`<h2 class="k-h">Urkunde Stufe ${n}</h2><label class="k-field">Name auf der Urkunde<input type="text" data-name value="${esc(S.name)}" maxlength="60" autocomplete="name"></label><div id="certPrev">${certHtml(n)}</div>
+    openDialog(`<h2 class="k-h">${n === 5 ? 'Abschlusszertifikat' : 'Urkunde Stufe ' + n}</h2><label class="k-field">Name auf der Urkunde<input type="text" data-name value="${esc(S.name)}" maxlength="60" autocomplete="name"></label><div id="certPrev">${certHtml(n)}</div>
       <div class="k-row"><button type="button" class="k-btn" data-act="print" data-v="${n}" autofocus>Drucken / als PDF speichern</button><button type="button" class="k-btn k-ghost" data-act="closeDlg">Schließen</button></div>`, 'k-dlg-cert');
   }
   function printCert(n) {
@@ -1132,6 +1167,17 @@
     window.print();
     setTimeout(done, 1500);
   }
+  function vollHtml() {
+    const z = Z(); if (!z) return '';
+    const open = !lockedCount(), c = z.code();
+    const stOk = [1, 2, 3, 4, 5].filter(sn => K.tage.some(t => t.stufe === sn) && K.tage.filter(t => t.stufe === sn).every(t => !t.locked));
+    return `<section class="k-card" id="vollkurs"><h3 class="k-h3">Vollkurs</h3>
+        ${open ? `<p class="k-ok">${ICON.check} Alle ${totTage()} Tage sind freigeschaltet.</p>${c ? `<p class="k-small">Dein Zugangscode: <b class="kz-code">${esc(c)}</b> – damit öffnest du den Kurs auf jedem Gerät. <a href="/darts-kurs/zugang/">Code und Konto verwalten</a></p>` : '<p class="k-small">Freigeschaltet über dein dartsaktuell-Konto. <a href="/darts-kurs/zugang/">Zugang verwalten</a></p>'}`
+          : z.offerHtml('mehr', { title: `Alle ${totTage()} Tage freischalten` })}</section>
+      <section class="k-card"><h3 class="k-h3">Trainingsplan drucken</h3><p>Der Plan einer Stufe auf Papier: alle Tage mit Aufwärmen, Drills, Zielen und Feldern für deine Ergebnisse. Im Druckdialog „Als PDF speichern“ wählen.</p>
+        <div class="k-row">${[1, 2, 3, 4, 5].map(sn => stOk.includes(sn) ? `<button type="button" class="k-btn k-ghost k-sm" data-act="printPlan" data-v="${sn}">Stufe ${sn}</button>` : `<button type="button" class="k-btn k-ghost k-sm" disabled title="Vollkurs">${ICON.lock} Stufe ${sn}</button>`).join('')}</div></section>
+      <section class="k-card">${open ? z.trainerHtml() : `<p class="kz-eyebrow">Checkout-Trainer</p><h3 class="k-h3">Finishes üben bis sie sitzen</h3><p>Zufällige Restwerte von 2 bis 170: du gibst deinen Weg ein, der Trainer prüft ihn und zeigt den Standardweg. Teil des Vollkurses.</p>`}</section>`;
+  }
   function settingsHtml() {
     return `<div class="k-set">
       <section class="k-card"><h3 class="k-h3">Dein Profil</h3>
@@ -1141,6 +1187,7 @@
         ${S.goalToday && S.goalToday.date === isoDay() ? `<p class="k-small">Heute gilt ausnahmsweise ${S.goalToday.min} Min. <button type="button" class="k-link" data-act="goalReset">Zurücksetzen</button></p>` : ''}</section>
       <section class="k-card"><h3 class="k-h3">Speichern & Sync</h3><p class="k-sync" data-sync></p>
         <p data-login hidden><a class="k-btn k-ghost k-sm" href="/darts-tippspiel/tippabgabe/#login">Mit Tippspiel-Konto anmelden</a></p></section>
+      ${vollHtml()}
       <section class="k-card"><h3 class="k-h3">Board-Test</h3><p>Mach den Test aus 5 Darts Doppel + 5 Darts T20 zwischendurch erneut. Er aktualisiert deine Schwächen-Drills – deine Stufe bleibt.</p><button type="button" class="k-btn k-ghost" data-act="freeTest">Board-Test machen</button>
         ${S.tests[0] ? `<p class="k-small">Einstufung am ${fmtDate(S.tests[0].ts)}: empfohlene Stufe ${S.rec}, gestartet in Stufe ${S.startStufe}. Aktuelle Schwächen: ${S.tags.length ? esc(S.tags.map(t => TAG_NAME[t] || t).join(', ')) : 'keine deutlichen'}.</p>` : ''}</section>
       <section class="k-card"><h3 class="k-h3">Neu anfangen</h3><p>Löscht deinen kompletten Kursfortschritt in diesem Browser${Sync.user ? ' und in deinem Konto' : ''}.</p><button type="button" class="k-btn k-danger" data-act="reset">Kurs zurücksetzen</button></section>
@@ -1202,6 +1249,7 @@
     }
     root.innerHTML = html;
     root.classList.add('k-on');
+    { const co = root.querySelector('[data-kz-co]'); if (co && Z()) Z().mountTrainer(co); }
     paintSync();
     if (T && T.phase !== 'pick') { bindBoard(); if (boardFocus) { const sv = $('.kb-svg'); sv.focus({ preventScroll: true }); paintBoard(); } } // Fadenkreuz nur, wenn zuletzt per Tastatur gesetzt (T.kb bleibt, wie es war)
     bindCharts();
@@ -1328,6 +1376,8 @@
       case 'dayTest': startTest('tag', +v); render(); break;
       case 'freeTest': startTest('frei'); render(); break;
       case 'cert': showCert(+v); break;
+      case 'printPlan': { const z = Z(); if (z) z.printPlan(K, +v, S.name); break; }
+      case 'paidRetry': paidState = 'cached'; render(); refreshPaid(); break;
       case 'print': printCert(+v); break;
       case 'reset': openDialog(`<h2 class="k-h">Kurs wirklich zurücksetzen?</h2><p>Alle Trainingstage, Testergebnisse, Medaillen und Notizen werden gelöscht${Sync.user ? ' – auch in deinem Konto' : ''}. Das lässt sich nicht rückgängig machen.</p><div class="k-row"><button type="button" class="k-btn k-danger" data-act="resetYes">Ja, alles löschen</button><button type="button" class="k-btn k-ghost" data-act="closeDlg" autofocus>Abbrechen</button></div>`); break;
       case 'resetYes': { const hand = S.hand, name = S.name; S = blank(); S.hand = hand; S.name = name; T = null; save(); if (Sync.user) Sync.push(); closeDialog(); location.hash = ''; render(); toast('Kurs zurückgesetzt.'); break; }
@@ -1366,12 +1416,15 @@
   const load = () => fetch(window.KURS_URL || '/kurs-data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
     K = { stufen: j.stufen || [], tage: (j.tage || []).map(normDay).sort((a, b) => a.tag - b.tag), schwaechen: j.schwaechen || {} };
     if (!K.tage.length) throw new Error('leer');
+    if (j.checkouts) window.DARTS_CHECKOUTS = j.checkouts;
+    baseTage = K.tage;
+    { const c = Z() && Z().cached(); if (c) { applyPaid(c.tage); paidState = 'cached'; } }
     if (S.draft && S.draft.phase) T = S.draft;
     // Empfehlung immer nach der aktuellen Einstufungsregel (alte Stände hatten z. B. Stufe 4 statt 2 gespeichert)
     { const st = [...S.tests].reverse().find(x => x && x.ctx === 'start'); if (st) try { S.rec = evalTest(st).level; } catch (e) { /* alter Test unvollständig */ } }
     if (S.cur > lastTag() && !S.queue.length) S.cur = lastTag() + 1;
     render();
-    Sync.init();
+    Sync.init().then(refreshPaid);
   }).catch(() => { root.innerHTML = '<div class="k-card"><p><b>Der Kurs konnte nicht geladen werden.</b> Prüfe deine Verbindung und versuch es noch einmal.</p><button type="button" class="k-btn" id="kRetry">Erneut laden</button></div>'; document.getElementById('kRetry').onclick = load; });
   load();
 })();

@@ -13,9 +13,8 @@ Board-Maße (Standard): Abwurf 237 cm, Bullmitte 173 cm, Diagonale 293,4 cm.
 ## Dateien und Zuständigkeiten (strikt getrennt – nur eigene Dateien ändern!)
 | Datei | Wer |
 |---|---|
-| `scripts/kurs/stufen-1-2.mjs` (Tage 1–24, Stufen-Infos 1–2) | Agent Inhalt A |
+| `scripts/kurs/stufe-1.mjs` (Tage 1–12, kostenlos) · `schnupper.mjs` (Tag 13/25/37/49) · `lehrplan.mjs` (Stufen + Titel der Vollkurs-Tage) | siehe „Vollkurs“ unten |
 | `scripts/kurs/remedial.mjs` (Schwächen-Module) | Agent Inhalt A |
-| `scripts/kurs/stufen-3-5.mjs` (Tage 25–60, Stufen-Infos 3–5) | Agent Inhalt B |
 | `kurs.js`, `scripts/kurs-page.mjs`, CSS-Block am **Ende** von `style.css` zwischen `/* === KURS START === */` und `/* === KURS END === */` | Agent App |
 | `scripts/build.mjs`, `scripts/v2.mjs`, `scripts/kurs/index.mjs`, `docs/KURS-SPEC.md` | Hauptsession (nicht anfassen) |
 
@@ -178,3 +177,18 @@ Neue Tage: v2-Schema wie alle anderen (Kern-Lektion 300–500 Wörter, 3–6 Ver
 inhaltlich echte Ergänzung: Wiederholung/Festigung mit neuen Übungen, Themen, die bisher zu kurz kamen, Spieltage/Matchpraxis, Leistungstests
 (z. B. Wochen-Benchmark), Mentales. Keine Kopien bestehender Tage. Die Steigerung über die 20 Tage muss stimmig bleiben.
 Prüfen: `node scripts/kurs/check.mjs --tage A-B`.
+
+## Vollkurs (seit 23.12.2026, verkauft von Marvin Rembrink)
+
+- **Kostenlos** (im Repo, indexierbar): Einstufungstest, Stufe 1 komplett (Tag 1–20, `stufe-1.mjs`) und der erste Tag jeder weiteren Stufe (Tag 21, 41, 61, 81, `schnupper.mjs`).
+- **Vollkurs** (76 Tage, seit Version 3): stehen in `/kurs-data.json` nur als Lehrplan-Eintrag `{tag, stufe, titel, fokus, minuten, test, locked: true}` (`lehrplan.mjs`).
+  Die Inhalte liegen **nicht** in diesem Repo, sondern im Worker `darts-kurs` (Marvins Cloudflare, `https://darts-kurs.einstellungstest-app.workers.dev`,
+  Quelle `~/Projects/darts-kurs-worker`, Inhalte in `content/src/stufe-1..5.mjs`, `node scripts/build-paid.mjs <repo>` erzeugt `content/paid.json`,
+  `lehrplan.mjs` und `schnupper.mjs`). Inhalte der Vollkurs-Tage (Stufe 2–5 ohne deren ersten Tag) nur dort ändern, `build-paid.mjs` laufen lassen und den Worker neu deployen. Neue Tage für Stufe 2–5 also nicht hier anlegen, sondern Marvin/Claude Bescheid geben bzw. im Worker-Quellordner ergänzen.
+- **Kauf**: `kurs-zugang.js` erzeugt einen Zugangscode `ET-XXXX-XXXX-XXXX`, `GET /kaufen` leitet zum Stripe-Zahlungslink (29,99 € bis 31.12.2026, ab 1.1.2027 99 €, Auswahl nach Datum im Worker),
+  Rückkehr auf `/darts-kurs/danke/?session_id=…` → `POST /freischalten` (prüft über einstellungstest.app/shop-unlock + RevenueCat, Entitlement `darts_kurs`).
+  `POST /inhalt` liefert die Tage für einen gültigen Code oder ein verknüpftes dartsaktuell-Konto (Supabase-Token, nur öffentliche Auth – keine Tabellen in Supabase).
+- **kurs.js**: gesperrte Tage zeigen die Paywall (`lockedHtml`), gekaufte Inhalte werden beim Laden aus dem Browser-Cache und danach frisch vom Worker eingesetzt (`applyPaid`/`refreshPaid`).
+  Unter „Mehr“: Vollkurs-Status, Trainingsplan drucken, Checkout-Trainer (Standardwege aus `kurs-data.json` → `checkouts`, gleiche Logik wie die Checkout-Tabelle). Stufe 5 bestanden → Abschlusszertifikat.
+- **Seiten**: `scripts/kurs-shop.mjs` baut `/darts-kurs/danke/`, `/darts-kurs/zugang/`, `/darts-kurs/kaufbedingungen/` (Verkäufer, Widerrufsbelehrung, Button „Vertrag widerrufen“).
+  Preis-Texte nie mit „statt“-Preis. Klicks: `/klick/kurs-*`.
