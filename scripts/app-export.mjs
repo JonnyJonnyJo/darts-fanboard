@@ -93,7 +93,7 @@ export function appExport({ OUT, suggest }) {
   fs.writeFileSync(path.join(OUT, 'app', 'inhalte.json'), JSON.stringify(j));
   // Steckbriefe der Spielerseiten (/spieler/<slug>/) für das Spielerprofil der App
   const bios = {};
-  for (const [slug, b] of Object.entries(BIO)) bios[slug] = { born: b.bornTxt, place: b.place || null, nick: b.nick || null, home: b.home || null, since: b.since || null, txt: b.txt, best: b.best, wiki: b.wiki };
+  for (const [slug, b] of Object.entries(BIO)) bios[slug] = { born: b.bornTxt, place: b.place || null, nick: b.nick || null, home: b.home || null, since: b.since || null, walk: b.walk || null, txt: b.txt, best: b.best, wiki: b.wiki };
   fs.writeFileSync(path.join(OUT, 'app', 'spieler.json'), JSON.stringify({ v: 1, built: j.built, bios }));
   return { pages: groups.reduce((a, g) => a + g.pages.length, 0), bytes: JSON.stringify(j).length };
 }

@@ -1524,6 +1524,7 @@ console.log('Runde 5: Runden-Leiste auf', linkRounds({ OUT, fs, path }), 'WM-Sei
     if (bio.nick) e.nick = bio.nick.replace(/[„“"]/g, '').split(',')[0].trim();
     if (age(bio.born)) e.age = age(bio.born);
     if (bio.home) e.home = bio.home;
+    if (bio.txt) e.bio = { b: bio.bornTxt, pl: bio.place || null, si: bio.since || null, wk: bio.walk || null, nk: bio.nick || null, t: bio.txt, best: bio.best || [], w: bio.wiki || null };
     out[n] = e;
   }
   const pj = JSON.stringify(out);

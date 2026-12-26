@@ -8,6 +8,7 @@ const faqLd = faq => ({ '@context': 'https://schema.org', '@type': 'FAQPage', ma
 const byline = src => `<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a> · Stand: ${STAND}${src ? ` · Quellen: ${src}` : ''}</p>`;
 
 /* ---------- Steckbriefe ---------- */
+import { BIO_EXTRA } from './bio-extra.mjs';
 export const BIO = {
   'gabriel-clemens': { born: '1983-08-16', bornTxt: '16. August 1983', place: 'Saarlouis', nick: '„The German Giant“, „Gaga“', home: 'Saarwellingen (Saarland)', since: 'PDC-Tourkarte seit 2018 (über die Q-School)', wiki: 'https://de.wikipedia.org/wiki/Gabriel_Clemens',
     best: ['WM-Halbfinale 2023 – als erster Deutscher im WM-Viertel- und Halbfinale (2:6 gegen Michael Smith)', 'Players Championship 24 (2026): erster Pro-Tour-Titel', 'WM 2026: erster Deutscher mit einem Average über 100 bei einer WM', 'Zwei Neun-Darter auf der Pro Tour 2021'],
@@ -80,10 +81,11 @@ export const BIO = {
     best: ['Sechs Players-Championship-Titel 2026, als erster Spieler seit Michael van Gerwen 2012 in einem Kalenderjahr', 'European Darts Trophy 2026 (Finale 8:3 gegen Gerwyn Price) und Slovak Darts Open 2026 (Finale 8:3 gegen Rob Cross)', 'Achtelfinale World Matchplay 2025 und 2026', 'Beste WM: 2. Runde 2025 und 2026'],
     txt: 'Der Niederländer kam 2024 über die Development Tour zur Tourkarte und hat seitdem elf PDC-Ranglistentitel gewonnen. 2026 rückte er erstmals in die Top 16 der Weltrangliste vor.' }
 };
+Object.assign(BIO, BIO_EXTRA);
 
 export function bioBlock(slug, esc) {
   const b = BIO[slug]; if (!b) return '';
-  const rows = [['Geboren', `${b.bornTxt}${b.place ? ' in ' + b.place : ''}`], ...(b.nick ? [['Spitzname', b.nick]] : []), ...(b.home ? [['Wohnort', b.home]] : []), ...(b.since ? [['Karriere', b.since]] : [])];
+  const rows = [['Geboren', `${b.bornTxt}${b.place ? ' in ' + b.place : ''}`], ...(b.nick ? [['Spitzname', b.nick]] : []), ...(b.home ? [['Wohnort', b.home]] : []), ...(b.since ? [['Karriere', b.since]] : []), ...(b.walk ? [['Einlaufmusik', b.walk]] : [])];
   return `<h2>Steckbrief</h2>${tbl(['Angabe', 'Wert'], rows.map(([k, v]) => [`<b>${k}</b>`, esc(v)])).replace('class="stack rg-t', 'class="rg-t pl-sb')}<p>${esc(b.txt)}</p><h2>Größte Erfolge</h2><ul>${b.best.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${byline(`<a href="${b.wiki}" rel="noopener" target="_blank">Wikipedia</a>, PDC`)}`;
 }
 export function bioLd(slug, name, url, SITE) {
