@@ -13,9 +13,31 @@ export const APP_PAGES = [
   ['Turniere', [['darts-turniere', 'Turnierkalender'], ['premier-league-darts', 'Premier League 2027'], ['darts-in-deutschland', 'Darts in Deutschland'], ['darts-im-tv', 'Darts im TV'], ['darts-weltmeister', 'Weltmeister'], ['darts-preisgeld', 'Preisgeld'], ['darts-rekorde', 'Rekorde'], ['neun-darter', 'Neun-Darter'], ['darts-adventskalender', 'Darts-Adventskalender']]],
   ['Selbst spielen', [['darts-regeln', 'Darts-Regeln'], ['darts-tipps', 'Darts-Tipps: besser werden'], ['darts-spiele', 'Darts-Spiele'], ['darts-begriffe', 'Darts-Begriffe'], ['dartscheibe-aufhaengen', 'Dartscheibe aufhängen'], ['darts-fragen', 'Häufige Fragen']]],
   ['Kaufberatung', [['dart-ausruestung', 'Ausrüstung & Kaufberatung'], ['dartscheibe-kaufen', 'Dartscheibe kaufen'], ['elektronische-dartscheibe', 'Elektronische Dartscheibe'], ['dartpfeile-fuer-anfaenger', 'Dartpfeile für Anfänger'], ['dartmatte', 'Dartmatte'], ['dart-beleuchtung', 'Beleuchtung & Surround']]],
-  ['Tippspiel', [['darts-tippspiel-kostenlos', 'Tippspiel: so funktioniert’s']]],
+  ['Tippspiel', [['darts-tippspiel-kostenlos', 'Tippspiel: so funktioniert’s'], ['darts-tippspiel-regeln', 'Tippspiel: Regeln, Punkte & FAQ']]],
   ['Über uns', [['ueber-uns', 'Über uns'], ['redaktion', 'Redaktion'], ['teilnahmebedingungen', 'Teilnahmebedingungen Tippspiel']]]
 ];
+
+// Seiten aus einem Teil einer Website-Seite: /darts-tippspiel/ ist in der App das native Tippspiel, die Erklärungen darunter
+// (Tipprunden, Punkte, Termine, FAQ) gibt es als eigene Seite. Die FAQ „als App?“ (Antwort: nur im Browser) passt in der App nicht.
+const PARTS = {
+  'darts-tippspiel-regeln': { src: 'darts-tippspiel', from: '<h2>Eigene Tipprunde', cut: h => h.replace(/<div class="det"><h3>Gibt es das Tippspiel als App\?[\s\S]*?<\/div><\/div>/, '') }
+};
+
+// Website-Fassung des WM-Spielplans: die Runden-Übersicht füllt app.js erst im Browser (const PH), der Turnierkalender
+// kommt per JS aus der Datenbank – in der App: Runden als Tabelle, Kalender als Link auf die Seite Turnierkalender.
+function phasesTable() {
+  try {
+    const js = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+    const m = js.match(/const two='([^']*)';\s*const PH=(\[[\s\S]*?\]);/);
+    if (!m) return '';
+    const PH = new Function('two', `return ${m[2]}`)(m[1]);
+    return `<table><thead><tr><th>Runde</th><th>Modus</th><th>Termine</th></tr></thead><tbody>${PH.map(p => `<tr><td><b>${p.n}</b><br><small>${p.sp}</small></td><td>${p.bo}</td><td>${p.d.map(x => `${x[0]}: ${x[1]}`).join('<br>')}</td></tr>`).join('')}</tbody></table>`;
+  } catch { return ''; }
+}
+const PREP = {
+  'darts-wm-spielplan': h => h.replace(/<div class="phases" id="phases"><\/div>/, phasesTable())
+    .replace(/<section class="band" id="turniere">[\s\S]*?<\/section>/, '<section class="band"><h2>Turnierkalender</h2><p>Die nächsten großen PDC-Turniere und wer 2026 die Titel geholt hat: <a href="/darts-turniere/">zum Turnierkalender</a>.</p></section>')
+};
 
 // Element mit passendem Start-Tag samt Inhalt entfernen (zählt verschachtelte gleiche Tags mit)
 function dropEl(html, re) {
@@ -99,6 +121,7 @@ export function cleanForApp(h) {
   const b = h.indexOf('<footer');
   let s = a >= 0 ? h.slice(a, b > a ? b : undefined) : '';
   s = s.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<noscript[\s\S]*?<\/noscript>/gi, '');
+  s = dropEl(s, /<(div|section|p|span|ol|ul|li|a|table|aside)\b[^>]*\shidden(?=[\s>=])[^>]*>/i); // auf der Website versteckt (z. B. JS-Bereiche)
   for (const re of [/<(nav)\b[^>]*>/i, /<(form)\b[^>]*>/i, /<(button)\b[^>]*>/i, /<(iframe)\b[^>]*>/i,
     /<(div|aside|section|p|span)\b[^>]*class="[^"]*\b(?:ub-av|share|share-l|promo|aff|ad-slot|app-box|pwa-|nl-box|nlbox|tp-promo|crumb)[^"]*"[^>]*>/i])
     s = dropEl(s, re);
@@ -108,8 +131,10 @@ export function cleanForApp(h) {
     .replace(/<a\b[^>]*href="#[^"]*"[^>]*>[\s\S]*?<\/a>/gi, '') // Sprungmarken (Inhaltsverzeichnis) gehen in der App nicht
     .replace(/<a\b[^>]*>\s*Druckansicht\s*<\/a>/gi, '')
     .replace(/<\/a>\s*<a\b/g, '</a> · <a') // Link-Reihen lesbar trennen
+    .replace(/<b>([^<]*[^\s<])<\/b>(?=[A-ZÄÖÜ„])/g, '<b>$1</b> ') // „<b>Titel</b>Text“ (Schritte-Listen)
     .replace(/href="\//g, 'href="https://dartsaktuell.com/')
     .replace(/<x-det( open)?>/g, (_, o) => `<div class="det${o ? ' open' : ''}">`).replace(/<x-detb>/g, '<div class="det-b">').replace(/<\/x-detb>|<\/x-det>/g, '</div>');
+  s = s.replace(/<table\b[^>]*>(?:(?!<\/table>)[\s\S])*<\/table>/g, t => /<td\b/.test(t) ? t : '');
   for (let i = 0; i < 3; i++) s = s.replace(/<(p|li|td|h2|h3|ul|ol)\b[^>]*>(?:\s|·|&nbsp;)*<\/\1>/g, '').replace(/<p class="links">\s*(?:<b>[^<]*<\/b>\s*)?<\/p>/g, '');
   return s.replace(/\n{2,}/g, '\n').trim();
 }
@@ -117,11 +142,13 @@ export function cleanForApp(h) {
 export function appExport({ OUT, suggest }) {
   const groups = APP_PAGES.map(([name, list]) => ({
     name, pages: list.map(([id, title]) => {
-      let f = path.join(OUT, id, 'index.html');
+      const part = PARTS[id];
+      let f = path.join(OUT, part ? part.src : id, 'index.html');
       if (!fs.existsSync(f)) f = path.join(OUT, id + '.html');
       if (!fs.existsSync(f)) return null;
-      const html = cleanForApp(fs.readFileSync(f, 'utf8'));
-      return html.length > 80 ? { id, title, url: `https://dartsaktuell.com/${id}${f.endsWith('index.html') ? '/' : '.html'}`, html } : null;
+      let html = cleanForApp(fs.readFileSync(f, 'utf8'));
+      if (part) { const i = html.indexOf(part.from); html = i < 0 ? '' : part.cut(html.slice(i)); }
+      return html.length > 80 ? { id, title, url: `https://dartsaktuell.com/${part ? part.src : id}${f.endsWith('index.html') ? '/' : '.html'}`, html } : null;
     }).filter(Boolean)
   })).filter(g => g.pages.length);
   const checkouts = {};
@@ -134,7 +161,7 @@ export function appExport({ OUT, suggest }) {
   const extra = [];
   const addExtra = (id, f) => {
     if (!fs.existsSync(f)) return;
-    const raw = fs.readFileSync(f, 'utf8');
+    const raw = (PREP[id] || (x => x))(fs.readFileSync(f, 'utf8'));
     const html = cleanForApp(raw);
     const h1 = (raw.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     const t = h1 || (raw.match(/<title>([^<|]*)/) || [, id])[1].trim();
@@ -142,6 +169,8 @@ export function appExport({ OUT, suggest }) {
   };
   for (const q of ['viertel-1', 'viertel-2', 'viertel-3', 'viertel-4', 'halbfinale-finale']) addExtra(`darts-wm-turnierbaum/${q}`, path.join(OUT, 'darts-wm-turnierbaum', q, 'index.html'));
   for (const id of ['impressum', 'datenschutz']) addExtra(id, path.join(OUT, id + '.html'));
+  // Website-Fassung der Seiten, die die App nativ zeigt (für „auf der Website ansehen“ ohne Browser)
+  for (const id of ['darts-wm-spielplan', 'darts-wm-ergebnisse', 'pdc-weltrangliste']) addExtra(id, path.join(OUT, id, 'index.html'));
   const mdir = path.join(OUT, 'darts-wm');
   if (fs.existsSync(mdir)) for (const d of fs.readdirSync(mdir).sort()) if (d.includes('-vs-')) addExtra(`darts-wm/${d}`, path.join(mdir, d, 'index.html'));
   fs.writeFileSync(path.join(OUT, 'app', 'seiten.json'), JSON.stringify({ v: 1, built: j.built, pages: extra }));
