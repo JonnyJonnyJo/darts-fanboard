@@ -97,7 +97,7 @@ function matchTables(s) {
 }
 
 export function cleanForApp(h) {
-  h = matchTables(flags(h))
+  h = matchTables(flags(h).replace(/<small class="bp-seed">(\d+)<\/small>/g, '($1)').replace(/&amp;#39;/g, '&#39;'))
     // Viertel-Karten im Turnierbaum: Überschrift + Text + Link zur Viertel-Seite (steht in /app/seiten.json)
     .replace(/<a class="bp-q[^"]*" href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (_, u, x) => `<h3><a href="${u}">${(x.match(/<span class="bp-qn">([\s\S]*?)<\/span>/) || [, ''])[1]}</a></h3><p>${x.replace(/<span class="bp-qn">[\s\S]*?<\/span>/, '').replace(/<span class="bp-go">[\s\S]*?<\/span>/, '').replace(/<\/span>\s*<span/g, '</span><br><span')}</p><p><a href="${u}">${(x.match(/<span class="bp-go">([\s\S]*?)<\/span>/) || [, 'Öffnen →'])[1]}</a></p>`)
     // Kacheln (WM-Überblick) als Liste: Titel als Link, Beschreibung darunter
@@ -105,7 +105,6 @@ export function cleanForApp(h) {
     // Link-Reihen (Runden-Navigation, „Darts heute“): eigener Absatz, die aktuelle Seite (a.on bzw. span) fett statt Link
     .replace(/<div class="(?:wm-days|dh-links|bp-tabs)[^"]*"[^>]*>([\s\S]*?)<\/div>/g, (_, x) => `<p class="links">${x.replace(/<a\b[^>]*class="on"[^>]*>([\s\S]*?)<\/a>/g, '<b>$1</b>').replace(/<span>([\s\S]*?)<\/span>/g, '<b>$1</b>').replace(/(<\/(?:a|b)>)\s*(?=<(?:a|b)\b)/g, '$1 · ')}</p>`)
     .replace(/<div class="bp-facts">([\s\S]*?)<\/div>/g, (_, x) => x.replace(/<span>([\s\S]*?)<\/span>/g, '<p>$1</p>'))
-    .replace(/<small class="bp-seed">(\d+)<\/small>/g, '($1)')
     .replace(/<\/span>(?=<(?:span|b)\b)/g, '</span> ').replace(/<\/div>/g, '</div>\n')
     .replace(/<b class="tt-grp">[\s\S]*?<\/b>/g, '') // Gruppen-Titel des Inhaltsverzeichnisses (die Sprungmarken fallen weg)
     .replace(/<span class="dn">(\d+)<\/span>/g, '$1. ').replace(/<span class="seed">([^<]*)<\/span>\s*/g, '$1 ')
