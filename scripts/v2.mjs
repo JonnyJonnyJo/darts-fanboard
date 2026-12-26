@@ -62,7 +62,7 @@ export const L = {
   de: { home: '/', pl: '/spieler/', menu: [
     ['WM 2027', '/darts-wm/', [['Spielplan', '/darts-wm-spielplan/'], ['Ergebnisse', '/darts-wm-ergebnisse/'], ['Turnierbaum', '/darts-wm-turnierbaum/'], ['Auslosung', '/darts-wm-auslosung/'], ['Deutsche bei der WM', '/darts-wm-deutsche-spieler/'], ['Preisgeld', '/darts-wm-preisgeld/'], ['WM 2027: Bilanz', '/darts-wm-2027/'], ['Heute im TV', '/darts-heute-im-tv/'], ['Liveticker', '/liveticker/']]],
     ['Liveticker', '/liveticker/', []],
-    ['Tippspiel', '/darts-tippspiel/', [['Tippabgabe', '/darts-tippspiel/tippabgabe/'], ['Oche-Liga', '/darts-tippspiel/'], ['Tipprunden-Forum', '/darts-tippspiel/forum/'], ['Tabelle', '/darts-tippspiel/tabelle/'], ['Tipprunde gründen', '/darts-tippspiel/#gruenden'], ['Teilnahmebedingungen', '/teilnahmebedingungen/']]],
+    ['Tippspiel', '/darts-tippspiel/', [['Tippabgabe', '/darts-tippspiel/tippabgabe/'], ['Oche-Liga', '/darts-tippspiel/'], ['Tipprunden-Forum', '/darts-tippspiel/forum/'], ['Tabelle', '/darts-tippspiel/tabelle/'], ['Tipprunde gründen', '/darts-tippspiel/#gruenden'], ['Teilnahmebedingungen', '/teilnahmebedingungen.html']]],
     ['Spieler', '/spieler/', [['Alle Spieler A–Z', '/spieler/'], ['Weltrangliste', '/pdc-weltrangliste/'], ['Deutsche Spieler', '/spieler/#ger']]],
     ['News', '/news/', [['Aktuelle News', '/news/'], ['Ergebnisse gestern', '/darts-ergebnisse-gestern/'], ['Ergebnisse heute', '/darts-ergebnisse-heute/']]],
     ['Turniere', '/darts-turniere/', [['Turnierkalender', '/darts-turniere/'], ['Premier League 2027', '/premier-league-darts/'], ['Darts in Deutschland', '/darts-in-deutschland/'], ['Darts im TV', '/darts-im-tv/'], ['Darts heute', '/darts-heute/'], ['Weltmeister', '/darts-weltmeister/'], ['Preisgeld', '/darts-preisgeld/'], ['Rekorde', '/darts-rekorde/']]],
@@ -114,7 +114,7 @@ const ICONS = ['🏆', '🎯', '👤', '📰', '📅', '🧮'];
 export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames = [], drawNames = [], slugify }) {
   const inDraw = new Set(drawNames);
   const PLANNED = new Set(Object.values(L).flatMap(T => [T.tour[0], T.champ[0], T.plIdx[0]]));
-  const exists = rel => { const r = rel.replace(/#.*$/, ''); return PLANNED.has(r) || r === '/' || fs.existsSync(path.join(OUT, r.replace(/^\//, ''), 'index.html')); };
+  const exists = rel => { const r = rel.replace(/#.*$/, ''); return PLANNED.has(r) || r === '/' || fs.existsSync(path.join(OUT, r.replace(/^\//, ''), 'index.html')) || (/\.html$/.test(r) && fs.existsSync(path.join(OUT, r.replace(/^\//, '')))); };
   const rankOf = new Map(oom.map(r => [r.player, r]));
   const PL = playerNames.filter(Boolean).map(n => ({ n, slug: slugify(n), c: countries[n] || null })).filter(p => p.slug && fs.existsSync(path.join(OUT, 'spieler', p.slug, 'index.html')));
   const bySlug = new Map(PL.map(p => [p.slug, p]));
@@ -251,7 +251,7 @@ export function runV2({ OUT, oom = [], matches = [], countries = {}, playerNames
         const tl = subs.filter(([, u]) => exists(u)).map(([l, u]) => `<a class="tile" href="${u}"><b>${l}</b>${TD[u] ? `<span>${TD[u]}</span>` : ''}<i aria-hidden="true">→</i></a>`).join('');
         const dir = path.join(OUT, hubU.replace(/^\//, ''));
         const games = fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(dir, d.name, 'index.html'))).map(d => { const x = fs.readFileSync(path.join(dir, d.name, 'index.html'), 'utf8').match(/<h1>([\s\S]*?)<\/h1>/); return [hubU + d.name + '/', x ? x[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : d.name]; }).sort((a, b) => a[1].localeCompare(b[1])) : [];
-        const body = `<section class="band"><div class="wrap"><div class="tiles areas">${tl}</div>${games.length ? `<h2 style="margin-top:34px">${HT[4]}</h2><ul class="wm-hub-l">${games.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>` : ''}</div></section>`;
+        const body = `<section class="band"><div class="wrap"><div class="tiles areas">${tl}</div>${games.length ? `<h2 style="margin-top:34px">${HT[4]}</h2><ul class="wm-hub-l">${games.map(([u, t]) => `<li><a href="${u}">${esc(t.replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))}</a></li>`).join('')}</ul>` : ''}</div></section>`;
         // Strukturierte Daten für die WM-Übersicht: Turnier als SportsEvent + Brotkrumen (22.12.2026)
         const hubName = { de: 'Darts-WM 2027', en: 'World Darts Championship 2027', nl: 'WK darts 2027' }[C] || T.hubName;
         const hubLd = [{ '@context': 'https://schema.org', '@type': 'SportsEvent', name: 'PDC World Darts Championship 2027', alternateName: hubName, sport: 'Darts', startDate: '2026-12-11', endDate: '2027-01-03', eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: 'Alexandra Palace', address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } }, organizer: { '@type': 'Organization', name: 'Professional Darts Corporation', url: 'https://www.pdc.tv' }, url: 'https://dartsaktuell.com' + hubU },
