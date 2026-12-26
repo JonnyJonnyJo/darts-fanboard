@@ -11,15 +11,16 @@ export const APP_PAGES = [
   ['WM 2027', [['darts-wm', 'WM 2027: Überblick'], ['darts-wm-auslosung', 'Auslosung'], ['darts-wm-deutsche-spieler', 'Deutsche bei der WM'], ['darts-wm-turnierbaum', 'Turnierbaum: die vier Viertel'], ['darts-wm-3-runde', '3. Runde'], ['darts-wm-achtelfinale', 'Achtelfinale'], ['darts-wm-viertelfinale', 'Viertelfinale'], ['darts-wm-halbfinale', 'Halbfinale'], ['darts-wm-finale', 'Finale'], ['darts-wm-preisgeld', 'WM-Preisgeld'], ['darts-wm-2027', 'WM 2027: Bilanz'], ['darts-heute-im-tv', 'Heute im TV']]],
   ['Heute', [['darts-heute', 'Darts heute'], ['darts-spielplan-heute', 'Spielplan heute & morgen'], ['darts-ergebnisse-heute', 'Ergebnisse heute'], ['darts-ergebnisse-gestern', 'Ergebnisse gestern']]],
   ['Turniere', [['darts-turniere', 'Turnierkalender'], ['premier-league-darts', 'Premier League 2027'], ['darts-in-deutschland', 'Darts in Deutschland'], ['darts-im-tv', 'Darts im TV'], ['darts-weltmeister', 'Weltmeister'], ['darts-preisgeld', 'Preisgeld'], ['darts-rekorde', 'Rekorde'], ['neun-darter', 'Neun-Darter'], ['darts-adventskalender', 'Darts-Adventskalender']]],
-  ['Selbst spielen', [['darts-regeln', 'Darts-Regeln'], ['darts-tipps', 'Darts-Tipps: besser werden'], ['darts-spiele', 'Darts-Spiele'], ['darts-begriffe', 'Darts-Begriffe'], ['dartscheibe-aufhaengen', 'Dartscheibe aufhängen'], ['darts-fragen', 'Häufige Fragen']]],
+  ['Selbst spielen', [['darts-kurs-info', 'Darts-Kurs: Ablauf, Stufen & FAQ'], ['darts-regeln', 'Darts-Regeln'], ['darts-tipps', 'Darts-Tipps: besser werden'], ['darts-spiele', 'Darts-Spiele'], ['darts-begriffe', 'Darts-Begriffe'], ['dartscheibe-aufhaengen', 'Dartscheibe aufhängen'], ['darts-fragen', 'Häufige Fragen']]],
   ['Kaufberatung', [['dart-ausruestung', 'Ausrüstung & Kaufberatung'], ['dartscheibe-kaufen', 'Dartscheibe kaufen'], ['elektronische-dartscheibe', 'Elektronische Dartscheibe'], ['dartpfeile-fuer-anfaenger', 'Dartpfeile für Anfänger'], ['dartmatte', 'Dartmatte'], ['dart-beleuchtung', 'Beleuchtung & Surround']]],
   ['Tippspiel', [['darts-tippspiel-kostenlos', 'Tippspiel: so funktioniert’s'], ['darts-tippspiel-regeln', 'Tippspiel: Regeln, Punkte & FAQ']]],
   ['Über uns', [['ueber-uns', 'Über uns'], ['redaktion', 'Redaktion'], ['teilnahmebedingungen', 'Teilnahmebedingungen Tippspiel']]]
 ];
 
 // Seiten aus einem Teil einer Website-Seite: /darts-tippspiel/ ist in der App das native Tippspiel, die Erklärungen darunter
-// (Tipprunden, Punkte, Termine, FAQ) gibt es als eigene Seite. Die FAQ „als App?“ (Antwort: nur im Browser) passt in der App nicht.
+// (Tipprunden, Punkte, Termine, FAQ) gibt es als eigene Seite, ebenso beim Darts-Kurs (Ablauf, 5 Stufen, FAQ). Die FAQ „als App?“ (Antwort: nur im Browser) passt in der App nicht.
 const PARTS = {
+  'darts-kurs-info': { src: 'darts-kurs', from: '<h2>So funktioniert der Darts-Kurs', cut: h => h },
   'darts-tippspiel-regeln': { src: 'darts-tippspiel', from: '<h2>Eigene Tipprunde', cut: h => h.replace(/<div class="det"><h3>Gibt es das Tippspiel als App\?[\s\S]*?<\/div><\/div>/, '') }
 };
 
@@ -122,10 +123,10 @@ export function cleanForApp(h) {
   let s = a >= 0 ? h.slice(a, b > a ? b : undefined) : '';
   s = s.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<noscript[\s\S]*?<\/noscript>/gi, '');
   s = dropEl(s, /<(div|section|p|span|ol|ul|li|a|table|aside)\b[^>]*\shidden(?=[\s>=])[^>]*>/i); // auf der Website versteckt (z. B. JS-Bereiche)
-  for (const re of [/<(nav)\b[^>]*>/i, /<(form)\b[^>]*>/i, /<(button)\b[^>]*>/i, /<(iframe)\b[^>]*>/i,
+  for (const re of [/<(nav)\b[^>]*>/i, /<(form)\b[^>]*>/i, /<(button)\b[^>]*>/i, /<(iframe)\b[^>]*>/i, /<(select|textarea|label)\b[^>]*>/i,
     /<(div|aside|section|p|span)\b[^>]*class="[^"]*\b(?:ub-av|share|share-l|promo|aff|ad-slot|app-box|pwa-|nl-box|nlbox|tp-promo|crumb)[^"]*"[^>]*>/i])
     s = dropEl(s, re);
-  s = s.replace(/<svg[\s\S]*?<\/svg>/gi, '').replace(/<img\b[^>]*>/gi, '').replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, '')
+  s = s.replace(/<svg[\s\S]*?<\/svg>/gi, '').replace(/<(?:img|input)\b[^>]*>/gi, '').replace(/<h1[^>]*>[\s\S]*?<\/h1>/i, '')
     .replace(/\s(?:style|onclick|data-[\w-]+|id|aria-[\w-]+|role|loading|decoding|target|rel)="[^"]*"/gi, '').replace(/(<a\b[^>]*?)\sdownload(?=[\s>])/gi, '$1')
     .replace(/<\/?(?:section|div|span)\b[^>]*>/gi, '')
     .replace(/<a\b[^>]*href="#[^"]*"[^>]*>[\s\S]*?<\/a>/gi, '') // Sprungmarken (Inhaltsverzeichnis) gehen in der App nicht
