@@ -2120,3 +2120,8 @@ html.pc-lock{overflow:hidden}
 .pc-av.pc-badge{flex:0 0 84px;width:84px;height:84px}
 .pbadge{display:block;width:100%;height:100%}
 .plc-av.plc-badge{width:120px;height:120px}
+
+/* Spieler-Popup: Steckbrief (26.12.2026) */
+.pc-txt{margin:.3rem 0 .6rem;line-height:1.5}
+.pc-ach{margin:.2rem 0 .6rem;padding-left:1.1rem}.pc-ach li{margin:.25rem 0;line-height:1.4}
+.pc-src{font-size:.8rem;opacity:.7;margin:.2rem 0 .8rem}

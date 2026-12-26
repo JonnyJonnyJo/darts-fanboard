@@ -1531,6 +1531,7 @@ console.log('Runde 5: Runden-Leiste auf', linkRounds({ OUT, fs, path }), 'WM-Sei
     if (bio.nick) e.nick = bio.nick.replace(/[„“"]/g, '').split(',')[0].trim();
     if (age(bio.born)) e.age = age(bio.born);
     if (bio.home) e.home = bio.home;
+    if (bio.txt) e.bio = { b: bio.bornTxt, pl: bio.place || null, si: bio.since || null, wk: bio.walk || null, nk: bio.nick || null, t: bio.txt, best: bio.best || [], w: bio.wiki || null };
     out[n] = e;
   }
   const pj = JSON.stringify(out);
@@ -1544,6 +1545,13 @@ console.log('Runde 5: Runden-Leiste auf', linkRounds({ OUT, fs, path }), 'WM-Sei
     if (!/\/(spieler|en\/players|nl\/spelers|es\/jugadores|fr\/joueurs)\/|id="live"/.test(h)) continue;
     fs.writeFileSync(q, h.replace('</body>', `<script src="/pcard.js?v=${pv}" defer></script>\n</body>`)); k++; } };
   walkC(OUT); console.log('Spieler-Popup:', Object.keys(out).length, 'Spieler,', k, 'Seiten');
+}
+
+/* ---------- Inhalte für die App (MarvinRem/dartsaktuell-app): _site/app/inhalte.json ---------- */
+{
+  const { appExport } = await import('./app-export.mjs');
+  const r = appExport({ OUT, suggest });
+  console.log('App-Inhalte:', r.pages, 'Seiten,', Math.round(r.bytes / 1024), 'KB, dazu', r.extra, 'verlinkte Seiten (app/seiten.json)');
 }
 
 /* ---------- Web-App (PWA): Service Worker + „App aufs Handy“-Knopf in allen Seiten (pwa.js, sw.js) – am 28.11. versehentlich verloren, 23.12. zurück ---------- */

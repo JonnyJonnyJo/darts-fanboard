@@ -59,6 +59,13 @@
     if (d && d.nick) rows.push([T.nick, '„' + esc(d.nick) + '“']);
     if (d && d.age) rows.push([T.age, `${d.age}${T.years ? ' ' + T.years : ''}`]);
     if (d && d.home && LANG === 'de') rows.push([T.home, esc(d.home)]);
+    // Steckbrief (bisher nur auf Deutsch gepflegt, Quelle Wikipedia)
+    const bio = d && d.bio && LANG === 'de' ? d.bio : null;
+    if (bio) {
+      rows.unshift(['Geboren', esc(bio.b + (bio.pl ? ' in ' + bio.pl : ''))]);
+      if (bio.si) rows.push(['Karriere', esc(bio.si)]);
+      if (bio.wk) rows.push(['Einlaufmusik', esc(bio.wk)]);
+    }
     let wm = '';
     if (d && d.wm) {
       const w = d.wm, R = i => T.R[i] || '';
@@ -70,7 +77,7 @@
       wm = `<h3 class="pc-h3">${T.wm} ${st}</h3>${res ? `<ul class="pc-res">${res}</ul>` : ''}${best ? `<p class="pc-best">${T.best}: <b>${nf(best, 2)}</b></p>` : ''}${nx}`;
     }
     box.querySelector('.pc-body').innerHTML = `<div class="pc-head">${avatar(name, d)}<h2 class="pc-name">${esc(name)}</h2></div>
-      ${rows.length ? `<dl class="pc-dl">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : `<p>${T.none}</p>`}${wm}
+      ${rows.length ? `<dl class="pc-dl">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : `<p>${T.none}</p>`}${wm}${bio ? `<h3 class="pc-h3">Über ${esc(name.split(' ')[0])}</h3><p class="pc-txt">${esc(bio.t)}</p>${bio.best && bio.best.length ? `<h3 class="pc-h3">Größte Erfolge</h3><ul class="pc-ach">${bio.best.slice(0, 5).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${bio.w ? `<p class="pc-src">Quelle: <a href="${esc(bio.w)}" target="_blank" rel="noopener">Wikipedia</a></p>` : ''}` : ''}
       <a class="btn-y pc-go" href="${esc(url)}">${T.profile} →</a>`;
   };
   // Klicks abfangen (Capture-Phase, damit z. B. das Aufklappen der Spielkarte im Liveticker nicht mit auslöst)
