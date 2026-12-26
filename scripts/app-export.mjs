@@ -165,7 +165,7 @@ export function appExport({ OUT, suggest }) {
     const html = cleanForApp(raw);
     const h1 = (raw.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     const t = h1 || (raw.match(/<title>([^<|]*)/) || [, id])[1].trim();
-    if (html.length > 80) extra.push({ id, title: t.replace(/&amp;/g, '&'), url: `https://dartsaktuell.com/${id}${f.endsWith('index.html') ? '/' : '.html'}`, html });
+    if (html.length > 80) extra.push({ id, title: t.replace(/&amp;/g, '&').replace(/&#0?39;|&apos;/g, '\'').replace(/&quot;/g, '"'), url: `https://dartsaktuell.com/${id}${f.endsWith('index.html') ? '/' : '.html'}`, html });
   };
   for (const q of ['viertel-1', 'viertel-2', 'viertel-3', 'viertel-4', 'halbfinale-finale']) addExtra(`darts-wm-turnierbaum/${q}`, path.join(OUT, 'darts-wm-turnierbaum', q, 'index.html'));
   for (const id of ['impressum', 'datenschutz']) addExtra(id, path.join(OUT, id + '.html'));
