@@ -66,8 +66,8 @@ try {
   const n = JSON.parse(rd('data/news.json')), e = JSON.parse(rd('data/events.json')), m = JSON.parse(rd('data/matches.json'));
   data = { news: n.items || [], events: e.upcoming || [], winners: e.winners || [], matches: (m.matches || []).map(x => ({ ...x, round: x.round, best_of: x.best_of })) };
 }
-// Spiele einer Session haben dieselbe Startzeit: Reihenfolge wie im Liveticker nach Spielnummer (ext_key), sonst zeigen Spielplan & Co. eine zufällige Reihenfolge (23.12.2026)
-data.matches.sort((a, b) => String(a.starts_at || '').localeCompare(String(b.starts_at || '')) || String(a.ext_key || a.id || '').localeCompare(String(b.ext_key || b.id || ''), 'en', { numeric: true }));
+// Spiele einer Session haben dieselbe Startzeit: Reihenfolge wie im Liveticker nach play_order, sonst Spielnummer (ext_key), sonst zeigen Spielplan & Co. eine zufällige Reihenfolge (23.12.2026)
+data.matches.sort((a, b) => String(a.starts_at || '').localeCompare(String(b.starts_at || '')) || (a.play_order ?? 99) - (b.play_order ?? 99) || String(a.ext_key || a.id || '').localeCompare(String(b.ext_key || b.id || ''), 'en', { numeric: true }));
 data.tagesplan = [];
 try { data.tagesplan = await rest(`tagesplan?select=*&day=gte.${new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10)}&order=day,starts_at.nullslast,id`); console.log(`Supabase: ${data.tagesplan.length} Tagesplan-Spiele`); } catch (err) { console.warn('Tagesplan nicht geladen:', err.message); if (process.env.TP_FILE) data.tagesplan = JSON.parse(fs.readFileSync(process.env.TP_FILE, 'utf8')); }
 // Sichtbares Themen-Etikett vereinheitlichen: alte Zeilen tragen noch „WM 2026/27“, die Seite nennt das Turnier überall „WM 2027“

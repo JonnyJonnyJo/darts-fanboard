@@ -27,8 +27,8 @@
   const started = m => Date.now() >= new Date(m.starts_at).getTime();
   const hasLive = m => (m.live_s1 || 0) + (m.live_s2 || 0) + (m.live_l1 || 0) + (m.live_l2 || 0) > 0;
   const isDone = m => m.sets1 != null && m.sets2 != null;
-  // Reihenfolge innerhalb einer Session: alle Spiele haben dieselbe Startzeit, die Spielnummer (ext_key) gibt die Reihenfolge vor (21.12.2026)
-  const ord = (a, b) => a.starts_at < b.starts_at ? -1 : a.starts_at > b.starts_at ? 1 : String(a.ext_key || a.id).localeCompare(String(b.ext_key || b.id), 'en', { numeric: true });
+  // Reihenfolge innerhalb einer Session: alle Spiele haben dieselbe Startzeit, play_order gibt die offizielle Spielfolge vor, ohne play_order die Spielnummer ext_key (27.12.2026)
+  const ord = (a, b) => a.starts_at < b.starts_at ? -1 : a.starts_at > b.starts_at ? 1 : (a.play_order ?? 99) - (b.play_order ?? 99) || String(a.ext_key || a.id).localeCompare(String(b.ext_key || b.id), 'en', { numeric: true });
   const DUR = { 3: 25, 5: 40, 7: 55, 9: 70, 11: 85, 13: 100 }; // grobe Spieldauer in Minuten je Best of
   // Status je Spiel: nur EIN Spiel ist live (das mit Zwischenstand, sonst das erste offene, sobald die Session begonnen hat), das nächste „Als Nächstes“, der Rest „später“
   let ST = new Map(), EST = new Map();

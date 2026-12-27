@@ -19,7 +19,7 @@ export function liveSnapshot({ matches: all, FL, top, now = Date.now() }) {
   const started = m => now >= new Date(m.starts_at).getTime();
   const hasLive = m => (m.live_s1 || 0) + (m.live_s2 || 0) + (m.live_l1 || 0) + (m.live_l2 || 0) > 0;
   const isDone = m => m.sets1 != null && m.sets2 != null;
-  const ord = (a, b) => a.starts_at < b.starts_at ? -1 : a.starts_at > b.starts_at ? 1 : String(a.ext_key || a.id).localeCompare(String(b.ext_key || b.id), 'en', { numeric: true });
+  const ord = (a, b) => a.starts_at < b.starts_at ? -1 : a.starts_at > b.starts_at ? 1 : (a.play_order ?? 99) - (b.play_order ?? 99) || String(a.ext_key || a.id).localeCompare(String(b.ext_key || b.id), 'en', { numeric: true });
   const DUR = { 3: 25, 5: 40, 7: 55, 9: 70, 11: 85, 13: 100 };
   const ST = new Map(), EST = new Map();
   const byDay = {}; matches.forEach(m => (byDay[dayOf(m.starts_at)] = byDay[dayOf(m.starts_at)] || []).push(m));

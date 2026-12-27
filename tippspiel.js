@@ -214,7 +214,8 @@
       sb.from('matches').select('*').order('starts_at')
     ]);
     if (tq.error || q.error || m.error) throw (tq.error || q.error || m.error);
-    tours = tq.data || []; allQ = q.data; allM = m.data; autoTour(); applyTour();
+    tours = tq.data || []; allQ = q.data; allM = (m.data || []).sort((a, b) => (a.starts_at < b.starts_at ? -1 : a.starts_at > b.starts_at ? 1 : 0) || (a.play_order ?? 99) - (b.play_order ?? 99) || String(a.ext_key || a.id).localeCompare(String(b.ext_key || b.id), 'en', { numeric: true })); // offizielle Spielfolge (27.12.2026)
+    autoTour(); applyTour();
     const l = await sb.rpc('leaderboard', overallBoard || !tid ? {} : { p_tournament: tid });
     if (l.error) throw l.error;
     board = l.data;

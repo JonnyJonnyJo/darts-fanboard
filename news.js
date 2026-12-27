@@ -85,7 +85,7 @@
       const wd = new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short' });
       return `<button type="button" class="dchip${d === day ? ' on' : ''}" data-day="${d}" aria-pressed="${d === day}">${wd} ${fmtDay(d)}</button>`;
     }).join('');
-    const rows = matches.filter(m => dayOf(m.starts_at) === day).sort((a, b) => a.starts_at.localeCompare(b.starts_at) || String(a.key || '').localeCompare(String(b.key || ''), 'en', { numeric: true }));
+    const rows = matches.filter(m => dayOf(m.starts_at) === day).sort((a, b) => a.starts_at.localeCompare(b.starts_at) || (a.play_order ?? 99) - (b.play_order ?? 99) || String(a.key || '').localeCompare(String(b.key || ''), 'en', { numeric: true }));
     let lastTime = '';
     $('wmList').innerHTML = rows.map(m => {
       const time = new Date(m.starts_at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
@@ -114,7 +114,7 @@
         when: r.when_label || new Date(r.published_at + 'T12:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' }) })),
       events: (e.data || []).map(r => ({ start: r.starts_on, end: r.ends_on, name: r.name, location: r.location, flag: r.flag })),
       winners: w.data || [],
-      matches: (m.data || []).map(r => ({ key: r.ext_key, round: r.round, starts_at: r.starts_at, player1: r.player1, player2: r.player2, best_of: r.best_of, sets1: r.sets1, sets2: r.sets2 })),
+      matches: (m.data || []).map(r => ({ key: r.ext_key, play_order: r.play_order, round: r.round, starts_at: r.starts_at, player1: r.player1, player2: r.player2, best_of: r.best_of, sets1: r.sets1, sets2: r.sets2 })),
       updated: s.data && s.data.updated_at
     };
   };

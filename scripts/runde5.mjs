@@ -188,7 +188,7 @@ ${byline}${tippPromo}</div></section>`;
   const rPages = [];
   for (const rn of ['3. Runde', 'Achtelfinale', 'Viertelfinale', 'Halbfinale', 'Finale']) {
     const r = ROUNDS.indexOf(rn), url = ROUND_URL[rn];
-    const rows = all.filter(m => m.round === rn && real(m.player1) && real(m.player2)).sort((a, b) => a.starts_at.localeCompare(b.starts_at) || String(a.ext_key || '').localeCompare(String(b.ext_key || ''), 'en', { numeric: true }));
+    const rows = all.filter(m => m.round === rn && real(m.player1) && real(m.player2)).sort((a, b) => a.starts_at.localeCompare(b.starts_at) || (a.play_order ?? 99) - (b.play_order ?? 99) || String(a.ext_key || '').localeCompare(String(b.ext_key || ''), 'en', { numeric: true }));
     const nGames = 2 ** (6 - r), allDone = rows.length === nGames && rows.every(isDone), prevDone = all.filter(m => m.round === ROUNDS[r - 1]).length === 2 ** (7 - r) && all.filter(m => m.round === ROUNDS[r - 1]).every(isDone);
     const tStart = rows.length ? rows[0].starts_at : null, days = rows.length ? [...new Set(rows.map(m => dayOf(m.starts_at)))] : [];
     const dayTxt = rows.length === nGames ? days.map(x => fD(x + 'T12:00:00Z')).join(', ') : DAYS[r];

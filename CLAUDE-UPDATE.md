@@ -73,6 +73,7 @@ Daraus folgt für jeden Lauf:
 - Immer als Upsert:
   `insert into matches (ext_key, round, starts_at, player1, player2, best_of, sets1, sets2) values (...) on conflict (ext_key) do update set round = excluded.round, starts_at = excluded.starts_at, player1 = excluded.player1, player2 = excluded.player2, best_of = excluded.best_of, sets1 = excluded.sets1, sets2 = excluded.sets2;`
 - `ext_key`: `WM27-R1-001` … (`R1`, `R2`, `R3`, `AF`, `VF`, `HF`, `F`), fortlaufend je Runde, **nie ändern**.
+- `play_order` ab der 3. Runde **immer setzen**: offizielle Spielfolge innerhalb der Session (1 = erstes Spiel, dann 2, 3 …) laut „order of play“ auf pdc.tv, nicht nach Turnierbaum. Danach richten sich Liveticker (welches Spiel ist „LIVE“), Spielplan und Tippspiel. Ändert die PDC die Spielfolge, nur `play_order` anpassen.
 - `round` exakt: `1. Runde`, `2. Runde`, `3. Runde`, `Achtelfinale`, `Viertelfinale`, `Halbfinale`, `Finale`; `best_of` 5, 5, 7, 7, 9, 11, 13. Die Datenbank lehnt unmögliche Ergebnisse ab.
 - `starts_at` mit Zeitzone, z. B. `'2026-12-11 20:00+01'`.
 - Paarungen späterer Runden eintragen, sobald beide Spieler feststehen.

@@ -24,6 +24,8 @@ create table if not exists public.matches (
 
 -- Schlüssel für den automatischen Abgleich aus data/matches.json (z. B. WM27-R1-001)
 alter table public.matches add column if not exists ext_key text unique;
+-- Offizielle Spielfolge innerhalb einer Session (1 = erstes Spiel); leer = Reihenfolge nach ext_key
+alter table public.matches add column if not exists play_order smallint;
 
 create table if not exists public.match_tips (
   user_id    uuid   not null references public.profiles on delete cascade,
