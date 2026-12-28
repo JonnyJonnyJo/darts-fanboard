@@ -425,7 +425,7 @@ async function startCam() {
   try {
     stopCam();
     cam.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: cam.facing }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
-  } catch (e) { setStatus('Kein Kamerazugriff: ' + (e.name === 'NotAllowedError' ? 'bitte die Kamera für diese Seite erlauben.' : e.message), 'warn'); return; }
+  } catch (e) { camHelp(e); return; }
   els.vid.srcObject = cam.stream; await els.vid.play().catch(() => {});
   await new Promise(r => els.vid.videoWidth ? r() : els.vid.addEventListener('loadedmetadata', r, { once: true }));
   const vw = els.vid.videoWidth, vh = els.vid.videoHeight;
@@ -436,6 +436,20 @@ async function startCam() {
   cam.pts = cfg.cal && cfg.cal[key] ? cfg.cal[key].map(p => p.slice()) : defaultPts(vw, vh);
   if (cfg.cal && cfg.cal[key]) { applyCal(); setStatus('Kalibrierung geladen. Prüfe kurz, ob die Ringe auf der Scheibe liegen – dann werfen!'); } else startCalib();
   loop();
+}
+// Verständliche Hilfe, wenn die Kamera nicht startet – je nach Gerät und Browser
+function camHelp(e) {
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const inApp = /Instagram|FBAN|FBAV|TikTok|musical_ly|Line\/|WhatsApp|Snapchat/i.test(ua);
+  const pwa = window.matchMedia && matchMedia('(display-mode: standalone)').matches;
+  let h;
+  if (inApp) h = '<b>Du bist im Browser einer App (z. B. Instagram oder TikTok).</b> Dort ist die Kamera gesperrt. Tippe oben rechts auf <b>⋯</b> und wähle <b>„Im Browser öffnen“</b> (Safari bzw. Chrome).';
+  else if (e && e.name === 'NotReadableError') h = '<b>Die Kamera wird gerade von einer anderen App benutzt.</b> Schließ Kamera-, Video- oder Anruf-Apps und tippe noch mal auf „Kamera starten“.';
+  else if (e && (e.name === 'NotFoundError' || e.name === 'OverconstrainedError')) h = '<b>Keine Kamera gefunden.</b> Probier „Kamera wechseln“ oder ein anderes Gerät.';
+  else if (ios) h = '<b>Kamera auf dem iPhone freigeben:</b><ol><li>In Safari links in der Adresszeile auf <b>„aA“</b> (bzw. das Seiten-Symbol) tippen → <b>Website-Einstellungen</b> → <b>Kamera: Erlauben</b>.</li><li>Falls da „Ablehnen“ fest eingestellt ist: <b>Einstellungen → Apps → Safari → Kamera → Fragen oder Erlauben</b>.</li><li>Nutzt du Chrome auf dem iPhone: <b>Einstellungen → Apps → Chrome → Kamera</b> einschalten.</li>' + (pwa ? '<li>Du nutzt die Seite als Web-App vom Startbildschirm – öffne sie testweise direkt in Safari.</li>' : '') + '<li>Seite neu laden und wieder „Kamera starten“ tippen.</li></ol>';
+  else h = '<b>Kamera freigeben:</b><ol><li>Links neben der Adresse auf das <b>Schloss- bzw. Einstellungs-Symbol</b> tippen → <b>Berechtigungen</b> → <b>Kamera: Zulassen</b>.</li><li>Falls die Kamera dort nicht auftaucht: Android-<b>Einstellungen → Apps → Chrome → Berechtigungen → Kamera → Zulassen</b>.</li><li>Seite neu laden und wieder „Kamera starten“ tippen.</li></ol>';
+  setStatus('Die Kamera konnte nicht gestartet werden.', 'warn');
+  els.status.insertAdjacentHTML('beforeend', '<div class="as-camhelp">' + h + '<p class="as-small">Du kannst auch ohne Kamera spielen: Würfe unten antippen.</p></div>');
 }
 function stopCam() {
   if (cam.stream) cam.stream.getTracks().forEach(t => t.stop());

@@ -2194,3 +2194,4 @@ html.pc-lock{overflow:hidden}
 .as-guide h3{font-size:22px;margin:18px 0 6px}
 .as-cam:not(.live){aspect-ratio:auto!important;min-height:220px}
 .as-cam:not(.live) .as-camoff{position:relative;inset:auto;min-height:220px}
+.as-camhelp{font-weight:400;margin-top:8px}.as-camhelp ol{margin:6px 0 0;padding-left:20px}.as-camhelp li{margin-bottom:4px}
