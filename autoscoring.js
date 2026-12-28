@@ -461,8 +461,8 @@ function stopCam() {
 function defaultPts(vw, vh) { const a = vw / vh, ry = 0.3 * Math.min(1, a), rx = ry / a; return [[0.5, 0.5 - ry], [0.5 + rx, 0.5], [0.5, 0.5 + ry], [0.5 - rx, 0.5]]; }
 const inView = pts => Array.isArray(pts) && pts.length === 4 && pts.every(p => p[0] > 0.01 && p[0] < 0.99 && p[1] > 0.01 && p[1] < 0.99);
 const CAL_NAME = ['über der 20 (oben)', 'über der 6 (rechts)', 'unter der 3 (unten)', 'neben der 11 (links)'];
-function calHint() { setStatus(`Tippe auf den äußeren Rand des Doppelrings ${CAL_NAME[cam.next]} – Punkt ${cam.next + 1} von 4.`); }
-function startCalib() { cam.calib = true; cam.next = 0; if (!inView(cam.pts)) cam.pts = defaultPts(els.vid.videoWidth, els.vid.videoHeight); els.calHelp.hidden = false; els.cam.classList.add('calib'); calHint(); drawOverlay(); }
+function calHint() { if (cam.placed >= 4) return setStatus('Alle 4 Punkte gesetzt. Liegen die grünen Linien auf den Drähten? Sonst gelbe Punkte verschieben – dann „Passt“ tippen.', 'ok'); setStatus(`Tippe auf den äußeren Rand des Doppelrings ${CAL_NAME[cam.next]} – Punkt ${cam.next + 1} von 4.`); }
+function startCalib() { cam.calib = true; cam.next = 0; cam.placed = 0; if (!inView(cam.pts)) cam.pts = defaultPts(els.vid.videoWidth, els.vid.videoHeight); els.calHelp.hidden = false; els.cam.classList.add('calib'); calHint(); drawOverlay(); }
 // Bildkoordinaten: U = (x/Bildhöhe, y/Bildhöhe), also u 0…Seitenverhältnis, v 0…1.
 // Ausgewertet wird nur der Ausschnitt um die Scheibe – dafür in möglichst hoher Auflösung.
 function applyCal() {
@@ -595,7 +595,7 @@ els.ov.addEventListener('pointerdown', e => {
   // nah an einem Punkt → verschieben; sonst den nächsten Punkt der Reihe dorthin setzen
   const i = bd < 28 ? best : cam.next;
   cam.drag = i; cam.pts[i] = [x, y];
-  if (i === cam.next) cam.next = (cam.next + 1) % 4;
+  if (i === cam.next) { cam.next = (cam.next + 1) % 4; cam.placed++; }
   els.ov.setPointerCapture(e.pointerId); e.preventDefault();
 });
 els.ov.addEventListener('pointermove', e => { if (cam.drag < 0) return; const [x, y] = ovPos(e); cam.pts[cam.drag] = [Math.min(1, Math.max(0, x)), Math.min(1, Math.max(0, y))]; e.preventDefault(); });
