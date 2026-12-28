@@ -99,3 +99,5 @@ Am Auslosungsabend und am Tag danach:
 ## Ton
 
 Fan-nah, aber faktentreu und fair zu allen Spielern. Deutsch, kurze Sätze, Fachbegriffe wie im deutschen Darts-TV (Leg, Set, Average, Checkout).
+
+- 28.12.2026 Spielfolge: Website UND App (MarvinRem/dartsaktuell-app, `compareMatches`) sortieren Sessions nach starts_at → play_order → ext_key. `select * from v_spielfolge_probleme;` muss leer sein; Morgenlauf (A3b) und Liveticker prüfen das. play_order ist je Session eindeutig (Index matches_session_play_order_uq).

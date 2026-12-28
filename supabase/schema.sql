@@ -204,3 +204,17 @@ select * from (values
   (5, 'Wie viele 9-Darter fallen im ganzen Turnier?', 5, 'number', null, '2026-12-11 20:00+01')
 ) v
 where not exists (select 1 from public.bonus_questions);
+
+-- Spielfolge absichern (28.12.2026): play_order je Session eindeutig, Prüfliste für die Aufträge
+create unique index if not exists matches_session_play_order_uq
+  on public.matches (coalesce(tournament_id, 0), starts_at, play_order) where play_order is not null;
+create or replace view public.v_spielfolge_probleme as
+select coalesce(tournament_id, 0) as tournament_id, starts_at,
+       to_char(starts_at at time zone 'Europe/Berlin', 'DD.MM. HH24:MI') as session_de,
+       count(*) as spiele, count(play_order) as mit_play_order,
+       string_agg(id::text || ':' || player1 || ' – ' || player2 || ' (' || coalesce(play_order::text, '?') || ')', ' | ' order by play_order nulls last, ext_key) as spiele_liste
+from public.matches
+where starts_at >= now() - interval '6 hours' and starts_at < now() + interval '3 days'
+group by 1, 2
+having count(*) > 1 and (count(play_order) < count(*) or min(play_order) <> 1 or max(play_order) <> count(*));
+revoke all on public.v_spielfolge_probleme from anon, authenticated;
