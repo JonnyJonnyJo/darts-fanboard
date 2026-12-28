@@ -329,8 +329,8 @@ root.innerHTML = `
       <button type="button" id="asStop">Kamera aus</button>
     </div>
     <div class="as-calhelp" id="asCalHelp" hidden>
-      <p><b>Kalibrieren:</b> Tippe der Reihe nach auf den <b>äußeren Rand des Doppelrings</b> mitten bei der <b>20</b> (oben), <b>6</b> (rechts), <b>3</b> (unten) und <b>11</b> (links). Danach kannst du jeden gelben Punkt noch verschieben, bis die grünen Linien genau auf den Drähten liegen.</p>
-      <button type="button" class="btn-r" id="asCalDone">✓ Passt – los geht’s</button>
+      <p id="asCalMsg"></p>
+      <div class="as-calbtns"><button type="button" id="asCalReset">↺ Neu setzen</button><button type="button" id="asCalCancel">Abbrechen</button><button type="button" class="btn-r" id="asCalDone" disabled>✓ Passt</button></div>
     </div>
   </div>
   <div class="as-gamecol">
@@ -429,13 +429,13 @@ async function startCam() {
   els.vid.srcObject = cam.stream; await els.vid.play().catch(() => {});
   await new Promise(r => els.vid.videoWidth ? r() : els.vid.addEventListener('loadedmetadata', r, { once: true }));
   const vw = els.vid.videoWidth, vh = els.vid.videoHeight;
-  els.cam.style.aspectRatio = vw + ' / ' + vh;
+  els.cam.style.aspectRatio = vw + ' / ' + vh; els.cam.style.setProperty('--ar', vw / vh);
   cam.on = true; els.cam.classList.add('live'); els.camOff.hidden = true; els.camTools.hidden = false;
   try { cam.wake = await navigator.wakeLock.request('screen'); } catch (e) {}
   const key = vw > vh ? 'l' : 'p';
   const saved = cfg.cal && inView(cfg.cal[key]) ? cfg.cal[key] : null;
   cam.pts = saved ? saved.map(p => p.slice()) : defaultPts(vw, vh);
-  if (saved) { applyCal(); setStatus('Kalibrierung geladen. Prüfe kurz, ob die Ringe auf der Scheibe liegen – dann werfen!'); } else startCalib();
+  if (saved) { applyCal(); setStatus('Kalibrierung geladen. Prüfe kurz, ob die Ringe auf der Scheibe liegen – dann werfen!'); } else startCalib(true);
   loop();
 }
 // Verständliche Hilfe, wenn die Kamera nicht startet – je nach Gerät und Browser
@@ -454,15 +454,27 @@ function camHelp(e) {
 }
 function stopCam() {
   if (cam.stream) cam.stream.getTracks().forEach(t => t.stop());
-  cam.stream = null; cam.on = false; els.cam.classList.remove('live'); els.camOff.hidden = false; els.camTools.hidden = true; els.calHelp.hidden = true; cam.calib = false;
+  cam.stream = null; cam.on = false; els.cam.classList.remove('live'); els.camOff.hidden = false; els.camTools.hidden = true; if (cam.calib) endCalib();
   try { cam.wake && cam.wake.release(); } catch (e) {} cam.wake = null; drawOverlay();
 }
 // Startpunkte: Kreis, der sicher ins Bild passt (auch im Hochformat)
 function defaultPts(vw, vh) { const a = vw / vh, ry = 0.3 * Math.min(1, a), rx = ry / a; return [[0.5, 0.5 - ry], [0.5 + rx, 0.5], [0.5, 0.5 + ry], [0.5 - rx, 0.5]]; }
 const inView = pts => Array.isArray(pts) && pts.length === 4 && pts.every(p => p[0] > 0.01 && p[0] < 0.99 && p[1] > 0.01 && p[1] < 0.99);
 const CAL_NAME = ['über der 20 (oben)', 'über der 6 (rechts)', 'unter der 3 (unten)', 'neben der 11 (links)'];
-function calHint() { if (cam.placed >= 4) return setStatus('Alle 4 Punkte gesetzt. Liegen die grünen Linien auf den Drähten? Sonst gelbe Punkte verschieben – dann „Passt“ tippen.', 'ok'); setStatus(`Tippe auf den äußeren Rand des Doppelrings ${CAL_NAME[cam.next]} – Punkt ${cam.next + 1} von 4.`); }
-function startCalib() { cam.calib = true; cam.next = 0; cam.placed = 0; if (!inView(cam.pts)) cam.pts = defaultPts(els.vid.videoWidth, els.vid.videoHeight); els.calHelp.hidden = false; els.cam.classList.add('calib'); calHint(); drawOverlay(); }
+function calHint() {
+  const m = $('#asCalMsg'), done = cam.placed >= 4; $('#asCalDone').disabled = !done;
+  m.innerHTML = done ? '<b>Alle 4 Punkte gesetzt.</b> Liegen die grünen Linien auf den Drähten? Sonst einen gelben Punkt anfassen und langsam schieben (die Lupe zeigt dir die Stelle). Tippen daneben verstellt nichts.'
+    : `<b>Punkt ${cam.next + 1} von 4:</b> Tippe auf den äußeren Rand des Doppelrings <b>${CAL_NAME[cam.next]}</b>.`;
+}
+// Kalibrieren im Vollbild. Vorhandene Punkte bleiben stehen und lassen sich nur durch Anfassen verschieben.
+function startCalib(fresh) {
+  cam.calib = true; cam.next = 0; cam.drag = -1;
+  const have = !fresh && inView(cam.pts) && cfg.cal && cfg.cal[els.vid.videoWidth > els.vid.videoHeight ? 'l' : 'p'];
+  cam.placed = have ? 4 : 0; if (!inView(cam.pts)) cam.pts = defaultPts(els.vid.videoWidth, els.vid.videoHeight);
+  els.calHelp.hidden = false; els.cam.classList.add('calib'); root.classList.add('fs'); document.documentElement.classList.add('as-noscroll');
+  calHint(); setTimeout(drawOverlay, 50);
+}
+function endCalib() { cam.calib = false; cam.drag = -1; els.calHelp.hidden = true; els.cam.classList.remove('calib'); root.classList.remove('fs'); document.documentElement.classList.remove('as-noscroll'); setTimeout(drawOverlay, 50); }
 // Bildkoordinaten: U = (x/Bildhöhe, y/Bildhöhe), also u 0…Seitenverhältnis, v 0…1.
 // Ausgewertet wird nur der Ausschnitt um die Scheibe – dafür in möglichst hoher Auflösung.
 function applyCal() {
@@ -567,8 +579,9 @@ function drawOverlay() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
   if (!cam.on || !cam.pts) return;
   const vw = els.vid.videoWidth || 16, vh = els.vid.videoHeight || 9, a = vw / vh;
-  if (cam.calib) { cam.B2H = homography(CAL_MM, cam.pts.map(([x, y]) => [x * a, y])); }
-  const B = cam.B2H; if (!B) return;
+  if (cam.calib) { cam.B2H = cam.placed >= 4 ? homography(CAL_MM, cam.pts.map(([x, y]) => [x * a, y])) : null; }
+  const B = cam.B2H;
+  if (!B) { if (cam.calib) { const n = Math.min(4, cam.placed); cam.pts.slice(0, n).forEach(([x, y], i) => { ctx.strokeStyle = '#ffc83d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x * w, y * h, 14, 0, 7); ctx.stroke(); ctx.fillStyle = '#ffc83d'; ctx.font = 'bold 13px Barlow,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(CAL_LBL[i], x * w, y * h - 19); }); if (cam.drag >= 0) drawLoupe(ctx, w, h, vw, vh); } return; }
   const P = (mx, my) => { const [u, v] = hApply(B, mx, my); return [u / a * w, v * h]; };
   if (cfg.debug && cam.lastMask && !cam.calib) {
     const m = cam.lastMask, c = document.createElement('canvas'); c.width = cam.W; c.height = cam.H;
@@ -582,30 +595,56 @@ function drawOverlay() {
   }
   for (let i = 0; i < 20; i++) { const t = (90 - i * 18 - 9) * Math.PI / 180, [x1, y1] = P(R.bo * Math.cos(t), R.bo * Math.sin(t)), [x2, y2] = P(R.do * Math.cos(t), R.do * Math.sin(t)); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
   if (cam.calib) {
-    cam.pts.forEach(([x, y], i) => { const px = x * w, py = y * h; ctx.fillStyle = '#ffc83d'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(px, py, 13, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#000'; ctx.font = 'bold 12px Barlow,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(CAL_LBL[i], px, py + 4); });
+    const n = Math.min(4, cam.placed);
+    cam.pts.slice(0, n).forEach(([x, y], i) => { const px = x * w, py = y * h; ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(px, py, 14, 0, 7); ctx.stroke(); ctx.strokeStyle = '#ffc83d'; ctx.lineWidth = 2; ctx.stroke(); ctx.beginPath(); ctx.moveTo(px - 5, py); ctx.lineTo(px + 5, py); ctx.moveTo(px, py - 5); ctx.lineTo(px, py + 5); ctx.stroke(); ctx.fillStyle = '#ffc83d'; ctx.font = 'bold 13px Barlow,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(CAL_LBL[i], px, py - 19); });
+    if (cam.drag >= 0) drawLoupe(ctx, w, h, vw, vh);
     return;
   }
   turn && turn.darts.forEach((d, i) => { if (d.x === null || d.x === undefined) return; const [x, y] = P(d.x, d.y); ctx.fillStyle = '#ffc83d'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Barlow,sans-serif'; ctx.textAlign = 'left'; ctx.fillText(`${i + 1}: ${d.l}`, x + 9, y - 6); });
 }
 // Kalibrierpunkte ziehen
 const ovPos = e => { const r = els.ov.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+// Lupe: vergrößerter Ausschnitt um den Punkt, über dem Finger
+function drawLoupe(ctx, w, h, vw, vh) {
+  const [x, y] = cam.pts[cam.drag], R0 = Math.max(30, Math.min(62, h / 2 - 6)), Z = 3, s = vw / w;
+  let lx = x * w, cy;
+  const py = y * h, px = lx;
+  if (py - 2 * R0 - 30 >= 0) cy = py - R0 - 30; else if (py + 2 * R0 + 30 <= h) cy = py + R0 + 30;
+  else { cy = Math.min(h - R0 - 4, Math.max(R0 + 4, py)); lx = px > w / 2 ? px - R0 - 40 : px + R0 + 40; }
+  ctx.save(); ctx.translate(lx - px, 0); ctx.beginPath(); ctx.arc(px, cy, R0, 0, 7); ctx.clip();
+  const sw = 2 * R0 * s / Z;
+  try { ctx.drawImage(els.vid, x * vw - sw / 2, y * vh - sw / 2, sw, sw, px - R0, cy - R0, 2 * R0, 2 * R0); } catch (e) {}
+  // Ringe in der Lupe
+  if (cam.placed >= 4 && cam.B2H) {
+    const a = vw / vh; ctx.strokeStyle = 'rgba(43,214,123,.95)'; ctx.lineWidth = 1.5;
+    for (const r of [R.do, R.di]) { ctx.beginPath(); for (let k = 0; k <= 180; k++) { const t = k / 180 * 2 * Math.PI, [u, v] = hApply(cam.B2H, r * Math.cos(t), r * Math.sin(t)); const qx = px + (u / a * w - px) * Z, qy = cy + (v * h - py) * Z; k ? ctx.lineTo(qx, qy) : ctx.moveTo(qx, qy); } ctx.stroke(); }
+  }
+  ctx.strokeStyle = '#ffc83d'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px - 14, cy); ctx.lineTo(px + 14, cy); ctx.moveTo(px, cy - 14); ctx.lineTo(px, cy + 14); ctx.stroke();
+  ctx.restore(); ctx.strokeStyle = '#ffc83d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(lx, cy, R0, 0, 7); ctx.stroke();
+}
+// Antippen setzt die Punkte der Reihe nach. Danach: nur Anfassen eines Punktes verschiebt ihn – langsamer als der Finger (genauer).
 els.ov.addEventListener('pointerdown', e => {
   if (!cam.calib) return; const [x, y] = ovPos(e), w = els.ov.clientWidth, h = els.ov.clientHeight;
-  let best = -1, bd = 1e9; cam.pts.forEach(([px, py], i) => { const d = Math.hypot((px - x) * w, (py - y) * h); if (d < bd) { bd = d; best = i; } });
-  // nah an einem Punkt → verschieben; sonst den nächsten Punkt der Reihe dorthin setzen
-  const i = bd < 28 ? best : cam.next;
-  cam.drag = i; cam.pts[i] = [x, y];
-  if (i === cam.next) { cam.next = (cam.next + 1) % 4; cam.placed++; }
-  els.ov.setPointerCapture(e.pointerId); e.preventDefault();
+  let best = -1, bd = 1e9; cam.pts.slice(0, Math.min(4, cam.placed)).forEach(([px, py], i) => { const d = Math.hypot((px - x) * w, (py - y) * h); if (d < bd) { bd = d; best = i; } });
+  if (best >= 0 && bd < 48) { cam.drag = best; cam.dragStart = { x, y, p: cam.pts[best].slice() }; }
+  else if (cam.placed < 4) { const i = cam.next; cam.pts[i] = [x, y]; cam.next = i + 1; cam.placed++; cam.drag = i; cam.dragStart = { x, y, p: [x, y] }; if (navigator.vibrate) navigator.vibrate(15); }
+  else return;
+  els.ov.setPointerCapture(e.pointerId); e.preventDefault(); drawOverlay();
 });
-els.ov.addEventListener('pointermove', e => { if (cam.drag < 0) return; const [x, y] = ovPos(e); cam.pts[cam.drag] = [Math.min(1, Math.max(0, x)), Math.min(1, Math.max(0, y))]; e.preventDefault(); });
-els.ov.addEventListener('pointerup', () => { if (cam.drag >= 0 && cam.calib) calHint(); cam.drag = -1; });
-els.ov.addEventListener('pointercancel', () => { cam.drag = -1; });
+els.ov.addEventListener('pointermove', e => {
+  if (cam.drag < 0 || !cam.dragStart) return; const [x, y] = ovPos(e), d = cam.dragStart, k = 0.4;
+  cam.pts[cam.drag] = [Math.min(0.995, Math.max(0.005, d.p[0] + (x - d.x) * k)), Math.min(0.995, Math.max(0.005, d.p[1] + (y - d.y) * k))]; e.preventDefault();
+});
+const dragEnd = () => { if (cam.drag >= 0 && cam.calib) calHint(); cam.drag = -1; cam.dragStart = null; drawOverlay(); };
+els.ov.addEventListener('pointerup', dragEnd);
+els.ov.addEventListener('pointercancel', dragEnd);
 
 $('#asCamOn').onclick = startCam;
 $('#asStop').onclick = () => { stopCam(); setStatus('Kamera aus. Würfe unten antippen oder Kamera wieder starten.'); };
-$('#asCal').onclick = startCalib;
-$('#asCalDone').onclick = () => { if (applyCal()) { cam.calib = false; els.calHelp.hidden = true; els.cam.classList.remove('calib'); setStatus('Kalibriert! Kurz still halten … dann werfen.', 'ok'); render(); } };
+$('#asCal').onclick = () => startCalib(false);
+$('#asCalReset').onclick = () => { cam.placed = 0; cam.next = 0; calHint(); drawOverlay(); };
+$('#asCalCancel').onclick = () => { const k = els.vid.videoWidth > els.vid.videoHeight ? 'l' : 'p'; if (cfg.cal && inView(cfg.cal[k])) { cam.pts = cfg.cal[k].map(p => p.slice()); endCalib(); applyCal(); setStatus('Kalibrierung unverändert.'); } else { endCalib(); stopCam(); setStatus('Kamera aus.'); } };
+$('#asCalDone').onclick = () => { if (cam.placed >= 4 && applyCal()) { endCalib(); setStatus('Kalibriert! Kurz still halten … dann werfen.', 'ok'); render(); } };
 $('#asRef').onclick = () => { resetRefs(); setStatus('Bild neu übernommen.'); };
 $('#asFlip').onclick = () => { cam.facing = cam.facing === 'environment' ? 'user' : 'environment'; startCam(); };
 window.addEventListener('resize', drawOverlay);

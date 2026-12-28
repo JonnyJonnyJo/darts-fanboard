@@ -2195,3 +2195,11 @@ html.pc-lock{overflow:hidden}
 .as-cam:not(.live){aspect-ratio:auto!important;min-height:220px}
 .as-cam:not(.live) .as-camoff{position:relative;inset:auto;min-height:220px}
 .as-camhelp{font-weight:400;margin-top:8px}.as-camhelp ol{margin:6px 0 0;padding-left:20px}.as-camhelp li{margin-bottom:4px}
+/* Autoscoring: Kalibrieren im Vollbild */
+html.as-noscroll,html.as-noscroll body{overflow:hidden;overscroll-behavior:none}
+.as.fs::before{content:'';position:fixed;inset:0;background:#000;z-index:1000}
+.as.fs .as-cam{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100vw,calc((100dvh - 170px) * var(--ar,1.78)));max-height:calc(100dvh - 170px);z-index:1001;border-radius:0}
+.as.fs .as-calhelp{position:fixed;left:0;right:0;bottom:0;z-index:1002;margin:0;border-radius:16px 16px 0 0;padding:14px max(16px,env(safe-area-inset-left)) calc(14px + env(safe-area-inset-bottom));min-height:170px;background:var(--card);color:var(--ink);border:0}
+.as-calhelp p{margin:0 0 10px;font-size:16px}
+.as-calbtns{display:flex;gap:8px}.as-calbtns button{flex:1;background:var(--tint);color:var(--ink);border:1px solid var(--line)}
+.as-calbtns .btn-r{background:var(--cta);color:var(--cta-ink);border:0;flex:1.3}.as-calbtns .btn-r:disabled{opacity:.4}
