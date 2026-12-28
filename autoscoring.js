@@ -329,7 +329,7 @@ root.innerHTML = `
       <button type="button" id="asStop">Kamera aus</button>
     </div>
     <div class="as-calhelp" id="asCalHelp" hidden>
-      <p><b>Kalibrieren:</b> Zieh die vier Punkte auf den <b>äußeren Rand des Doppelrings</b> – jeweils mitten über der <b>20</b> (oben), <b>6</b> (rechts), <b>3</b> (unten) und <b>11</b> (links). Die eingeblendeten Ringe müssen genau auf der Scheibe liegen.</p>
+      <p><b>Kalibrieren:</b> Tippe der Reihe nach auf den <b>äußeren Rand des Doppelrings</b> mitten bei der <b>20</b> (oben), <b>6</b> (rechts), <b>3</b> (unten) und <b>11</b> (links). Danach kannst du jeden gelben Punkt noch verschieben, bis die grünen Linien genau auf den Drähten liegen.</p>
       <button type="button" class="btn-r" id="asCalDone">✓ Passt – los geht’s</button>
     </div>
   </div>
@@ -417,7 +417,7 @@ document.addEventListener('keydown', e => { if (e.target.closest('input,select,t
 /* ================= Kamera & Erkennung ================= */
 const cam = { on: false, stream: null, facing: 'environment', W: 0, H: 0, ctx: null, H2B: null, B2H: null, roi: null, roiN: 0,
   g: null, gb: null, tmp: null, prev: null, ref: null, cleanRef: null, pendingPull: false, handSeen: false, mask: null, mtmp: null,
-  state: 'idle', stable: 0, maxMotion: 0, calib: false, pts: null, drag: -1, last: 0, lastMask: null, lastTip: null, msg: '' };
+  state: 'idle', stable: 0, maxMotion: 0, calib: false, next: 0, pts: null, drag: -1, last: 0, lastMask: null, lastTip: null, msg: '' };
 
 function setStatus(t, cls) { els.status.textContent = t; els.status.className = 'as-status' + (cls ? ' ' + cls : ''); }
 async function startCam() {
@@ -433,8 +433,9 @@ async function startCam() {
   cam.on = true; els.cam.classList.add('live'); els.camOff.hidden = true; els.camTools.hidden = false;
   try { cam.wake = await navigator.wakeLock.request('screen'); } catch (e) {}
   const key = vw > vh ? 'l' : 'p';
-  cam.pts = cfg.cal && cfg.cal[key] ? cfg.cal[key].map(p => p.slice()) : defaultPts(vw, vh);
-  if (cfg.cal && cfg.cal[key]) { applyCal(); setStatus('Kalibrierung geladen. Prüfe kurz, ob die Ringe auf der Scheibe liegen – dann werfen!'); } else startCalib();
+  const saved = cfg.cal && inView(cfg.cal[key]) ? cfg.cal[key] : null;
+  cam.pts = saved ? saved.map(p => p.slice()) : defaultPts(vw, vh);
+  if (saved) { applyCal(); setStatus('Kalibrierung geladen. Prüfe kurz, ob die Ringe auf der Scheibe liegen – dann werfen!'); } else startCalib();
   loop();
 }
 // Verständliche Hilfe, wenn die Kamera nicht startet – je nach Gerät und Browser
@@ -456,8 +457,12 @@ function stopCam() {
   cam.stream = null; cam.on = false; els.cam.classList.remove('live'); els.camOff.hidden = false; els.camTools.hidden = true; els.calHelp.hidden = true; cam.calib = false;
   try { cam.wake && cam.wake.release(); } catch (e) {} cam.wake = null; drawOverlay();
 }
-function defaultPts(vw, vh) { const a = vw / vh, ry = 0.36, rx = ry / a; return [[0.5, 0.5 - ry], [0.5 + rx, 0.5], [0.5, 0.5 + ry], [0.5 - rx, 0.5]]; }
-function startCalib() { cam.calib = true; els.calHelp.hidden = false; els.cam.classList.add('calib'); setStatus('Kalibrieren: Punkte auf den Doppelring ziehen.'); drawOverlay(); }
+// Startpunkte: Kreis, der sicher ins Bild passt (auch im Hochformat)
+function defaultPts(vw, vh) { const a = vw / vh, ry = 0.3 * Math.min(1, a), rx = ry / a; return [[0.5, 0.5 - ry], [0.5 + rx, 0.5], [0.5, 0.5 + ry], [0.5 - rx, 0.5]]; }
+const inView = pts => Array.isArray(pts) && pts.length === 4 && pts.every(p => p[0] > 0.01 && p[0] < 0.99 && p[1] > 0.01 && p[1] < 0.99);
+const CAL_NAME = ['über der 20 (oben)', 'über der 6 (rechts)', 'unter der 3 (unten)', 'neben der 11 (links)'];
+function calHint() { setStatus(`Tippe auf den äußeren Rand des Doppelrings ${CAL_NAME[cam.next]} – Punkt ${cam.next + 1} von 4.`); }
+function startCalib() { cam.calib = true; cam.next = 0; if (!inView(cam.pts)) cam.pts = defaultPts(els.vid.videoWidth, els.vid.videoHeight); els.calHelp.hidden = false; els.cam.classList.add('calib'); calHint(); drawOverlay(); }
 // Bildkoordinaten: U = (x/Bildhöhe, y/Bildhöhe), also u 0…Seitenverhältnis, v 0…1.
 // Ausgewertet wird nur der Ausschnitt um die Scheibe – dafür in möglichst hoher Auflösung.
 function applyCal() {
@@ -587,10 +592,14 @@ const ovPos = e => { const r = els.ov.getBoundingClientRect(); return [(e.client
 els.ov.addEventListener('pointerdown', e => {
   if (!cam.calib) return; const [x, y] = ovPos(e), w = els.ov.clientWidth, h = els.ov.clientHeight;
   let best = -1, bd = 1e9; cam.pts.forEach(([px, py], i) => { const d = Math.hypot((px - x) * w, (py - y) * h); if (d < bd) { bd = d; best = i; } });
-  if (bd < 60) { cam.drag = best; els.ov.setPointerCapture(e.pointerId); e.preventDefault(); }
+  // nah an einem Punkt → verschieben; sonst den nächsten Punkt der Reihe dorthin setzen
+  const i = bd < 28 ? best : cam.next;
+  cam.drag = i; cam.pts[i] = [x, y];
+  if (i === cam.next) cam.next = (cam.next + 1) % 4;
+  els.ov.setPointerCapture(e.pointerId); e.preventDefault();
 });
 els.ov.addEventListener('pointermove', e => { if (cam.drag < 0) return; const [x, y] = ovPos(e); cam.pts[cam.drag] = [Math.min(1, Math.max(0, x)), Math.min(1, Math.max(0, y))]; e.preventDefault(); });
-els.ov.addEventListener('pointerup', () => { cam.drag = -1; });
+els.ov.addEventListener('pointerup', () => { if (cam.drag >= 0 && cam.calib) calHint(); cam.drag = -1; });
 els.ov.addEventListener('pointercancel', () => { cam.drag = -1; });
 
 $('#asCamOn').onclick = startCam;
