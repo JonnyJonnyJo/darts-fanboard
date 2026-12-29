@@ -216,7 +216,7 @@
       <div data-konto>${r.konto ? '<p class="kz-ok">✓ Der Kurs ist auch mit deinem dartsaktuell-Konto verknüpft – einfach anmelden, auf jedem Gerät.</p>' : '<p class="kz-small">Tipp: Melde dich mit deinem dartsaktuell-Konto an und verknüpfe den Kauf – dann brauchst du den Code nicht mehr. <a href="/darts-kurs/zugang/#konto">Konto verknüpfen</a></p>'}</div>
       <a class="k-btn k-big" href="/darts-kurs/#heute">Weiter zum Kurs</a></div>`;
     el.querySelector('[data-copy]').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(c); el.querySelector('[data-copy]').textContent = 'Kopiert ✓'; };
-    el.querySelector('[data-save]').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`Darts-Akademie Vollkurs (dartsaktuell.com)\nZugangscode: ${c}\nKurs: https://dartsaktuell.com/darts-kurs/\nCode eingeben: https://dartsaktuell.com/darts-kurs/zugang/\nVerkäufer: Marvin Rembrink, Brienner Straße 42, 80333 München\n`], { type: 'text/plain' })); a.download = 'darts-akademie-zugangscode.txt'; a.click(); };
+    el.querySelector('[data-save]').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`Darts-Akademie Vollkurs (dartsaktuell.com)\nZugangscode: ${c}\nKurs: https://dartsaktuell.com/darts-kurs/\nCode eingeben: https://dartsaktuell.com/darts-kurs/zugang/\nVerkäufer: Marvin Rembrink, Brienner Straße 43, 80333 München\n`], { type: 'text/plain' })); a.download = 'darts-akademie-zugangscode.txt'; a.click(); };
     history.replaceState(null, '', location.pathname);
   }
 
