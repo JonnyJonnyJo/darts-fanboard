@@ -320,7 +320,8 @@ root.innerHTML = `
     </div>
     <div class="as-status" id="asStatus" aria-live="polite">Ohne Kamera kannst du die Würfe unten auf der Scheibe oder im Zahlenfeld eingeben.</div>
     <div class="as-camtools" id="asCamTools" hidden>
-      <button type="button" id="asCal">🎯 Kalibrieren</button>
+      <button type="button" id="asAuto">🔍 Scheibe automatisch suchen</button>
+      <button type="button" id="asCal">🎯 Von Hand kalibrieren</button>
       <button type="button" id="asRef">↺ Bild neu übernehmen</button>
       <button type="button" id="asFlip">🔄 Kamera wechseln</button>
       <label class="as-sens">Empfindlichkeit <input type="range" id="asSens" min="10" max="50" step="1"></label>
@@ -403,7 +404,7 @@ $('#asPad').addEventListener('click', e => {
 root.querySelector('.as-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; root.querySelectorAll('.as-tabs button').forEach(x => x.classList.toggle('on', x === b)); $('#asBoardWrap').hidden = b.dataset.t !== 'board'; $('#asPad').hidden = b.dataset.t !== 'pad'; });
 $('#asMiss').onclick = () => addDart(fieldHit(0, 0), 'tap');
 $('#asUndo').onclick = undo;
-$('#asNext').onclick = () => { if (G.over) return nextLeg(); if (!turn.darts.length && !turn.done) { while (turn.darts.length < 3) turn.darts.push({ ...fieldHit(0, 0), src: 'tap' }); evalTurn(); } commitTurn(); render(); };
+$('#asNext').onclick = () => { if (cam.det && window.AutoscoreCore) window.AutoscoreCore.dartsRemoved(cam.det); cam.pendingPull = false; if (G.over) return nextLeg(); if (!turn.darts.length && !turn.done) { while (turn.darts.length < 3) turn.darts.push({ ...fieldHit(0, 0), src: 'tap' }); evalTurn(); } commitTurn(); render(); };
 $('#asNew').onclick = () => { readSetup(); newGame(); if (cam.on) resetRefs(); render(); };
 function readSetup() {
   cfg.start = +els.start.value; cfg.dbl = els.dbl.checked;
@@ -417,7 +418,7 @@ document.addEventListener('keydown', e => { if (e.target.closest('input,select,t
 /* ================= Kamera & Erkennung ================= */
 const cam = { on: false, stream: null, facing: 'environment', W: 0, H: 0, ctx: null, H2B: null, B2H: null, roi: null, roiN: 0,
   g: null, gb: null, tmp: null, prev: null, ref: null, cleanRef: null, pendingPull: false, handSeen: false, mask: null, mtmp: null,
-  state: 'idle', stable: 0, maxMotion: 0, calib: false, next: 0, pts: null, drag: -1, last: 0, lastMask: null, lastTip: null, msg: '' };
+  state: 'idle', stable: 0, maxMotion: 0, calib: false, auto: { on: false }, fctx: null, lowFit: 0, nextFit: 0, next: 0, pts: null, drag: -1, last: 0, lastMask: null, lastTip: null, msg: '' };
 
 function setStatus(t, cls) { els.status.textContent = t; els.status.className = 'as-status' + (cls ? ' ' + cls : ''); }
 async function startCam() {
@@ -430,12 +431,13 @@ async function startCam() {
   await new Promise(r => els.vid.videoWidth ? r() : els.vid.addEventListener('loadedmetadata', r, { once: true }));
   const vw = els.vid.videoWidth, vh = els.vid.videoHeight;
   els.cam.style.aspectRatio = vw + ' / ' + vh; els.cam.style.setProperty('--ar', vw / vh);
+  loadCore();
   cam.on = true; els.cam.classList.add('live'); els.camOff.hidden = true; els.camTools.hidden = false;
   try { cam.wake = await navigator.wakeLock.request('screen'); } catch (e) {}
   const key = vw > vh ? 'l' : 'p';
   const saved = cfg.cal && inView(cfg.cal[key]) ? cfg.cal[key] : null;
   cam.pts = saved ? saved.map(p => p.slice()) : defaultPts(vw, vh);
-  if (saved) { applyCal(); setStatus('Kalibrierung geladen. Prüfe kurz, ob die Ringe auf der Scheibe liegen – dann werfen!'); } else startCalib(true);
+  if (saved) { applyCal(); setStatus('Kalibrierung geladen. Prüfe kurz, ob die Ringe auf der Scheibe liegen – dann werfen!'); } else startAuto(false);
   loop();
 }
 // Verständliche Hilfe, wenn die Kamera nicht startet – je nach Gerät und Browser
@@ -454,7 +456,7 @@ function camHelp(e) {
 }
 function stopCam() {
   if (cam.stream) cam.stream.getTracks().forEach(t => t.stop());
-  cam.stream = null; cam.on = false; els.cam.classList.remove('live'); els.camOff.hidden = false; els.camTools.hidden = true; if (cam.calib) endCalib();
+  cam.stream = null; cam.on = false; cam.auto.on = false; els.cam.classList.remove('live'); els.camOff.hidden = false; els.camTools.hidden = true; if (cam.calib) endCalib();
   try { cam.wake && cam.wake.release(); } catch (e) {} cam.wake = null; drawOverlay();
 }
 // Startpunkte: Kreis, der sicher ins Bild passt (auch im Hochformat)
@@ -511,6 +513,88 @@ const dirAt = (x, y) => {
   return l > 1e-6 && isFinite(l) ? [dx / l, dy / l] : null;
 };
 
+/* ================= Scheibe automatisch finden =================
+ * Kern aus der dartsaktuell-App (autoscore-core.js, aus Dart übersetzt): findet die Scheibe an
+ * Doppel-/Triple-Ring und Drähten, ganz ohne Antippen, und gibt Hinweise zum Aufstellen.
+ * Wird erst geladen, wenn die Kamera läuft. Klappt das nicht, bleibt das Kalibrieren von Hand. */
+let corePromise = null;
+function loadCore() {
+  if (window.AutoscoreCore) return Promise.resolve(window.AutoscoreCore);
+  if (!corePromise) corePromise = new Promise(res => { const sc = document.createElement('script'); sc.src = '/autoscore-core.js?v=1.2.0'; sc.async = true; sc.onload = () => res(window.AutoscoreCore || null); sc.onerror = () => res(null); document.head.appendChild(sc); });
+  return corePromise;
+}
+// ganzes Kamerabild, lange Seite höchstens 1280 px
+function grabFull() {
+  const vw = els.vid.videoWidth, vh = els.vid.videoHeight, sc = Math.min(1, 1280 / Math.max(vw, vh));
+  const fw = Math.round(vw * sc), fh = Math.round(vh * sc);
+  if (!cam.fctx || cam.fctx.canvas.width !== fw || cam.fctx.canvas.height !== fh) { const c = document.createElement('canvas'); c.width = fw; c.height = fh; cam.fctx = c.getContext('2d', { willReadFrequently: true }); }
+  cam.fctx.drawImage(els.vid, 0, 0, fw, fh);
+  const d = cam.fctx.getImageData(0, 0, fw, fh).data;
+  return { px: new Uint8Array(d.buffer, d.byteOffset, d.length), fw, fh };
+}
+async function startAuto(moved) {
+  const core = await loadCore();
+  if (!cam.on) return;
+  if (!core) { setStatus('Automatische Suche nicht verfügbar. Bitte die 4 Punkte antippen.', 'warn'); startCalib(true); return; }
+  if (cam.calib) endCalib();
+  cam.auto = { on: true, stable: 0, bull: null, t0: performance.now(), last: 0, H: null };
+  setStatus(moved ? 'Die Kamera hat sich bewegt. Ich suche die Scheibe neu …' : 'Suche die Scheibe … Stell das Handy seitlich neben die Scheibe, etwa 1 m entfernt, und halte es still.');
+}
+function autoStep() {
+  const core = window.AutoscoreCore; if (!core) return;
+  const f = grabFull(), r = core.detectBoard(f.px, f.fw, f.fh), A = cam.auto;
+  const a = els.vid.videoWidth / els.vid.videoHeight;
+  if (r.ok && r.H) {
+    const [bu, bv] = hApply(r.H, 0, 0), b = [bu / f.fh, bv / f.fh];
+    const still = A.bull && Math.hypot(b[0] - A.bull[0], b[1] - A.bull[1]) < 0.01 * a;
+    A.bull = b; A.stable = still ? A.stable + 1 : 1;
+    // Ringe schon während der Suche zeigen (Bildkoordinaten U = Pixel / Bildhöhe)
+    cam.B2H = r.H.map((v, i) => i < 6 ? v / f.fh : v);
+    setStatus(A.stable >= 2 ? 'Scheibe gefunden. Kurz still halten …' : r.text, 'ok');
+    if (A.stable >= 3 && (r.zone || A.stable >= 6)) {
+      cam.pts = CAL_MM.map(([x, y]) => { const [u, v] = hApply(r.H, x, y); return [u / f.fw, v / f.fh]; });
+      cam.placed = 4; A.on = false;
+      if (applyCal()) { cam.lowFit = 0; cam.nextFit = performance.now() + 4000; setStatus('Scheibe automatisch erkannt – du kannst werfen! Stimmt die 20 nicht oben? Dann „Von Hand kalibrieren“.', 'ok'); render(); }
+      else { setStatus(r.text, 'warn'); A.on = true; }
+    }
+  } else {
+    A.stable = 0; cam.B2H = null;
+    const slow = performance.now() - A.t0 > 20000;
+    setStatus(r.text + (slow ? ' Klappt es nicht? „Von Hand kalibrieren“ geht immer.' : ''), 'warn');
+  }
+  drawOverlay();
+}
+// Alle ~2,5 s: Liegt die Scheibe noch da, wo die Kalibrierung sie erwartet? Sonst neu suchen.
+function watchBoard() {
+  const core = window.AutoscoreCore; if (!core || !cam.B2H || cam.facing !== 'environment') return;
+  const f = grabFull(), Hp = cam.B2H.map((v, i) => i < 6 ? v * f.fh : v);
+  const fit = core.fitScore(f.px, f.fw, f.fh, Hp);
+  cam.lowFit = fit < 0.45 ? cam.lowFit + 1 : 0;
+  if (cam.lowFit >= 3) { cam.lowFit = 0; startAuto(true); }
+}
+
+// Darts erkennen mit dem Kern aus der App: Spitze entlang der Dart-Richtung, Schatten und
+// Wackeln der Kamera werden herausgerechnet, Flights neben der Scheibe zählen mit.
+// Die bisherige Erkennung (step) bleibt als Ersatz, falls der Kern nicht lädt.
+function coreStep() {
+  const core = window.AutoscoreCore, f = grabFull(), Hp = cam.B2H.map((v, i) => i < 6 ? v * f.fh : v), key = Hp.join(',') + f.fw;
+  if (!cam.det || cam.detKey !== key) { if (cam.det) core.dispose(cam.det); cam.det = core.createDetector(Hp, f.fw, f.fh); cam.detKey = key; }
+  for (const e of core.push(cam.det, f.px, f.fw, f.fh)) {
+    if (e.kind === 'dart') {
+      if (G.over || (turn.done && cam.pendingPull)) { setStatus(G.over ? 'Leg vorbei – Darts ziehen, dann „Nächstes Leg“.' : 'Darts ziehen …'); continue; }
+      const hit = scoreAt(e.x, e.y);
+      addDart(hit, 'cam');
+      if (turn.done) cam.pendingPull = true;
+      setStatus(`Erkannt: ${hit.l}${turn.done ? ' – Darts ziehen' : ''}`, 'ok');
+    } else if (e.kind === 'pulled') {
+      if (turn.darts.length) { while (!turn.done) { turn.darts.push({ ...fieldHit(0, 0), src: 'cam' }); evalTurn(); } commitTurn(); }
+      cam.pendingPull = false; render(); setStatus('Darts gezogen – ' + turnHint(), 'ok');
+    } else if (e.kind === 'hand') setStatus(turn.done ? 'Darts ziehen …' : 'Hand im Bild – warte, bis alles ruhig ist.');
+    else if (e.kind === 'bigChange') setStatus('Große Änderung im Bild (Licht?). Ich beobachte weiter.', 'warn');
+    else if (e.kind === 'boardMoved') { cam.det = null; startAuto(true); return; }
+  }
+}
+
 function grab() {
   const b = cam.box;
   cam.ctx.drawImage(els.vid, b.sx, b.sy, b.sw, b.sh, 0, 0, cam.W, cam.H);
@@ -519,7 +603,8 @@ function grab() {
 function loop() {
   if (!cam.on) return;
   const now = performance.now();
-  if (now - cam.last > 110 && !cam.calib && cam.H2B && els.vid.readyState >= 2) { cam.last = now; try { step(grab()); } catch (e) { console.warn(e); } }
+  if (cam.auto.on && !cam.calib && now - (cam.auto.last || 0) > 300 && els.vid.readyState >= 2) { cam.auto.last = now; try { autoStep(); } catch (e) { console.warn(e); } }
+  else if (now - cam.last > 110 && !cam.calib && cam.H2B && els.vid.readyState >= 2) { cam.last = now; try { if (window.AutoscoreCore && cfg.engine !== 'alt') coreStep(); else step(grab()); } catch (e) { console.warn(e); } if (now > cam.nextFit) { cam.nextFit = now + 2500; try { watchBoard(); } catch (e) { console.warn(e); } } }
   if (cam.calib || cfg.debug) drawOverlay();
   requestAnimationFrame(loop);
 }
@@ -641,11 +726,12 @@ els.ov.addEventListener('pointercancel', dragEnd);
 
 $('#asCamOn').onclick = startCam;
 $('#asStop').onclick = () => { stopCam(); setStatus('Kamera aus. Würfe unten antippen oder Kamera wieder starten.'); };
-$('#asCal').onclick = () => startCalib(false);
+$('#asCal').onclick = () => { cam.auto.on = false; startCalib(false); };
+$('#asAuto').onclick = () => startAuto(false);
 $('#asCalReset').onclick = () => { cam.placed = 0; cam.next = 0; calHint(); drawOverlay(); };
 $('#asCalCancel').onclick = () => { const k = els.vid.videoWidth > els.vid.videoHeight ? 'l' : 'p'; if (cfg.cal && inView(cfg.cal[k])) { cam.pts = cfg.cal[k].map(p => p.slice()); endCalib(); applyCal(); setStatus('Kalibrierung unverändert.'); } else { endCalib(); stopCam(); setStatus('Kamera aus.'); } };
 $('#asCalDone').onclick = () => { if (cam.placed >= 4 && applyCal()) { endCalib(); setStatus('Kalibriert! Kurz still halten … dann werfen.', 'ok'); render(); } };
-$('#asRef').onclick = () => { resetRefs(); setStatus('Bild neu übernommen.'); };
+$('#asRef').onclick = () => { resetRefs(); if (cam.det && window.AutoscoreCore) window.AutoscoreCore.reset(cam.det); setStatus('Bild neu übernommen.'); };
 $('#asFlip').onclick = () => { cam.facing = cam.facing === 'environment' ? 'user' : 'environment'; startCam(); };
 window.addEventListener('resize', drawOverlay);
 document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && cam.on && !cam.wake) { try { cam.wake = await navigator.wakeLock.request('screen'); } catch (e) {} } });
