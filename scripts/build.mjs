@@ -218,7 +218,7 @@ const cardHtml = (n, h = 'h3') => `<article class="ncard">${meta(n)}<${h}><a hre
 /* ---------- Ausgabe ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['admin.html', 'impressum.html', 'datenschutz.html', 'teilnahmebedingungen.html', 'config.js', 'tippspiel.js', 'news.js', 'app.js', 'live.js', 'tabelle.js', 'forum.js', 'kurs.js', 'kurs-zugang.js', 'nl.js', 'autoscoring.js', 'style.css', 'CNAME', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg'])
+for (const f of ['admin.html', 'impressum.html', 'datenschutz.html', 'teilnahmebedingungen.html', 'config.js', 'tippspiel.js', 'news.js', 'app.js', 'live.js', 'tabelle.js', 'forum.js', 'kurs.js', 'kurs-zugang.js', 'nl.js', 'autoscoring.js', 'autoscore-core.js', 'style.css', 'CNAME', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg'])
   if (fs.existsSync(path.join(ROOT, f))) { if (f.endsWith('.js')) fs.writeFileSync(path.join(OUT, f), rd(f)); else fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)); }
 fs.cpSync(path.join(ROOT, 'data'), path.join(OUT, 'data'), { recursive: true });
 if (fs.existsSync(path.join(ROOT, 'img'))) fs.cpSync(path.join(ROOT, 'img'), path.join(OUT, 'img'), { recursive: true });
@@ -668,21 +668,21 @@ pages.push({ url: '/darts-punkte-rechner/', pri: '0.8', freq: 'monthly' });
     ['Brauche ich eine App oder ein Konto?', 'Nein. Das Autoscoring läuft direkt im Browser, kostenlos und ohne Anmeldung. Du kannst die Seite aber als Web-App auf den Startbildschirm legen.'],
     ['Wird mein Kamerabild hochgeladen?', 'Nein. Die Auswertung passiert komplett auf deinem Gerät. Es wird kein Bild gespeichert oder übertragen – nur die Kalibrierung und deine Einstellungen bleiben im Browser.'],
     ['Wie genau ist die Erkennung?', 'Mit einer einzigen Kamera ist die Erkennung nicht perfekt – vor allem bei Darts direkt an Draht-Kanten oder wenn ein Dart einen anderen verdeckt. Deshalb kannst du jeden Wurf mit einem Fingertipp korrigieren. Am besten klappt es mit gutem, gleichmäßigem Licht und einem Handy, das fest steht.'],
-    ['Wo stelle ich das Handy hin?', 'Etwa 50 bis 100 cm vor die Scheibe, seitlich oder leicht von unten, auf ein Stativ oder einen festen Halter – nicht in die Wurflinie. Die ganze Scheibe muss im Bild sein. Nach der Kalibrierung darf sich das Handy nicht mehr bewegen.']
+    ['Wo stelle ich das Handy hin?', 'Etwa 50 bis 100 cm vor die Scheibe, seitlich oder leicht von unten, auf ein Stativ oder einen festen Halter – nicht in die Wurflinie. Die ganze Scheibe muss im Bild sein. Danach sollte das Handy ruhig stehen. Wird es doch verschoben, sucht die Seite die Scheibe von selbst neu.']
   ];
   write('darts-autoscoring/index.html', page(
-    { title: 'Darts Autoscoring mit dem Handy – kostenlos im Browser (Beta) | Darts aktuell', desc: 'Darts automatisch zählen nur mit der Handykamera: Scheibe einmal kalibrieren, werfen – Punkte, Rest und Checkout kommen von selbst. Kostenlos, ohne App, ohne Anmeldung.', url: '/darts-autoscoring/',
+    { title: 'Darts Autoscoring mit dem Handy – kostenlos im Browser (Beta) | Darts aktuell', desc: 'Darts automatisch zählen nur mit der Handykamera: Die Seite findet die Scheibe selbst, du wirfst – Punkte, Rest und Checkout kommen von selbst. Kostenlos, ohne App, ohne Anmeldung.', url: '/darts-autoscoring/',
       ld: [crumbs([['Darts aktuell', '/'], ['Autoscoring', '/darts-autoscoring/']]),
         { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Darts Autoscoring (Handykamera)', url: SITE + '/darts-autoscoring/', applicationCategory: 'SportsApplication', operatingSystem: 'Browser', inLanguage: 'de-DE', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: AS_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
-    intro('Darts <span>Autoscoring</span> mit dem Handy', 'Nur dein Handy, keine Extra-Kamera: Scheibe einmal kalibrieren, werfen – Punkte, Rest und Checkout zählt die Seite automatisch. Kostenlos und ohne App. <b>Beta</b>: Jeder Wurf lässt sich mit einem Tipp korrigieren.', crumbNav([['Startseite', '/'], ['Autoscoring', '/darts-autoscoring/']]), ['/darts-autoscoring/', 'Darts automatisch zählen nur mit der Handykamera – kostenlos im Browser 🎯📷'])
+    intro('Darts <span>Autoscoring</span> mit dem Handy', 'Nur dein Handy, keine Extra-Kamera: Die Seite findet die Scheibe selbst, du wirfst – Punkte, Rest und Checkout zählt die Seite automatisch. Kostenlos und ohne App. <b>Beta</b>: Jeder Wurf lässt sich mit einem Tipp korrigieren.', crumbNav([['Startseite', '/'], ['Autoscoring', '/darts-autoscoring/']]), ['/darts-autoscoring/', 'Darts automatisch zählen nur mit der Handykamera – kostenlos im Browser 🎯📷'])
     + `<section class="band as-band"><div class="wrap"><div id="autoscoring" class="as"><noscript>Für das Autoscoring wird JavaScript benötigt.</noscript></div></div></section>
 <section class="band" style="border-top:1px solid var(--line)"><div class="wrap as-guide">
 <h2>So richtest du es ein</h2>
 <ol class="as-steps">
 <li><b>Handy fest aufstellen:</b> 50–100 cm vor der Scheibe, seitlich oder leicht von unten, auf Stativ oder Halter – nicht in der Wurflinie. Die ganze Scheibe muss im Bild sein, je größer, desto genauer.</li>
 <li><b>Licht:</b> Gleichmäßiges Licht ohne starke Schatten hilft am meisten (z. B. ein <a href="/dart-beleuchtung/">LED-Ring</a>). Flackerndes Licht oder Sonne, die über die Scheibe wandert, stört.</li>
-<li><b>Kalibrieren:</b> Kamera starten und die vier gelben Punkte auf den äußeren Rand des Doppelrings über 20, 6, 3 und 11 ziehen, bis die grünen Linien genau auf den Drähten liegen.</li>
+<li><b>Kamera starten:</b> Die Seite sucht die Scheibe selbst und sagt dir, ob du näher ran oder weiter zur Seite musst. Liegen die grünen Linien auf den Drähten, kannst du werfen. Klappt das nicht oder steht die 20 nicht oben, tippst du auf „Von Hand kalibrieren“ und ziehst die vier gelben Punkte auf den äußeren Rand des Doppelrings über 20, 6, 3 und 11.</li>
 <li><b>Werfen:</b> Nach jedem Dart kurz warten, bis er ruhig steckt – die Seite zeigt das Feld an. Nach drei Darts ziehst du sie raus, dann ist automatisch der nächste Spieler dran.</li>
 <li><b>Korrigieren:</b> Falsch erkannt? Tipp oben auf den Dart und dann auf das richtige Feld der Scheibe oder im Zahlenfeld. Nicht erkannt? Einfach selbst antippen.</li>
 </ol>
