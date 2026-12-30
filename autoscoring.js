@@ -190,7 +190,185 @@ function tipOf(px, W, dirAt) {
   const tip = tipLo ? lo : hi, alt = tipLo ? hi : lo;
   return { x: tip.x, y: tip.y, alt, len: L, ratio, by };
 }
-const CORE = { SEG, R, CAL_MM, scoreAt, fieldHit, homography, hApply, toGray, blur3, toYUV, diffMaskC, diffMask, open3, blobs, largestBlob, tipOf, camPose };
+/* ---------- Automatische Scheiben-Erkennung ----------
+ * 1) Rote und grüne Pixel finden (Doppel-, Triple-Ring, Bull)
+ * 2) Strahlen vom Mittelpunkt: äußerster farbiger Punkt = Außenrand Doppelring → Ellipse (RANSAC)
+ * 3) Bull = Mitte der Farbpixel im Zentrum. Polare des Bulls zur Ellipse = Fluchtlinie → Perspektive raus
+ * 4) Drehung aus der Rot/Grün-Folge am Doppel- und Triple-Ring; die 20 ist das rote Feld, das im Bild oben liegt
+ * Ergebnis: Homographie Bildpixel → Scheibe (mm)
+ */
+function m3mul(A, B) { const C = new Array(9); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) C[i * 3 + j] = A[i * 3] * B[j] + A[i * 3 + 1] * B[3 + j] + A[i * 3 + 2] * B[6 + j]; return C; }
+function m3inv(m) {
+  const [a, b, c, d, e, f, g, h, i] = m, A = e * i - f * h, B = -(d * i - f * g), Cc = d * h - e * g, det = a * A + b * B + c * Cc;
+  if (Math.abs(det) < 1e-15) return null;
+  return [A / det, -(b * i - c * h) / det, (b * f - c * e) / det, B / det, (a * i - c * g) / det, -(a * f - c * d) / det, Cc / det, -(a * h - b * g) / det, (a * e - b * d) / det];
+}
+const m3T = m => [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]];
+function classifyRG(d, W, H) {
+  const cls = new Uint8Array(W * H);
+  for (let i = 0, j = 0; i < W * H; i++, j += 4) {
+    const r = d[j], g = d[j + 1], b = d[j + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), c = mx - mn;
+    if (mx < 40 || c / mx < 0.32) continue;
+    let h; if (mx === r) h = ((g - b) / c + 6) % 6; else if (mx === g) h = (b - r) / c + 2; else h = (r - g) / c + 4; h *= 60;
+    if ((h < 14 || h > 338) && c / mx > 0.42 && mx > 60) cls[i] = 1; else if (h > 80 && h < 178) cls[i] = 2;
+  }
+  return cls;
+}
+function conicFit(pts, idx) { // a x² + b xy + c y² + d x + e y = 1 (kleinste Quadrate)
+  const M = Array.from({ length: 5 }, () => new Array(5).fill(0)), v = new Array(5).fill(0);
+  for (const k of idx) { const [x, y] = pts[k], r = [x * x, x * y, y * y, x, y]; for (let i = 0; i < 5; i++) { v[i] += r[i]; for (let j = 0; j < 5; j++) M[i][j] += r[i] * r[j]; } }
+  const s = solve(M, v); if (!s) return null;
+  const [a, b, c] = s; if (b * b - 4 * a * c >= 0 || a <= 0) return null; // muss Ellipse sein, Ursprung innen
+  return s;
+}
+function conicDist(q, x, y) { const [a, b, c, d, e] = q, v = a * x * x + b * x * y + c * y * y + d * x + e * y - 1, gx = 2 * a * x + b * y + d, gy = b * x + 2 * c * y + e; return Math.abs(v) / (Math.hypot(gx, gy) + 1e-9); }
+// Homographie aus vielen Punktpaaren (kleinste Quadrate, normiert)
+function homographyLS(src, dst) {
+  const norm = P => { let mx = 0, my = 0; for (const [x, y] of P) { mx += x; my += y; } mx /= P.length; my /= P.length; let d = 0; for (const [x, y] of P) d += Math.hypot(x - mx, y - my); d = d / P.length || 1; const s = Math.SQRT2 / d; return [s, 0, -s * mx, 0, s, -s * my, 0, 0, 1]; };
+  const Ts = norm(src), Td = norm(dst), M = Array.from({ length: 8 }, () => new Array(8).fill(0)), v = new Array(8).fill(0);
+  for (let k = 0; k < src.length; k++) {
+    const [x, y] = hApply(Ts, ...src[k]), [u, w] = hApply(Td, ...dst[k]);
+    for (const [r, b] of [[[x, y, 1, 0, 0, 0, -u * x, -u * y], u], [[0, 0, 0, x, y, 1, -w * x, -w * y], w]]) { for (let i = 0; i < 8; i++) { v[i] += r[i] * b; for (let j = 0; j < 8; j++) M[i][j] += r[i] * r[j]; } }
+  }
+  const h = solve(M, v); if (!h) return null;
+  return m3mul(m3mul(m3inv(Td), [...h, 1]), Ts);
+}
+// Feinjustierung: Ring-Kanten (170/162/107/99 mm) und Feldgrenzen im Bild nachmessen, Homographie neu rechnen
+function refineBoard(cls, W, H, P2B) {
+  for (let it = 0; it < 10; it++) {
+    const B2P = m3inv(P2B); if (!B2P) break;
+    const at = (bx, by) => { const [x, y] = hApply(B2P, bx, by), xi = Math.floor(x), yi = Math.floor(y); return xi < 0 || yi < 0 || xi >= W || yi >= H ? -1 : cls[yi * W + xi]; };
+    const src = [], dst = [];
+    for (let k = 0; k < 120; k++) {
+      const ph = (k * 3 + 1.5) * Math.PI / 180, ux = Math.cos(ph), uy = Math.sin(ph);
+      for (const [r0, outer] of [[170, 1], [162, 0], [107, 1], [99, 0]]) {
+        let bestR = null, bd = 9;
+        let prev = at((r0 - 8) * ux, (r0 - 8) * uy) > 0 ? 1 : 0;
+        for (let r = r0 - 7.75; r <= r0 + 8; r += 0.25) {
+          const c = at(r * ux, r * uy); if (c < 0) { bestR = null; break; }
+          const cur = c > 0 ? 1 : 0;
+          if (outer ? (prev === 1 && cur === 0) : (prev === 0 && cur === 1)) { const rr = r - 0.125; if (Math.abs(rr - r0) < bd) { bd = Math.abs(rr - r0); bestR = rr; } }
+          prev = cur;
+        }
+        if (bestR !== null) { src.push(hApply(B2P, bestR * ux, bestR * uy)); dst.push([r0 * ux, r0 * uy]); }
+      }
+    }
+    for (let i = 0; i < 20; i++) for (const r0 of [166, 103]) {
+      const pb = 90 - i * 18 - 9; // Grenze zwischen Feld i und i+1 (mathematischer Winkel)
+      const want1 = i % 2 === 0 ? 1 : 2; // Feld i: rot wenn gerade
+      let bestA = null, bd = 9, prev = at(r0 * Math.cos((pb + 7) * Math.PI / 180), r0 * Math.sin((pb + 7) * Math.PI / 180));
+      for (let a = pb + 6.9; a >= pb - 7; a -= 0.1) {
+        const t = a * Math.PI / 180, c = at(r0 * Math.cos(t), r0 * Math.sin(t)); if (c < 0) { bestA = null; break; }
+        if (prev === want1 && c === 3 - want1) { const aa = a + 0.05; if (Math.abs(aa - pb) < bd) { bd = Math.abs(aa - pb); bestA = aa; } }
+        if (c) prev = c;
+      }
+      if (bestA !== null) { const t = bestA * Math.PI / 180, tb = pb * Math.PI / 180; for (let w = 0; w < 3; w++) { src.push(hApply(B2P, r0 * Math.cos(t), r0 * Math.sin(t))); dst.push([r0 * Math.cos(tb), r0 * Math.sin(tb)]); } }
+    }
+    if (src.length < 40) break;
+    // grobe Ausreißer raus: Abstand nach aktueller Schätzung
+    const Hn = homographyLS(src, dst); if (!Hn) break;
+    const keep = []; for (let k = 0; k < src.length; k++) { const [bx, by] = hApply(Hn, ...src[k]); if (Math.hypot(bx - dst[k][0], by - dst[k][1]) < 4) keep.push(k); }
+    const H2 = keep.length > 30 ? homographyLS(keep.map(k => src[k]), keep.map(k => dst[k])) : Hn;
+    if (!H2) break; P2B = H2;
+  }
+  return P2B;
+}
+// dünne farbige Linien (Kabel, Aufkleber-Kanten) entfernen: 3×3 öffnen, Farbe bleibt erhalten
+function openCls(cls, W, H) {
+  const er = new Uint8Array(cls.length), out = new Uint8Array(cls.length);
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x, c = cls[i]; if (!c) continue; let ok = true; for (let dy = -1; dy <= 1 && ok; dy++) for (let dx = -1; dx <= 1; dx++) if (!cls[i + dy * W + dx]) { ok = false; break; } if (ok) er[i] = c; }
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (!er[i]) continue; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) out[i + dy * W + dx] = cls[i + dy * W + dx] || er[i]; }
+  return out;
+}
+function detectBoard(d, W, H, rnd) {
+  const raw = classifyRG(d, W, H);
+  const a = detectFromCls(raw, W, H, rnd);
+  if (a.ok && a.conf > 0.8 && a.inliers > 0.7) return a;
+  const b = detectFromCls(openCls(raw, W, H), W, H, rnd, raw);
+  if (b.ok && (!a.ok || b.conf * b.inliers > a.conf * a.inliers)) return b;
+  return a;
+}
+function detectFromCls(cls, W, H, rnd, clsFine) {
+  rnd = rnd || Math.random;
+  const xs = [], ys = [];
+  for (let i = 0; i < cls.length; i++) if (cls[i]) { xs.push(i % W + 0.5); ys.push(((i / W) | 0) + 0.5); }
+  if (xs.length < 80) return { ok: false, why: 'farbe' };
+  const med = a => { const b = Float32Array.from(a).sort(); return b[b.length >> 1]; };
+  const cx = med(xs), cy = med(ys), maxR = Math.hypot(W, H);
+  // Strahlen: äußerster farbiger Punkt (mind. 2 Pixel am Stück)
+  const pts = [];
+  for (let k = 0; k < 360; k++) {
+    const t = k * Math.PI / 180, dx = Math.cos(t), dy = Math.sin(t); let far = -1, run = 0;
+    for (let r = 2; r < maxR; r += 1) {
+      const x = Math.floor(cx + dx * r), y = Math.floor(cy + dy * r); if (x < 0 || y < 0 || x >= W || y >= H) break;
+      if (cls[y * W + x]) { run++; if (run >= 2) far = r; } else run = 0;
+    }
+    if (far > 0) pts.push([cx + dx * far, cy + dy * far]);
+  }
+  if (pts.length < 60) return { ok: false, why: 'rand' };
+  let sc = 0; for (const [x, y] of pts) sc += Math.hypot(x - cx, y - cy); sc /= pts.length;
+  const np = pts.map(([x, y]) => [(x - cx) / sc, (y - cy) / sc]);
+  let best = null, bestIn = [];
+  for (let it = 0; it < 400; it++) {
+    const pick = new Set(); while (pick.size < 5) pick.add(Math.floor(rnd() * np.length));
+    const q = conicFit(np, [...pick]); if (!q) continue;
+    const inl = []; for (let k = 0; k < np.length; k++) if (conicDist(q, np[k][0], np[k][1]) < 0.02) inl.push(k);
+    if (inl.length > bestIn.length) { bestIn = inl; best = q; }
+  }
+  if (!best || bestIn.length < np.length * 0.45) return { ok: false, why: 'ellipse' };
+  for (let r = 0; r < 2; r++) { const q = conicFit(np, bestIn); if (!q) break; best = q; bestIn = []; for (let k = 0; k < np.length; k++) if (conicDist(q, np[k][0], np[k][1]) < 0.012) bestIn.push(k); }
+  const [a, b, c, dd, e] = best, C = [a, b / 2, dd / 2, b / 2, c, e / 2, dd / 2, e / 2, -1];
+  // Ellipsen-Mitte und „Radius“ eines Punktes (1 = Doppel-Außenrand)
+  const A2inv = m3inv([a, b / 2, 0, b / 2, c, 0, 0, 0, 1]);
+  const ecx = -(A2inv[0] * dd / 2 + A2inv[1] * e / 2), ecy = -(A2inv[3] * dd / 2 + A2inv[4] * e / 2);
+  const k0 = a * ecx * ecx + b * ecx * ecy + c * ecy * ecy + 1;
+  const rad = (x, y) => Math.sqrt(Math.max(0, (a * (x - ecx) ** 2 + b * (x - ecx) * (y - ecy) + c * (y - ecy) ** 2) / k0));
+  // Bull: Farbpixel ganz innen
+  let bx = 0, by = 0, bn = 0;
+  for (let i = 0; i < xs.length; i++) { const x = (xs[i] - cx) / sc, y = (ys[i] - cy) / sc; if (rad(x, y) < 0.13) { bx += x; by += y; bn++; } }
+  if (bn >= 6) { bx /= bn; by /= bn; } else { bx = ecx; by = ecy; }
+  // Fluchtlinie = Polare des Bulls → ins Unendliche
+  let l = [C[0] * bx + C[1] * by + C[2], C[3] * bx + C[4] * by + C[5], C[6] * bx + C[7] * by + C[8]];
+  if (l[0] * bx + l[1] * by + l[2] < 0) l = l.map(v => -v);
+  if (Math.abs(l[2]) < 1e-9) return { ok: false, why: 'perspektive' };
+  const H1 = [1, 0, 0, 0, 1, 0, l[0] / l[2], l[1] / l[2], 1], H1i = m3inv(H1);
+  const C1 = m3mul(m3mul(m3T(H1i), C), H1i);
+  const Ai = m3inv([C1[0], C1[1], 0, C1[3], C1[4], 0, 0, 0, 1]);
+  const pcx = -(Ai[0] * C1[2] + Ai[1] * C1[5]), pcy = -(Ai[3] * C1[2] + Ai[4] * C1[5]);
+  const kk = C1[0] * pcx * pcx + 2 * C1[1] * pcx * pcy + C1[4] * pcy * pcy - C1[8];
+  const M00 = C1[0] / kk, M01 = C1[1] / kk, M11 = C1[4] / kk;
+  if (!(M00 > 0) || M00 * M11 - M01 * M01 <= 0) return { ok: false, why: 'perspektive' };
+  const l11 = Math.sqrt(M00), l21 = M01 / l11, l22 = Math.sqrt(M11 - l21 * l21);
+  // q = Lᵀ (p − c): Einheitskreis = Doppel-Außenrand
+  const Aq = [l11, l21, -(l11 * pcx + l21 * pcy), 0, l22, -l22 * pcy, 0, 0, 1];
+  const N = [1 / sc, 0, -cx / sc, 0, 1 / sc, -cy / sc, 0, 0, 1];
+  const Q = m3mul(m3mul(Aq, H1), N), Qi = m3inv(Q); // Bildpixel → q
+  const qToPix = (qx, qy) => hApply(Qi, qx, qy);
+  // Drehung: Farbfolge am Doppel (0.976) und Triple (0.606)
+  const NS = 720, col = new Float32Array(NS);
+  for (let s = 0; s < NS; s++) {
+    const ps = s / NS * 2 * Math.PI; let v = 0;
+    for (const rr of [0.976, 0.606]) { const [x, y] = qToPix(rr * Math.cos(ps), rr * Math.sin(ps)), xi = Math.floor(x), yi = Math.floor(y); if (xi >= 0 && yi >= 0 && xi < W && yi < H) { const cc = cls[yi * W + xi]; v += cc === 1 ? 1 : cc === 2 ? -1 : 0; } }
+    col[s] = v;
+  }
+  const expect = phi => { const aa = (((90 - phi + 9) % 360) + 360) % 360; return Math.floor(aa / 18) % 2 === 0 ? 1 : -1; };
+  let bt = 0, bs = -Infinity, tot = 0; for (let s = 0; s < NS; s++) tot += Math.abs(col[s]);
+  for (let t = 0; t < 36; t += 0.25) { let sum = 0; for (let s = 0; s < NS; s++) if (col[s]) sum += col[s] * expect(t - s * 360 / NS); if (sum > bs) { bs = sum; bt = t; } }
+  const conf = tot ? bs / tot : 0;
+  if (conf < 0.45) return { ok: false, why: 'drehung', conf };
+  // Welche der 10 roten Positionen ist die 20? Die, die im Bild oben liegt.
+  const [bpx, bpy] = qToPix(0, 0);
+  let theta = bt, upBest = -Infinity;
+  for (let k = 0; k < 10; k++) { const t = bt + 36 * k, ps = (t - 90) * Math.PI / 180, [x, y] = qToPix(0.7 * Math.cos(ps), 0.7 * Math.sin(ps)), up = -(y - bpy) / (Math.hypot(x - bpx, y - bpy) + 1e-9); if (up > upBest) { upBest = up; theta = t; } }
+  const th = theta * Math.PI / 180, S = [170 * Math.cos(th), 170 * Math.sin(th), 0, 170 * Math.sin(th), -170 * Math.cos(th), 0, 0, 0, 1]; // 170·R(θ)·diag(1,−1)
+  const P0 = m3mul(S, Q); let P2B = refineBoard(clsFine || cls, W, H, P0);
+  // Feinjustierung nur übernehmen, wenn sie nah an der Grobschätzung bleibt
+  { const B0 = m3inv(P0); let dmax = 0; for (let k = 0; k < 12; k++) { const t = k * Math.PI / 6, [x, y] = hApply(B0, 150 * Math.cos(t), 150 * Math.sin(t)), [u, v] = hApply(P2B, x, y); dmax = Math.max(dmax, Math.hypot(u - 150 * Math.cos(t), v - 150 * Math.sin(t))); } if (!(dmax < 15)) P2B = P0; }
+  const B2P = m3inv(P2B);
+  return { ok: true, P2B, B2P, conf, inliers: bestIn.length / np.length, bull: [bpx, bpy] };
+}
+
+const CORE = { SEG, R, CAL_MM, scoreAt, fieldHit, homography, hApply, toGray, blur3, toYUV, diffMaskC, diffMask, open3, blobs, largestBlob, tipOf, camPose, detectBoard, classifyRG };
 if (typeof module !== 'undefined' && module.exports) module.exports = CORE;
 if (typeof document === 'undefined') return;
 window.AS_CORE = CORE;
@@ -311,26 +489,30 @@ root.innerHTML = `
   <div class="as-camcol">
     <div class="as-cam" id="asCam">
       <div class="as-camoff" id="asCamOff">
-        <p><b>Kamera aus.</b> Stell dein Handy seitlich vor die Scheibe (ca. 1 m, leicht von unten oder oben), sodass die ganze Scheibe im Bild ist.</p>
+        <p><b>Handy so hinstellen, dass die ganze Scheibe im Bild ist</b> – egal ob nah oder weiter weg, am besten fest auf einem Stativ und nicht in der Wurflinie.</p>
         <button type="button" class="btn-r" id="asCamOn">📷 Kamera starten</button>
         <p class="as-small">Das Kamerabild bleibt auf deinem Gerät – nichts wird hochgeladen oder gespeichert.</p>
       </div>
-      <video id="asVid" playsinline muted autoplay></video>
-      <canvas id="asOv"></canvas>
+      <div class="as-view" id="asView"><video id="asVid" playsinline muted autoplay></video><canvas id="asOv"></canvas></div>
+      <div class="as-zoombtns" id="asZoomBtns" hidden><button type="button" data-z="in" aria-label="Bild vergrößern">+</button><button type="button" data-z="out" aria-label="Bild verkleinern">−</button><button type="button" data-z="fit" aria-label="Ganzes Bild zeigen">⤢</button></div>
     </div>
     <div class="as-status" id="asStatus" aria-live="polite">Ohne Kamera kannst du die Würfe unten auf der Scheibe oder im Zahlenfeld eingeben.</div>
     <div class="as-camtools" id="asCamTools" hidden>
-      <button type="button" id="asCal">🎯 Kalibrieren</button>
-      <button type="button" id="asRef">↺ Bild neu übernehmen</button>
-      <button type="button" id="asFlip">🔄 Kamera wechseln</button>
-      <label class="as-sens">Empfindlichkeit <input type="range" id="asSens" min="10" max="50" step="1"></label>
-      <label class="as-chk"><input type="checkbox" id="asDebug"> Erkennung zeigen</label>
-      <label class="as-chk"><input type="checkbox" id="asVoice"> Ansage</label>
+      <button type="button" id="asCal">🎯 Neu einrichten</button>
       <button type="button" id="asStop">Kamera aus</button>
+      <details class="as-more"><summary>⚙ Mehr</summary><div class="as-morebox">
+        <label class="as-chk"><input type="checkbox" id="asVoice"> Punkte ansagen</label>
+        <label class="as-chk"><input type="checkbox" id="asDebug"> Erkennung zeigen</label>
+        <label class="as-sens">Empfindlichkeit <input type="range" id="asSens" min="10" max="50" step="1"></label>
+        <button type="button" id="asRef">↺ Bild neu übernehmen</button>
+        <button type="button" id="asFlip">🔄 Kamera wechseln</button>
+      </div></details>
     </div>
     <div class="as-calhelp" id="asCalHelp" hidden>
       <p id="asCalMsg"></p>
-      <div class="as-calbtns"><button type="button" id="asCalReset">↺ Neu setzen</button><button type="button" id="asCalCancel">Abbrechen</button><button type="button" class="btn-r" id="asCalDone" disabled>✓ Passt</button></div>
+      <label class="as-czoom" id="asCZoomRow" hidden><span>🔭 Kamera-Zoom</span><input type="range" id="asCZoom"></label>
+      <div class="as-calrow"><button type="button" id="asRotL" aria-label="Zahlen nach links drehen">◀ Zahlen</button><button type="button" id="asRotR" aria-label="Zahlen nach rechts drehen">Zahlen ▶</button><button type="button" id="asMode">✋ Selbst setzen</button></div>
+      <div class="as-calbtns"><button type="button" id="asCalCancel">Abbrechen</button><button type="button" class="btn-r" id="asCalDone" disabled>✓ Passt</button></div>
     </div>
   </div>
   <div class="as-gamecol">
@@ -415,29 +597,45 @@ els.voice.onchange = () => { cfg.voice = els.voice.checked; save(); };
 document.addEventListener('keydown', e => { if (e.target.closest('input,select,textarea')) return; if (e.key === 'Backspace') { e.preventDefault(); undo(); } if (e.key === 'Enter') $('#asNext').click(); });
 
 /* ================= Kamera & Erkennung ================= */
-const cam = { on: false, stream: null, facing: 'environment', W: 0, H: 0, ctx: null, H2B: null, B2H: null, roi: null, roiN: 0,
-  g: null, gb: null, tmp: null, prev: null, ref: null, cleanRef: null, pendingPull: false, handSeen: false, mask: null, mtmp: null,
-  state: 'idle', stable: 0, maxMotion: 0, calib: false, next: 0, pts: null, drag: -1, last: 0, lastMask: null, lastTip: null, msg: '' };
+const cam = { on: false, stream: null, track: null, facing: 'environment', W: 0, H: 0, ctx: null, H2B: null, B2H: null, roi: null, roiN: 0,
+  tmp: null, prev: null, ref: null, cleanRef: null, pendingPull: false, handSeen: false, mask: null, mtmp: null,
+  state: 'idle', stable: 0, maxMotion: 0, last: 0, lastMask: null, lastTip: null,
+  // Einrichten
+  calib: false, mode: 'auto', pts: null, placed: 0, next: 0, rotK: 0, det: null, detLast: 0, detFail: 0, detOk: 0, drag: -1,
+  view: { s: 1, tx: 0, ty: 0 }, ptrs: new Map(), gest: null };
 
 function setStatus(t, cls) { els.status.textContent = t; els.status.className = 'as-status' + (cls ? ' ' + cls : ''); }
+const vidA = () => (els.vid.videoWidth || 16) / (els.vid.videoHeight || 9);
+const calKey = () => els.vid.videoWidth > els.vid.videoHeight ? 'l' : 'p';
+const inView = pts => Array.isArray(pts) && pts.length === 4 && pts.every(p => p[0] > 0.01 && p[0] < 0.99 && p[1] > 0.01 && p[1] < 0.99);
+
 async function startCam() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setStatus('Dein Browser erlaubt hier keinen Kamerazugriff. Öffne die Seite in Chrome oder Safari (https).', 'warn'); return; }
   try {
-    stopCam();
+    stopCam(true);
     cam.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: cam.facing }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
   } catch (e) { camHelp(e); return; }
   els.vid.srcObject = cam.stream; await els.vid.play().catch(() => {});
   await new Promise(r => els.vid.videoWidth ? r() : els.vid.addEventListener('loadedmetadata', r, { once: true }));
   const vw = els.vid.videoWidth, vh = els.vid.videoHeight;
   els.cam.style.aspectRatio = vw + ' / ' + vh; els.cam.style.setProperty('--ar', vw / vh);
-  cam.on = true; els.cam.classList.add('live'); els.camOff.hidden = true; els.camTools.hidden = false;
+  cam.on = true; els.cam.classList.add('live'); els.camOff.hidden = true;
   try { cam.wake = await navigator.wakeLock.request('screen'); } catch (e) {}
-  const key = vw > vh ? 'l' : 'p';
-  const saved = cfg.cal && inView(cfg.cal[key]) ? cfg.cal[key] : null;
-  cam.pts = saved ? saved.map(p => p.slice()) : defaultPts(vw, vh);
-  if (saved) { applyCal(); setStatus('Kalibrierung geladen. Prüfe kurz, ob die Ringe auf der Scheibe liegen – dann werfen!'); } else startCalib(true);
+  // Kamera-Zoom (wenn das Handy ihn anbietet) – damit die Scheibe auch aus der Entfernung groß im Bild ist
+  cam.track = cam.stream.getVideoTracks()[0];
+  const caps = cam.track && cam.track.getCapabilities ? cam.track.getCapabilities() : {};
+  const zr = $('#asCZoomRow'), zi = $('#asCZoom');
+  if (caps.zoom && caps.zoom.max > caps.zoom.min) {
+    zi.min = caps.zoom.min; zi.max = caps.zoom.max; zi.step = caps.zoom.step || 0.1;
+    const z = Math.min(caps.zoom.max, Math.max(caps.zoom.min, cfg.zoom || (cam.track.getSettings().zoom || caps.zoom.min)));
+    zi.value = z; setZoom(z); zr.hidden = false;
+  } else zr.hidden = true;
+  const saved = cfg.cal && inView(cfg.cal[calKey()]) ? cfg.cal[calKey()] : null;
+  cam.pts = saved ? saved.map(p => p.slice()) : null;
+  startCalib();
   loop();
 }
+function setZoom(z) { try { cam.track.applyConstraints({ advanced: [{ zoom: +z }] }); cfg.zoom = +z; save(); } catch (e) {} cam.det = null; cam.detFail = 0; }
 // Verständliche Hilfe, wenn die Kamera nicht startet – je nach Gerät und Browser
 function camHelp(e) {
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -452,29 +650,82 @@ function camHelp(e) {
   setStatus('Die Kamera konnte nicht gestartet werden.', 'warn');
   els.status.insertAdjacentHTML('beforeend', '<div class="as-camhelp">' + h + '<p class="as-small">Du kannst auch ohne Kamera spielen: Würfe unten antippen.</p></div>');
 }
-function stopCam() {
+function stopCam(quiet) {
   if (cam.stream) cam.stream.getTracks().forEach(t => t.stop());
-  cam.stream = null; cam.on = false; els.cam.classList.remove('live'); els.camOff.hidden = false; els.camTools.hidden = true; if (cam.calib) endCalib();
+  cam.stream = null; cam.track = null; cam.on = false; els.cam.classList.remove('live'); els.camOff.hidden = false; els.camTools.hidden = true;
+  if (cam.calib) endCalib();
   try { cam.wake && cam.wake.release(); } catch (e) {} cam.wake = null; drawOverlay();
 }
-// Startpunkte: Kreis, der sicher ins Bild passt (auch im Hochformat)
-function defaultPts(vw, vh) { const a = vw / vh, ry = 0.3 * Math.min(1, a), rx = ry / a; return [[0.5, 0.5 - ry], [0.5 + rx, 0.5], [0.5, 0.5 + ry], [0.5 - rx, 0.5]]; }
-const inView = pts => Array.isArray(pts) && pts.length === 4 && pts.every(p => p[0] > 0.01 && p[0] < 0.99 && p[1] > 0.01 && p[1] < 0.99);
-const CAL_NAME = ['über der 20 (oben)', 'über der 6 (rechts)', 'unter der 3 (unten)', 'neben der 11 (links)'];
+
+/* ---------- Einrichten: automatisch erkennen, notfalls selbst setzen ---------- */
+const CAL_NAME = ['oben über der 20', 'rechts bei der 6', 'unten bei der 3', 'links bei der 11'];
+function startCalib() {
+  cam.calib = true; cam.mode = 'auto'; cam.drag = -1; cam.det = null; cam.detFail = 0; cam.detOk = 0; cam.rotK = 0; cam.next = 0;
+  cam.placed = cam.pts ? 4 : 0;
+  els.calHelp.hidden = false; els.camTools.hidden = true; $('#asZoomBtns').hidden = false;
+  els.cam.classList.add('calib'); root.classList.add('fs'); document.documentElement.classList.add('as-noscroll');
+  setView(1, 0, 0); calHint(); setTimeout(drawOverlay, 50);
+}
+function endCalib() {
+  cam.calib = false; cam.drag = -1; cam.gest = null; cam.ptrs.clear();
+  els.calHelp.hidden = true; $('#asZoomBtns').hidden = true; els.camTools.hidden = !cam.on;
+  els.cam.classList.remove('calib'); root.classList.remove('fs'); document.documentElement.classList.remove('as-noscroll');
+  setView(1, 0, 0); setTimeout(drawOverlay, 50);
+}
 function calHint() {
-  const m = $('#asCalMsg'), done = cam.placed >= 4; $('#asCalDone').disabled = !done;
-  m.innerHTML = done ? '<b>Alle 4 Punkte gesetzt.</b> Liegen die grünen Linien auf den Drähten? Sonst einen gelben Punkt anfassen und langsam schieben (die Lupe zeigt dir die Stelle). Tippen daneben verstellt nichts.'
-    : `<b>Punkt ${cam.next + 1} von 4:</b> Tippe auf den äußeren Rand des Doppelrings <b>${CAL_NAME[cam.next]}</b>.`;
+  requestAnimationFrame(() => { const hh = els.calHelp.offsetHeight; if (hh && hh !== cam.calh) { cam.calh = hh; root.style.setProperty('--calh', hh + 'px'); setTimeout(() => setView(cam.view.s, cam.view.tx, cam.view.ty), 30); } });
+  const m = $('#asCalMsg'), ready = cam.placed >= 4; $('#asCalDone').disabled = !ready;
+  $('#asMode').textContent = cam.mode === 'auto' ? '✋ Selbst setzen' : '🔍 Automatisch';
+  $('#asRotL').disabled = $('#asRotR').disabled = !ready;
+  if (cam.mode === 'auto') {
+    if (cam.detOk && ready) m.innerHTML = '<b>✓ Scheibe erkannt.</b> Stimmen die eingeblendeten Zahlen mit deiner Scheibe überein? Dann <b>„Passt“</b>. Sonst mit ◀ ▶ drehen.';
+    else if (ready) m.innerHTML = '<b>Letzte Einstellung geladen.</b> Liegen die grünen Linien auf den Drähten? Dann <b>„Passt“</b>. Ich suche parallel die Scheibe …';
+    else if (cam.detFail > 8) m.innerHTML = '<b>Scheibe nicht gefunden.</b> Hol sie mit dem Kamera-Zoom größer ins Bild und sorg für Licht – oder tippe <b>„Selbst setzen“</b>.';
+    else m.innerHTML = '<b>Suche die Scheibe …</b> Die ganze Scheibe sollte im Bild sein.';
+  } else {
+    m.innerHTML = ready ? '<b>Alle 4 Punkte gesetzt.</b> Zum Feinjustieren: mit zwei Fingern ins Bild zoomen und einen gelben Punkt verschieben.'
+      : `<b>Punkt ${cam.next + 1} von 4:</b> Tippe auf den äußeren Rand des Doppelrings <b>${CAL_NAME[cam.next]}</b>. Zoomen geht mit zwei Fingern oder +.`;
+  }
 }
-// Kalibrieren im Vollbild. Vorhandene Punkte bleiben stehen und lassen sich nur durch Anfassen verschieben.
-function startCalib(fresh) {
-  cam.calib = true; cam.next = 0; cam.drag = -1;
-  const have = !fresh && inView(cam.pts) && cfg.cal && cfg.cal[els.vid.videoWidth > els.vid.videoHeight ? 'l' : 'p'];
-  cam.placed = have ? 4 : 0; if (!inView(cam.pts)) cam.pts = defaultPts(els.vid.videoWidth, els.vid.videoHeight);
-  els.calHelp.hidden = false; els.cam.classList.add('calib'); root.classList.add('fs'); document.documentElement.classList.add('as-noscroll');
-  calHint(); setTimeout(drawOverlay, 50);
+// Punkte um k Felder (18°) drehen – für den Fall, dass die 20 falsch zugeordnet ist
+function rotatePts(pts, k) {
+  if (!k) return pts;
+  const Hm = homography(CAL_MM, pts); if (!Hm) return pts;
+  const t = -k * 18 * Math.PI / 180;
+  return CAL_MM.map(([x, y]) => hApply(Hm, x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)));
 }
-function endCalib() { cam.calib = false; cam.drag = -1; els.calHelp.hidden = true; els.cam.classList.remove('calib'); root.classList.remove('fs'); document.documentElement.classList.remove('as-noscroll'); setTimeout(drawOverlay, 50); }
+let detCanvas = null;
+function runDetect() {
+  const vw = els.vid.videoWidth, vh = els.vid.videoHeight; if (!vw) return;
+  const sc = Math.min(1, 640 / Math.max(vw, vh)), W = Math.round(vw * sc), H = Math.round(vh * sc);
+  if (!detCanvas) detCanvas = document.createElement('canvas');
+  if (detCanvas.width !== W || detCanvas.height !== H) { detCanvas.width = W; detCanvas.height = H; }
+  const c = detCanvas.getContext('2d', { willReadFrequently: true }); c.drawImage(els.vid, 0, 0, W, H);
+  let r; try { r = detectBoard(c.getImageData(0, 0, W, H).data, W, H); } catch (e) { r = { ok: false }; }
+  if (!r.ok) { cam.detFail++; calHint(); return; }
+  let pts = CAL_MM.map(([x, y]) => { const [px, py] = hApply(r.B2P, x, y); return [px / W, py / H]; });
+  if (!inView(pts)) { cam.detFail++; calHint(); return; }
+  pts = rotatePts(pts, cam.rotK);
+  // ruhig halten: kleine Sprünge glätten
+  if (cam.det && cam.pts && pts.every((p, i) => Math.hypot(p[0] - cam.pts[i][0], p[1] - cam.pts[i][1]) < 0.02)) pts = pts.map((p, i) => [(p[0] + cam.pts[i][0]) / 2, (p[1] + cam.pts[i][1]) / 2]);
+  cam.det = r; cam.pts = pts; cam.placed = 4; cam.detOk++; cam.detFail = 0; calHint();
+}
+
+/* ---------- Bild-Zoom (zwei Finger / + −) ---------- */
+function setView(s, tx, ty) {
+  const w = els.cam.clientWidth, h = els.cam.clientHeight;
+  s = Math.min(8, Math.max(1, s));
+  tx = Math.min(0, Math.max(w - s * w, tx)); ty = Math.min(0, Math.max(h - s * h, ty));
+  cam.view = { s, tx, ty };
+  $('#asView').style.transform = s === 1 ? '' : `translate(${tx}px,${ty}px) scale(${s})`;
+  drawOverlay();
+}
+function zoomAt(f, cx, cy) { const v = cam.view, s = Math.min(8, Math.max(1, v.s * f)); setView(s, cx - (cx - v.tx) * s / v.s, cy - (cy - v.ty) * s / v.s); }
+$('#asZoomBtns').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const w = els.cam.clientWidth, h = els.cam.clientHeight;
+  if (b.dataset.z === 'fit') setView(1, 0, 0); else zoomAt(b.dataset.z === 'in' ? 1.7 : 1 / 1.7, w / 2, h / 2);
+});
+
 // Bildkoordinaten: U = (x/Bildhöhe, y/Bildhöhe), also u 0…Seitenverhältnis, v 0…1.
 // Ausgewertet wird nur der Ausschnitt um die Scheibe – dafür in möglichst hoher Auflösung.
 function applyCal() {
@@ -519,7 +770,8 @@ function grab() {
 function loop() {
   if (!cam.on) return;
   const now = performance.now();
-  if (now - cam.last > 110 && !cam.calib && cam.H2B && els.vid.readyState >= 2) { cam.last = now; try { step(grab()); } catch (e) { console.warn(e); } }
+  if (!cam.calib && now - cam.last > 110 && cam.H2B && els.vid.readyState >= 2) { cam.last = now; try { step(grab()); } catch (e) { console.warn(e); } }
+  if (cam.calib && cam.mode === 'auto' && cam.drag < 0 && !cam.gest && now - cam.detLast > 450 && els.vid.readyState >= 2) { cam.detLast = now; runDetect(); }
   if (cam.calib || cfg.debug) drawOverlay();
   requestAnimationFrame(loop);
 }
@@ -573,81 +825,116 @@ function step(cur) {
 function turnHint() { return G.over ? 'Leg vorbei – „Nächstes Leg“ tippen.' : turn.done ? 'Darts ziehen …' : `${G.players[G.cur].name}: wirf Dart ${turn.darts.length + 1}!`; }
 
 /* Overlay: Ringe, Kalibrierpunkte, erkannte Darts */
+/* Overlay: Ringe, Zahlen, Punkte, erkannte Darts */
 function drawOverlay() {
   const cv = els.ov, ctx = cv.getContext('2d'), w = els.cam.clientWidth, h = els.cam.clientHeight, dpr = window.devicePixelRatio || 1;
-  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-  if (!cam.on || !cam.pts) return;
-  const vw = els.vid.videoWidth || 16, vh = els.vid.videoHeight || 9, a = vw / vh;
-  if (cam.calib) { cam.B2H = cam.placed >= 4 ? homography(CAL_MM, cam.pts.map(([x, y]) => [x * a, y])) : null; }
+  const vs = cam.view.s, q = dpr * Math.min(vs, 3), bw = Math.round(w * q), bh = Math.round(h * q);
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  ctx.setTransform(q, 0, 0, q, 0, 0); ctx.clearRect(0, 0, w, h);
+  if (!cam.on) return;
+  const vw = els.vid.videoWidth || 16, vh = els.vid.videoHeight || 9, a = vw / vh, lw = 1 / vs;
+  if (cam.calib) cam.B2H = cam.placed >= 4 && cam.pts ? homography(CAL_MM, cam.pts.map(([x, y]) => [x * a, y])) : null;
   const B = cam.B2H;
-  if (!B) { if (cam.calib) { const n = Math.min(4, cam.placed); cam.pts.slice(0, n).forEach(([x, y], i) => { ctx.strokeStyle = '#ffc83d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x * w, y * h, 14, 0, 7); ctx.stroke(); ctx.fillStyle = '#ffc83d'; ctx.font = 'bold 13px Barlow,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(CAL_LBL[i], x * w, y * h - 19); }); if (cam.drag >= 0) drawLoupe(ctx, w, h, vw, vh); } return; }
-  const P = (mx, my) => { const [u, v] = hApply(B, mx, my); return [u / a * w, v * h]; };
-  if (cfg.debug && cam.lastMask && !cam.calib) {
-    const m = cam.lastMask, c = document.createElement('canvas'); c.width = cam.W; c.height = cam.H;
-    const cx = c.getContext('2d'), id = cx.createImageData(cam.W, cam.H);
-    for (let i = 0; i < m.length; i++) if (m[i]) { id.data[i * 4] = 255; id.data[i * 4 + 3] = 170; } else if (cam.roi && !cam.roi[i]) id.data[i * 4 + 3] = 90;
-    cx.putImageData(id, 0, 0); const bx = cam.box; ctx.drawImage(c, bx.u0 / a * w, bx.v0 * h, (bx.u1 - bx.u0) / a * w, (bx.v1 - bx.v0) * h);
+  if (B) {
+    const P = (mx, my) => { const [u, v] = hApply(B, mx, my); return [u / a * w, v * h]; };
+    if (cfg.debug && cam.lastMask && !cam.calib && cam.box) {
+      const m = cam.lastMask, c = document.createElement('canvas'); c.width = cam.W; c.height = cam.H;
+      const cx = c.getContext('2d'), id = cx.createImageData(cam.W, cam.H);
+      for (let i = 0; i < m.length; i++) if (m[i]) { id.data[i * 4] = 255; id.data[i * 4 + 3] = 170; } else if (cam.roi && !cam.roi[i]) id.data[i * 4 + 3] = 90;
+      cx.putImageData(id, 0, 0); const bx = cam.box; ctx.drawImage(c, bx.u0 / a * w, bx.v0 * h, (bx.u1 - bx.u0) / a * w, (bx.v1 - bx.v0) * h);
+    }
+    ctx.lineWidth = 1.5 * lw; ctx.strokeStyle = cam.calib ? 'rgba(43,214,123,.95)' : 'rgba(43,214,123,.5)';
+    for (const r of [R.do, R.di, R.to, R.ti, R.bo, R.bi]) { ctx.beginPath(); for (let k = 0; k <= 120; k++) { const t = k / 120 * 2 * Math.PI, [x, y] = P(r * Math.cos(t), r * Math.sin(t)); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+    for (let i = 0; i < 20; i++) { const t = (90 - i * 18 - 9) * Math.PI / 180, [x1, y1] = P(R.bo * Math.cos(t), R.bo * Math.sin(t)), [x2, y2] = P(R.do * Math.cos(t), R.do * Math.sin(t)); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+    if (cam.calib) {
+      // Zahlen zum Vergleichen mit der echten Scheibe
+      ctx.font = `bold ${15 * lw}px Oswald,Barlow,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      SEG.forEach((n, i) => { const t = (90 - i * 18) * Math.PI / 180, [x, y] = P(192 * Math.cos(t), 192 * Math.sin(t)); ctx.lineWidth = 4 * lw; ctx.strokeStyle = '#000'; ctx.strokeText(n, x, y); ctx.fillStyle = n === 20 ? '#ffc83d' : '#fff'; ctx.fillText(n, x, y); });
+      ctx.textBaseline = 'alphabetic';
+    } else if (turn) {
+      turn.darts.forEach((d, i) => { if (d.x === null || d.x === undefined) return; const [x, y] = P(d.x, d.y); ctx.fillStyle = '#ffc83d'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Barlow,sans-serif'; ctx.textAlign = 'left'; ctx.fillText(`${i + 1}: ${d.l}`, x + 9, y - 6); });
+    }
   }
-  ctx.lineWidth = 1.5; ctx.strokeStyle = cam.calib ? 'rgba(43,214,123,.95)' : 'rgba(43,214,123,.55)';
-  for (const r of [R.do, R.di, R.to, R.ti, R.bo, R.bi]) {
-    ctx.beginPath(); for (let k = 0; k <= 72; k++) { const t = k / 72 * 2 * Math.PI, [x, y] = P(r * Math.cos(t), r * Math.sin(t)); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
-  }
-  for (let i = 0; i < 20; i++) { const t = (90 - i * 18 - 9) * Math.PI / 180, [x1, y1] = P(R.bo * Math.cos(t), R.bo * Math.sin(t)), [x2, y2] = P(R.do * Math.cos(t), R.do * Math.sin(t)); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
-  if (cam.calib) {
+  // Anfasser (4 Punkte) beim Einrichten
+  if (cam.calib && cam.pts) {
     const n = Math.min(4, cam.placed);
-    cam.pts.slice(0, n).forEach(([x, y], i) => { const px = x * w, py = y * h; ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(px, py, 14, 0, 7); ctx.stroke(); ctx.strokeStyle = '#ffc83d'; ctx.lineWidth = 2; ctx.stroke(); ctx.beginPath(); ctx.moveTo(px - 5, py); ctx.lineTo(px + 5, py); ctx.moveTo(px, py - 5); ctx.lineTo(px, py + 5); ctx.stroke(); ctx.fillStyle = '#ffc83d'; ctx.font = 'bold 13px Barlow,sans-serif'; ctx.textAlign = 'center'; ctx.fillText(CAL_LBL[i], px, py - 19); });
-    if (cam.drag >= 0) drawLoupe(ctx, w, h, vw, vh);
+    for (let i = 0; i < n; i++) {
+      const px = cam.pts[i][0] * w, py = cam.pts[i][1] * h, r0 = 13 * lw;
+      ctx.lineWidth = 3 * lw; ctx.strokeStyle = '#000'; ctx.beginPath(); ctx.arc(px, py, r0, 0, 7); ctx.stroke();
+      ctx.lineWidth = 2 * lw; ctx.strokeStyle = i === cam.drag ? '#fff' : '#ffc83d'; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px - 4 * lw, py); ctx.lineTo(px + 4 * lw, py); ctx.moveTo(px, py - 4 * lw); ctx.lineTo(px, py + 4 * lw); ctx.stroke();
+    }
+  }
+}
+
+/* ---------- Gesten beim Einrichten: Tippen, Punkt ziehen, zwei Finger zoomen, ein Finger verschieben ---------- */
+const ovPos = (cx, cy) => { const r = els.ov.getBoundingClientRect(); return [(cx - r.left) / r.width, (cy - r.top) / r.height]; };
+const camXY = e => { const r = els.cam.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+els.cam.addEventListener('pointerdown', e => {
+  if (!cam.calib || e.target.closest('.as-zoombtns')) return;
+  cam.ptrs.set(e.pointerId, camXY(e)); try { els.cam.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault();
+  if (cam.ptrs.size === 2) { // Pinch
+    const [p1, p2] = [...cam.ptrs.values()];
+    cam.drag = -1; cam.gest = { type: 'pinch', d0: Math.hypot(p1[0] - p2[0], p1[1] - p2[1]), m0: [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2], v0: { ...cam.view } };
     return;
   }
-  turn && turn.darts.forEach((d, i) => { if (d.x === null || d.x === undefined) return; const [x, y] = P(d.x, d.y); ctx.fillStyle = '#ffc83d'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Barlow,sans-serif'; ctx.textAlign = 'left'; ctx.fillText(`${i + 1}: ${d.l}`, x + 9, y - 6); });
-}
-// Kalibrierpunkte ziehen
-const ovPos = e => { const r = els.ov.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
-// Lupe: vergrößerter Ausschnitt um den Punkt, über dem Finger
-function drawLoupe(ctx, w, h, vw, vh) {
-  const [x, y] = cam.pts[cam.drag], R0 = Math.max(30, Math.min(62, h / 2 - 6)), Z = 3, s = vw / w;
-  let lx = x * w, cy;
-  const py = y * h, px = lx;
-  if (py - 2 * R0 - 30 >= 0) cy = py - R0 - 30; else if (py + 2 * R0 + 30 <= h) cy = py + R0 + 30;
-  else { cy = Math.min(h - R0 - 4, Math.max(R0 + 4, py)); lx = px > w / 2 ? px - R0 - 40 : px + R0 + 40; }
-  ctx.save(); ctx.translate(lx - px, 0); ctx.beginPath(); ctx.arc(px, cy, R0, 0, 7); ctx.clip();
-  const sw = 2 * R0 * s / Z;
-  try { ctx.drawImage(els.vid, x * vw - sw / 2, y * vh - sw / 2, sw, sw, px - R0, cy - R0, 2 * R0, 2 * R0); } catch (e) {}
-  // Ringe in der Lupe
-  if (cam.placed >= 4 && cam.B2H) {
-    const a = vw / vh; ctx.strokeStyle = 'rgba(43,214,123,.95)'; ctx.lineWidth = 1.5;
-    for (const r of [R.do, R.di]) { ctx.beginPath(); for (let k = 0; k <= 180; k++) { const t = k / 180 * 2 * Math.PI, [u, v] = hApply(cam.B2H, r * Math.cos(t), r * Math.sin(t)); const qx = px + (u / a * w - px) * Z, qy = cy + (v * h - py) * Z; k ? ctx.lineTo(qx, qy) : ctx.moveTo(qx, qy); } ctx.stroke(); }
+  if (cam.ptrs.size > 2) return;
+  const [nx, ny] = ovPos(e.clientX, e.clientY), r = els.ov.getBoundingClientRect();
+  let best = -1, bd = 1e9;
+  if (cam.pts) for (let i = 0; i < Math.min(4, cam.placed); i++) { const d = Math.hypot((cam.pts[i][0] - nx) * r.width, (cam.pts[i][1] - ny) * r.height); if (d < bd) { bd = d; best = i; } }
+  if (best >= 0 && bd < 36) { cam.drag = best; cam.gest = { type: 'drag', n0: [nx, ny], p0: cam.pts[best].slice() }; }
+  else cam.gest = { type: 'pan', c0: camXY(e), v0: { ...cam.view }, moved: false, n: [nx, ny] };
+});
+els.cam.addEventListener('pointermove', e => {
+  if (!cam.calib || !cam.ptrs.has(e.pointerId)) return;
+  cam.ptrs.set(e.pointerId, camXY(e)); const g = cam.gest; if (!g) return; e.preventDefault();
+  if (g.type === 'pinch' && cam.ptrs.size >= 2) {
+    const [p1, p2] = [...cam.ptrs.values()], d = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]), m = [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2];
+    const s = Math.min(8, Math.max(1, g.v0.s * d / g.d0)), c0 = [(g.m0[0] - g.v0.tx) / g.v0.s, (g.m0[1] - g.v0.ty) / g.v0.s];
+    setView(s, m[0] - s * c0[0], m[1] - s * c0[1]);
+  } else if (g.type === 'drag') {
+    const [nx, ny] = ovPos(e.clientX, e.clientY);
+    cam.pts[cam.drag] = [Math.min(0.995, Math.max(0.005, g.p0[0] + nx - g.n0[0])), Math.min(0.995, Math.max(0.005, g.p0[1] + ny - g.n0[1]))];
+    if (cam.mode === 'auto') { cam.mode = 'manual'; calHint(); }
+  } else if (g.type === 'pan') {
+    const [x, y] = camXY(e); if (Math.hypot(x - g.c0[0], y - g.c0[1]) > 8) g.moved = true;
+    if (g.moved && cam.view.s > 1) setView(cam.view.s, g.v0.tx + x - g.c0[0], g.v0.ty + y - g.c0[1]);
   }
-  ctx.strokeStyle = '#ffc83d'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px - 14, cy); ctx.lineTo(px + 14, cy); ctx.moveTo(px, cy - 14); ctx.lineTo(px, cy + 14); ctx.stroke();
-  ctx.restore(); ctx.strokeStyle = '#ffc83d'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(lx, cy, R0, 0, 7); ctx.stroke();
-}
-// Antippen setzt die Punkte der Reihe nach. Danach: nur Anfassen eines Punktes verschiebt ihn – langsamer als der Finger (genauer).
-els.ov.addEventListener('pointerdown', e => {
-  if (!cam.calib) return; const [x, y] = ovPos(e), w = els.ov.clientWidth, h = els.ov.clientHeight;
-  let best = -1, bd = 1e9; cam.pts.slice(0, Math.min(4, cam.placed)).forEach(([px, py], i) => { const d = Math.hypot((px - x) * w, (py - y) * h); if (d < bd) { bd = d; best = i; } });
-  if (best >= 0 && bd < 48) { cam.drag = best; cam.dragStart = { x, y, p: cam.pts[best].slice() }; }
-  else if (cam.placed < 4) { const i = cam.next; cam.pts[i] = [x, y]; cam.next = i + 1; cam.placed++; cam.drag = i; cam.dragStart = { x, y, p: [x, y] }; if (navigator.vibrate) navigator.vibrate(15); }
-  else return;
-  els.ov.setPointerCapture(e.pointerId); e.preventDefault(); drawOverlay();
 });
-els.ov.addEventListener('pointermove', e => {
-  if (cam.drag < 0 || !cam.dragStart) return; const [x, y] = ovPos(e), d = cam.dragStart, k = 0.4;
-  cam.pts[cam.drag] = [Math.min(0.995, Math.max(0.005, d.p[0] + (x - d.x) * k)), Math.min(0.995, Math.max(0.005, d.p[1] + (y - d.y) * k))]; e.preventDefault();
-});
-const dragEnd = () => { if (cam.drag >= 0 && cam.calib) calHint(); cam.drag = -1; cam.dragStart = null; drawOverlay(); };
-els.ov.addEventListener('pointerup', dragEnd);
-els.ov.addEventListener('pointercancel', dragEnd);
+const ptrEnd = e => {
+  if (!cam.ptrs.has(e.pointerId)) return; cam.ptrs.delete(e.pointerId);
+  const g = cam.gest;
+  if (g && g.type === 'pan' && !g.moved && cam.ptrs.size === 0 && cam.mode === 'manual' && cam.placed < 4) { // Tippen setzt den nächsten Punkt
+    if (!cam.pts) cam.pts = [[0, 0], [0, 0], [0, 0], [0, 0]];
+    cam.pts[cam.next] = g.n; cam.next++; cam.placed++; if (navigator.vibrate) navigator.vibrate(15);
+  }
+  if (cam.ptrs.size === 0) { cam.gest = null; cam.drag = -1; calHint(); }
+  else if (g && g.type === 'pinch') cam.gest = null; // nach Pinch erst wieder mit neuem Finger
+  drawOverlay();
+};
+els.cam.addEventListener('pointerup', ptrEnd);
+els.cam.addEventListener('pointercancel', ptrEnd);
 
 $('#asCamOn').onclick = startCam;
 $('#asStop').onclick = () => { stopCam(); setStatus('Kamera aus. Würfe unten antippen oder Kamera wieder starten.'); };
-$('#asCal').onclick = () => startCalib(false);
-$('#asCalReset').onclick = () => { cam.placed = 0; cam.next = 0; calHint(); drawOverlay(); };
-$('#asCalCancel').onclick = () => { const k = els.vid.videoWidth > els.vid.videoHeight ? 'l' : 'p'; if (cfg.cal && inView(cfg.cal[k])) { cam.pts = cfg.cal[k].map(p => p.slice()); endCalib(); applyCal(); setStatus('Kalibrierung unverändert.'); } else { endCalib(); stopCam(); setStatus('Kamera aus.'); } };
-$('#asCalDone').onclick = () => { if (cam.placed >= 4 && applyCal()) { endCalib(); setStatus('Kalibriert! Kurz still halten … dann werfen.', 'ok'); render(); } };
+$('#asCal').onclick = () => startCalib();
+$('#asCZoom').oninput = e => setZoom(e.target.value);
+$('#asRotL').onclick = () => { cam.rotK = (cam.rotK + 1) % 20; cam.pts = rotatePts(cam.pts, 1); calHint(); drawOverlay(); };
+$('#asRotR').onclick = () => { cam.rotK = (cam.rotK + 19) % 20; cam.pts = rotatePts(cam.pts, -1); calHint(); drawOverlay(); };
+$('#asMode').onclick = () => {
+  if (cam.mode === 'auto') { cam.mode = 'manual'; cam.placed = 0; cam.next = 0; }
+  else { cam.mode = 'auto'; cam.det = null; cam.detFail = 0; cam.detOk = 0; }
+  calHint(); drawOverlay();
+};
+$('#asCalCancel').onclick = () => {
+  const sv = cfg.cal && inView(cfg.cal[calKey()]) ? cfg.cal[calKey()] : null;
+  if (sv) { cam.pts = sv.map(p => p.slice()); endCalib(); applyCal(); setStatus('Einstellung unverändert – wirf!'); }
+  else { endCalib(); stopCam(); setStatus('Kamera aus. Würfe unten antippen oder Kamera wieder starten.'); }
+};
+$('#asCalDone').onclick = () => { if (cam.placed >= 4 && applyCal()) { endCalib(); setStatus('Eingerichtet! Kurz still halten … dann werfen.', 'ok'); render(); } };
 $('#asRef').onclick = () => { resetRefs(); setStatus('Bild neu übernommen.'); };
 $('#asFlip').onclick = () => { cam.facing = cam.facing === 'environment' ? 'user' : 'environment'; startCam(); };
-window.addEventListener('resize', drawOverlay);
+window.addEventListener('resize', () => { if (cam.calib) setView(1, 0, 0); drawOverlay(); });
 document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && cam.on && !cam.wake) { try { cam.wake = await navigator.wakeLock.request('screen'); } catch (e) {} } });
 
 newGame(); render();

@@ -668,21 +668,21 @@ pages.push({ url: '/darts-punkte-rechner/', pri: '0.8', freq: 'monthly' });
     ['Brauche ich eine App oder ein Konto?', 'Nein. Das Autoscoring läuft direkt im Browser, kostenlos und ohne Anmeldung. Du kannst die Seite aber als Web-App auf den Startbildschirm legen.'],
     ['Wird mein Kamerabild hochgeladen?', 'Nein. Die Auswertung passiert komplett auf deinem Gerät. Es wird kein Bild gespeichert oder übertragen – nur die Kalibrierung und deine Einstellungen bleiben im Browser.'],
     ['Wie genau ist die Erkennung?', 'Mit einer einzigen Kamera ist die Erkennung nicht perfekt – vor allem bei Darts direkt an Draht-Kanten oder wenn ein Dart einen anderen verdeckt. Deshalb kannst du jeden Wurf mit einem Fingertipp korrigieren. Am besten klappt es mit gutem, gleichmäßigem Licht und einem Handy, das fest steht.'],
-    ['Wo stelle ich das Handy hin?', 'Etwa 50 bis 100 cm vor die Scheibe, seitlich oder leicht von unten, auf ein Stativ oder einen festen Halter – nicht in die Wurflinie. Die ganze Scheibe muss im Bild sein. Nach der Kalibrierung darf sich das Handy nicht mehr bewegen.']
+    ['Wo stelle ich das Handy hin?', 'Auf ein Stativ oder einen festen Halter, seitlich oder leicht von unten – nicht in die Wurflinie. Der Abstand ist egal, solange die ganze Scheibe gut zu sehen ist; aus größerer Entfernung hilft der Kamera-Zoom. Nach dem Einrichten darf sich das Handy nicht mehr bewegen.']
   ];
   write('darts-autoscoring/index.html', page(
     { title: 'Darts Autoscoring mit dem Handy – kostenlos im Browser (Beta) | Darts aktuell', desc: 'Darts automatisch zählen nur mit der Handykamera: Scheibe einmal kalibrieren, werfen – Punkte, Rest und Checkout kommen von selbst. Kostenlos, ohne App, ohne Anmeldung.', url: '/darts-autoscoring/',
       ld: [crumbs([['Darts aktuell', '/'], ['Autoscoring', '/darts-autoscoring/']]),
         { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Darts Autoscoring (Handykamera)', url: SITE + '/darts-autoscoring/', applicationCategory: 'SportsApplication', operatingSystem: 'Browser', inLanguage: 'de-DE', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: AS_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
-    intro('Darts <span>Autoscoring</span> mit dem Handy', 'Nur dein Handy, keine Extra-Kamera: Scheibe einmal kalibrieren, werfen – Punkte, Rest und Checkout zählt die Seite automatisch. Kostenlos und ohne App. <b>Beta</b>: Jeder Wurf lässt sich mit einem Tipp korrigieren.', crumbNav([['Startseite', '/'], ['Autoscoring', '/darts-autoscoring/']]), ['/darts-autoscoring/', 'Darts automatisch zählen nur mit der Handykamera – kostenlos im Browser 🎯📷'])
+    intro('Darts <span>Autoscoring</span> mit dem Handy', 'Nur dein Handy, keine Extra-Kamera: Kamera an, Scheibe wird automatisch erkannt, werfen – Punkte, Rest und Checkout zählt die Seite automatisch. Kostenlos und ohne App. <b>Beta</b>: Jeder Wurf lässt sich mit einem Tipp korrigieren.', crumbNav([['Startseite', '/'], ['Autoscoring', '/darts-autoscoring/']]), ['/darts-autoscoring/', 'Darts automatisch zählen nur mit der Handykamera – kostenlos im Browser 🎯📷'])
     + `<section class="band as-band"><div class="wrap"><div id="autoscoring" class="as"><noscript>Für das Autoscoring wird JavaScript benötigt.</noscript></div></div></section>
 <section class="band" style="border-top:1px solid var(--line)"><div class="wrap as-guide">
 <h2>So richtest du es ein</h2>
 <ol class="as-steps">
-<li><b>Handy fest aufstellen:</b> 50–100 cm vor der Scheibe, seitlich oder leicht von unten, auf Stativ oder Halter – nicht in der Wurflinie. Die ganze Scheibe muss im Bild sein, je größer, desto genauer.</li>
+<li><b>Handy fest aufstellen:</b> egal ob nah oder ein paar Meter weg – auf Stativ oder Halter, seitlich oder leicht von unten, nicht in der Wurflinie. Die ganze Scheibe muss im Bild sein. Steht das Handy weiter weg, holst du die Scheibe mit dem Kamera-Zoom groß ins Bild.</li>
 <li><b>Licht:</b> Gleichmäßiges Licht ohne starke Schatten hilft am meisten (z. B. ein <a href="/dart-beleuchtung/">LED-Ring</a>). Flackerndes Licht oder Sonne, die über die Scheibe wandert, stört.</li>
-<li><b>Kalibrieren:</b> Kamera starten und die vier gelben Punkte auf den äußeren Rand des Doppelrings über 20, 6, 3 und 11 ziehen, bis die grünen Linien genau auf den Drähten liegen.</li>
+<li><b>Einrichten:</b> Kamera starten – die Seite erkennt die Scheibe automatisch und blendet Ringe und Zahlen ein. Passen die Zahlen zu deiner Scheibe, tippst du auf „Passt“. Sonst drehst du sie mit ◀ ▶ oder setzt die vier Punkte selbst (mit zwei Fingern ins Bild zoomen).</li>
 <li><b>Werfen:</b> Nach jedem Dart kurz warten, bis er ruhig steckt – die Seite zeigt das Feld an. Nach drei Darts ziehst du sie raus, dann ist automatisch der nächste Spieler dran.</li>
 <li><b>Korrigieren:</b> Falsch erkannt? Tipp oben auf den Dart und dann auf das richtige Feld der Scheibe oder im Zahlenfeld. Nicht erkannt? Einfach selbst antippen.</li>
 </ol>
