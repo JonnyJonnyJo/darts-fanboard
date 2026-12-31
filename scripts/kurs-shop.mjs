@@ -1,10 +1,10 @@
 // Darts-Akademie Vollkurs: Preis, Angebotsboxen und die Seiten /darts-kurs/danke/, /darts-kurs/zugang/, /darts-kurs/kaufbedingungen/
-// Verkäufer: Marvin Rembrink (wie im Shop von einstellungstest.app), Bezahlung über Stripe, Freischaltung über den Worker darts-kurs.
+// Verkäufer: Jonas Rembrink (Impressum), Bezahlung über Marvins Stripe-Konto (Shop von einstellungstest.app), Freischaltung über den Worker darts-kurs.
 // Preis: Einführungspreis 29,99 € bis 31.12.2026 (23:59 Uhr Berlin), danach 99 € – die Seite wird alle 30 Minuten neu gebaut,
 // kurs-zugang.js zieht den Preis zusätzlich im Browser nach, und der Worker wählt den Stripe-Link nach Datum.
 // Kein durchgestrichener „statt“-Preis (kein Referenzpreis, UWG/PAngV).
 export const LAUNCH_END = Date.UTC(2026, 11, 31, 23, 0, 0);
-export const SELLER = { name: 'Marvin Rembrink', street: 'Torstraße 37', city: '10119 Berlin', mail: 'einstellungstest.app@gmail.com' };
+export const SELLER = { name: 'Jonas Rembrink', street: 'Boddestraße 13', city: '59302 Oelde', mail: 'info@dartsaktuell.com' };
 export function kursPreis(now = Date.now()) {
   const launch = now < LAUNCH_END;
   return launch
@@ -18,7 +18,7 @@ const FEATURES = [
   'Trainingsplan deiner Stufe zum Ausdrucken (PDF), mit Feldern für deine Ergebnisse',
   'Mentaltraining, Matchsimulationen, Druck- und Doppel-Training ab Stufe 2'
 ];
-const LEGAL = `<p class="kz-legal">Einmalzahlung inkl. MwSt., kein Abo. Verkäufer: Marvin Rembrink, Berlin. Bezahlt wird auf der sicheren Seite von Stripe (Shopname dort und auf dem Kontoauszug: „Einstellungstest App“). Zugang sofort und unbegrenzt, auf allen Geräten. 14 Tage Widerrufsrecht. <a href="/darts-kurs/kaufbedingungen/">Kaufbedingungen und Widerrufsbelehrung</a></p>`;
+const LEGAL = `<p class="kz-legal">Einmalzahlung inkl. MwSt., kein Abo. Verkäufer: Jonas Rembrink, Oelde. Bezahlt wird auf der sicheren Seite von Stripe (Shopname dort und auf dem Kontoauszug: „Einstellungstest App“). Zugang sofort und unbegrenzt, auf allen Geräten. 14 Tage Widerrufsrecht. <a href="/darts-kurs/kaufbedingungen/">Kaufbedingungen und Widerrufsbelehrung</a></p>`;
 /** Statische Angebotsbox auf der Kursseite (Kauf-Knopf braucht kurs-zugang.js). */
 export function offerBox(q, P = kursPreis()) {
   return `<div class="kz-offer kz-static">
@@ -56,7 +56,7 @@ export function kursShopPages({ page, intro, crumbNav, crumbs, write, esc }) {
   const body = `<section class="band"><div class="wrap prose kz-legalpage">
 <p>Stand: 25.12.2026. Diese Bedingungen gelten für den Kauf des Vollkurses der Darts-Akademie auf dartsaktuell.com durch Verbraucher.</p>
 <h2>Verkäufer und Vertragspartner</h2>
-<p>${S.name}, ${S.street}, ${S.city}, E-Mail: <a href="mailto:${S.mail}">${S.mail}</a>. Die Website dartsaktuell.com betreibt Jonas Rembrink (siehe <a href="/impressum.html">Impressum</a>); Verkäufer des Vollkurses ist Marvin Rembrink.</p>
+<p>${S.name}, ${S.street}, ${S.city}, E-Mail: <a href="mailto:${S.mail}">${S.mail}</a>. Die Website dartsaktuell.com betreibt Jonas Rembrink (siehe <a href="/impressum.html">Impressum</a>), der auch Verkäufer des Vollkurses ist.</p>
 <h2>Leistung</h2>
 <p>Freischaltung des Vollkurses der Darts-Akademie im Browser: alle 100 Trainingstage in 5 Stufen mit Lektionen, Drills, Challenges, Stufentests, Urkunden und Abschlusszertifikat, dazu der Checkout-Trainer und druckbare Trainingspläne. Kostenlos und ohne Kauf nutzbar sind der Einstufungstest, die komplette Stufe 1 (20 Trainingstage) und der erste Trainingstag jeder weiteren Stufe. Der Vollkurs ist zeitlich nicht befristet (Einmalkauf, kein Abonnement) und an einen persönlichen Zugangscode gebunden (Format ET-XXXX-XXXX-XXXX). Mit dem Zugangscode – oder nach Verknüpfung mit einem dartsaktuell-Konto mit der Anmeldung – öffnet der Kunde den Vollkurs in weiteren Browsern. Der Zugangscode ist nur für die persönliche Nutzung bestimmt und darf nicht weitergegeben werden. Für die Nutzung ist ein aktueller Browser mit Internetverbindung nötig. Der Kurs ersetzt kein persönliches Training durch einen Trainer; ein bestimmter Trainingserfolg ist nicht geschuldet.</p>
 <h2>Vertragsschluss</h2>
@@ -90,7 +90,7 @@ export function kursShopPages({ page, intro, crumbNav, crumbs, write, esc }) {
 <p>Wie beim Kauf mit deinen Daten umgegangen wird, steht in der <a href="/datenschutz.html#kurs-kauf">Datenschutzerklärung</a>.</p>
 </div></section>`;
   write('darts-kurs/kaufbedingungen/index.html', noindex(page(
-    { title: 'Kaufbedingungen und Widerrufsbelehrung: Darts-Akademie Vollkurs', desc: 'Kaufbedingungen, Preis, Bereitstellung und Widerrufsbelehrung für den Vollkurs der Darts-Akademie (Verkäufer Marvin Rembrink).', url: '/darts-kurs/kaufbedingungen/', ld: [crumbs([['Darts aktuell', '/'], ['Darts-Kurs', '/darts-kurs/'], ['Kaufbedingungen', '/darts-kurs/kaufbedingungen/']])] },
+    { title: 'Kaufbedingungen und Widerrufsbelehrung: Darts-Akademie Vollkurs', desc: 'Kaufbedingungen, Preis, Bereitstellung und Widerrufsbelehrung für den Vollkurs der Darts-Akademie (Verkäufer Jonas Rembrink).', url: '/darts-kurs/kaufbedingungen/', ld: [crumbs([['Darts aktuell', '/'], ['Darts-Kurs', '/darts-kurs/'], ['Kaufbedingungen', '/darts-kurs/kaufbedingungen/']])] },
     intro('Kauf&shy;bedingungen', 'Vollkurs der Darts-Akademie: Verkäufer, Preis, Bereitstellung und Widerrufsrecht.', crumbNav([['Startseite', '/'], ['Darts-Kurs', '/darts-kurs/'], ['Kaufbedingungen', '/darts-kurs/kaufbedingungen/']])) + body,
     [])));
   void esc;
