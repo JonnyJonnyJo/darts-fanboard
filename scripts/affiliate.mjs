@@ -10,7 +10,7 @@
 //    Was dann erscheint, steht in scripts/aff-boxes.mjs:
 //      dertour   → Box „Darts live erleben: Reisen“ auf /darts-wm/, /premier-league-darts/,
 //                  /darts-in-deutschland/ und den WM-Tagesseiten (news/darts-wm-heute-TT-MM)
-//      otto      → Shop-Links im Auto-Scoring-Abschnitt (Scolia, Autodarts) auf /elektronische-dartscheibe/,
+//      otto      → AN seit 31.12.2026 (angenommen 29.12.); Shop-Links im Auto-Scoring-Abschnitt (Scolia, Autodarts) auf /elektronische-dartscheibe/,
 //      dartworld → /dartscheibe-kaufen/ und /dart-ausruestung/ (Scolia Home 2, Target Omni)
 //                  + Kasten „Fest montierte Kamerasysteme“ auf /darts-autoscoring/ (nur wenn otto oder dartworld an)
 //
@@ -28,8 +28,8 @@ export const AWIN = {
   ads: {
     // beantragt 23.12.2026 – 4 % auf Hotel/Pauschalreise/Rundreise, 30 Tage Cookie
     dertour: { on: false, mid: 9140, name: 'DERTOUR' },
-    // beantragt 23.12.2026 – Content-Publisher je Kategorie, Auto-Scoring-Systeme laut Awin 10 %, 30 Tage Cookie
-    otto: { on: false, mid: 14336, name: 'OTTO' },
+    // beantragt 23.12.2026, von OTTO angenommen 29.12.2026 – Content-Publisher je Kategorie, Auto-Scoring-Systeme laut Awin 10 %, 30 Tage Cookie
+    otto: { on: true, mid: 14336, name: 'OTTO' },
     // beantragt 23.12.2026 – 6 %, 30 Tage Cookie
     dartworld: { on: false, mid: 14248, name: 'dartworld' }
   }
