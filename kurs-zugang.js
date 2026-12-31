@@ -1,4 +1,4 @@
-/* Darts-Akademie Vollkurs – Kauf und Zugang (Verkäufer: Marvin Rembrink, Bezahlung über Stripe)
+/* Darts-Akademie Vollkurs – Kauf und Zugang (Verkäufer: Jonas Rembrink, Bezahlung über Marvins Stripe-Konto)
    - Kostenlos: Einstufungstest, Stufe 1 (Tag 1–20) und der erste Tag jeder weiteren Stufe (21, 41, 61, 81). Alles im Lehrplan-JSON.
    - Vollkurs: die übrigen 76 Tage liefert nach dem Kauf der Worker darts-kurs (Cloudflare) – sie stehen nicht im Repo.
    - Zugang: Zugangscode (ET-XXXX-XXXX-XXXX, im Browser gespeichert) und/oder dartsaktuell-Konto (Supabase-Anmeldung).
@@ -84,7 +84,7 @@
     location.href = `${API}/kaufen?code=${encodeURIComponent(c)}&q=${encodeURIComponent(q || 'kurs')}${window.DARTS_KURS_TEST ? '&test=1' : ''}`;
   }
 
-  const LEGAL = `<p class="kz-legal">Einmalzahlung inkl. MwSt., kein Abo. Verkäufer: Marvin Rembrink, Berlin. Bezahlt wird auf der sicheren Seite von Stripe (Shopname dort und auf dem Kontoauszug: „Einstellungstest App“). Zugang sofort und unbegrenzt, auf allen Geräten. 14 Tage Widerrufsrecht. <a href="/darts-kurs/kaufbedingungen/">Kaufbedingungen und Widerrufsbelehrung</a></p>`;
+  const LEGAL = `<p class="kz-legal">Einmalzahlung inkl. MwSt., kein Abo. Verkäufer: Jonas Rembrink, Oelde. Bezahlt wird auf der sicheren Seite von Stripe (Shopname dort und auf dem Kontoauszug: „Einstellungstest App“). Zugang sofort und unbegrenzt, auf allen Geräten. 14 Tage Widerrufsrecht. <a href="/darts-kurs/kaufbedingungen/">Kaufbedingungen und Widerrufsbelehrung</a></p>`;
   const FEATURES = ['Alle 100 Trainingstage in 5 Stufen: Lektionen, Fehlerbilder, 6–8 Drills pro Tag, Challenges', 'Stufentests mit Board-Vergleich und Urkunden, Abschlusstest an Tag 100 mit Zertifikat', 'Checkout-Trainer: alle Finishes von 2 bis 170 üben, mit Standardweg', 'Trainingsplan deiner Stufe zum Ausdrucken (PDF), mit Feldern für deine Ergebnisse', 'Mentaltraining, Matchsimulationen, Druck- und Doppel-Training ab Stufe 2'];
 
   /** Angebotsbox (Kursseite, Paywall). q = Zählquelle. */
@@ -216,7 +216,7 @@
       <div data-konto>${r.konto ? '<p class="kz-ok">✓ Der Kurs ist auch mit deinem dartsaktuell-Konto verknüpft – einfach anmelden, auf jedem Gerät.</p>' : '<p class="kz-small">Tipp: Melde dich mit deinem dartsaktuell-Konto an und verknüpfe den Kauf – dann brauchst du den Code nicht mehr. <a href="/darts-kurs/zugang/#konto">Konto verknüpfen</a></p>'}</div>
       <a class="k-btn k-big" href="/darts-kurs/#heute">Weiter zum Kurs</a></div>`;
     el.querySelector('[data-copy]').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(c); el.querySelector('[data-copy]').textContent = 'Kopiert ✓'; };
-    el.querySelector('[data-save]').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`Darts-Akademie Vollkurs (dartsaktuell.com)\nZugangscode: ${c}\nKurs: https://dartsaktuell.com/darts-kurs/\nCode eingeben: https://dartsaktuell.com/darts-kurs/zugang/\nVerkäufer: Marvin Rembrink, Brienner Straße 43, 80333 München\n`], { type: 'text/plain' })); a.download = 'darts-akademie-zugangscode.txt'; a.click(); };
+    el.querySelector('[data-save]').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`Darts-Akademie Vollkurs (dartsaktuell.com)\nZugangscode: ${c}\nKurs: https://dartsaktuell.com/darts-kurs/\nCode eingeben: https://dartsaktuell.com/darts-kurs/zugang/\nVerkäufer: Jonas Rembrink, Boddestraße 13, 59302 Oelde\n`], { type: 'text/plain' })); a.download = 'darts-akademie-zugangscode.txt'; a.click(); };
     history.replaceState(null, '', location.pathname);
   }
 
