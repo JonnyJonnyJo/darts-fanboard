@@ -10,9 +10,13 @@
 //    Was dann erscheint, steht in scripts/aff-boxes.mjs:
 //      dertour   → Box „Darts live erleben: Reisen“ auf /darts-wm/, /premier-league-darts/,
 //                  /darts-in-deutschland/ und den WM-Tagesseiten (news/darts-wm-heute-TT-MM)
-//      otto      → Shop-Links im Auto-Scoring-Abschnitt (Scolia, Autodarts) auf /elektronische-dartscheibe/,
+//      otto      → AN seit 31.12.2026 (angenommen 29.12.); Shop-Links im Auto-Scoring-Abschnitt (Scolia, Autodarts) auf /elektronische-dartscheibe/,
 //      dartworld → /dartscheibe-kaufen/ und /dart-ausruestung/ (Scolia Home 2, Target Omni)
 //                  + Kasten „Fest montierte Kamerasysteme“ auf /darts-autoscoring/ (nur wenn otto oder dartworld an)
+//      otto/dartworld/dazn/sportthieme/decathlon → außerdem scripts/aff-promo.mjs (31.12.2026): Startseiten-Kachel,
+//                  „Unser Tipp“ oben auf /elektronische-dartscheibe/, je EIN Kasten auf News, WM-Seiten, Darts heute,
+//                  TV-Seiten (DAZN, sonst Auto-Scoring), Checkout-/Punkte-Rechner, Darts-Kurs, Darts-Tipps.
+//                  Alles aus: otto und dartworld auf false (dann verschwinden Kachel, Kästen und Shop-Spalten).
 //
 // Zum Testen ohne Code-Änderung: AFFILIATE=on node scripts/build.mjs (alle Awin-Partner an),
 // AFFILIATE=off (alles aus, auch Amazon), AFFILIATE=dertour,otto (nur diese Awin-Partner an).
@@ -28,10 +32,16 @@ export const AWIN = {
   ads: {
     // beantragt 23.12.2026 – 4 % auf Hotel/Pauschalreise/Rundreise, 30 Tage Cookie
     dertour: { on: false, mid: 9140, name: 'DERTOUR' },
-    // beantragt 23.12.2026 – Content-Publisher je Kategorie, Auto-Scoring-Systeme laut Awin 10 %, 30 Tage Cookie
-    otto: { on: false, mid: 14336, name: 'OTTO' },
+    // beantragt 23.12.2026, von OTTO angenommen 29.12.2026 – Content-Publisher je Kategorie, Auto-Scoring-Systeme laut Awin 10 %, 30 Tage Cookie
+    otto: { on: true, mid: 14336, name: 'OTTO' },
     // beantragt 23.12.2026 – 6 %, 30 Tage Cookie
-    dartworld: { on: false, mid: 14248, name: 'dartworld' }
+    dartworld: { on: false, mid: 14248, name: 'dartworld' },
+    // beantragt 31.12.2026 – Provision laut Awin-Dokument, 45 Tage Cookie; Kasten auf den TV-Seiten (scripts/aff-promo.mjs)
+    dazn: { on: false, mid: 126241, name: 'DAZN' },
+    // beantragt 31.12.2026 – Content 10 %, 30 Tage Cookie; Kasten „Ausrüstung“, nur wenn kein Auto-Scoring-Shop an ist
+    sportthieme: { on: false, mid: 11417, name: 'Sport-Thieme' },
+    // beantragt 31.12.2026 – bis 6 %, 30 Tage Cookie; Linkziel in scripts/aff-promo.mjs (GEAR) erst eintragen und prüfen
+    decathlon: { on: false, mid: 14353, name: 'Decathlon' }
   }
 };
 

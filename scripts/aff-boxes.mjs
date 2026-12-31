@@ -43,7 +43,7 @@ const tripItem = (k, place, h = 'h3') => {
 export const tripBox = (keys, place) => {
   if (!awinOn('dertour')) return '';
   const items = keys.map(k => tripItem(k, place)).join('');
-  return items ? `<aside class="mt-result trip" aria-label="Werbung: Darts-Reisen"><p class="trip-ad">Werbung</p><h2>Darts live erleben: Reisen</h2><p>Pakete aus Hotel und Ticket bietet der Reiseveranstalter DERTOUR Sports an:</p>${items}<p class="trip-fn">* Affiliate-Link: Buchst du darüber, bekommen wir eine Provision von DERTOUR. Für dich ändert sich am Preis nichts.</p></aside>` : '';
+  return items ? `<aside class="mt-result trip aff-box" aria-label="Werbung: Darts-Reisen"><p class="trip-ad">Werbung</p><h2>Darts live erleben: Reisen</h2><p>Pakete aus Hotel und Ticket bietet der Reiseveranstalter DERTOUR Sports an:</p>${items}<p class="trip-fn">* Affiliate-Link: Buchst du darüber, bekommen wir eine Provision von DERTOUR. Für dich ändert sich am Preis nichts.</p></aside>` : '';
 };
 
 // Einsetzen in die fertigen Seiten (nach runV2/wmNachher, vor App-Banner aufrufen)
@@ -55,7 +55,7 @@ export function tripBoxes({ OUT }) {
   let n = 0;
   // spots = [[Marke, einzusetzendes HTML], …] – die erste Marke, die auf der Seite vorkommt, gewinnt
   const put = (f, spots) => {
-    const h = rd(f); if (!h || h.includes('class="mt-result trip"')) return;
+    const h = rd(f); if (!h || h.includes('class="mt-result trip')) return;
     for (const [m, box] of spots) { if (!box) return; const h2 = before(h, m, box); if (h2) { wr(f, h2); n++; return; } }
     console.warn(`Reise-Box: Stelle in ${f} nicht gefunden`);
   };
@@ -84,17 +84,18 @@ const SHOP = {
   omniDw: ['dartworld', 'https://www.dartworld.de/dart-zubehoer/board/target-omni-scoring-system', 'Bei dartworld ansehen*'],
   allDw: ['dartworld', 'https://www.dartworld.de/autoscoring', 'Auto-Scoring bei dartworld*'],
   scoliaOt: ['otto', 'https://www.otto.de/suche/scolia/', 'Bei OTTO ansehen*'],
-  allOt: ['otto', 'https://www.otto.de/sport/sportausruestung/zielscheiben/?s=dartautomaten', 'Bei OTTO ansehen*'],
-  allOtShort: ['otto', 'https://www.otto.de/sport/sportausruestung/zielscheiben/?s=dartautomaten', 'Auto-Scoring bei OTTO*']
+  allOt: ['otto', 'https://www.otto.de/suche/autodarts/', 'Bei OTTO ansehen*'],
+  scoliaOtShort: ['otto', 'https://www.otto.de/suche/scolia/', 'Scolia bei OTTO*'],
+  autodartsOtShort: ['otto', 'https://www.otto.de/suche/autodarts/', 'Autodarts bei OTTO*']
 };
 export const AS_KEYS = ['otto', 'dartworld'];
 const shopLinks = (ids, place) => ids.map(id => { const [k, u, l] = SHOP[id]; return awinA(k, u, `${place}-${id}`, l); }).filter(Boolean).join('<br>');
 
 const AS_ROWS = [
   ['Scolia Home 2', '3 fest montierte Kameras um die Scheibe, WLAN, mit Lichtring erhältlich; Scheibe und Surround sind nicht dabei', 'kein Abo nötig', 'Hersteller: 819 € zzgl. MwSt.; mit Lichtring z. B. 925,95 € (dartworld, 31.12.2026)', ['scoliaDw', 'scoliaOt']],
-  ['Scolia Home 2 Flex', 'gleiche Kameras wie Home 2, günstiger in der Anschaffung', '1.000 Würfe im Monat frei, unbegrenzt ab 8,95 € im Monat (Jahresabo, 107,40 €)', 'Hersteller: ab 499 € zzgl. MwSt.', ['scoliaOt']],
+  ['Scolia Home 2 Flex', 'gleiche Kameras wie Home 2, günstiger in der Anschaffung', '1.000 Würfe im Monat frei, unbegrenzt ab 8,95 € im Monat (Jahresabo, 107,40 €)', 'Hersteller: ab 499 € zzgl. MwSt.; z. B. 659,94 € (OTTO, 31.12.2026)', ['scoliaOt']],
   ['Target Omni', 'Lichtring mit 4 Kameras und eigener Recheneinheit, Befestigung mit Magnetfüßen; zählt über die DartCounter-App', '3 Monate DartCounter-Abo inklusive', 'z. B. 579,99 € (dartworld)', ['omniDw']],
-  ['Autodarts Vantage / Autodarts X', 'Kamerasysteme des hessischen Herstellers Autodarts (seit 2025 Teil der Winmau-Gruppe): Vantage wird an den Winmau-Plasma-Lichtring montiert, Autodarts X hat 4 Kameras', 'Zählen laut Hersteller ohne Abo; Extras im Abo „Autodarts Plus“', 'Vantage 299 € (Autodarts-Shop), Autodarts X z. B. ca. 660 € (OTTO)', ['allOt']]
+  ['Autodarts Vantage / Autodarts X', 'Kamerasysteme des hessischen Herstellers Autodarts (seit 2025 Teil der Winmau-Gruppe): Vantage wird an den Winmau-Plasma-Lichtring montiert, Autodarts X hat 4 Kameras', 'Zählen laut Hersteller ohne Abo; Extras im Abo „Autodarts Plus“', 'Vantage 299 € (Autodarts-Shop), Autodarts X z. B. 659,44 € (OTTO, 31.12.2026)', ['allOt']]
 ];
 const tbl = (head, rows) => `<table class="stack rg-t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
@@ -109,7 +110,7 @@ ${tbl(head, AS_ROWS.map(([n, w, k, p, s]) => [`<b>${n}</b>`, w, k, p, ...(on ? [
 
 // Kurzer Abschnitt für /dartscheibe-kaufen/ und /dart-ausruestung/
 export const autoScoringShort = place => {
-  const links = [shopLinks(['allDw'], place), shopLinks(['allOtShort'], place)].filter(Boolean);
+  const links = [shopLinks(['allDw'], place), shopLinks(['scoliaOtShort'], place), shopLinks(['autodartsOtShort'], place)].filter(Boolean);
   return `<p>Kamerasysteme wie <b>Scolia Home 2</b>, <b>Autodarts</b> oder <b>Target Omni</b> hängen um eine normale Sisalscheibe, erkennen jeden Pfeil und zählen automatisch – Steeldart mit dem Komfort einer E-Dartscheibe. Sie kosten je nach System etwa 300 bis 1.000 € (Stand ${STAND}), Scheibe und Surround meist extra. Die Systeme im Vergleich: <a href="/elektronische-dartscheibe/#auto-scoring">Auto-Scoring für Steeldart</a>.</p>${links.length ? `<p class="co-near rg-shops">${links.join('')}</p>` : ''}`;
 };
 
@@ -123,8 +124,8 @@ export function autoscoringBox({ OUT }) {
   if (h.includes('aria-label="Werbung: Kamerasysteme"')) return 0;
   const i = h.indexOf(m);
   if (i < 0) { console.warn('Autoscoring-Box: Stelle in darts-autoscoring/index.html nicht gefunden'); return 0; }
-  const links = [shopLinks(['allDw'], 'autoscoring'), shopLinks(['allOtShort'], 'autoscoring')].filter(Boolean);
-  const box = `<aside class="mt-result trip" aria-label="Werbung: Kamerasysteme"><p class="trip-ad">Werbung</p><h2>Für jeden Pfeil: fest montierte Kamerasysteme</h2><p>Das Handy-Autoscoring hier ist kostenlos und arbeitet mit einer Kamera. Wer jeden Tag oder im Verein spielt und möglichst jeden Pfeil sicher erkannt haben will, nimmt ein fest montiertes System mit drei oder vier Kameras rund um die Scheibe, etwa <b>Scolia Home 2</b>, <b>Autodarts</b> oder <b>Target Omni</b>. Je nach System kostet das etwa 300 bis 1.000 € (Stand ${STAND}), Scheibe und Surround meist extra. Was die Systeme können und kosten: <a href="/elektronische-dartscheibe/#auto-scoring">Auto-Scoring-Systeme im Vergleich</a>.</p><p class="co-near">${links.join('')}</p><p class="trip-fn">* Affiliate-Link: Kaufst du darüber, bekommen wir eine Provision. Für dich ändert sich am Preis nichts.</p></aside>\n`;
+  const links = [shopLinks(['allDw'], 'autoscoring'), shopLinks(['scoliaOtShort'], 'autoscoring'), shopLinks(['autodartsOtShort'], 'autoscoring')].filter(Boolean);
+  const box = `<aside class="mt-result trip aff-box" aria-label="Werbung: Kamerasysteme"><p class="trip-ad">Werbung</p><h2>Für jeden Pfeil: fest montierte Kamerasysteme</h2><p>Das Handy-Autoscoring hier ist kostenlos und arbeitet mit einer Kamera. Wer jeden Tag oder im Verein spielt und möglichst jeden Pfeil sicher erkannt haben will, nimmt ein fest montiertes System mit drei oder vier Kameras rund um die Scheibe, etwa <b>Scolia Home 2</b>, <b>Autodarts</b> oder <b>Target Omni</b>. Je nach System kostet das etwa 300 bis 1.000 € (Stand ${STAND}), Scheibe und Surround meist extra. Was die Systeme können und kosten: <a href="/elektronische-dartscheibe/#auto-scoring">Auto-Scoring-Systeme im Vergleich</a>.</p><p class="co-near">${links.join('')}</p><p class="trip-fn">* Affiliate-Link: Kaufst du darüber, bekommen wir eine Provision. Für dich ändert sich am Preis nichts.</p></aside>\n`;
   fs.writeFileSync(f, h.slice(0, i) + box + h.slice(i));
   return 1;
 }
@@ -132,6 +133,6 @@ export function autoscoringBox({ OUT }) {
 /* ---------- 3) Kasten für den Darts-Kurs ---------- */
 export const affSlot = name => {
   if (name !== 'kurs-ausruestung' || !anyAwinOn(AS_KEYS)) return '';
-  const links = [shopLinks(['allDw'], 'kurs'), shopLinks(['allOtShort'], 'kurs')].filter(Boolean);
-  return `<aside class="mt-result trip" aria-label="Werbung: Auto-Scoring"><p class="trip-ad">Werbung</p><p><b>Automatisch zählen lassen?</b> Kamerasysteme wie Scolia oder Autodarts erkennen jeden Pfeil auf deiner Steeldartscheibe und führen die Statistik für dich. Vergleich: <a href="/elektronische-dartscheibe/#auto-scoring">Auto-Scoring für Steeldart</a>.</p><p class="co-near">${links.join('')}</p><p class="trip-fn">* Affiliate-Link: Kaufst du darüber, bekommen wir eine Provision. Für dich ändert sich am Preis nichts.</p></aside>`;
+  const links = [shopLinks(['allDw'], 'kurs'), shopLinks(['scoliaOtShort'], 'kurs'), shopLinks(['autodartsOtShort'], 'kurs')].filter(Boolean);
+  return `<aside class="mt-result trip aff-box" aria-label="Werbung: Auto-Scoring"><p class="trip-ad">Werbung</p><p><b>Automatisch zählen lassen?</b> Kamerasysteme wie Scolia oder Autodarts erkennen jeden Pfeil auf deiner Steeldartscheibe und führen die Statistik für dich. Vergleich: <a href="/elektronische-dartscheibe/#auto-scoring">Auto-Scoring für Steeldart</a>.</p><p class="co-near">${links.join('')}</p><p class="trip-fn">* Affiliate-Link: Kaufst du darüber, bekommen wir eine Provision. Für dich ändert sich am Preis nichts.</p></aside>`;
 };

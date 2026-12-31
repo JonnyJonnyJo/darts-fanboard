@@ -5,6 +5,7 @@
 // Aufbau je Seite: s = Abschnitte [Überschrift, HTML]; prod = Tabelle mit Produktarten; faq = echte Fragen (auch als FAQPage).
 import { affOn, affLink, affNotice } from './affiliate.mjs';
 import { AS_KEYS, autoScoringLong, autoScoringShort } from './aff-boxes.mjs';
+import { topPick } from './aff-promo.mjs';
 
 const STAND = 'Dezember 2026';
 const HONEST = 'So sind wir vorgegangen: Wir haben die Produkte nicht im Labor getestet. Die Auswahl beruht auf Bauart, Herstellerangaben, den Regeln von PDC und WDF und dem, was sich in Vereinen und Ligen bewährt hat. Preise sind Richtwerte (Stand ' + STAND + ') und schwanken je nach Händler.';
@@ -264,7 +265,7 @@ export function ratgeberPages({ page, intro, crumbNav, crumbs, write, pages, esc
     const sec = ([h, t], i) => { t = t.trim(); const k = t.search(/<(table|ul|ol|p)\b/); const html = k === 0 ? t : k > 0 ? `<p>${t.slice(0, k).trim()}</p>${t.slice(k)}` : `<p>${t}</p>`; return `<h2 id="${ids[i]}">${esc(h)}</h2>${html}`; };
     const prod = c.prod ? `<h2 id="produkte">${esc(c.prodH)}</h2>${tbl(['Produkt / Bauart', 'Merkmale', 'Für wen', 'Preis (ca.)', ...(on ? ['Shop'] : [])], c.prod.map(([n, k, f, p, q]) => [`<b>${esc(n)}</b>`, esc(k), esc(f), esc(p), ...(on ? [`<a class="aff" href="${affLink(q)}" rel="sponsored nofollow noopener" target="_blank">Bei Amazon ansehen*</a>`] : [])]))}<p class="note">${HONEST}</p>` : '';
     const more = c.url === '/dart-ausruestung/' ? '' : `<p class="co-near rg-more"><a href="/dart-ausruestung/">Alle Ratgeber</a>${c.links.filter(([u]) => u !== '/dart-ausruestung/').map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join('')}</p>`;
-    const body = `<section class="band"><div class="wrap prose rg">${c.buy ? affNotice(c.aff || []) : ''}<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a> · Stand: ${STAND} · Quellen: ${c.buy ? 'Herstellerangaben, WDF-Regeln, Händlerpreise' : 'WDF-Spielregeln, PDC, DEDSV (E-Dart)'}</p>${toc}${c.s.map(sec).join('')}${prod}
+    const body = `<section class="band"><div class="wrap prose rg">${c.url === '/elektronische-dartscheibe/' ? topPick('top-pick') : ''}${c.buy ? affNotice(c.aff || []) : ''}<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a> · Stand: ${STAND} · Quellen: ${c.buy ? 'Herstellerangaben, WDF-Regeln, Händlerpreise' : 'WDF-Spielregeln, PDC, DEDSV (E-Dart)'}</p>${toc}${c.s.map(sec).join('')}${prod}
 <h2 id="faq">Häufige Fragen</h2><div class="faq">${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <h2>Mehr zum Weiterlesen</h2>${more || `<ul>${c.links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul>`}</div></section>`;
     write(c.url.slice(1) + 'index.html', page({ title: c.title, desc: c.desc, url: c.url, type: 'article', ld: [crumbs(items), faq, art] },

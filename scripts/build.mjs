@@ -1486,7 +1486,8 @@ wmNachher({ OUT, S: R4.S, esc, slugify });
 console.log('Runde 5: Runden-Leiste auf', linkRounds({ OUT, fs, path }), 'WM-Seiten');
 
 /* ---------- Affiliate (Awin): Reise-Box „Darts live erleben“ (DERTOUR) + Kamerasysteme-Kasten auf /darts-autoscoring/ (OTTO/dartworld) – nur wenn der Partner in scripts/affiliate.mjs an ist (scripts/aff-boxes.mjs) ---------- */
-{ const { tripBoxes, autoscoringBox } = await import('./aff-boxes.mjs'); const { awinOn } = await import('./affiliate.mjs'); const n = tripBoxes({ OUT }), a = autoscoringBox({ OUT }); console.log(`Affiliate: DERTOUR ${awinOn('dertour') ? 'AN' : 'aus'} (Reise-Box ${n} Seiten), OTTO ${awinOn('otto') ? 'AN' : 'aus'}, dartworld ${awinOn('dartworld') ? 'AN' : 'aus'} (Autoscoring-Box ${a ? 'an' : 'aus'})`); }
+{ const { tripBoxes, autoscoringBox } = await import('./aff-boxes.mjs'); const { awinOn } = await import('./affiliate.mjs'); const n = tripBoxes({ OUT }), a = autoscoringBox({ OUT }); console.log(`Affiliate: DERTOUR ${awinOn('dertour') ? 'AN' : 'aus'} (Reise-Box ${n} Seiten), OTTO ${awinOn('otto') ? 'AN' : 'aus'}, dartworld ${awinOn('dartworld') ? 'AN' : 'aus'} (Autoscoring-Box ${a ? 'an' : 'aus'})`);
+  const { promoBoxes } = await import('./aff-promo.mjs'); const pb = promoBoxes({ OUT }); console.log(`Affiliate-Kästen: Startseite ${pb.home ? 'an' : 'aus'}, ${pb.pages} Seiten, ${pb.news} News`); }
 
 /* ---------- Hell/Dunkel-Schalter in allen Seiten ---------- */
 {
