@@ -16,7 +16,7 @@ import path from 'node:path';
 const STAND = '22. Dezember 2026';
 const tbl = (head, rows, cls = '', stack = true) => `<table class="${stack ? 'stack ' : ''}rg-t${cls}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${String(head[i]).replace(/<[^>]+>/g, '')}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const faqLd = faq => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-const byline = (src, stand = STAND) => `<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a> · Stand: ${stand}${src ? ` · Quellen: ${src}` : ''}</p>`;
+const byline = (src, stand = STAND) => `<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a>, Stand: ${stand}${src ? `. Quellen: ${src}` : ''}</p>`;
 const a = (u, t) => `<a href="${u}" rel="noopener" target="_blank">${t}</a>`;
 const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' });
 const fmtDs = d => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'Europe/Berlin' });
@@ -72,9 +72,9 @@ const DE27 = [
   { s: '2027-10-26', e: '2027-10-31', n: 'Europameisterschaft (European Championship)', c: 'Dortmund', v: 'Westfalenhalle', tv: 'DAZN, ProSiebenSat.1/Joyn', u: 'https://pdc-europe.tv/turniere/european-championship-2027' }];
 // Preisgeld (PDC-Erhöhung vom 31.3.2025, gilt ab 2026; EM und European Open 2027 laut PDC-Kalender 2027)
 const PRIZE = [
-  ['Weltmeisterschaft (WM)', 5000000, 1000000, '/darts-wm-preisgeld/'], ['Premier League', 1250000, 350000, '/premier-league-darts/'], ['World Matchplay', 1000000, 225000], ['Grand Slam of Darts', 1000000, 200000],
-  ['Europameisterschaft (ab 2027)', 1000000, null, '/darts-in-deutschland/#em'], ['World Grand Prix', 750000, 150000], ['Players Championship Finals', 750000, 130000], ['UK Open', 750000, 120000], ['European Open (neu 2027)', 750000, null],
-  ['World Masters', 500000, 100000], ['World Cup of Darts (Team)', 500000, 'je £50.000 pro Spieler des Siegerteams'], ['European-Tour-Turnier', 230000, 35000, '/darts-in-deutschland/'], ['Players Championship (Pro Tour)', 150000, 15000]];
+  ['Weltmeisterschaft (WM)', 5000000, 1000000, '/darts-wm-preisgeld/'], ['Premier League', 1250000, 350000, '/premier-league-darts/'], ['World Matchplay', 1000000, 225000, '/world-matchplay-darts/'], ['Grand Slam of Darts', 1000000, 200000],
+  ['Europameisterschaft (ab 2027)', 1000000, null, '/darts-in-deutschland/#em'], ['World Grand Prix', 750000, 150000], ['Players Championship Finals', 750000, 130000], ['UK Open', 750000, 120000, '/uk-open-darts/'], ['European Open (neu 2027)', 750000, null],
+  ['World Masters', 500000, 100000, '/world-masters-darts/'], ['World Cup of Darts (Team)', 500000, 'je £50.000 pro Spieler des Siegerteams'], ['European-Tour-Turnier', 230000, 35000, '/darts-in-deutschland/'], ['Players Championship (Pro Tour)', 150000, 15000]];
 // 24 News-Adressen, deren Datenbankzeilen früher gelöscht wurden (aus alten lokalen Builds wiederhergestellt) → beste aktuelle Seite
 const GONE = {
   'auslosung-am-montag-wer-bekommt-wen-im-ally-pally': '/darts-wm-auslosung/',
@@ -266,9 +266,10 @@ ${tbl(['Tag', 'Datum', 'Stadt', 'Halle'], PL27.map((n, i) => [i === 16 ? '<b>Fin
       ['Players Championship Finals', ev.filter(x => /Players Championship Finals/.test(x.name || '')).slice(-1).map(e => `${fmtDs(e.start)} – ${fmtDs(e.end)}`)[0] || '', 'DAZN', 'SPORT1'],
       ['Darts-WM 2028 (ab Dez. 2027)', 'Dez. 2027 – Jan. 2028', 'DAZN', 'ProSiebenSat.1/Joyn (neu)'],
       ['Players Championships (Pro Tour)', 'ganzjährig', 'DAZN (neu, bisher nur PDCTV)', '–']];
+    const TV_LINK = { 'World Masters': '/world-masters-darts/', 'UK Open': '/uk-open-darts/', 'World Matchplay': '/world-matchplay-darts/', 'Premier League': '/premier-league-darts/', 'Darts-WM 2027 (läuft)': '/darts-wm/' }; // Runde 6
     const body = `${byline(src('s1', 'ran', 'dazn'))}<div class="wm-days" role="navigation" aria-label="Inhalt"><a href="#tabelle">Übersicht</a><a href="#dazn">DAZN</a><a href="#sport1">SPORT1</a><a href="#pro7">ProSiebenSat.1</a><a href="#wm">WM im Free-TV</a><a href="#faq">FAQ</a></div>
 <p>Ab 2027 ändert sich, wo Darts im deutschen Fernsehen läuft. <b>DAZN</b> bleibt der Sender für alle PDC-Turniere und gibt einzelne Turniere an zwei Free-TV-Partner weiter: <b>SPORT1</b> und <b>ProSiebenSat.1</b> (mit dem Streamingdienst Joyn). Die größte Änderung: Die WM läuft im Dezember 2026 zum letzten Mal bei SPORT1, ab der WM 2028 im Free-TV bei ProSiebenSat.1.</p>
-<h2 id="tabelle">Welcher Sender zeigt welches Darts-Turnier 2027?</h2>${tbl(['Turnier', 'Termin', 'Pay-TV / Stream', 'Free-TV'], rows.map(r => [`<b>${esc(r[0])}</b>`, esc(r[1] || ''), esc(r[2]), esc(r[3])]))}
+<h2 id="tabelle">Welcher Sender zeigt welches Darts-Turnier 2027?</h2>${tbl(['Turnier', 'Termin', 'Pay-TV / Stream', 'Free-TV'], rows.map(r => [(u => u ? `<b><a href="${u}">${esc(r[0])}</a></b>` : `<b>${esc(r[0])}</b>`)(TV_LINK[r[0]]), esc(r[1] || ''), esc(r[2]), esc(r[3])]))}
 <p class="note">Stand der Rechte: Ankündigungen vom 19. Februar 2026. Welche vier World-Series- und European-Tour-Turniere SPORT1 zeigt, ist noch nicht im Einzelnen veröffentlicht. Termine aus unserem <a href="/darts-turniere/">Turnierkalender</a>.</p>
 <h2 id="dazn">DAZN: alle PDC-Turniere</h2><p>DAZN hat seinen Vertrag mit der PDC im Februar 2026 langfristig verlängert (für Deutschland, Österreich und die Schweiz). Damit zeigt DAZN weiter alle Majors, die World Series und die komplette European Tour. Neu dazu kommen die Players-Championship-Turniere der Pro Tour, die bisher nur beim PDC-eigenen Stream PDCTV liefen. DAZN ist ein Abo-Dienst; welches Abo-Paket Darts enthält, steht auf der DAZN-Seite.</p>
 <h2 id="sport1">SPORT1: Premier League, Grand Slam und mehr</h2><p>SPORT1 hat über eine Unterlizenz von DAZN einen Fünf-Jahres-Vertrag geschlossen. Ab 2027 zeigt SPORT1 im Free-TV: Premier League, Grand Slam of Darts, World Masters, UK Open, World Grand Prix, Players Championship Finals, die German Darts Open, die World Series Finals sowie je vier Turniere der World Series und der European Tour. Die WM im Dezember 2026 zeigt SPORT1 nach eigener Aussage „ein letztes Mal“.</p>

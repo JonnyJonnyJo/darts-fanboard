@@ -5,10 +5,11 @@
 const STAND = 'Dezember 2026';
 const tbl = (head, rows, cls = '') => `<table class="stack rg-t${cls}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${String(head[i]).replace(/<[^>]+>/g, '')}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const faqLd = faq => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-const byline = src => `<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a> · Stand: ${STAND}${src ? ` · Quellen: ${src}` : ''}</p>`;
+const byline = src => `<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a>, Stand: ${STAND}${src ? `. Quellen: ${src}` : ''}</p>`;
 
 /* ---------- Steckbriefe ---------- */
 import { BIO_EXTRA } from './bio-extra.mjs';
+import { R6_LINKS } from './runde6.mjs';
 export const BIO = {
   'gabriel-clemens': { born: '1983-08-16', bornTxt: '16. August 1983', place: 'Saarlouis', nick: '„The German Giant“, „Gaga“', home: 'Saarwellingen (Saarland)', since: 'PDC-Tourkarte seit 2018 (über die Q-School)', wiki: 'https://de.wikipedia.org/wiki/Gabriel_Clemens',
     best: ['WM-Halbfinale 2023 – als erster Deutscher im WM-Viertel- und Halbfinale (2:6 gegen Michael Smith)', 'Players Championship 24 (2026): erster Pro-Tour-Titel', 'WM 2026: erster Deutscher mit einem Average über 100 bei einer WM', 'Zwei Neun-Darter auf der Pro Tour 2021'],
@@ -198,9 +199,14 @@ ${tbl(['WM', 'Weltmeister', 'Finale (Sätze)', 'Finalgegner'], all.map(f => [`<b
       ['Wer ist der jüngste Darts-Weltmeister?', 'Luke Littler. Er gewann die WM 2025 mit 17 Jahren.'],
       ['Hat schon einmal ein Deutscher die Darts-WM gewonnen?', 'Nein. Das beste Ergebnis eines Deutschen ist das Halbfinale von Gabriel Clemens bei der WM 2023.'],
       ['Wie oft war Michael van Gerwen Weltmeister?', 'Dreimal: 2014, 2017 und 2019.']];
-    mk('/darts-weltmeister/', 'Darts-Weltmeister', 'Darts-Weltmeister: alle PDC-Sieger seit 1994 – Liste, Finals & Rekorde | Darts aktuell',
-      `Alle Darts-Weltmeister der PDC seit 1994 mit Finalgegner und Ergebnis: Phil Taylor (14 Titel), Michael van Gerwen, Luke Littler und Co. Dazu Rekorde und das beste deutsche WM-Ergebnis.`,
-      'Darts-<span>Weltmeister</span>', `Alle PDC-Weltmeister von Dennis Priestley 1994 bis ${esc(cur[1])} ${cur[0]} – mit Finalgegnern, Ergebnissen und Rekorden.`, body, faq);
+    // Runde 6: Suchspitze „Darts Weltmeister 2027“ – nach dem Finale steht der neue Weltmeister in Titel, Beschreibung und erster Zeile,
+    // vorher ein Hinweis aufs Finale am 3. Januar (die Seite wird alle 30 Minuten neu gebaut)
+    const new27 = cur[0] === 2027;
+    const wmBox = new27 ? `<div class="mt-result"><h2 id="weltmeister-2027">Darts-Weltmeister 2027: ${plIf(cur[1], KNOWN)}</h2><p><b>${esc(cur[1])}</b> gewinnt das WM-Finale am 3. Januar 2027${cur[2] ? ` mit <b>${esc(cur[2])}</b> Sätzen` : ''} gegen ${plIf(cur[3], KNOWN)} und bekommt 1 Million Pfund. Finale, Weg zum Titel und Bestwerte: <a href="/darts-wm-2027/">Darts-WM 2027: die Bilanz</a>.</p></div>`
+      : `<div class="mt-result"><h2 id="weltmeister-2027">Wer wird Darts-Weltmeister 2027?</h2><p>Das Finale der WM 2027 steigt am <b>Sonntag, 3. Januar 2027</b>, im Alexandra Palace. Sobald es gespielt ist, steht der neue Weltmeister automatisch in dieser Liste. Wer noch dabei ist: <a href="/darts-wm-finale/">Darts-WM Finale 2027</a>, alle Resultate unter <a href="/darts-wm-ergebnisse/">WM-Ergebnisse</a>.</p></div>`;
+    mk('/darts-weltmeister/', 'Darts-Weltmeister', new27 ? `Darts-Weltmeister 2027: ${cur[1]} – alle PDC-Weltmeister seit 1994 | Darts aktuell` : 'Darts-Weltmeister: alle PDC-Sieger seit 1994 – Liste, Finals & Rekorde | Darts aktuell',
+      new27 ? `${cur[1]} ist Darts-Weltmeister 2027${cur[2] ? ` (${cur[2]} im Finale gegen ${cur[3]})` : ''}. Alle PDC-Weltmeister seit 1994 mit Finalgegner und Ergebnis, Rekordweltmeister Phil Taylor und die WM-Rekorde.` : `Alle Darts-Weltmeister der PDC seit 1994 mit Finalgegner und Ergebnis: Phil Taylor (14 Titel), Michael van Gerwen, Luke Littler und Co. Dazu Rekorde und das beste deutsche WM-Ergebnis.`,
+      'Darts-<span>Weltmeister</span>', `Alle PDC-Weltmeister von Dennis Priestley 1994 bis ${esc(cur[1])} ${cur[0]} – mit Finalgegnern, Ergebnissen und Rekorden.`, body.replace('<h2 id="liste">', wmBox + '<h2 id="liste">'), faq);
   }
 
   // Turnierkalender: Termine aus `events` (Claude-Update), Sieger aus `winners`, dazu feste Erklärungen zu den Turnieren
@@ -222,11 +228,14 @@ ${tbl(['WM', 'Weltmeister', 'Finale (Sätze)', 'Finalgegner'], all.map(f => [`<b
       'World Series Finals': 'Finale der World Series mit den besten Spielern der weltweiten Einladungsturniere.',
       'Darts-WM 2027': 'Die Weltmeisterschaft im Alexandra Palace mit 128 Spielern – das größte Turnier des Jahres.' };
     const about = n => { const k = Object.keys(ABOUT).find(k => n.includes(k)); return k ? ABOUT[k] : ''; };
+    // Runde 6: eigene Turnierseiten verlinken
+    const LINKS = { ...R6_LINKS, 'Premier League': '/premier-league-darts/', 'Darts-WM 2027': '/darts-wm/', 'Europameisterschaft': '/darts-in-deutschland/#em', 'World Cup of Darts': '/darts-in-deutschland/#world-cup' };
+    const evLink = n => { const k = Object.keys(LINKS).find(k => n.includes(k)); return k ? LINKS[k] : ''; };
     const de = evs.filter(e => /Frankfurt|Dortmund|Berlin|München|Hildesheim|Riesa|Leverkusen|Göttingen|Jena|Stuttgart|Köln|Hamburg|Deutschland/i.test(e.location || ''));
     const seasons = [...new Set((data.winners || []).map(w => w.season))].sort((a, b) => b - a);
     const ws = seasons.length ? (data.winners || []).filter(w => w.season === seasons[0]) : [];
     const body = `${byline('PDC-Turnierkalender, eigene Recherche')}<div class="wm-days" role="navigation" aria-label="Inhalt"><a href="#termine">Termine</a>${de.length ? '<a href="#deutschland">In Deutschland</a>' : ''}${ws.length ? '<a href="#sieger">Sieger</a>' : ''}<a href="#faq">FAQ</a></div>
-<h2 id="termine">Die nächsten großen Darts-Turniere</h2>${evs.length ? tbl(['Termin', 'Turnier', 'Ort', 'Worum es geht'], evs.map(e => [esc(span(e)), `<b>${esc(e.name)}</b>`, esc(e.location || ''), esc(about(e.name))])) : '<p>Die neuen Termine werden gerade eingetragen.</p>'}
+<h2 id="termine">Die nächsten großen Darts-Turniere</h2>${evs.length ? tbl(['Termin', 'Turnier', 'Ort', 'Worum es geht'], evs.map(e => [esc(span(e)), (u => u ? `<b><a href="${u}">${esc(e.name)}</a></b>` : `<b>${esc(e.name)}</b>`)(evLink(e.name)), esc(e.location || ''), esc(about(e.name))])) : '<p>Die neuen Termine werden gerade eingetragen.</p>'}
 <p class="note">Termine laut PDC, ohne Gewähr. Die Liste aktualisiert sich automatisch, sobald neue Termine feststehen. TV: Die großen PDC-Turniere zeigt in Deutschland DAZN, die WM 2027 läuft zusätzlich bei SPORT1; ab 2027 teilen sich SPORT1 und ProSiebenSat.1/Joyn das Free-TV – siehe <a href="/darts-im-tv/">Darts im TV 2027</a>, tagesaktuell unter <a href="/darts-heute-im-tv/">Darts heute im TV</a>.</p>
 ${de.length ? `<h2 id="deutschland">Darts live in Deutschland</h2><ul>${de.map(e => `<li><b>${esc(e.name)}</b> – ${esc(e.location)}, ${esc(span(e))}</li>`).join('')}</ul><p>Dazu kommen sechs Turniere der European Tour in Kiel, Riesa, München, Sindelfingen, Göttingen und Leverkusen – alle Termine, Hallen und Tickets unter <a href="/darts-in-deutschland/">Darts in Deutschland 2027</a>. Die Premier League startet am 4. Februar: <a href="/premier-league-darts/">Premier League Darts 2027</a>.</p>` : ''}
 ${ws.length ? `<h2 id="sieger">Die Sieger ${seasons[0]}</h2>${tbl(['Turnier', 'Sieger', 'Finale'], ws.map(w => [esc(w.tournament), plIf(w.winner, KNOWN), esc(w.final || '')]))}` : ''}

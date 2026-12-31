@@ -64,7 +64,7 @@ export function runde5Pages(c) {
   const sess = iso => (+fT(iso).slice(0, 2)) < 17 ? 'Nachmittags-Session' : 'Abend-Session';
   const today = dayOf(new Date().toISOString());
   const stand = new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ }); // nur das Datum: sonst gilt jede Seite bei jedem Build als geändert (lastmod/IndexNow)
-  const byline = `<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a> · Stand: ${stand}, Ergebnisse werden alle 30 Minuten aktualisiert · Quellen: ${srcLinks('wiki', 'sky', 's1')}</p>`;
+  const byline = `<p class="note rg-by">Von der Redaktion <a href="/redaktion/">Darts aktuell</a>, Stand: ${stand}. Ergebnisse werden alle 30 Minuten aktualisiert. Quellen: ${srcLinks('wiki', 'sky', 's1')}</p>`;
   const TV = 'SPORT1 (Free-TV und kostenloser Stream) und DAZN';
 
   // Turnierbaum aus der Auslosung: slots[r][i] = [Spieler A, Spieler B] (null = noch offen)
@@ -232,7 +232,8 @@ ${byline}${tippPromo}</div></section>`;
     const nav = `<div class="wm-days" role="navigation" aria-label="WM-Runden">${['3. Runde', 'Achtelfinale', 'Viertelfinale', 'Halbfinale', 'Finale'].map(x => x === rn ? `<a class="on" aria-current="page" href="${ROUND_URL[x]}">${x}</a>` : `<a href="${ROUND_URL[x]}">${x}</a>`).join('')}<a href="/darts-wm-ergebnisse/">Alle Ergebnisse</a><a href="/darts-wm-turnierbaum/">Turnierbaum</a></div>`;
     const title = fin ? (champ ? `Darts-WM Finale 2027: ${fm.player1} – ${fm.player2} ${fm.sets1}:${fm.sets2} | Darts aktuell` : fm && real(fm.player1) ? `Darts-WM Finale 2027: ${fm.player1} – ${fm.player2}, Uhrzeit & TV | Darts aktuell` : 'Darts-WM Finale 2027: Datum, Uhrzeit, TV & wer noch dabei ist | Darts aktuell')
       : `Darts-WM 2027 ${rn}: Termine, Uhrzeit, TV & ${allDone ? 'Ergebnisse' : 'Paarungen'} | Darts aktuell`;
-    const desc = fin ? `Wann ist das Darts-WM Finale 2027? Sonntag, 3. Januar 2027 im Ally Pally – Uhrzeit, TV (SPORT1 & DAZN), Finalisten, 1 Million Pfund Preisgeld und die letzten Finals.`
+    const desc = fin ? (champ ? `${champ} ist Darts-Weltmeister 2027: ${Math.max(fm.sets1, fm.sets2)}:${Math.min(fm.sets1, fm.sets2)} im Finale gegen ${loser(fm)} am 3. Januar 2027 im Ally Pally. Ergebnis, Statistik, Weg ins Finale, Preisgeld und die letzten Finals.` // Runde 6
+      : fm && real(fm.player1) ? `Darts-WM Finale 2027: ${fm.player1} gegen ${fm.player2} am Sonntag, 3. Januar 2027 im Ally Pally – Uhrzeit, TV (SPORT1 & DAZN), WM-Weg beider Finalisten, 1 Million Pfund Preisgeld.` : `Wann ist das Darts-WM Finale 2027? Sonntag, 3. Januar 2027 im Ally Pally – Uhrzeit, TV (SPORT1 & DAZN), Finalisten, 1 Million Pfund Preisgeld und die letzten Finals.`)
       : `${rn} der Darts-WM 2027: ${dayTxt}, Best of ${BEST[r]} Sätze, live bei SPORT1 und DAZN. ${allDone ? 'Alle Ergebnisse' : 'Alle Paarungen'}, Uhrzeiten, Preisgeld und wer noch dabei ist.`;
     const evLd = { '@context': 'https://schema.org', '@type': 'SportsEvent', name: `PDC World Darts Championship 2027 – ${name}`, sport: 'Darts', startDate: tStart || DAY0[r], endDate: rows.length ? new Date(new Date(rows[rows.length - 1].starts_at).getTime() + 3 * 3600e3).toISOString() : DAY1[r],
       eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', description: `${name} der Darts-WM 2027 im Alexandra Palace, Best of ${BEST[r]} Sätze.`,
