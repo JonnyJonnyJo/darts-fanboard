@@ -4,7 +4,7 @@
 // kurs-zugang.js zieht den Preis zusätzlich im Browser nach, und der Worker wählt den Stripe-Link nach Datum.
 // Kein durchgestrichener „statt“-Preis (kein Referenzpreis, UWG/PAngV).
 export const LAUNCH_END = Date.UTC(2026, 11, 31, 23, 0, 0);
-export const SELLER = { name: 'Marvin Rembrink', street: 'Torstraße 37', city: '10119 Berlin', mail: 'einstellungstest.app@gmail.com' };
+export const SELLER = { name: 'Marvin Rembrink', street: 'Brienner Straße 43', city: '80333 München', mail: 'einstellungstest.app@gmail.com' };
 export function kursPreis(now = Date.now()) {
   const launch = now < LAUNCH_END;
   return launch
