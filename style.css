@@ -2302,3 +2302,28 @@ html.as-noscroll,html.as-noscroll body{overflow:hidden;overscroll-behavior:none}
 .as-topbtns{flex-wrap:wrap;justify-content:flex-end}
 .as-realign{min-height:58px;padding:0 16px;border-radius:999px;font-size:18px;font-weight:700;background:var(--ink);color:var(--bg);border:0}
 .as-top .as-cam:not(.live)+.as-topbtns .as-realign{background:var(--cta);color:var(--cta-ink)}
+
+/* Werbekästen mit Produkten (scripts/aff-promo.mjs, 31.12.2026): ruhige Karte, Preis und grüner Shop-Knopf je Zeile */
+.pbox{max-width:780px;margin:26px 0}
+.pbox .pbox-h{color:var(--ink);margin:0 0 4px;font:700 22px/1.15 Oswald,Impact,sans-serif;text-transform:uppercase;text-wrap:balance}
+.pbox-top{margin:18px 0 22px;border-left-color:var(--gold)}
+.pk-l,.trip ul.pk-l{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:8px}
+.pk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.pk-t{flex:1 1 220px;line-height:1.35}
+.pk-t b{display:block;font-size:17px}
+.pk-t span{color:var(--soft);font-size:14px}
+.pk-tag{display:inline-block;margin-bottom:3px;padding:1px 8px;border-radius:999px;background:var(--hl);border:1px solid var(--hl-line);font:700 11px/1.5 Barlow,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-style:normal}
+.pk-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-left:auto}
+.pk-p{font:700 21px/1 Oswald,Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+a.pk-a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--cta);color:var(--cta-ink)!important;font-weight:700;text-decoration:none;white-space:nowrap}
+a.pk-a:hover{filter:brightness(1.08)}
+.hm-shop{display:grid;gap:18px 32px;padding:clamp(18px,2.6vw,30px);background:var(--card);border:1px solid var(--line);border-radius:20px}
+.hm-shop h2{margin:0 0 8px}
+.hm-shop-t p{margin:8px 0 0;color:var(--soft);max-width:56ch}
+.hm-shop-t .trip-ad{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hm-shop .trip-fn{font-size:13px;color:var(--soft);margin:10px 0 0}
+.hm-shop .btn-y{background:var(--cta);color:var(--cta-ink)}
+@media(min-width:900px){.hm-shop{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}}
+@media(max-width:480px){.pk{padding:12px}.pk-b{width:100%;justify-content:space-between}.pbox .pbox-h{font-size:20px}.article .pbox{padding:14px 14px 14px 16px}}
+/* Menü mit „Kaufberatung“ (9 Punkte): zwischen 1200 und 1439 px ist es eng – „Über uns“ steht dann nur im Fuß */
+@media(min-width:1200px) and (max-width:1439px){nav .nv-l>li.nv:has(>a.nv-a[href="/ueber-uns/"]){display:none}nav ul.nv-l .nv>.nv-a{padding:10px 7px}}

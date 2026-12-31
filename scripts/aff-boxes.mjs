@@ -43,7 +43,7 @@ const tripItem = (k, place, h = 'h3') => {
 export const tripBox = (keys, place) => {
   if (!awinOn('dertour')) return '';
   const items = keys.map(k => tripItem(k, place)).join('');
-  return items ? `<aside class="mt-result trip" aria-label="Werbung: Darts-Reisen"><p class="trip-ad">Werbung</p><h2>Darts live erleben: Reisen</h2><p>Pakete aus Hotel und Ticket bietet der Reiseveranstalter DERTOUR Sports an:</p>${items}<p class="trip-fn">* Affiliate-Link: Buchst du darüber, bekommen wir eine Provision von DERTOUR. Für dich ändert sich am Preis nichts.</p></aside>` : '';
+  return items ? `<aside class="mt-result trip aff-box" aria-label="Werbung: Darts-Reisen"><p class="trip-ad">Werbung</p><h2>Darts live erleben: Reisen</h2><p>Pakete aus Hotel und Ticket bietet der Reiseveranstalter DERTOUR Sports an:</p>${items}<p class="trip-fn">* Affiliate-Link: Buchst du darüber, bekommen wir eine Provision von DERTOUR. Für dich ändert sich am Preis nichts.</p></aside>` : '';
 };
 
 // Einsetzen in die fertigen Seiten (nach runV2/wmNachher, vor App-Banner aufrufen)
@@ -55,7 +55,7 @@ export function tripBoxes({ OUT }) {
   let n = 0;
   // spots = [[Marke, einzusetzendes HTML], …] – die erste Marke, die auf der Seite vorkommt, gewinnt
   const put = (f, spots) => {
-    const h = rd(f); if (!h || h.includes('class="mt-result trip"')) return;
+    const h = rd(f); if (!h || h.includes('class="mt-result trip')) return;
     for (const [m, box] of spots) { if (!box) return; const h2 = before(h, m, box); if (h2) { wr(f, h2); n++; return; } }
     console.warn(`Reise-Box: Stelle in ${f} nicht gefunden`);
   };
@@ -125,7 +125,7 @@ export function autoscoringBox({ OUT }) {
   const i = h.indexOf(m);
   if (i < 0) { console.warn('Autoscoring-Box: Stelle in darts-autoscoring/index.html nicht gefunden'); return 0; }
   const links = [shopLinks(['allDw'], 'autoscoring'), shopLinks(['scoliaOtShort'], 'autoscoring'), shopLinks(['autodartsOtShort'], 'autoscoring')].filter(Boolean);
-  const box = `<aside class="mt-result trip" aria-label="Werbung: Kamerasysteme"><p class="trip-ad">Werbung</p><h2>Für jeden Pfeil: fest montierte Kamerasysteme</h2><p>Das Handy-Autoscoring hier ist kostenlos und arbeitet mit einer Kamera. Wer jeden Tag oder im Verein spielt und möglichst jeden Pfeil sicher erkannt haben will, nimmt ein fest montiertes System mit drei oder vier Kameras rund um die Scheibe, etwa <b>Scolia Home 2</b>, <b>Autodarts</b> oder <b>Target Omni</b>. Je nach System kostet das etwa 300 bis 1.000 € (Stand ${STAND}), Scheibe und Surround meist extra. Was die Systeme können und kosten: <a href="/elektronische-dartscheibe/#auto-scoring">Auto-Scoring-Systeme im Vergleich</a>.</p><p class="co-near">${links.join('')}</p><p class="trip-fn">* Affiliate-Link: Kaufst du darüber, bekommen wir eine Provision. Für dich ändert sich am Preis nichts.</p></aside>\n`;
+  const box = `<aside class="mt-result trip aff-box" aria-label="Werbung: Kamerasysteme"><p class="trip-ad">Werbung</p><h2>Für jeden Pfeil: fest montierte Kamerasysteme</h2><p>Das Handy-Autoscoring hier ist kostenlos und arbeitet mit einer Kamera. Wer jeden Tag oder im Verein spielt und möglichst jeden Pfeil sicher erkannt haben will, nimmt ein fest montiertes System mit drei oder vier Kameras rund um die Scheibe, etwa <b>Scolia Home 2</b>, <b>Autodarts</b> oder <b>Target Omni</b>. Je nach System kostet das etwa 300 bis 1.000 € (Stand ${STAND}), Scheibe und Surround meist extra. Was die Systeme können und kosten: <a href="/elektronische-dartscheibe/#auto-scoring">Auto-Scoring-Systeme im Vergleich</a>.</p><p class="co-near">${links.join('')}</p><p class="trip-fn">* Affiliate-Link: Kaufst du darüber, bekommen wir eine Provision. Für dich ändert sich am Preis nichts.</p></aside>\n`;
   fs.writeFileSync(f, h.slice(0, i) + box + h.slice(i));
   return 1;
 }
@@ -134,5 +134,5 @@ export function autoscoringBox({ OUT }) {
 export const affSlot = name => {
   if (name !== 'kurs-ausruestung' || !anyAwinOn(AS_KEYS)) return '';
   const links = [shopLinks(['allDw'], 'kurs'), shopLinks(['scoliaOtShort'], 'kurs'), shopLinks(['autodartsOtShort'], 'kurs')].filter(Boolean);
-  return `<aside class="mt-result trip" aria-label="Werbung: Auto-Scoring"><p class="trip-ad">Werbung</p><p><b>Automatisch zählen lassen?</b> Kamerasysteme wie Scolia oder Autodarts erkennen jeden Pfeil auf deiner Steeldartscheibe und führen die Statistik für dich. Vergleich: <a href="/elektronische-dartscheibe/#auto-scoring">Auto-Scoring für Steeldart</a>.</p><p class="co-near">${links.join('')}</p><p class="trip-fn">* Affiliate-Link: Kaufst du darüber, bekommen wir eine Provision. Für dich ändert sich am Preis nichts.</p></aside>`;
+  return `<aside class="mt-result trip aff-box" aria-label="Werbung: Auto-Scoring"><p class="trip-ad">Werbung</p><p><b>Automatisch zählen lassen?</b> Kamerasysteme wie Scolia oder Autodarts erkennen jeden Pfeil auf deiner Steeldartscheibe und führen die Statistik für dich. Vergleich: <a href="/elektronische-dartscheibe/#auto-scoring">Auto-Scoring für Steeldart</a>.</p><p class="co-near">${links.join('')}</p><p class="trip-fn">* Affiliate-Link: Kaufst du darüber, bekommen wir eine Provision. Für dich ändert sich am Preis nichts.</p></aside>`;
 };
