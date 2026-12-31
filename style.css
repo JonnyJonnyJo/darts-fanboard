@@ -2299,3 +2299,6 @@ html.as-noscroll,html.as-noscroll body{overflow:hidden;overscroll-behavior:none}
 .as-snd{min-height:58px;padding:0 18px;border-radius:999px;font-size:20px;font-weight:700;background:light-dark(#dff5e8,#12301f);color:var(--green-ink);border:2px solid var(--green)}
 .as-snd.off{background:var(--tint);color:var(--soft);border-color:var(--line)}
 .as-start .as-snd{min-height:64px;font-size:22px}
+.as-topbtns{flex-wrap:wrap;justify-content:flex-end}
+.as-realign{min-height:58px;padding:0 16px;border-radius:999px;font-size:18px;font-weight:700;background:var(--ink);color:var(--bg);border:0}
+.as-top .as-cam:not(.live)+.as-topbtns .as-realign{background:var(--cta);color:var(--cta-ink)}

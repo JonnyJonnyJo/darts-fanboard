@@ -508,7 +508,7 @@ root.innerHTML = `
       <div class="as-view" id="asView"><video id="asVid" playsinline muted autoplay></video><canvas id="asOv"></canvas></div>
       <div class="as-zoombtns" id="asZoomBtns" hidden><button type="button" data-z="in" aria-label="Bild vergrößern">+</button><button type="button" data-z="out" aria-label="Bild verkleinern">−</button><button type="button" data-z="fit" aria-label="Ganzes Bild zeigen">⤢</button></div>
     </div>
-    <div class="as-topbtns"><button type="button" class="as-snd" id="asSnd" aria-label="Ton an oder aus"></button><button type="button" class="as-ico" id="asGear" aria-label="Einstellungen">⚙</button></div>
+    <div class="as-topbtns"><button type="button" class="as-realign" id="asRealign">🎯 Kamera neu ausrichten</button><button type="button" class="as-snd" id="asSnd" aria-label="Ton an oder aus"></button><button type="button" class="as-ico" id="asGear" aria-label="Einstellungen">⚙</button></div>
   </div>
   <div class="as-now" id="asNow"></div>
   <div class="as-darts" id="asDarts"></div>
@@ -526,7 +526,7 @@ root.innerHTML = `
   </div>
   <div class="as-others" id="asPlayers"></div>
   <div class="as-sheet" id="asSheet" hidden>
-    <button type="button" id="asCal">🎯 Scheibe neu erkennen</button>
+    <button type="button" id="asCal">🎯 Kamera neu ausrichten</button>
     <button type="button" id="asCamToggle">📷 Kamera an</button>
     <button type="button" id="asHome">🏠 Neues Spiel</button>
     <details class="as-opt"><summary>Profi-Einstellungen</summary><div class="as-optbox">
@@ -590,6 +590,7 @@ function render() {
   els.players.innerHTML = G.players.length > 1 ? G.players.map((q, i) => `<div class="as-pl${i === G.cur && !G.over ? ' on' : ''}"><span>${esc(q.name)}</span><b>${i === G.cur && !G.over ? rem : q.rem}</b><small>${q.darts ? 'Ø ' + (q.pts / q.darts * 3).toFixed(1) : ''}${q.legs ? ' · 🏆' + q.legs : ''}</small></div>`).join('') : '';
   $('#asPadHint').textContent = editIdx >= 0 ? `Dart ${editIdx + 1} ändern – was hast du getroffen?` : 'Was hast du getroffen?';
   $('#asCamToggle').textContent = cam.on ? '📷 Kamera aus' : '📷 Kamera an';
+  $('#asRealign').textContent = cam.on ? '🎯 Kamera neu ausrichten' : '📷 Kamera einschalten';
   drawOverlay();
 }
 function evalTurnRem() { const r = evalTurn(); return turn.bust ? turn.startRem : Math.max(0, r); }
@@ -627,14 +628,14 @@ const cam = { on: false, stream: null, track: null, facing: 'environment', W: 0,
   state: 'idle', stable: 0, maxMotion: 0, last: 0, lastMask: null, lastTip: null,
   // Einrichten
   calib: false, mode: 'auto', pts: null, placed: 0, next: 0, rotK: 0, det: null, detLast: 0, detFail: 0, detOk: 0, drag: -1,
-  view: { s: 1, tx: 0, ty: 0 }, ptrs: new Map(), gest: null };
+  view: { s: 1, tx: 0, ty: 0 }, ptrs: new Map(), gest: null, loopId: 0 };
 
 function setStatus(t, cls) { els.status.textContent = t; els.status.className = 'as-status' + (cls ? ' ' + cls : ''); }
 const vidA = () => (els.vid.videoWidth || 16) / (els.vid.videoHeight || 9);
 const calKey = () => els.vid.videoWidth > els.vid.videoHeight ? 'l' : 'p';
 const inView = pts => Array.isArray(pts) && pts.length === 4 && pts.every(p => p[0] > 0.01 && p[0] < 0.99 && p[1] > 0.01 && p[1] < 0.99);
 
-async function startCam() {
+async function startCam(fresh) {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setStatus('Dein Browser erlaubt hier keinen Kamerazugriff. Öffne die Seite in Chrome oder Safari (https).', 'warn'); return; }
   try {
     stopCam(true);
@@ -657,8 +658,8 @@ async function startCam() {
   } else zr.hidden = true;
   const saved = cfg.cal && inView(cfg.cal[calKey()]) ? cfg.cal[calKey()] : null;
   cam.pts = saved ? saved.map(p => p.slice()) : null;
-  startCalib();
-  loop();
+  startCalib(fresh);
+  const id = ++cam.loopId; loop(id);
 }
 function setZoom(z) { try { cam.track.applyConstraints({ advanced: [{ zoom: +z }] }); cfg.zoom = +z; save(); } catch (e) {} cam.det = null; cam.detFail = 0; }
 // Verständliche Hilfe, wenn die Kamera nicht startet – je nach Gerät und Browser
@@ -677,14 +678,15 @@ function camHelp(e) {
 }
 function stopCam(quiet) {
   if (cam.stream) cam.stream.getTracks().forEach(t => t.stop());
-  cam.stream = null; cam.track = null; cam.on = false; els.cam.classList.remove('live', 'big');
+  cam.stream = null; cam.track = null; cam.on = false; cam.loopId++; els.cam.classList.remove('live', 'big');
   if (cam.calib) endCalib();
   try { cam.wake && cam.wake.release(); } catch (e) {} cam.wake = null; drawOverlay();
 }
 
 /* ---------- Einrichten: automatisch erkennen, notfalls selbst setzen ---------- */
 const CAL_NAME = ['oben über der 20', 'rechts bei der 6', 'unten bei der 3', 'links bei der 11'];
-function startCalib() {
+function startCalib(fresh) {
+  if (fresh) { cam.pts = null; resetRefs(); }
   cam.calib = true; cam.mode = 'auto'; cam.drag = -1; cam.det = null; cam.detFail = 0; cam.detOk = 0; cam.rotK = 0; cam.next = 0;
   cam.placed = cam.pts ? 4 : 0;
   els.calHelp.hidden = false; $('#asFix').hidden = true; els.sheet.hidden = true; $('#asZoomBtns').hidden = false;
@@ -793,13 +795,13 @@ function grab() {
   cam.ctx.drawImage(els.vid, b.sx, b.sy, b.sw, b.sh, 0, 0, cam.W, cam.H);
   return toYUV(cam.ctx.getImageData(0, 0, cam.W, cam.H).data, cam.W, cam.H, cam.tmp);
 }
-function loop() {
-  if (!cam.on) return;
+function loop(id) {
+  if (!cam.on || id !== cam.loopId) return; // nur eine Auswertung gleichzeitig
   const now = performance.now();
   if (!cam.calib && now - cam.last > 110 && cam.H2B && els.vid.readyState >= 2) { cam.last = now; try { step(grab()); } catch (e) { console.warn(e); } }
   if (cam.calib && cam.mode === 'auto' && cam.drag < 0 && !cam.gest && now - cam.detLast > 450 && els.vid.readyState >= 2) { cam.detLast = now; runDetect(); }
   if (cam.calib || cfg.debug) drawOverlay();
-  requestAnimationFrame(loop);
+  requestAnimationFrame(() => loop(id));
 }
 function step(cur) {
   const N = cam.roiN, thr = cfg.sens;
@@ -833,7 +835,7 @@ function step(cur) {
   if (cam.pendingPull) { setStatus(G.over ? 'Leg vorbei – Darts ziehen, dann „Nächstes Leg“.' : 'Darts ziehen …'); return; }
   if (cnt < minA) { cam.ref = cur; cam.handSeen = false; if (!turn.darts.length) cam.cleanRef = cur; setStatus(turnHint()); return; }
   if (cam.handSeen && cnt > maxA) { setStatus(turn.done ? 'Darts ziehen …' : 'Hand im Bild – warte, bis alles ruhig ist.'); return; }
-  if (cnt > maxA) { setStatus('Große Änderung im Bild (Licht? Kamera bewegt?). „Bild neu übernehmen“ oder neu kalibrieren.', 'warn'); return; }
+  if (cnt > maxA) { setStatus('Kamera verrutscht oder Licht anders? Tippe oben auf „🎯 Kamera neu ausrichten“.', 'warn'); return; }
   if (turn.done || G.over) { setStatus('Aufnahme ist voll – Darts ziehen oder „Weiter“ tippen.'); return; }
   const blob = largestBlob(cam.mask, cam.W, cam.H);
   if (blob.length < minA) { cam.ref = cur; setStatus(turnHint()); return; }
@@ -941,7 +943,9 @@ const ptrEnd = e => {
 els.cam.addEventListener('pointerup', ptrEnd);
 els.cam.addEventListener('pointercancel', ptrEnd);
 
-$('#asCal').onclick = () => startCalib();
+$('#asCal').onclick = () => realign();
+function realign() { els.sheet.hidden = true; hush(); if (!cam.on) { startCam(true); return; } startCalib(true); }
+$('#asRealign').onclick = realign;
 $('#asCZoom').oninput = e => setZoom(e.target.value);
 $('#asRotL').onclick = () => { cam.rotK = (cam.rotK + 1) % 20; cam.pts = rotatePts(cam.pts, 1); calHint(); drawOverlay(); };
 $('#asRotR').onclick = () => { cam.rotK = (cam.rotK + 19) % 20; cam.pts = rotatePts(cam.pts, -1); calHint(); drawOverlay(); };
