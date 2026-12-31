@@ -12,6 +12,7 @@
 //                  /darts-in-deutschland/ und den WM-Tagesseiten (news/darts-wm-heute-TT-MM)
 //      otto      → Shop-Links im Auto-Scoring-Abschnitt (Scolia, Autodarts) auf /elektronische-dartscheibe/,
 //      dartworld → /dartscheibe-kaufen/ und /dart-ausruestung/ (Scolia Home 2, Target Omni)
+//                  + Kasten „Fest montierte Kamerasysteme“ auf /darts-autoscoring/ (nur wenn otto oder dartworld an)
 //
 // Zum Testen ohne Code-Änderung: AFFILIATE=on node scripts/build.mjs (alle Awin-Partner an),
 // AFFILIATE=off (alles aus, auch Amazon), AFFILIATE=dertour,otto (nur diese Awin-Partner an).
