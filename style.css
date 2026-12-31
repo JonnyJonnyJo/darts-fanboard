@@ -2219,3 +2219,80 @@ html.as-noscroll,html.as-noscroll body{overflow:hidden;overscroll-behavior:none}
 .as-more{flex-basis:100%}
 .as-more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .as-morebox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}
+
+/* ===== Autoscoring v3: kinderleicht ===== */
+.as-start[hidden],.as-game[hidden],.as-pad[hidden],.as-sheet[hidden],.as-calrow[hidden],.as-addp[hidden]{display:none!important}
+.as-start{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.as-h{font-family:Oswald,Impact,sans-serif;font-size:34px;margin:0;text-align:center}
+.as-plist{display:flex;flex-direction:column;gap:10px}
+.as-prow{display:flex;align-items:center;gap:10px}
+.as-pnum{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.as-prow input{flex:1;min-width:0;min-height:58px;font-size:22px;font-weight:600;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.as-prow button{width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;background:var(--tint);color:var(--soft);border:1px solid var(--line);font-size:20px}
+.as-addp{min-height:54px;font-size:19px;background:var(--tint);color:var(--ink);border:2px dashed var(--line);border-radius:14px}
+.as-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.as-modes button{min-height:76px;font-family:Oswald,Impact,sans-serif;font-size:34px;border-radius:16px;background:var(--tint);color:var(--ink);border:2px solid var(--line)}
+.as-modes button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.as-go{min-height:78px;font-size:28px;font-family:Oswald,Impact,sans-serif;letter-spacing:.5px;border-radius:18px;background:var(--cta);color:var(--cta-ink);border:0;box-shadow:0 6px 18px color-mix(in srgb,var(--cta) 35%,transparent)}
+.as-link{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:16px;min-height:44px;font-weight:500}
+.as-opt summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.as-optbox{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
+.as-optbox button{background:var(--tint);color:var(--ink);border:1px solid var(--line)}
+.as-start .as-small{text-align:center}
+/* Spiel */
+.as.playing{max-width:640px;margin:0 auto}
+.as-game{display:flex;flex-direction:column;gap:12px}
+.as-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.as-top .as-cam{width:132px;flex:none;border-radius:12px;cursor:pointer}
+.as-top .as-cam:not(.live){display:none}
+.as-top .as-cam.big{width:100%}
+.as-top:has(.as-cam.big){flex-direction:column-reverse;align-items:stretch}
+.as-top:has(.as-cam.big) .as-topbtns{justify-content:flex-end}
+.as-topbtns{display:flex;gap:8px;margin-left:auto}
+.as-ico{width:58px;height:58px;min-height:58px;padding:0;border-radius:50%;font-size:26px;background:var(--tint);border:1px solid var(--line);color:var(--ink)}
+.as-now{text-align:center;padding:4px 0}
+.as-nowname{font-size:clamp(26px,7vw,38px);font-weight:700;line-height:1.1}
+.as-nowrem{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:clamp(104px,34vw,200px);line-height:.95;letter-spacing:-2px}
+.as-game .as-co{min-height:36px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.as-game .as-co span{font-family:Oswald,Impact,sans-serif;font-size:24px;padding:2px 12px;border-radius:10px;background:var(--tint);margin:0}
+.as-game .as-co span.dbl{background:var(--red);color:#fff}.as-game .as-co span.tr{background:var(--green);color:#fff}
+.as-game .as-darts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.as-game .as-dart{min-height:84px;font-size:38px;border-radius:16px;border-width:3px}
+.as-game .as-dart.empty{border-style:dashed;background:transparent}
+.as-game .as-dart.miss{font-size:34px}
+.as-game .as-tsum{text-align:center;font-size:24px;min-height:32px;margin:0}
+.as-game .as-status{text-align:center;font-size:16px;min-height:0;padding:8px 12px}
+.as-game .as-status:empty{display:none}
+.as-game .as-actions{display:grid;grid-template-columns:72px 1fr 1.4fr;gap:10px;margin:0}
+.as-game .as-actions button{min-height:66px;font-size:21px;border-radius:16px;background:var(--tint);color:var(--ink);border:1px solid var(--line)}
+.as-game .as-actions #asUndo{font-size:32px}
+.as-game .as-actions #asPadBtn.on{background:var(--ink);color:var(--bg)}
+.as-game .as-actions .as-next{background:var(--cta);color:var(--cta-ink);border:0;font-family:Oswald,Impact,sans-serif;font-size:26px}
+.as-game .as-pad{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.as-padhint{margin:0 0 10px;text-align:center;font-weight:700;font-size:19px}
+.as-game .as-mult{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.as-game .as-mult button{min-height:56px;font-size:20px;border-radius:14px;background:var(--tint);color:var(--ink);border:2px solid var(--line)}
+.as-game .as-mult button[data-m="2"].on{background:var(--red);color:#fff;border-color:var(--red)}
+.as-game .as-mult button[data-m="3"].on{background:var(--green);color:#fff;border-color:var(--green)}
+.as-game .as-nums{grid-template-columns:repeat(5,1fr);gap:8px}
+.as-game .as-nums button{min-height:58px;font-size:24px;font-family:Oswald,Impact,sans-serif;border-radius:12px;background:var(--tint);color:var(--ink);border:1px solid var(--line)}
+.as-game .as-nums .bull{background:var(--red);color:#fff}
+.as-game .as-nums .miss{grid-column:span 3;font-family:inherit;font-size:20px}
+.as-others{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.as-others .as-pl{flex:1 1 120px;max-width:200px;display:flex;flex-direction:column;align-items:center;padding:8px 10px;border-radius:14px}
+.as-others .as-pl span{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.as-others .as-pl b{font-family:Oswald,Impact,sans-serif;font-size:30px;line-height:1.1}
+.as-others .as-pl small{color:var(--soft);font-size:13px;min-height:16px}
+.as-sheet{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.as-sheet>button{min-height:60px;font-size:19px;background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:14px;text-align:left;padding:0 16px}
+.as-game .as-win{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:60px;padding:10px 0}
+.as-game .as-win b{font-family:Oswald,Impact,sans-serif;font-size:44px;line-height:1}
+.as-game .as-win span{font-size:24px;font-family:inherit}
+.as-game .as-win small{font-size:16px;color:var(--soft)}
+.as-game .as-win .as-go{font-size:26px;width:100%;margin-top:8px}
+.as-calhelp .as-big{display:block;font-family:Oswald,Impact,sans-serif;font-size:28px;line-height:1.15;margin-bottom:4px}
+.as-calhelp .as-calbtns button{min-height:60px;font-size:18px}
+.as-calhelp .as-calbtns .btn-r{font-size:24px;font-family:Oswald,Impact,sans-serif}
+.as-calhelp .as-link{display:block;margin:6px auto 0}
+.as-game .as-actions{grid-template-columns:64px 1fr 1.25fr}
+.as-game .as-actions #asPadBtn{font-size:18px;padding:0 6px}

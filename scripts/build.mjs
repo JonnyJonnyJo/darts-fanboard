@@ -675,7 +675,7 @@ pages.push({ url: '/darts-punkte-rechner/', pri: '0.8', freq: 'monthly' });
       ld: [crumbs([['Darts aktuell', '/'], ['Autoscoring', '/darts-autoscoring/']]),
         { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Darts Autoscoring (Handykamera)', url: SITE + '/darts-autoscoring/', applicationCategory: 'SportsApplication', operatingSystem: 'Browser', inLanguage: 'de-DE', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: AS_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] },
-    intro('Darts <span>Autoscoring</span> mit dem Handy', 'Nur dein Handy, keine Extra-Kamera: Kamera an, Scheibe wird automatisch erkannt, werfen – Punkte, Rest und Checkout zählt die Seite automatisch. Kostenlos und ohne App. <b>Beta</b>: Jeder Wurf lässt sich mit einem Tipp korrigieren.', crumbNav([['Startseite', '/'], ['Autoscoring', '/darts-autoscoring/']]), ['/darts-autoscoring/', 'Darts automatisch zählen nur mit der Handykamera – kostenlos im Browser 🎯📷'])
+    intro('Darts <span>Autoscoring</span> mit dem Handy', 'Nur dein Handy, keine Extra-Kamera: Kamera an, Scheibe wird automatisch erkannt, werfen – Punkte, Rest und Checkout zählt die Seite automatisch und sagt alles über den Lautsprecher an. Kostenlos und ohne App. <b>Beta</b>: Jeder Wurf lässt sich mit einem Tipp korrigieren.', crumbNav([['Startseite', '/'], ['Autoscoring', '/darts-autoscoring/']]), ['/darts-autoscoring/', 'Darts automatisch zählen nur mit der Handykamera – kostenlos im Browser 🎯📷'])
     + `<section class="band as-band"><div class="wrap"><div id="autoscoring" class="as"><noscript>Für das Autoscoring wird JavaScript benötigt.</noscript></div></div></section>
 <section class="band" style="border-top:1px solid var(--line)"><div class="wrap as-guide">
 <h2>So richtest du es ein</h2>
@@ -684,7 +684,8 @@ pages.push({ url: '/darts-punkte-rechner/', pri: '0.8', freq: 'monthly' });
 <li><b>Licht:</b> Gleichmäßiges Licht ohne starke Schatten hilft am meisten (z. B. ein <a href="/dart-beleuchtung/">LED-Ring</a>). Flackerndes Licht oder Sonne, die über die Scheibe wandert, stört.</li>
 <li><b>Einrichten:</b> Kamera starten – die Seite erkennt die Scheibe automatisch und blendet Ringe und Zahlen ein. Passen die Zahlen zu deiner Scheibe, tippst du auf „Passt“. Sonst drehst du sie mit ◀ ▶ oder setzt die vier Punkte selbst (mit zwei Fingern ins Bild zoomen).</li>
 <li><b>Werfen:</b> Nach jedem Dart kurz warten, bis er ruhig steckt – die Seite zeigt das Feld an. Nach drei Darts ziehst du sie raus, dann ist automatisch der nächste Spieler dran.</li>
-<li><b>Korrigieren:</b> Falsch erkannt? Tipp oben auf den Dart und dann auf das richtige Feld der Scheibe oder im Zahlenfeld. Nicht erkannt? Einfach selbst antippen.</li>
+<li><b>Korrigieren:</b> Falsch erkannt? Tipp auf den Dart und dann auf das richtige Feld. Nicht erkannt? Auf „Eintippen“ und selbst antippen.</li>
+<li><b>Ansage:</b> Die Seite sagt an, wer dran ist, jeden Treffer, die Punkte der Aufnahme und was noch fehlt. Ausschalten mit dem 🔊-Knopf. Lautsprecher-Box per Bluetooth verbinden, dann hört man es am Oche.</li>
 </ol>
 <h2>Häufige Fragen</h2>
 ${AS_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}

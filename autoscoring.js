@@ -400,6 +400,35 @@ let cfg = { start: 501, dbl: true, names: ['Spieler 1', 'Spieler 2'], sens: 24, 
 try { Object.assign(cfg, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch (e) {} };
 
+/* ---------- Ansage über den Lautsprecher ---------- */
+let deVoice = null;
+function pickVoice() { try { const v = speechSynthesis.getVoices(); deVoice = v.find(x => /^de(-|_)DE/i.test(x.lang) && /google|anna|helena|petra|markus|yannick/i.test(x.name)) || v.find(x => /^de/i.test(x.lang)) || null; } catch (e) {} }
+try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
+function say(t) {
+  if (!cfg.voice || !t) return;
+  try { const u = new SpeechSynthesisUtterance(t); u.lang = 'de-DE'; if (deVoice) u.voice = deVoice; u.rate = 1.02; speechSynthesis.speak(u); } catch (e) {}
+}
+function hush() { try { speechSynthesis.cancel(); } catch (e) {} }
+function hitWord(d) {
+  if (!d || d.k === '0') return 'Daneben';
+  if (d.l === 'Bull') return 'Bull';
+  if (d.l === '25') return 'Fünfundzwanzig';
+  const n = d.l.replace(/\D/g, '');
+  return d.k === 't' ? 'Triple ' + n : d.k === 'd' ? 'Doppel ' + n : n;
+}
+function announceTurn() {
+  if (!G || G.over) return;
+  const p = G.players[G.cur], co = cfg.dbl && suggest(p.rem, 3);
+  say(G.players.length > 1 ? `${p.name}, du bist dran. ${co ? 'Du brauchst' : 'Noch'} ${p.rem}.` : `${co ? 'Du brauchst' : 'Noch'} ${p.rem}.`);
+}
+function announceTurnEnd() {
+  const p = G.players[G.cur];
+  if (turn.win) return say(`Game shot! ${p.name} gewinnt${G.players.length > 1 ? ' das Leg' : ''}.`);
+  if (turn.bust) return say(`Überworfen! ${G.players.length > 1 ? p.name + ' bleibt bei' : 'Bleibt bei'} ${turn.startRem}.`);
+  const sc = turnScore(), rem = turn.startRem - sc;
+  say(`${sc === 180 ? 'Hundertachtzig!' : sc === 0 ? 'Keine Punkte.' : sc + ' Punkte.'} Noch ${rem}.`);
+}
+
 /* ---------- Spiel ---------- */
 let G = null, turn = null, undoStack = [], editIdx = -1;
 function newGame() {
@@ -420,15 +449,18 @@ function evalTurn() {
 function turnScore() { return turn.bust ? 0 : turn.darts.reduce((s, d) => s + d.v, 0); }
 function addDart(hit, src) {
   if (G.over) return;
+  const wasDone = turn.done;
   if (editIdx >= 0 && editIdx < turn.darts.length) { turn.darts[editIdx] = { ...hit, src }; editIdx = -1; }
   else { if (turn.done) commitTurn(); turn.darts.push({ ...hit, src }); }
-  // nach Bust oder Check-out zählen weitere Darts nicht
   evalTurn();
-  if (turn.end >= 0) turn.darts.length = turn.end + 1;
-  if (src === 'cam' && cfg.voice && turn.done) speak(turn.win ? 'Game shot' : turn.bust ? 'No score' : String(turnScore()), turn.win || turn.bust ? 'en-GB' : 'de-DE');
+  if (turn.end >= 0) turn.darts.length = turn.end + 1; // nach Bust oder Check-out zählen weitere Darts nicht
+  say(hitWord(hit));
+  if (turn.done && (!wasDone || src !== 'cam')) announceTurnEnd();
+  if (cam.on && editIdx < 0) padShow(false);
+  if (turn.win) commitTurn(true); // Gewinner sofort zeigen
   render();
 }
-function commitTurn() {
+function commitTurn(silent) {
   if (!turn || !turn.darts.length && !turn.done) return;
   undoStack.push({ g: JSON.stringify(G), turn: JSON.stringify(turn) });
   if (undoStack.length > 60) undoStack.shift();
@@ -436,165 +468,158 @@ function commitTurn() {
   evalTurn();
   const thrown = turn.win ? turn.darts.length : 3;
   p.pts += sc; p.darts += thrown; p.last = turn.bust ? 'Bust' : sc;
-  if (turn.win) {
-    p.legs++; p.rem = 0;
-    G.over = { name: p.name, darts: turn.darts.map(d => d.l).join(' · ') };
-  } else {
-    if (!turn.bust) p.rem = turn.startRem - sc;
-    G.cur = (G.cur + 1) % G.players.length;
-  }
-  // Darts dieser Aufnahme stecken noch – erst nach dem Ziehen wieder Würfe erkennen
-  if (cam.on && hadDarts) cam.pendingPull = true;
+  if (turn.win) { p.legs++; p.rem = 0; G.over = { name: p.name, darts: turn.darts.map(d => d.l).join(' · ') }; }
+  else { if (!turn.bust) p.rem = turn.startRem - sc; G.cur = (G.cur + 1) % G.players.length; }
+  if (cam.on && hadDarts) cam.pendingPull = true; // Darts stecken noch – erst nach dem Ziehen wieder erkennen
   startTurn();
+  if (!silent) announceTurn();
 }
 function nextLeg() {
   G.legStart = (G.legStart + 1) % G.players.length; G.cur = G.legStart; G.leg++; G.over = null;
   G.players.forEach(p => { p.rem = cfg.start; p.last = null; });
-  startTurn(); render();
+  startTurn(); render(); announceTurn();
 }
 function undo() {
-  if (G.over) { G.over = null; }
-  if (turn.darts.length) { turn.darts.pop(); evalTurn(); editIdx = -1; render(); return; }
+  hush();
+  if (G.over) G.over = null;
+  if (turn.darts.length) { turn.darts.pop(); evalTurn(); editIdx = -1; render(); say('Zurück'); return; }
   const u = undoStack.pop(); if (!u) return;
-  G = JSON.parse(u.g); turn = JSON.parse(u.turn); turn.darts.pop(); evalTurn(); editIdx = -1; render();
-}
-function speak(t, lang) { try { const u = new SpeechSynthesisUtterance(t); u.lang = lang || 'de-DE'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
-
-/* ---------- Board (SVG) zum Antippen und Anzeigen ---------- */
-function boardSvg() {
-  const pt = (r, deg) => { const t = deg * Math.PI / 180; return `${(r * Math.cos(t)).toFixed(2)} ${(-r * Math.sin(t)).toFixed(2)}`; };
-  const sector = (r1, r2, a1, a2) => `M${pt(r1, a1)} L${pt(r2, a1)} A${r2} ${r2} 0 0 0 ${pt(r2, a2)} L${pt(r1, a2)} A${r1} ${r1} 0 0 1 ${pt(r1, a1)}Z`;
-  let s = `<svg class="as-board" viewBox="-205 -205 410 410" role="img" aria-label="Dartscheibe zum Antippen"><circle r="203" fill="#111"/>`;
-  SEG.forEach((n, i) => {
-    const c = 90 - i * 18, a1 = c + 9, a2 = c - 9, dark = i % 2 === 0;
-    const single = dark ? '#1b1b1b' : '#efe3c4', ring = dark ? '#d9262e' : '#0b8a4a';
-    s += `<path d="${sector(R.bo, R.ti, a2, a1)}" fill="${single}"/><path d="${sector(R.ti, R.to, a2, a1)}" fill="${ring}"/><path d="${sector(R.to, R.di, a2, a1)}" fill="${single}"/><path d="${sector(R.di, R.do, a2, a1)}" fill="${ring}"/>`;
-    s += `<text x="${(186 * Math.cos(c * Math.PI / 180)).toFixed(1)}" y="${(-186 * Math.sin(c * Math.PI / 180) + 6).toFixed(1)}" text-anchor="middle" font-size="17" font-family="Oswald,sans-serif" fill="#fff">${n}</text>`;
-  });
-  s += `<circle r="${R.bo}" fill="#0b8a4a"/><circle r="${R.bi}" fill="#d9262e"/><g class="as-marks"></g></svg>`;
-  return s;
+  G = JSON.parse(u.g); turn = JSON.parse(u.turn); turn.darts.pop(); evalTurn(); editIdx = -1; render(); say('Zurück');
 }
 
-/* ---------- Grundgerüst ---------- */
+/* ---------- Grundgerüst: Start → Spiel ---------- */
 root.innerHTML = `
-<div class="as-setup card">
-  <div class="as-row">
-    <label>Spiel <select id="asStart"><option value="501">501</option><option value="301">301</option><option value="701">701</option></select></label>
-    <label class="as-chk"><input type="checkbox" id="asDbl"> Double Out</label>
-    <label class="as-grow">Spieler <input id="asNames" placeholder="Namen mit Komma trennen" autocomplete="off"></label>
-    <button type="button" class="btn-y" id="asNew">Neues Spiel</button>
-  </div>
+<div class="as-start" id="asStartScr">
+  <h2 class="as-h">Wer spielt?</h2>
+  <div class="as-plist" id="asPlist"></div>
+  <button type="button" class="as-addp" id="asAddP">＋ Spieler</button>
+  <div class="as-modes" id="asModes"><button type="button" data-s="501">501</button><button type="button" data-s="301">301</button></div>
+  <button type="button" class="as-go" id="asGo">▶&nbsp; Los geht’s</button>
+  <button type="button" class="as-link" id="asGoNoCam">Ohne Kamera spielen (Punkte antippen)</button>
+  <details class="as-opt"><summary>Einstellungen</summary><div class="as-optbox">
+    <label class="as-chk"><input type="checkbox" id="asDbl"> Double Out (mit einem Doppel beenden)</label>
+    <label class="as-chk"><input type="checkbox" id="asVoiceChk"> Ansage über Lautsprecher</label>
+  </div></details>
+  <p class="as-small">📷 Das Kamerabild bleibt auf deinem Gerät – nichts wird hochgeladen.</p>
 </div>
-<div class="as-main">
-  <div class="as-camcol">
-    <div class="as-cam" id="asCam">
-      <div class="as-camoff" id="asCamOff">
-        <p><b>Handy so hinstellen, dass die ganze Scheibe im Bild ist</b> – egal ob nah oder weiter weg, am besten fest auf einem Stativ und nicht in der Wurflinie.</p>
-        <button type="button" class="btn-r" id="asCamOn">📷 Kamera starten</button>
-        <p class="as-small">Das Kamerabild bleibt auf deinem Gerät – nichts wird hochgeladen oder gespeichert.</p>
-      </div>
+<div class="as-game" id="asGameScr" hidden>
+  <div class="as-top">
+    <div class="as-cam" id="asCam" title="Kamerabild – antippen zum Vergrößern">
       <div class="as-view" id="asView"><video id="asVid" playsinline muted autoplay></video><canvas id="asOv"></canvas></div>
       <div class="as-zoombtns" id="asZoomBtns" hidden><button type="button" data-z="in" aria-label="Bild vergrößern">+</button><button type="button" data-z="out" aria-label="Bild verkleinern">−</button><button type="button" data-z="fit" aria-label="Ganzes Bild zeigen">⤢</button></div>
     </div>
-    <div class="as-status" id="asStatus" aria-live="polite">Ohne Kamera kannst du die Würfe unten auf der Scheibe oder im Zahlenfeld eingeben.</div>
-    <div class="as-camtools" id="asCamTools" hidden>
-      <button type="button" id="asCal">🎯 Neu einrichten</button>
-      <button type="button" id="asStop">Kamera aus</button>
-      <details class="as-more"><summary>⚙ Mehr</summary><div class="as-morebox">
-        <label class="as-chk"><input type="checkbox" id="asVoice"> Punkte ansagen</label>
-        <label class="as-chk"><input type="checkbox" id="asDebug"> Erkennung zeigen</label>
-        <label class="as-sens">Empfindlichkeit <input type="range" id="asSens" min="10" max="50" step="1"></label>
-        <button type="button" id="asRef">↺ Bild neu übernehmen</button>
-        <button type="button" id="asFlip">🔄 Kamera wechseln</button>
-      </div></details>
-    </div>
-    <div class="as-calhelp" id="asCalHelp" hidden>
-      <p id="asCalMsg"></p>
-      <label class="as-czoom" id="asCZoomRow" hidden><span>🔭 Kamera-Zoom</span><input type="range" id="asCZoom"></label>
-      <div class="as-calrow"><button type="button" id="asRotL" aria-label="Zahlen nach links drehen">◀ Zahlen</button><button type="button" id="asRotR" aria-label="Zahlen nach rechts drehen">Zahlen ▶</button><button type="button" id="asMode">✋ Selbst setzen</button></div>
-      <div class="as-calbtns"><button type="button" id="asCalCancel">Abbrechen</button><button type="button" class="btn-r" id="asCalDone" disabled>✓ Passt</button></div>
-    </div>
+    <div class="as-topbtns"><button type="button" class="as-ico" id="asSnd" aria-label="Ansage an/aus">🔊</button><button type="button" class="as-ico" id="asGear" aria-label="Einstellungen">⚙</button></div>
   </div>
-  <div class="as-gamecol">
-    <div class="as-players" id="asPlayers"></div>
-    <div class="as-turn card">
-      <div class="as-darts" id="asDarts"></div>
-      <div class="as-tsum" id="asTsum"></div>
-      <div class="as-co" id="asCo"></div>
-      <div class="as-actions">
-        <button type="button" id="asMiss">Miss</button>
-        <button type="button" id="asUndo">↶ Zurück</button>
-        <button type="button" class="btn-r" id="asNext">Weiter ➜</button>
-      </div>
-    </div>
-    <div class="as-input card">
-      <div class="as-tabs"><button type="button" class="on" data-t="board">Scheibe</button><button type="button" data-t="pad">Zahlenfeld</button></div>
-      <div class="as-boardwrap" id="asBoardWrap">${boardSvg()}</div>
-      <div class="as-pad" id="asPad" hidden>
-        <div class="as-mult"><button type="button" data-m="1" class="on">Single</button><button type="button" data-m="2">Double</button><button type="button" data-m="3">Triple</button></div>
-        <div class="as-nums">${Array.from({ length: 20 }, (_, i) => `<button type="button" data-n="${i + 1}">${i + 1}</button>`).join('')}<button type="button" data-n="25">25</button><button type="button" data-n="50">Bull</button></div>
-      </div>
-      <p class="as-small" id="asEditHint"></p>
-    </div>
+  <div class="as-now" id="asNow"></div>
+  <div class="as-darts" id="asDarts"></div>
+  <div class="as-tsum" id="asTsum"></div>
+  <div class="as-status" id="asStatus" aria-live="polite"></div>
+  <div class="as-actions">
+    <button type="button" id="asUndo" aria-label="Letzten Wurf zurücknehmen">↶</button>
+    <button type="button" id="asPadBtn">Eintippen</button>
+    <button type="button" class="as-next" id="asNext">Weiter ➜</button>
+  </div>
+  <div class="as-pad" id="asPad" hidden>
+    <p class="as-padhint" id="asPadHint"></p>
+    <div class="as-mult"><button type="button" data-m="2">Doppel</button><button type="button" data-m="3">Triple</button></div>
+    <div class="as-nums">${Array.from({ length: 20 }, (_, i) => `<button type="button" data-n="${i + 1}">${i + 1}</button>`).join('')}<button type="button" data-n="25">25</button><button type="button" data-n="50" class="bull">Bull</button><button type="button" data-n="0" class="miss">Daneben</button></div>
+  </div>
+  <div class="as-others" id="asPlayers"></div>
+  <div class="as-sheet" id="asSheet" hidden>
+    <button type="button" id="asCal">🎯 Scheibe neu erkennen</button>
+    <button type="button" id="asCamToggle">📷 Kamera an</button>
+    <button type="button" id="asHome">🏠 Neues Spiel</button>
+    <details class="as-opt"><summary>Profi-Einstellungen</summary><div class="as-optbox">
+      <label class="as-sens">Empfindlichkeit <input type="range" id="asSens" min="10" max="50" step="1"></label>
+      <label class="as-chk"><input type="checkbox" id="asDebug"> Erkennung im Bild zeigen</label>
+      <button type="button" id="asRef">↺ Bild neu übernehmen</button>
+      <button type="button" id="asFlip">🔄 Kamera wechseln</button>
+    </div></details>
+  </div>
+  <div class="as-calhelp" id="asCalHelp" hidden>
+    <p id="asCalMsg"></p>
+    <label class="as-czoom" id="asCZoomRow" hidden><span>🔭 Zoom</span><input type="range" id="asCZoom"></label>
+    <div class="as-calbtns"><button type="button" id="asCalCancel">Abbrechen</button><button type="button" class="btn-r" id="asCalDone" disabled>✓ Passt</button></div>
+    <button type="button" class="as-link" id="asFixBtn">Stimmt was nicht?</button>
+    <div class="as-calrow" id="asFix" hidden><button type="button" id="asRotL" aria-label="Zahlen nach links drehen">◀ Zahlen</button><button type="button" id="asRotR" aria-label="Zahlen nach rechts drehen">Zahlen ▶</button><button type="button" id="asMode">✋ Selbst setzen</button></div>
   </div>
 </div>`;
 
-const els = { start: $('#asStart'), dbl: $('#asDbl'), names: $('#asNames'), players: $('#asPlayers'), darts: $('#asDarts'), tsum: $('#asTsum'), co: $('#asCo'), status: $('#asStatus'), vid: $('#asVid'), ov: $('#asOv'), cam: $('#asCam'), camOff: $('#asCamOff'), camTools: $('#asCamTools'), calHelp: $('#asCalHelp'), sens: $('#asSens'), debug: $('#asDebug'), voice: $('#asVoice'), marks: root.querySelector('.as-marks'), svg: root.querySelector('.as-board'), editHint: $('#asEditHint') };
-els.start.value = String(cfg.start); els.dbl.checked = cfg.dbl; els.names.value = cfg.names.join(', ');
-els.sens.value = cfg.sens; els.debug.checked = cfg.debug; els.voice.checked = cfg.voice;
+const els = { status: $('#asStatus'), vid: $('#asVid'), ov: $('#asOv'), cam: $('#asCam'), calHelp: $('#asCalHelp'), darts: $('#asDarts'), tsum: $('#asTsum'), now: $('#asNow'), players: $('#asPlayers'), pad: $('#asPad'), sheet: $('#asSheet') };
+$('#asDbl').checked = cfg.dbl; $('#asVoiceChk').checked = cfg.voice; $('#asSens').value = cfg.sens; $('#asDebug').checked = cfg.debug;
 
+/* Startbildschirm */
+function renderStart() {
+  $('#asPlist').innerHTML = cfg.names.map((n, i) => `<div class="as-prow"><span class="as-pnum">${i + 1}</span><input value="${esc(n)}" data-i="${i}" aria-label="Name Spieler ${i + 1}" autocomplete="off" enterkeyhint="done">${cfg.names.length > 1 ? `<button type="button" data-del="${i}" aria-label="Spieler entfernen">✕</button>` : ''}</div>`).join('');
+  $('#asAddP').hidden = cfg.names.length >= 4;
+  root.querySelectorAll('#asModes button').forEach(b => b.classList.toggle('on', +b.dataset.s === cfg.start));
+}
+$('#asPlist').addEventListener('input', e => { const i = e.target.dataset.i; if (i !== undefined) { cfg.names[+i] = e.target.value; save(); } });
+$('#asPlist').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (d) { cfg.names.splice(+d.dataset.del, 1); save(); renderStart(); } });
+$('#asAddP').onclick = () => { cfg.names.push('Spieler ' + (cfg.names.length + 1)); save(); renderStart(); const ins = root.querySelectorAll('#asPlist input'); const last = ins[ins.length - 1]; last.focus(); last.select(); };
+$('#asModes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cfg.start = +b.dataset.s; save(); renderStart(); } });
+$('#asDbl').onchange = e => { cfg.dbl = e.target.checked; save(); };
+$('#asVoiceChk').onchange = e => { cfg.voice = e.target.checked; save(); };
+function beginGame(withCam) {
+  cfg.names = cfg.names.map((n, i) => n.trim() || 'Spieler ' + (i + 1)); save();
+  newGame(); $('#asStartScr').hidden = true; $('#asGameScr').hidden = false; root.classList.add('playing');
+  padShow(!withCam); render();
+  hush(); say('Los geht’s!'); // erster Ton direkt nach dem Tippen – schaltet die Ansage auf dem Handy frei
+  root.scrollIntoView({ block: 'start' });
+  if (withCam) startCam(); else announceTurn();
+}
+$('#asGo').onclick = () => beginGame(true);
+$('#asGoNoCam').onclick = () => beginGame(false);
+
+/* Spielbildschirm */
+function padShow(on) { els.pad.hidden = !on; $('#asPadBtn').classList.toggle('on', on); if (!on) editIdx = -1; }
 function render() {
-  const p0 = G.players;
-  els.players.innerHTML = p0.map((p, i) => {
-    const avg = p.darts ? (p.pts / p.darts * 3).toFixed(1) : '–';
-    const rem = i === G.cur && !G.over ? evalTurnRem() : p.rem;
-    return `<div class="as-pl${i === G.cur && !G.over ? ' on' : ''}"><div class="as-pn">${esc(p.name)}${p.legs ? ` <span class="as-legs">${p.legs} Leg${p.legs > 1 ? 's' : ''}</span>` : ''}</div><div class="as-rem">${rem}</div><div class="as-ps">Ø ${avg}${p.last !== null ? ` · zuletzt ${p.last}` : ''}</div></div>`;
-  }).join('');
+  if (!G) return;
+  const p = G.players[G.cur], rem = evalTurnRem();
+  // ohne Kamera ist das Zahlenfeld immer offen, beim Sieg nie
+  if (G.over) els.pad.hidden = true; else if (!cam.on && !cam.calib) { els.pad.hidden = false; $('#asPadBtn').classList.add('on'); }
+  $('#asSnd').textContent = cfg.voice ? '🔊' : '🔇';
   if (G.over) {
-    els.darts.innerHTML = `<div class="as-win">🏆 ${esc(G.over.name)} gewinnt Leg ${G.leg}!<small>${esc(G.over.darts)}</small></div>`;
-    els.tsum.textContent = ''; els.co.innerHTML = '';
-    $('#asNext').textContent = 'Nächstes Leg ➜';
+    els.now.innerHTML = `<div class="as-win">🏆<b>${esc(G.over.name)}</b><span>hat gewonnen!</span><small>${esc(G.over.darts)}</small><button type="button" class="as-go" id="asLeg">Nochmal ➜</button></div>`;
+    $('#asLeg').onclick = nextLeg;
+    els.darts.innerHTML = ''; els.tsum.textContent = '';
   } else {
-    els.darts.innerHTML = [0, 1, 2].map(i => { const d = turn.darts[i]; return `<button type="button" class="as-dart${d ? ' ' + (d.k === 'd' ? 'dbl' : d.k === 't' ? 'tr' : d.k === '0' ? 'miss' : '') : ' empty'}${editIdx === i ? ' edit' : ''}" data-i="${i}">${d ? esc(d.l) + (d.src === 'cam' ? '<i>📷</i>' : '') : `Dart ${i + 1}`}</button>`; }).join('');
-    const sc = turnScore();
-    els.tsum.innerHTML = turn.bust ? '<b class="as-bust">Bust – no score</b>' : turn.win ? '<b class="as-ok">Check-out! 🎯</b>' : turn.darts.length ? `Aufnahme: <b>${sc}</b>` : `${esc(G.players[G.cur].name)} ist dran`;
-    const rem = evalTurnRem(), left = 3 - turn.darts.length;
-    const sg = !turn.done && cfg.dbl ? suggest(rem, left) : null;
-    els.co.innerHTML = sg ? `Checkout: ${sg.map(d => `<span class="${d.k === 'd' ? 'dbl' : d.k === 't' ? 'tr' : ''}">${d.l}</span>`).join(' ')}` : '';
-    $('#asNext').textContent = 'Weiter ➜';
+    const sg = !turn.done && cfg.dbl ? suggest(rem, 3 - turn.darts.length) : null;
+    els.now.innerHTML = `${G.players.length > 1 ? `<div class="as-nowname">${esc(p.name)}</div>` : ''}<div class="as-nowrem">${rem}</div>${sg ? `<div class="as-co">${sg.map(d => `<span class="${d.k === 'd' ? 'dbl' : d.k === 't' ? 'tr' : ''}">${d.l}</span>`).join('')}</div>` : '<div class="as-co"></div>'}`;
+    els.darts.innerHTML = [0, 1, 2].map(i => { const d = turn.darts[i]; return `<button type="button" class="as-dart${d ? ' ' + (d.k === 'd' ? 'dbl' : d.k === 't' ? 'tr' : d.k === '0' ? 'miss' : '') : ' empty'}${editIdx === i ? ' edit' : ''}" data-i="${i}">${d ? esc(d.l === 'Miss' ? '✗' : d.l) : ''}</button>`; }).join('');
+    els.tsum.innerHTML = turn.bust ? '<b class="as-bust">Überworfen!</b>' : turn.win ? '<b class="as-ok">Check-out! 🎯</b>' : turn.darts.length ? `<b>${turnScore()}</b> Punkte` : '';
   }
-  els.editHint.textContent = editIdx >= 0 ? `Dart ${editIdx + 1} korrigieren: tippe das richtige Feld an.` : 'Tipp auf einen Dart oben, um ihn zu korrigieren.';
-  els.marks.innerHTML = turn.darts.filter(d => d.x !== null && d.x !== undefined).map((d, i) => `<g transform="translate(${d.x.toFixed(1)} ${(-d.y).toFixed(1)})"><circle r="7" fill="#ffc83d" stroke="#000" stroke-width="2"/><text y="4" text-anchor="middle" font-size="10" font-weight="700">${i + 1}</text></g>`).join('');
+  els.players.innerHTML = G.players.length > 1 ? G.players.map((q, i) => `<div class="as-pl${i === G.cur && !G.over ? ' on' : ''}"><span>${esc(q.name)}</span><b>${i === G.cur && !G.over ? rem : q.rem}</b><small>${q.darts ? 'Ø ' + (q.pts / q.darts * 3).toFixed(1) : ''}${q.legs ? ' · 🏆' + q.legs : ''}</small></div>`).join('') : '';
+  $('#asPadHint').textContent = editIdx >= 0 ? `Dart ${editIdx + 1} ändern – was hast du getroffen?` : 'Was hast du getroffen?';
+  $('#asCamToggle').textContent = cam.on ? '📷 Kamera aus' : '📷 Kamera an';
   drawOverlay();
 }
 function evalTurnRem() { const r = evalTurn(); return turn.bust ? turn.startRem : Math.max(0, r); }
 
-/* Eingaben */
-els.darts.addEventListener('click', e => { const b = e.target.closest('.as-dart'); if (!b) return; const i = +b.dataset.i; if (i > turn.darts.length) return; editIdx = editIdx === i ? -1 : Math.min(i, turn.darts.length); if (editIdx === turn.darts.length) editIdx = -1; render(); });
-els.svg.addEventListener('click', e => {
-  const p = els.svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
-  const q = p.matrixTransform(els.svg.getScreenCTM().inverse());
-  addDart(scoreAt(q.x, -q.y), 'tap');
-});
+els.darts.addEventListener('click', e => { const b = e.target.closest('.as-dart'); if (!b) return; const i = +b.dataset.i; if (i < turn.darts.length) { editIdx = editIdx === i ? -1 : i; padShow(editIdx >= 0 || !cam.on); } else { editIdx = -1; padShow(true); } render(); });
 let padM = 1;
-$('#asPad').addEventListener('click', e => {
+els.pad.addEventListener('click', e => {
   const m = e.target.closest('[data-m]'), n = e.target.closest('[data-n]');
-  if (m) { padM = +m.dataset.m; root.querySelectorAll('.as-mult button').forEach(b => b.classList.toggle('on', b === m)); return; }
-  if (n) { const v = +n.dataset.n; addDart(v === 50 ? fieldHit(25, 2) : v === 25 ? fieldHit(25, 1) : fieldHit(v, padM), 'tap'); padM = 1; root.querySelectorAll('.as-mult button').forEach(b => b.classList.toggle('on', b.dataset.m === '1')); }
+  if (m) { padM = padM === +m.dataset.m ? 1 : +m.dataset.m; root.querySelectorAll('.as-mult button').forEach(b => b.classList.toggle('on', +b.dataset.m === padM)); return; }
+  if (!n) return; const v = +n.dataset.n;
+  const hit = v === 0 ? fieldHit(0, 0) : v === 50 ? fieldHit(25, 2) : v === 25 ? fieldHit(25, padM === 2 ? 2 : 1) : fieldHit(v, padM);
+  padM = 1; root.querySelectorAll('.as-mult button').forEach(b => b.classList.remove('on'));
+  addDart(hit, 'tap');
+  if (!cam.on && !G.over) padShow(true);
 });
-root.querySelector('.as-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; root.querySelectorAll('.as-tabs button').forEach(x => x.classList.toggle('on', x === b)); $('#asBoardWrap').hidden = b.dataset.t !== 'board'; $('#asPad').hidden = b.dataset.t !== 'pad'; });
-$('#asMiss').onclick = () => addDart(fieldHit(0, 0), 'tap');
+$('#asPadBtn').onclick = () => { editIdx = -1; padShow(els.pad.hidden); render(); };
 $('#asUndo').onclick = undo;
-$('#asNext').onclick = () => { if (G.over) return nextLeg(); if (!turn.darts.length && !turn.done) { while (turn.darts.length < 3) turn.darts.push({ ...fieldHit(0, 0), src: 'tap' }); evalTurn(); } commitTurn(); render(); };
-$('#asNew').onclick = () => { readSetup(); newGame(); if (cam.on) resetRefs(); render(); };
-function readSetup() {
-  cfg.start = +els.start.value; cfg.dbl = els.dbl.checked;
-  const n = els.names.value.split(',').map(s => s.trim()).filter(Boolean).slice(0, 4); cfg.names = n.length ? n : ['Spieler 1']; save();
-}
-els.sens.oninput = () => { cfg.sens = +els.sens.value; save(); };
-els.debug.onchange = () => { cfg.debug = els.debug.checked; save(); drawOverlay(); };
-els.voice.onchange = () => { cfg.voice = els.voice.checked; save(); };
-document.addEventListener('keydown', e => { if (e.target.closest('input,select,textarea')) return; if (e.key === 'Backspace') { e.preventDefault(); undo(); } if (e.key === 'Enter') $('#asNext').click(); });
+$('#asNext').onclick = () => { if (G.over) return nextLeg(); if (!turn.done) { while (!turn.done) { turn.darts.push({ ...fieldHit(0, 0), src: 'tap' }); evalTurn(); } announceTurnEnd(); } commitTurn(); render(); };
+$('#asSnd').onclick = () => { cfg.voice = !cfg.voice; save(); $('#asVoiceChk').checked = cfg.voice; hush(); if (cfg.voice) say('Ansage an'); render(); };
+$('#asGear').onclick = () => { els.sheet.hidden = !els.sheet.hidden; };
+$('#asHome').onclick = () => { hush(); stopCam(); els.sheet.hidden = true; $('#asGameScr').hidden = true; $('#asStartScr').hidden = false; root.classList.remove('playing'); G = null; renderStart(); };
+$('#asCamToggle').onclick = () => { els.sheet.hidden = true; if (cam.on) { stopCam(); padShow(true); setStatus('Kamera aus – Punkte eintippen.'); render(); } else startCam(); };
+$('#asSens').oninput = e => { cfg.sens = +e.target.value; save(); };
+$('#asDebug').onchange = e => { cfg.debug = e.target.checked; save(); drawOverlay(); };
+$('#asFixBtn').onclick = () => { const f = $('#asFix'); f.hidden = !f.hidden; calHint(); };
+// Kamerabild antippen → groß/klein (außer beim Einrichten)
+els.cam.addEventListener('click', e => { if (cam.calib || !cam.on || e.target.closest('button')) return; els.cam.classList.toggle('big'); setTimeout(drawOverlay, 60); });
+document.addEventListener('keydown', e => { if (!G || e.target.closest('input,select,textarea')) return; if (e.key === 'Backspace') { e.preventDefault(); undo(); } if (e.key === 'Enter') $('#asNext').click(); });
 
 /* ================= Kamera & Erkennung ================= */
 const cam = { on: false, stream: null, track: null, facing: 'environment', W: 0, H: 0, ctx: null, H2B: null, B2H: null, roi: null, roiN: 0,
@@ -614,12 +639,12 @@ async function startCam() {
   try {
     stopCam(true);
     cam.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: cam.facing }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
-  } catch (e) { camHelp(e); return; }
+  } catch (e) { camHelp(e); padShow(true); render(); announceTurn(); return; }
   els.vid.srcObject = cam.stream; await els.vid.play().catch(() => {});
   await new Promise(r => els.vid.videoWidth ? r() : els.vid.addEventListener('loadedmetadata', r, { once: true }));
   const vw = els.vid.videoWidth, vh = els.vid.videoHeight;
   els.cam.style.aspectRatio = vw + ' / ' + vh; els.cam.style.setProperty('--ar', vw / vh);
-  cam.on = true; els.cam.classList.add('live'); els.camOff.hidden = true;
+  cam.on = true; els.cam.classList.add('live'); padShow(false);
   try { cam.wake = await navigator.wakeLock.request('screen'); } catch (e) {}
   // Kamera-Zoom (wenn das Handy ihn anbietet) – damit die Scheibe auch aus der Entfernung groß im Bild ist
   cam.track = cam.stream.getVideoTracks()[0];
@@ -652,7 +677,7 @@ function camHelp(e) {
 }
 function stopCam(quiet) {
   if (cam.stream) cam.stream.getTracks().forEach(t => t.stop());
-  cam.stream = null; cam.track = null; cam.on = false; els.cam.classList.remove('live'); els.camOff.hidden = false; els.camTools.hidden = true;
+  cam.stream = null; cam.track = null; cam.on = false; els.cam.classList.remove('live', 'big');
   if (cam.calib) endCalib();
   try { cam.wake && cam.wake.release(); } catch (e) {} cam.wake = null; drawOverlay();
 }
@@ -662,13 +687,13 @@ const CAL_NAME = ['oben über der 20', 'rechts bei der 6', 'unten bei der 3', 'l
 function startCalib() {
   cam.calib = true; cam.mode = 'auto'; cam.drag = -1; cam.det = null; cam.detFail = 0; cam.detOk = 0; cam.rotK = 0; cam.next = 0;
   cam.placed = cam.pts ? 4 : 0;
-  els.calHelp.hidden = false; els.camTools.hidden = true; $('#asZoomBtns').hidden = false;
-  els.cam.classList.add('calib'); root.classList.add('fs'); document.documentElement.classList.add('as-noscroll');
+  els.calHelp.hidden = false; $('#asFix').hidden = true; els.sheet.hidden = true; $('#asZoomBtns').hidden = false;
+  els.cam.classList.remove('big'); els.cam.classList.add('calib'); root.classList.add('fs'); document.documentElement.classList.add('as-noscroll');
   setView(1, 0, 0); calHint(); setTimeout(drawOverlay, 50);
 }
 function endCalib() {
   cam.calib = false; cam.drag = -1; cam.gest = null; cam.ptrs.clear();
-  els.calHelp.hidden = true; $('#asZoomBtns').hidden = true; els.camTools.hidden = !cam.on;
+  els.calHelp.hidden = true; $('#asZoomBtns').hidden = true;
   els.cam.classList.remove('calib'); root.classList.remove('fs'); document.documentElement.classList.remove('as-noscroll');
   setView(1, 0, 0); setTimeout(drawOverlay, 50);
 }
@@ -678,14 +703,15 @@ function calHint() {
   $('#asMode').textContent = cam.mode === 'auto' ? '✋ Selbst setzen' : '🔍 Automatisch';
   $('#asRotL').disabled = $('#asRotR').disabled = !ready;
   if (cam.mode === 'auto') {
-    if (cam.detOk && ready) m.innerHTML = '<b>✓ Scheibe erkannt.</b> Stimmen die eingeblendeten Zahlen mit deiner Scheibe überein? Dann <b>„Passt“</b>. Sonst mit ◀ ▶ drehen.';
-    else if (ready) m.innerHTML = '<b>Letzte Einstellung geladen.</b> Liegen die grünen Linien auf den Drähten? Dann <b>„Passt“</b>. Ich suche parallel die Scheibe …';
-    else if (cam.detFail > 8) m.innerHTML = '<b>Scheibe nicht gefunden.</b> Hol sie mit dem Kamera-Zoom größer ins Bild und sorg für Licht – oder tippe <b>„Selbst setzen“</b>.';
-    else m.innerHTML = '<b>Suche die Scheibe …</b> Die ganze Scheibe sollte im Bild sein.';
+    if (cam.detOk && ready) m.innerHTML = '<span class="as-big">✓ Scheibe gefunden!</span>Tippe auf <b>Passt</b>.';
+    else if (ready) m.innerHTML = '<span class="as-big">Passt das noch?</span>Liegen die grünen Ringe auf der Scheibe? Dann <b>Passt</b>.';
+    else if (cam.detFail > 8) m.innerHTML = '<span class="as-big">Scheibe nicht gefunden</span>' + ($('#asCZoomRow').hidden ? 'Geh mit dem Handy näher ran' : 'Zoom näher ran') + ' – die ganze Scheibe muss zu sehen sein.';
+    else m.innerHTML = '<span class="as-big">Suche die Scheibe …</span>Halte das Handy so, dass die ganze Scheibe zu sehen ist.';
   } else {
-    m.innerHTML = ready ? '<b>Alle 4 Punkte gesetzt.</b> Zum Feinjustieren: mit zwei Fingern ins Bild zoomen und einen gelben Punkt verschieben.'
-      : `<b>Punkt ${cam.next + 1} von 4:</b> Tippe auf den äußeren Rand des Doppelrings <b>${CAL_NAME[cam.next]}</b>. Zoomen geht mit zwei Fingern oder +.`;
+    m.innerHTML = ready ? '<span class="as-big">Fertig gesetzt</span>Mit zwei Fingern zoomen und gelbe Punkte schieben, bis die Ringe passen.'
+      : `<span class="as-big">Punkt ${cam.next + 1} von 4</span>Tippe auf den äußeren Rand ${CAL_NAME[cam.next]}.`;
   }
+  if (!ready && cam.detFail > 8) $('#asFix').hidden = false;
 }
 // Punkte um k Felder (18°) drehen – für den Fall, dass die 20 falsch zugeordnet ist
 function rotatePts(pts, k) {
@@ -799,7 +825,7 @@ function step(cur) {
     const back = diffMaskC(cur, cam.cleanRef, cam.roi, thr, cam.mtmp);
     if (back < Math.max(20, N * 0.0008)) {
       cam.ref = cur; cam.cleanRef = cur; cam.handSeen = false; cam.pendingPull = false;
-      if (turn.darts.length) { while (!turn.done) { turn.darts.push({ ...fieldHit(0, 0), src: 'cam' }); evalTurn(); } commitTurn(); cam.pendingPull = false; }
+      if (turn.darts.length) { if (!turn.done) { while (!turn.done) { turn.darts.push({ ...fieldHit(0, 0), src: 'cam' }); evalTurn(); } announceTurnEnd(); } commitTurn(); cam.pendingPull = false; }
       render(); setStatus('Darts gezogen – ' + turnHint(), 'ok'); return;
     }
     // sonst weiter: vielleicht war nur der Arm im Bild und es steckt ein neuer Dart
@@ -915,8 +941,6 @@ const ptrEnd = e => {
 els.cam.addEventListener('pointerup', ptrEnd);
 els.cam.addEventListener('pointercancel', ptrEnd);
 
-$('#asCamOn').onclick = startCam;
-$('#asStop').onclick = () => { stopCam(); setStatus('Kamera aus. Würfe unten antippen oder Kamera wieder starten.'); };
 $('#asCal').onclick = () => startCalib();
 $('#asCZoom').oninput = e => setZoom(e.target.value);
 $('#asRotL').onclick = () => { cam.rotK = (cam.rotK + 1) % 20; cam.pts = rotatePts(cam.pts, 1); calHint(); drawOverlay(); };
@@ -928,14 +952,15 @@ $('#asMode').onclick = () => {
 };
 $('#asCalCancel').onclick = () => {
   const sv = cfg.cal && inView(cfg.cal[calKey()]) ? cfg.cal[calKey()] : null;
-  if (sv) { cam.pts = sv.map(p => p.slice()); endCalib(); applyCal(); setStatus('Einstellung unverändert – wirf!'); }
-  else { endCalib(); stopCam(); setStatus('Kamera aus. Würfe unten antippen oder Kamera wieder starten.'); }
+  if (sv) { cam.pts = sv.map(p => p.slice()); endCalib(); applyCal(); setStatus(''); }
+  else { endCalib(); stopCam(); padShow(true); setStatus('Ohne Kamera – tippe ein, was du getroffen hast.'); }
+  render(); announceTurn();
 };
-$('#asCalDone').onclick = () => { if (cam.placed >= 4 && applyCal()) { endCalib(); setStatus('Eingerichtet! Kurz still halten … dann werfen.', 'ok'); render(); } };
+$('#asCalDone').onclick = () => { if (cam.placed >= 4 && applyCal()) { endCalib(); setStatus('Wirf! 🎯', 'ok'); render(); announceTurn(); } };
 $('#asRef').onclick = () => { resetRefs(); setStatus('Bild neu übernommen.'); };
 $('#asFlip').onclick = () => { cam.facing = cam.facing === 'environment' ? 'user' : 'environment'; startCam(); };
 window.addEventListener('resize', () => { if (cam.calib) setView(1, 0, 0); drawOverlay(); });
 document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && cam.on && !cam.wake) { try { cam.wake = await navigator.wakeLock.request('screen'); } catch (e) {} } });
 
-newGame(); render();
+renderStart();
 })();
