@@ -1485,8 +1485,8 @@ console.log(`Fertig: ${pages.length} Seiten in der Sitemap.`);
 wmNachher({ OUT, S: R4.S, esc, slugify });
 console.log('Runde 5: Runden-Leiste auf', linkRounds({ OUT, fs, path }), 'WM-Seiten');
 
-/* ---------- Affiliate (Awin): Reise-Box „Darts live erleben“ (DERTOUR) – nur wenn der Partner in scripts/affiliate.mjs an ist (scripts/aff-boxes.mjs) ---------- */
-{ const { tripBoxes } = await import('./aff-boxes.mjs'); const { awinOn } = await import('./affiliate.mjs'); const n = tripBoxes({ OUT }); console.log(`Affiliate: DERTOUR ${awinOn('dertour') ? 'AN' : 'aus'} (Reise-Box ${n} Seiten), OTTO ${awinOn('otto') ? 'AN' : 'aus'}, dartworld ${awinOn('dartworld') ? 'AN' : 'aus'}`); }
+/* ---------- Affiliate (Awin): Reise-Box „Darts live erleben“ (DERTOUR) + Kamerasysteme-Kasten auf /darts-autoscoring/ (OTTO/dartworld) – nur wenn der Partner in scripts/affiliate.mjs an ist (scripts/aff-boxes.mjs) ---------- */
+{ const { tripBoxes, autoscoringBox } = await import('./aff-boxes.mjs'); const { awinOn } = await import('./affiliate.mjs'); const n = tripBoxes({ OUT }), a = autoscoringBox({ OUT }); console.log(`Affiliate: DERTOUR ${awinOn('dertour') ? 'AN' : 'aus'} (Reise-Box ${n} Seiten), OTTO ${awinOn('otto') ? 'AN' : 'aus'}, dartworld ${awinOn('dartworld') ? 'AN' : 'aus'} (Autoscoring-Box ${a ? 'an' : 'aus'})`); }
 
 /* ---------- Hell/Dunkel-Schalter in allen Seiten ---------- */
 {

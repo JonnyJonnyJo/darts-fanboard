@@ -7,6 +7,8 @@
 //     (ab: '349' usw. eintragen, status neu schreiben, stand aktualisieren).
 //  2) Auto-Scoring (Scolia, Autodarts, Target Omni): Abschnitt für die Ratgeber (scripts/ratgeber.mjs). Der Text steht
 //     immer da; die Shop-Spalte (OTTO, dartworld) nur für Partner, die an sind.
+//  2b) Kasten „Fest montierte Kamerasysteme“ auf /darts-autoscoring/ (autoscoringBox, nach dem Bauen eingesetzt):
+//     erscheint NUR, wenn otto oder dartworld an ist – sonst bleibt die Seite genau wie vorher.
 //  3) affSlot('kurs-ausruestung'): fertiger Kasten für den Darts-Kurs (Ausrüstungs-Tag), leer, solange kein Shop an ist.
 //     Der Kurs selbst wird hier nicht angefasst – wer den Kurs baut, kann den Kasten einsetzen.
 import fs from 'node:fs';
@@ -89,7 +91,7 @@ export const AS_KEYS = ['otto', 'dartworld'];
 const shopLinks = (ids, place) => ids.map(id => { const [k, u, l] = SHOP[id]; return awinA(k, u, `${place}-${id}`, l); }).filter(Boolean).join('<br>');
 
 const AS_ROWS = [
-  ['Scolia Home 2', '3 fest montierte Kameras um die Scheibe, WLAN, mit Lichtring erhältlich; Scheibe und Surround sind nicht dabei', 'kein Abo nötig', 'Hersteller: 819 € zzgl. MwSt.; mit Lichtring z. B. 899 € (dartworld)', ['scoliaDw', 'scoliaOt']],
+  ['Scolia Home 2', '3 fest montierte Kameras um die Scheibe, WLAN, mit Lichtring erhältlich; Scheibe und Surround sind nicht dabei', 'kein Abo nötig', 'Hersteller: 819 € zzgl. MwSt.; mit Lichtring z. B. 925,95 € (dartworld, 31.12.2026)', ['scoliaDw', 'scoliaOt']],
   ['Scolia Home 2 Flex', 'gleiche Kameras wie Home 2, günstiger in der Anschaffung', '1.000 Würfe im Monat frei, unbegrenzt ab 8,95 € im Monat (Jahresabo, 107,40 €)', 'Hersteller: ab 499 € zzgl. MwSt.', ['scoliaOt']],
   ['Target Omni', 'Lichtring mit 4 Kameras und eigener Recheneinheit, Befestigung mit Magnetfüßen; zählt über die DartCounter-App', '3 Monate DartCounter-Abo inklusive', 'z. B. 579,99 € (dartworld)', ['omniDw']],
   ['Autodarts Vantage / Autodarts X', 'Kamerasysteme des hessischen Herstellers Autodarts (seit 2025 Teil der Winmau-Gruppe): Vantage wird an den Winmau-Plasma-Lichtring montiert, Autodarts X hat 4 Kameras', 'Zählen laut Hersteller ohne Abo; Extras im Abo „Autodarts Plus“', 'Vantage 299 € (Autodarts-Shop), Autodarts X z. B. ca. 660 € (OTTO)', ['allOt']]
@@ -110,6 +112,22 @@ export const autoScoringShort = place => {
   const links = [shopLinks(['allDw'], place), shopLinks(['allOtShort'], place)].filter(Boolean);
   return `<p>Kamerasysteme wie <b>Scolia Home 2</b>, <b>Autodarts</b> oder <b>Target Omni</b> hängen um eine normale Sisalscheibe, erkennen jeden Pfeil und zählen automatisch – Steeldart mit dem Komfort einer E-Dartscheibe. Sie kosten je nach System etwa 300 bis 1.000 € (Stand ${STAND}), Scheibe und Surround meist extra. Die Systeme im Vergleich: <a href="/elektronische-dartscheibe/#auto-scoring">Auto-Scoring für Steeldart</a>.</p>${links.length ? `<p class="co-near rg-shops">${links.join('')}</p>` : ''}`;
 };
+
+// Kasten für /darts-autoscoring/ (Handy-Autoscoring): Hinweis auf fest montierte Systeme + Shop-Links.
+// Wird nach dem Bauen vor „Häufige Fragen“ eingesetzt; nur wenn otto oder dartworld an ist. Rückgabe: 1 = eingesetzt.
+export function autoscoringBox({ OUT }) {
+  if (!anyAwinOn(AS_KEYS)) return 0;
+  const f = path.join(OUT, 'darts-autoscoring', 'index.html');
+  if (!fs.existsSync(f)) return 0;
+  const h = fs.readFileSync(f, 'utf8'), m = '<h2>Häufige Fragen</h2>';
+  if (h.includes('aria-label="Werbung: Kamerasysteme"')) return 0;
+  const i = h.indexOf(m);
+  if (i < 0) { console.warn('Autoscoring-Box: Stelle in darts-autoscoring/index.html nicht gefunden'); return 0; }
+  const links = [shopLinks(['allDw'], 'autoscoring'), shopLinks(['allOtShort'], 'autoscoring')].filter(Boolean);
+  const box = `<aside class="mt-result trip" aria-label="Werbung: Kamerasysteme"><p class="trip-ad">Werbung</p><h2>Für jeden Pfeil: fest montierte Kamerasysteme</h2><p>Das Handy-Autoscoring hier ist kostenlos und arbeitet mit einer Kamera. Wer jeden Tag oder im Verein spielt und möglichst jeden Pfeil sicher erkannt haben will, nimmt ein fest montiertes System mit drei oder vier Kameras rund um die Scheibe, etwa <b>Scolia Home 2</b>, <b>Autodarts</b> oder <b>Target Omni</b>. Je nach System kostet das etwa 300 bis 1.000 € (Stand ${STAND}), Scheibe und Surround meist extra. Was die Systeme können und kosten: <a href="/elektronische-dartscheibe/#auto-scoring">Auto-Scoring-Systeme im Vergleich</a>.</p><p class="co-near">${links.join('')}</p><p class="trip-fn">* Affiliate-Link: Kaufst du darüber, bekommen wir eine Provision. Für dich ändert sich am Preis nichts.</p></aside>\n`;
+  fs.writeFileSync(f, h.slice(0, i) + box + h.slice(i));
+  return 1;
+}
 
 /* ---------- 3) Kasten für den Darts-Kurs ---------- */
 export const affSlot = name => {
