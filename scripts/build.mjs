@@ -1120,6 +1120,8 @@ const R4 = runde4Pages({ data, DRAW, GER, oom, esc, slugify, write, page, intro,
 // SEO-Runde 5 (nur DE): Spielseiten ab der 2. Runde + Rundenseiten 3. Runde bis Finale (scripts/runde5.mjs)
 const { runde5Pages, linkRounds } = await import('./runde5.mjs');
 { const { FINALS } = await import('./evergreen.mjs'); runde5Pages({ data, DRAW, GER, oom, esc, slugify, write, page, intro, crumbNav, crumbs, pages, SITE, tippPromo, TZ, FINALS, plSlugs: new Set(players.map(p => p.slug)) }); }
+// SEO-Runde 6 (nur DE, 31.12.2026): Turnierseiten World Masters, UK Open, World Matchplay (scripts/runde6.mjs)
+{ const { runde6Pages } = await import('./runde6.mjs'); console.log('Runde 6: Turnierseiten', runde6Pages({ data, oom, oomMeta, esc, slugify, write, page, intro, crumbNav, crumbs, pages, SITE, tippPromo, plSlugs: new Set(players.map(p => p.slug)) }).join(', ')); }
 { const { affPrivacy } = await import('./affiliate.mjs'); const dp = path.join(OUT, 'datenschutz.html'), add = affPrivacy();
   if (add && fs.existsSync(dp)) { const h = fs.readFileSync(dp, 'utf8'); if (h.includes('<h2>6. Deine Rechte</h2>')) fs.writeFileSync(dp, h.replace('<h2>6. Deine Rechte</h2>', add + '\n<h2>6. Deine Rechte</h2>')); else console.warn('Datenschutz: Stelle für den Affiliate-Absatz nicht gefunden'); } }
 wmIntl({ DRAW, data, oom, esc, slugify, write, crumbs, pages, PAGERS, PATHS, PL_BASE, SITE });
