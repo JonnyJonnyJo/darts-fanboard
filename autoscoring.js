@@ -494,11 +494,11 @@ root.innerHTML = `
   <div class="as-plist" id="asPlist"></div>
   <button type="button" class="as-addp" id="asAddP">＋ Spieler</button>
   <div class="as-modes" id="asModes"><button type="button" data-s="501">501</button><button type="button" data-s="301">301</button></div>
+  <button type="button" class="as-snd" id="asSndStart"></button>
   <button type="button" class="as-go" id="asGo">▶&nbsp; Los geht’s</button>
   <button type="button" class="as-link" id="asGoNoCam">Ohne Kamera spielen (Punkte antippen)</button>
   <details class="as-opt"><summary>Einstellungen</summary><div class="as-optbox">
     <label class="as-chk"><input type="checkbox" id="asDbl"> Double Out (mit einem Doppel beenden)</label>
-    <label class="as-chk"><input type="checkbox" id="asVoiceChk"> Ansage über Lautsprecher</label>
   </div></details>
   <p class="as-small">📷 Das Kamerabild bleibt auf deinem Gerät – nichts wird hochgeladen.</p>
 </div>
@@ -508,7 +508,7 @@ root.innerHTML = `
       <div class="as-view" id="asView"><video id="asVid" playsinline muted autoplay></video><canvas id="asOv"></canvas></div>
       <div class="as-zoombtns" id="asZoomBtns" hidden><button type="button" data-z="in" aria-label="Bild vergrößern">+</button><button type="button" data-z="out" aria-label="Bild verkleinern">−</button><button type="button" data-z="fit" aria-label="Ganzes Bild zeigen">⤢</button></div>
     </div>
-    <div class="as-topbtns"><button type="button" class="as-ico" id="asSnd" aria-label="Ansage an/aus">🔊</button><button type="button" class="as-ico" id="asGear" aria-label="Einstellungen">⚙</button></div>
+    <div class="as-topbtns"><button type="button" class="as-snd" id="asSnd" aria-label="Ton an oder aus"></button><button type="button" class="as-ico" id="asGear" aria-label="Einstellungen">⚙</button></div>
   </div>
   <div class="as-now" id="asNow"></div>
   <div class="as-darts" id="asDarts"></div>
@@ -546,7 +546,7 @@ root.innerHTML = `
 </div>`;
 
 const els = { status: $('#asStatus'), vid: $('#asVid'), ov: $('#asOv'), cam: $('#asCam'), calHelp: $('#asCalHelp'), darts: $('#asDarts'), tsum: $('#asTsum'), now: $('#asNow'), players: $('#asPlayers'), pad: $('#asPad'), sheet: $('#asSheet') };
-$('#asDbl').checked = cfg.dbl; $('#asVoiceChk').checked = cfg.voice; $('#asSens').value = cfg.sens; $('#asDebug').checked = cfg.debug;
+$('#asDbl').checked = cfg.dbl; $('#asSens').value = cfg.sens; $('#asDebug').checked = cfg.debug;
 
 /* Startbildschirm */
 function renderStart() {
@@ -559,7 +559,6 @@ $('#asPlist').addEventListener('click', e => { const d = e.target.closest('[data
 $('#asAddP').onclick = () => { cfg.names.push('Spieler ' + (cfg.names.length + 1)); save(); renderStart(); const ins = root.querySelectorAll('#asPlist input'); const last = ins[ins.length - 1]; last.focus(); last.select(); };
 $('#asModes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cfg.start = +b.dataset.s; save(); renderStart(); } });
 $('#asDbl').onchange = e => { cfg.dbl = e.target.checked; save(); };
-$('#asVoiceChk').onchange = e => { cfg.voice = e.target.checked; save(); };
 function beginGame(withCam) {
   cfg.names = cfg.names.map((n, i) => n.trim() || 'Spieler ' + (i + 1)); save();
   newGame(); $('#asStartScr').hidden = true; $('#asGameScr').hidden = false; root.classList.add('playing');
@@ -578,7 +577,6 @@ function render() {
   const p = G.players[G.cur], rem = evalTurnRem();
   // ohne Kamera ist das Zahlenfeld immer offen, beim Sieg nie
   if (G.over) els.pad.hidden = true; else if (!cam.on && !cam.calib) { els.pad.hidden = false; $('#asPadBtn').classList.add('on'); }
-  $('#asSnd').textContent = cfg.voice ? '🔊' : '🔇';
   if (G.over) {
     els.now.innerHTML = `<div class="as-win">🏆<b>${esc(G.over.name)}</b><span>hat gewonnen!</span><small>${esc(G.over.darts)}</small><button type="button" class="as-go" id="asLeg">Nochmal ➜</button></div>`;
     $('#asLeg').onclick = nextLeg;
@@ -610,7 +608,9 @@ els.pad.addEventListener('click', e => {
 $('#asPadBtn').onclick = () => { editIdx = -1; padShow(els.pad.hidden); render(); };
 $('#asUndo').onclick = undo;
 $('#asNext').onclick = () => { if (G.over) return nextLeg(); if (!turn.done) { while (!turn.done) { turn.darts.push({ ...fieldHit(0, 0), src: 'tap' }); evalTurn(); } announceTurnEnd(); } commitTurn(); render(); };
-$('#asSnd').onclick = () => { cfg.voice = !cfg.voice; save(); $('#asVoiceChk').checked = cfg.voice; hush(); if (cfg.voice) say('Ansage an'); render(); };
+function sndLabel() { for (const b of [$('#asSnd'), $('#asSndStart')]) { b.innerHTML = cfg.voice ? '🔊 Ton an' : '🔇 Ton aus'; b.classList.toggle('off', !cfg.voice); } }
+function sndToggle() { cfg.voice = !cfg.voice; save(); hush(); if (cfg.voice) say('Ton an'); sndLabel(); }
+$('#asSnd').onclick = sndToggle; $('#asSndStart').onclick = sndToggle; sndLabel();
 $('#asGear').onclick = () => { els.sheet.hidden = !els.sheet.hidden; };
 $('#asHome').onclick = () => { hush(); stopCam(); els.sheet.hidden = true; $('#asGameScr').hidden = true; $('#asStartScr').hidden = false; root.classList.remove('playing'); G = null; renderStart(); };
 $('#asCamToggle').onclick = () => { els.sheet.hidden = true; if (cam.on) { stopCam(); padShow(true); setStatus('Kamera aus – Punkte eintippen.'); render(); } else startCam(); };
