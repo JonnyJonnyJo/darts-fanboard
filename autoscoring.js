@@ -65,17 +65,38 @@ function blur3(src, W, H, tmp, out) {
 function toYUV(d, W, H, tmp) {
   const N = W * H, y = new Uint8ClampedArray(N), u = new Uint8ClampedArray(N), v = new Uint8ClampedArray(N);
   for (let i = 0, j = 0; i < N; i++, j += 4) { const r = d[j], g = d[j + 1], b = d[j + 2]; y[i] = (r * 77 + g * 150 + b * 29) >> 8; u[i] = ((r - g) >> 1) + 128; v[i] = ((b - g) >> 1) + 128; }
-  return [blur3(y, W, H, tmp, y), blur3(u, W, H, tmp, u), blur3(v, W, H, tmp, v)];
+  // zweimal glätten: unterdrückt Kamerarauschen, Darts bleiben deutlich
+  for (const c of [y, u, v]) { blur3(c, W, H, tmp, c); blur3(c, W, H, tmp, c); }
+  return [y, u, v];
 }
-// Unterschied zweier Farbbilder: größte Abweichung über alle Kanäle (Farbe zählt etwas stärker)
-function diffMaskC(a, b, roi, thr, out) {
+// Helligkeitsausgleich: Handykameras regeln Belichtung und Weißabgleich ständig nach.
+// Schätzt b → a als Helligkeit·Faktor + Versatz (robust über Quantile), Farbe nur Versatz.
+function photoComp(a, b, roi) {
+  const hy = [new Int32Array(256), new Int32Array(256)], du = new Int32Array(511), dv = new Int32Array(511); let n = 0;
+  for (let i = 0; i < roi.length; i += 3) if (roi[i]) { hy[0][a[0][i]]++; hy[1][b[0][i]]++; du[a[1][i] - b[1][i] + 255]++; dv[a[2][i] - b[2][i] + 255]++; n++; }
+  if (n < 50) return [1, 0, 0, 0];
+  const q = (h, f) => { let c = 0, t = f * n; for (let k = 0; k < h.length; k++) { c += h[k]; if (c >= t) return k; } return h.length - 1; };
+  const a1 = q(hy[0], .2), a2 = q(hy[0], .8), b1 = q(hy[1], .2), b2 = q(hy[1], .8);
+  let g = b2 - b1 > 8 ? (a2 - a1) / (b2 - b1) : 1; g = Math.min(1.6, Math.max(0.6, g));
+  const o = q(hy[0], .5) - g * q(hy[1], .5);
+  return [g, o, q(du, .5) - 255, q(dv, .5) - 255];
+}
+// Unterschied zweier Farbbilder nach Helligkeitsausgleich: größte Abweichung über alle Kanäle (Farbe zählt etwas stärker)
+function diffMaskC(a, b, roi, thr, out, comp) {
+  const [g, o, ou, ov] = comp || photoComp(a, b, roi);
   let c = 0; const [ay, au, av] = a, [by, bu, bv] = b;
   for (let i = 0; i < out.length; i++) {
     let on = 0;
-    if (roi[i]) { const d = Math.max(Math.abs(ay[i] - by[i]), 1.6 * Math.abs(au[i] - bu[i]), 1.6 * Math.abs(av[i] - bv[i])); on = d > thr ? 1 : 0; }
+    if (roi[i]) { const d = Math.max(Math.abs(ay[i] - (g * by[i] + o)), 1.6 * Math.abs(au[i] - bu[i] - ou), 1.6 * Math.abs(av[i] - bv[i] - ov)); on = d > thr ? 1 : 0; }
     out[i] = on; c += on;
   }
   return c;
+}
+// Rauschpegel: 99 % aller Pixel ändern sich zwischen zwei ruhigen Bildern um höchstens diesen Wert
+function noiseLevel(a, b, roi) {
+  const [g, o, ou, ov] = photoComp(a, b, roi), h = new Int32Array(256); let n = 0;
+  for (let i = 0; i < roi.length; i += 4) if (roi[i]) { const d = Math.min(255, Math.round(Math.max(Math.abs(a[0][i] - (g * b[0][i] + o)), 1.6 * Math.abs(a[1][i] - b[1][i] - ou), 1.6 * Math.abs(a[2][i] - b[2][i] - ov)))); h[d]++; n++; }
+  let c = 0; for (let k = 0; k < 256; k++) { c += h[k]; if (c >= n * 0.99) return k; } return 255;
 }
 function diffMask(a, b, roi, thr, out) {
   let c = 0;
@@ -368,7 +389,7 @@ function detectFromCls(cls, W, H, rnd, clsFine) {
   return { ok: true, P2B, B2P, conf, inliers: bestIn.length / np.length, bull: [bpx, bpy] };
 }
 
-const CORE = { SEG, R, CAL_MM, scoreAt, fieldHit, homography, hApply, toGray, blur3, toYUV, diffMaskC, diffMask, open3, blobs, largestBlob, tipOf, camPose, detectBoard, classifyRG };
+const CORE = { SEG, R, CAL_MM, scoreAt, fieldHit, homography, hApply, toGray, blur3, toYUV, diffMaskC, diffMask, open3, blobs, largestBlob, tipOf, camPose, detectBoard, classifyRG, photoComp, noiseLevel };
 if (typeof module !== 'undefined' && module.exports) module.exports = CORE;
 if (typeof document === 'undefined') return;
 window.AS_CORE = CORE;
@@ -534,6 +555,7 @@ root.innerHTML = `
       <label class="as-chk"><input type="checkbox" id="asDebug"> Erkennung im Bild zeigen</label>
       <button type="button" id="asRef">↺ Bild neu übernehmen</button>
       <button type="button" id="asFlip">🔄 Kamera wechseln</button>
+      <button type="button" id="asDiag">📸 Bilder für Support speichern</button>
     </div></details>
   </div>
   <div class="as-calhelp" id="asCalHelp" hidden>
@@ -779,7 +801,7 @@ function applyCal() {
   const key = vw > vh ? 'l' : 'p'; cfg.cal = cfg.cal || {}; cfg.cal[key] = cam.pts; save();
   resetRefs(); return true;
 }
-function resetRefs() { cam.ref = null; cam.cleanRef = null; cam.prev = null; cam.state = 'idle'; cam.stable = 0; cam.pendingPull = false; cam.handSeen = false; }
+function resetRefs() { cam.bigN = 0; cam.ref = null; cam.cleanRef = null; cam.prev = null; cam.state = 'idle'; cam.stable = 0; cam.pendingPull = false; cam.handSeen = false; }
 const pxToU = (x, y) => [cam.box.u0 + (x + 0.5) / cam.W * (cam.box.u1 - cam.box.u0), cam.box.v0 + (y + 0.5) / cam.H * (cam.box.v1 - cam.box.v0)];
 const pxToMm = (x, y) => hApply(cam.H2B, ...pxToU(x, y));
 // erwartete Bildrichtung Spitze → Flight eines steckenden Darts an Pixel (x, y)
@@ -803,39 +825,64 @@ function loop(id) {
   if (cam.calib || cfg.debug) drawOverlay();
   requestAnimationFrame(() => loop(id));
 }
+// Schwelle: Einstellung oder – bei rauschender Kamera – höher
+const camThr = () => Math.min(60, Math.max(cfg.sens, Math.round((cam.noise || 0) * 1.6 + 5)));
 function step(cur) {
-  const N = cam.roiN, thr = cfg.sens;
-  if (!cam.ref) { cam.ref = cur; cam.cleanRef = cur; cam.prev = cur; setStatus(turnHint()); return; }
-  const motion = diffMaskC(cur, cam.prev, cam.roi, thr, cam.mtmp); cam.prev = cur;
+  const N = cam.roiN, now = performance.now();
+  cam.lastCur = cur;
+  if (!cam.ref) { cam.ref = cur; cam.cleanRef = cur; cam.prev = cur; cam.noise = 0; cam.bigN = 0; setStatus(turnHint()); return; }
+  const thr = camThr();
+  const motion = diffMaskC(cur, cam.prev, cam.roi, thr, cam.mtmp);
   const mStart = Math.max(10, N * 0.0005), mStable = Math.max(5, N * 0.00025);
   if (cam.state === 'idle') {
     if (motion > mStart) { cam.state = 'moving'; cam.stable = 0; cam.maxMotion = motion; setStatus('Bewegung …'); }
-    return;
+    else {
+      // in Ruhe: Rauschpegel nachführen
+      const nl = noiseLevel(cur, cam.prev, cam.roi); cam.noise = cam.noise ? cam.noise * 0.85 + nl * 0.15 : nl;
+      // nach einer großen Änderung ohne Bewegung noch einmal prüfen (verhindert Festhängen)
+      if (cam.bigN && now - cam.bigT > 1500) { cam.prev = cur; evaluate(cur, thr); return; }
+    }
+    cam.prev = cur; return;
   }
+  cam.prev = cur;
   cam.maxMotion = Math.max(cam.maxMotion, motion);
   if (motion > mStable) { cam.stable = 0; return; }
   if (++cam.stable < 3) return;
-  // Bild ist wieder ruhig → auswerten
   cam.state = 'idle';
   if (cam.maxMotion > N * 0.06) cam.handSeen = true;
+  evaluate(cur, thr);
+}
+// Bild ist ruhig → mit dem Bild vor dem Wurf vergleichen
+function evaluate(cur, thr) {
+  const N = cam.roiN;
   const minA = Math.max(12, N * 0.0003), maxA = N * 0.06;
   const cnt = diffMaskC(cur, cam.ref, cam.roi, thr, cam.mask); open3(cam.mask, cam.W, cam.H, cam.mtmp);
-  if (cfg.debug) cam.lastMask = cam.mask.slice();
+  cam.lastMask = cam.mask.slice();
   const onBoard = turn.darts.some(d => d.src === 'cam') || cam.pendingPull;
   // Darts gezogen? Hand war im Bild und die Scheibe sieht wieder aus wie vor der Aufnahme
   if (cam.handSeen && onBoard) {
     const back = diffMaskC(cur, cam.cleanRef, cam.roi, thr, cam.mtmp);
-    if (back < Math.max(20, N * 0.0008)) {
-      cam.ref = cur; cam.cleanRef = cur; cam.handSeen = false; cam.pendingPull = false;
+    if (back < Math.max(20, N * 0.0012)) {
+      cam.ref = cur; cam.cleanRef = cur; cam.handSeen = false; cam.pendingPull = false; cam.bigN = 0;
       if (turn.darts.length) { if (!turn.done) { while (!turn.done) { turn.darts.push({ ...fieldHit(0, 0), src: 'cam' }); evalTurn(); } announceTurnEnd(); } commitTurn(); cam.pendingPull = false; }
       render(); setStatus('Darts gezogen – ' + turnHint(), 'ok'); return;
     }
-    // sonst weiter: vielleicht war nur der Arm im Bild und es steckt ein neuer Dart
   }
-  if (cam.pendingPull) { setStatus(G.over ? 'Leg vorbei – Darts ziehen, dann „Nächstes Leg“.' : 'Darts ziehen …'); return; }
+  if (cnt > maxA) {
+    // große Änderung: Licht, Person im Bild, Kamera bewegt. Ohne steckende Darts sofort neues Bild übernehmen,
+    // sonst nach dem zweiten Mal – damit nichts festhängt.
+    cam.bigN = (cam.bigN || 0) + 1; cam.bigT = performance.now();
+    if (!onBoard || cam.bigN >= 3) {
+      cam.ref = cur; cam.handSeen = false; cam.bigN = 0;
+      if (!turn.darts.length && !cam.pendingPull) cam.cleanRef = cur;
+      setStatus(onBoard ? 'Bild hat sich stark verändert – wenn die Darts gezogen sind, tippe „Weiter“.' : turnHint(), onBoard ? 'warn' : '');
+      return;
+    }
+    setStatus(turn.done || cam.pendingPull ? 'Darts ziehen …' : 'Jemand im Bild? Kurz warten …'); return;
+  }
+  cam.bigN = 0;
+  if (cam.pendingPull) { setStatus(G.over ? 'Leg vorbei – Darts ziehen, dann „Nochmal“.' : 'Darts ziehen …'); return; }
   if (cnt < minA) { cam.ref = cur; cam.handSeen = false; if (!turn.darts.length) cam.cleanRef = cur; setStatus(turnHint()); return; }
-  if (cam.handSeen && cnt > maxA) { setStatus(turn.done ? 'Darts ziehen …' : 'Hand im Bild – warte, bis alles ruhig ist.'); return; }
-  if (cnt > maxA) { setStatus('Kamera verrutscht oder Licht anders? Tippe oben auf „🎯 Kamera neu ausrichten“.', 'warn'); return; }
   if (turn.done || G.over) { setStatus('Aufnahme ist voll – Darts ziehen oder „Weiter“ tippen.'); return; }
   const blob = largestBlob(cam.mask, cam.W, cam.H);
   if (blob.length < minA) { cam.ref = cur; setStatus(turnHint()); return; }
@@ -962,6 +1009,22 @@ $('#asCalCancel').onclick = () => {
 };
 $('#asCalDone').onclick = () => { if (cam.placed >= 4 && applyCal()) { endCalib(); setStatus('Wirf! 🎯', 'ok'); render(); announceTurn(); } };
 $('#asRef').onclick = () => { resetRefs(); setStatus('Bild neu übernommen.'); };
+// Support-Bild: Vorher-Bild, aktuelles Bild, erkannte Änderung + Messwerte – zum Weiterschicken
+$('#asDiag').onclick = () => {
+  if (!cam.on || !cam.lastCur || !cam.ref) { alert('Erst die Kamera einrichten und einen Dart werfen, dann noch einmal tippen.'); return; }
+  const W = cam.W, H = cam.H, c = document.createElement('canvas'); c.width = W * 3; c.height = H + 120;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  const panel = (img, ox, mask) => { const id = x.createImageData(W, H); for (let i = 0; i < W * H; i++) { const v = img[0][i]; const m = mask && mask[i]; id.data[i * 4] = m ? 255 : v; id.data[i * 4 + 1] = m ? 40 : v; id.data[i * 4 + 2] = m ? 40 : v; id.data[i * 4 + 3] = cam.roi[i] ? 255 : 110; } x.putImageData(id, ox, 0); };
+  panel(cam.ref, 0); panel(cam.lastCur, W); panel(cam.lastCur, 2 * W, cam.lastMask);
+  x.fillStyle = '#000'; x.font = '15px sans-serif';
+  const vid = els.vid.videoWidth + '×' + els.vid.videoHeight, info = [
+    `Vorher | Jetzt | Erkannte Änderung (rot)   –   ${new Date().toLocaleString('de-DE')}`,
+    `Video ${vid}, Ausschnitt ${W}×${H}, Scheibenfläche ${cam.roiN} px, Schwelle ${camThr()} (Einstellung ${cfg.sens}, Rauschen ${(cam.noise || 0).toFixed(1)})`,
+    `Status: ${els.status.textContent}`,
+    `Darts: ${turn.darts.map(d => d.l).join(', ') || '–'}   Zoom: ${cfg.zoom || '–'}   ${navigator.userAgent.slice(0, 90)}`];
+  info.forEach((t, i) => x.fillText(t, 8, H + 24 + i * 24));
+  c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'autoscoring-support.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }, 'image/png');
+};
 $('#asFlip').onclick = () => { cam.facing = cam.facing === 'environment' ? 'user' : 'environment'; startCam(); };
 window.addEventListener('resize', () => { if (cam.calib) setView(1, 0, 0); drawOverlay(); });
 document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && cam.on && !cam.wake) { try { cam.wake = await navigator.wakeLock.request('screen'); } catch (e) {} } });
